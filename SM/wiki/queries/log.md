@@ -2516,3 +2516,16 @@ $P \to \infty$ 而溢出 925 處，改為只畫 $P \ge 0.45P_a$ 的視窗後解�
 - **待辦**：儀表板 `UNIT_PAGES` 只剩 U2-1 指向已歸檔的 `study-`／`formula-given-` 頁（死連結），待 U2-1 改版時處理。
 
 - 2026-11-28｜FETCH-EXAM｜SM-2026：考卷原件由 `scripts/fetch_exams.py` 下載至 `raw/exams/SM-2026_土壤力學與基礎設計.pdf`；來源考選部考畢試題查詢平臺（moex code=115180 c=003 s=0311 q=1；115年專技人員高等考試建築師32類科技師含第二次食品技師大地工程技師考試分階段考試第二階段考試暨普通考試不動產經紀人記帳士考...），266,674 bytes，MD5 72b4b7008c90b1fa45e512038ab3ee31
+
+## [2026-11-29] SOLVE-SM-2026 | 115 年考卷四題：題目正本＋解析
+
+- **題目正本**：`SM-2026-1～4-problem.md` 依 exam-solve 階段一盲讀建立（PyMuPDF 140 dpi 全頁，第四題牆趾與右側尺寸線 400 dpi 放大），使用者 2026-11-29 確認「判讀確認，請開始解題」，不確定項依建議判讀：① 2026-2 頂面排水（單向，$H_{dr}$＝8 m）；② 2026-3「水位以上 2 公尺深度處」＝地表下 2 m、上升前 $u$＝0、上升後用 $\gamma_{sat}$；③ 2026-4 底面附著力取 $\tfrac23c_f$。附圖證據 `SM-2026-4-fig-1.png`（`extract_figure.py crop`，500 dpi；考卷嵌入圖 150 ppi）。
+- **解析**（新題，verificationStatus 全為 unverified）：
+  - SM-2026-1（U1-1，混合）：飽和須加水 10.70 g（$V_a$＝$V_v-V_w$；第二路徑 $M_s(w_{sat}-w)$ 交叉驗算）。
+  - SM-2026-2（U1-3，有效應力法）：$t_{50}$＝0.1963×8²/0.01728＝727 天（$C_c$、$C_s$、$\sigma'_p$、$\Delta\sigma'$ 為干擾資訊；§5 延伸 $S_c$＝0.255 m）。
+  - SM-2026-3（U1-4 主／U1-1 副，有效應力法）：$\sigma'_v$ 33.98 → 17.18 kPa，減少 16.80 kPa（約 −49%）；§5 對照沿用 $\gamma_t$ 得 14.36 kPa。
+  - SM-2026-4（U3-2 主／U3-1 副，有效應力法）：$H$＝6.0 m、$P_a$＝108 kN/m、$\Sigma V$＝284.4 kN/m、$R$＝85.32＋28.0、$FS$＝1.05 < 1.5 不足；§5 列 $c_a$＝$c_f$（1.18）、不計（0.79）對照與傾覆、偏心延伸。
+- **驗算**：四題各有 `verify_SM-2026-N.py`，皆 `MISMATCHES: 0`。
+- **圖解**：`SM-2026-4/gen_SM-2026-4.py` → `figs/SM-2026-4-fig-1-problem.svg`（題目附圖重繪）、`figs/SM-2026-4-fig-2-sliding-fbd.svg`（抗滑自由體圖），各附 2× PNG（cairosvg）。其餘三題無附圖、未加圖解。
+- **下游**：`question_index.json` 新增 4 筆（索引 96 → 100 題）；`render_problem_view.py` 產生 `study/problems-view/SM-2026-1～4.html`；根目錄 `build_kb_index.py` 重跑（kb/、信任標章）；`xcheck.py SM` A=0 B=0 C=0；`audit_classification.py SM SM` 0 筆。未重產：單元總覽、頻率熱圖、儀表板（SM 儀表板不可跑 `refresh_dashboard.py`，見 SUBJECT.md §10）。
+- **注意**：2026-4 §5 引用「擋土牆抗滑常時 ≥ 1.5」未對照建築物基礎構造設計規範條號，`codeClauses` 未填。

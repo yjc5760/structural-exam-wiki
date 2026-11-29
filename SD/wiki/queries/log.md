@@ -600,3 +600,11 @@
   - 備份：`Claude outputs/bk-SD-lecture-20261124/`（五份改版前 HTML）。
 
 - 2026-11-28｜FETCH-EXAM｜SD-2026：考卷原件由 `scripts/fetch_exams.py` 下載至 `raw/exams/SD-2026_結構動力分析與耐震設計.pdf`；來源考選部考畢試題查詢平臺（moex code=115180 c=003 s=0308 q=1；115年專技人員高等考試建築師32類科技師含第二次食品技師大地工程技師考試分階段考試第二階段考試暨普通考試不動產經紀人記帳士考...），240,598 bytes，MD5 04fd9ca37dda514cb2b30f1045422002
+
+- 2026-11-29｜SOLVE｜SD-2026 全卷 4 題（exam-solve）
+  - **題目正本**：SD-2026-1～4 `-problem.md` 盲讀建立（PyMuPDF 130 dpi＋附圖 400 dpi），使用者 11-29 確認判讀；不確定項定案：Q1 相位角以「絕對位移落後地表」為正、Q3 ㈡ $T_0^D$ 與 $T_0^M$ 都寫、Q4 θ 以擺錘偏 +x 為正。證據圖 SD-2026-2-fig-1.png、SD-2026-4-fig-1.png（`extract_figure.py crop`，500 dpi）。`problemStatus` = confirmed。
+  - **解析**：SD-2026-1（基礎激振 TR 與相位角，β=1 時 tanφ=1/(2ξ)）、SD-2026-2（2DOF 模態疊加完整解；Ω²=k/m 使受力的 3m 穩態不動＝反共振）、SD-2026-3（現行 111 年版耐震規範 3.1 節三種須動力分析情形；$T_0^D=S_{D1}/S_{DS}$、式 3-1 阻尼修正）、SD-2026-4（Lagrange 推導質量–彈簧–單擺運動方程式，Newton 法交叉驗證）。
+  - **怎麼驗證的**：各題 `verify_SD-2026-N.py` 皆 `MISMATCHES: 0`（Q1、Q2、Q4 以 scipy 直接積分運動方程式與閉合解比對；Q4 另以 Newton 非線性積分比對 Lagrange 非線性式）。Q3 條文對照內政部國土管理署公布之現行規範第二、三章（3.1、3.2、式 3-1、表 3-1、地盤分類 $V_{S30}$）。
+  - **圖解**：gen_SD-2026-1～4.py（Q2、Q4 另有 `_problem.py` 重繪），figs/ 共 7 張 SVG＋2× PNG，render.py 檢查 0 錯誤，已目視。
+  - **下游**：question_index.json（4 題條目，unverified；SD-2026-3 codeClauses TW-SEIS@111:3.1、3.2）、study/problems-view/SD-2026-1～4.html、dashboard-data.js、study/frequency-SD.html、kb/（build_kb_index.py）。
+  - **未做**：單元總覽 unit-SD-U1-2／U1-3／U2-2.json 尚未加入 2026 新題（需走 unit-overview skill）；SUBJECT.md §1 收錄範圍仍寫 2002–2025、99 題。

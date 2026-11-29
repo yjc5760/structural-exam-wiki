@@ -1,66 +1,50 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-11-28 10:18
+> 更新時間：2026-11-29 18:06
 
 ---
 
 ## 一、本次工作完成概況
 
-### 1. 知識庫升級：全站知識索引（`kb/`）、信任標章、概念字典與跨科脈絡
-- **全站知識索引系統**：
-  - 新增 `scripts/build_kb_index.py`，由五科正本（解析 §2／§3／§3.5、題目正本、`question_index.json`、audit-ledger）編譯產出 `kb/` 六檔：`search.html`（全站搜尋＋同義詞展開）、`traps.html`（陷阱字典 1,678 條／451 題）、`l3.html`（L3 深層知識 1,695 條／452 題＋熱點）、`concepts.html`（概念字典、跨科脈絡、規範條文反查）、`trust.html`（可信度總覽與人工複核待辦）、`kb-data.js`。
-  - 更新根目錄 `index.html` 加入 `kb/` 各索引入口。
-- **489 頁題目瀏覽頁加入信任標章**：
-  - 全五科 `*/study/problems-view/*.html` 頁首加入 `<!--trust-->…<!--/trust-->` 標章（人工已核 6、盲解一致 293、勘誤已落實 158、分歧已裁定 5、盲解後有修改 26、勘誤後待複驗 1），並同步更新 `scripts/render_problem_view.py`。
-- **概念字典與跨科脈絡**：
-  - 新增根目錄 `concept_vocabulary.json`（167 個概念，待人工複審 `confirmed`）與 `cross_subject_links.json`（5 條單元層跨科脈絡，待審）。
-- **規則與 Skills 同步**：
-  - 更新 `CLAUDE.md`（規則 14、規則 1 驗算腳本 `verify_*.py` 與重跑 `build_kb_index`）、`CLAUDE-SPEC.md`（`codeClauses`、`verify_*.py` 格式）、`CLAUDE-CODE.md`、`CHANGELOG.md`。
-  - 更新並重新打包 `skills/exam-errata`、`skills/exam-solve`、`skills/exam-wiki-audit`。
-
-### 2. 考卷自動下載工具與 115 年（2026）五科考古題收錄
-- 新增 `scripts/fetch_exams.py`：自動查詢考選部考畢試題查詢平臺（`wwwq.moex.gov.tw`）當年度結構工程技師試題並下載，不覆蓋既有原件，自動記錄來源代碼與 MD5 至各科 `wiki/queries/log.md`。
-- 新增 `skills/exam-fetch/` 與打包檔 `skills/exam-fetch.skill`（含 computer use 代跑與手動執行流程），同步更新 `skills/README.md`、`CLAUDE.md`、`CLAUDE-CODE.md`。
-- 已實測下載並驗收 **115 年（2026）五科考卷 PDF**（`RC/SA/SD/SM/SS` 各 1 份）並記入五科 `wiki/queries/log.md`。
-
-### 3. 五科講義精選題練習卷（173 題）與講義印刷按鈕整合
-- 依五科共 35 份觀念講義（`XX/study/lecture-XX-Un-m.html`）末節「精選 5 題」，批次產出 **173 份單題練習卷 HTML 與 PDF**（`XX/study/practice/<題號>-practice.html/.pdf`）及各科 `精選題索引.md`（5 份）。
-- 於 35 份觀念講義的精選題題號旁加入「🖨️ 練習卷」按鈕（`a.pdfbtn`，新分頁開啟 PDF，列印講義時自動隱藏）。
-- 修正 `skills/exam-practice-sheet/SKILL.md`（題首／共用公式區 y 座標改取第一個非空白 span 頂端，解決高公式切到上一行的問題）並重新打包 `skills/exam-practice-sheet.skill`。
+### 1. 115 年（2026）五科考卷全面解析完成（共 20 題，各科 4 題）
+- **題目正本與解析建置**：
+  - 完成 `RC/SA/SD/SM/SS` 五科 `2026-1～4` 共 20 題之題目正本（`*-problem.md`，`problemStatus: confirmed`）、深度解析（`*.md`）、驗算腳本（`verify_*.py`，全數 `MISMATCHES: 0`）與圖解（`figs/`）。
+  - 五科 `*/raw/json/question_index.json` 已新增各科 2026 年 4 題條目（`verificationStatus` 目前皆為 `unverified`，待人工驗算後更新）。
+  - 五科 `*/study/problems-view/*-2026-1～4.html`（共 20 頁）皆已產出，並記入五科 `*/wiki/queries/log.md`。
+  - 根目錄 `kb/kb-data.js` 已重跑 `build_kb_index.py` 更新。
+- **各科下游頁面同步狀況**：
+  - **RC**：`SUBJECT.md`、`dashboard-data.js`、`study/frequency-RC.html` 與 7 份單元總覽（`study/data/unit-RC-*.json`、`study/unit-RC-*.html/.pdf`）皆已同步 2026 新題（並修正近 6 考年為 2021–2026、空窗年數 +1 及部分舊題數）。
+  - **SD**：已同步 `dashboard-data.js`、`study/frequency-SD.html`；`SUBJECT.md`（收錄範圍仍寫 2002–2025）與單元總覽（`unit-SD-U1-2`／`U1-3`／`U2-2`）待補。
+  - **SS**：已同步 `study/frequency-SS.html`；單元總覽（`unit-SS-U1-1`／`U1-3`）待補，儀表板依 `SUBJECT.md` §10 暫不跑 `refresh_dashboard.py`。
+  - **SM**：已更新 `SUBJECT.md`；單元總覽、頻率熱圖待補，儀表板依 `SUBJECT.md` §10 暫不跑 `refresh_dashboard.py`。
+  - **SA**：單元總覽、頻率熱圖、儀表板尚未重產。
 
 ---
 
-## 二、本次變更檔案清單（共修改 545 檔、新增 368 檔）
+## 二、本次變更檔案清單（2026-11-29）
 
-1. **規則、文件與入口頁**：
-   - `CLAUDE.md`、`CLAUDE-CODE.md`、`CLAUDE-SPEC.md`、`CHANGELOG.md`、`handoff.md`、`index.html`
-2. **全站知識索引與字典**：
-   - `scripts/build_kb_index.py`、`scripts/render_problem_view.py`
-   - `concept_vocabulary.json`、`cross_subject_links.json`
-   - `kb/`（6 檔：`search.html`、`traps.html`、`l3.html`、`concepts.html`、`trust.html`、`kb-data.js`）
-   - `*/study/problems-view/*.html`（489 檔信任標章）
-3. **考卷自動下載與 115 年考卷**：
-   - `scripts/fetch_exams.py`
-   - `RC/raw/exams/RC-2026_鋼筋混凝土設計與預力.pdf`、`SA/raw/exams/SA-2026_結構學.pdf`、`SD/raw/exams/SD-2026_結構動力分析與耐震設計.pdf`、`SM/raw/exams/SM-2026_土壤力學與基礎設計.pdf`、`SS/raw/exams/SS-2026_鋼結構設計.pdf`
-   - 五科 `*/wiki/queries/log.md`（5 檔）
-4. **精選題練習卷與講義更新**：
-   - 五科 `*/study/practice/`（173 份 `.html`、173 份 `.pdf`、5 份 `精選題索引.md`，共 351 檔，約 182.9 MB）
-   - 五科 `*/study/lecture-*.html`（35 檔）
-5. **Skills 與打包檔**：
-   - `skills/README.md`
-   - 新增：`skills/exam-fetch/SKILL.md`、`skills/exam-fetch.skill`
-   - 更新：`skills/exam-errata/`、`skills/exam-solve/`、`skills/exam-wiki-audit/`、`skills/exam-practice-sheet/` 及對應 `.skill` 打包檔
+1. **五科 2026 題目正本、解析、驗算與圖解**：
+   - `RC/raw/solutions/RC-2026-1～4/`、`SA/raw/solutions/SA-2026-1～4/`、`SD/raw/solutions/SD-2026-1～4/`、`SM/raw/solutions/SM-2026-1～4/`、`SS/raw/solutions/SS-2026-1～4/`
+   - 五科 `*/study/problems-view/*-2026-1～4.html`（20 檔）
+2. **索引、儀表板、單元總覽與紀錄**：
+   - 五科 `*/raw/json/question_index.json`、`*/wiki/queries/log.md`
+   - `RC/SUBJECT.md`、`SM/SUBJECT.md`
+   - `RC/dashboard-data.js`、`SD/dashboard-data.js`
+   - `RC/study/frequency-RC.html`、`SD/study/frequency-SD.html`、`SS/study/frequency-SS.html`
+   - `RC/study/data/unit-RC-*.json`（7 檔）、`RC/study/unit-RC-*.html/.pdf`（14 檔）
+   - `kb/kb-data.js`、`handoff.md`
 
 ---
 
 ## 三、踩坑與注意事項
-- **GitHub Pages 容量監控**：本次新增 `study/practice/` 173 份練習卷 PDF/HTML 約 182.9 MB，全站待部署靜態檔案總計約 **846.4 MB**（上限 1 GB，尚餘約 153 MB 空間）。後續若再新增大量 PDF（如教科書或大量練習卷），需評估排除原始 `practice/*.html` 或改採外部託管／精簡 PDF 體積，以免超過 Pages 限制。
-- **帳號端 Skills 重新安裝**：本次有 5 個 `.skill` 檔新增或更新（`exam-fetch`、`exam-errata`、`exam-solve`、`exam-wiki-audit`、`exam-practice-sheet`），Cowork 帳號端需確認已安裝最新版。
-- **CRLF／LF 換行警告**：部分檔案（如 `CHANGELOG.md`、HTML、log）目前為 LF 換行，Windows Git 提示會在下次 checkout 轉為 CRLF，屬正常現象。
+- **暫存目錄未納入 commit**：`SM/raw/solutions/_to_delete/_tmp2026/` 為盲讀截圖暫存 PNG，已排除於本次 stage 之外（可於確認後刪除）。
+- **RC U2-1 敘述待複核**：`RC/study/unit-RC-U2-1` 敘述仍寫主考點 7 題（含 `RC-2023-3`），惟 `RC-2023-3` 已改歸 `U2-2`、現行主考點為 6 題，後續可一併修正。
+- **GitHub Pages 容量與 CRLF**：延續前次紀錄，需留意 Pages 1 GB 上限；Windows Git CRLF/LF 提示屬正常現象。
 
 ---
 
 ## 四、下一步建議
-1. **解析 115 年（2026）五科新考卷**：五科考卷 PDF 皆已收錄完成，可逐科執行 `exam-solve`（「解析 2026 年 XX 考卷」）建置題目正本與解析。
-2. **複審概念字典與跨科脈絡**：檢視 `concept_vocabulary.json`（167 項 `confirmed: false`）與 `cross_subject_links.json`（5 條），並視需要補強 `build_kb_index.py --check` 列出的陷阱／L3 缺漏題。
-3. **既有教材進度延續**：SM-U2-1 單元總覽改版，以及 SA／SS 教科書專題教材與起點頁建置。
+1. **補齊各科下游頁面**：更新 SA／SD／SM／SS 單元總覽、SA／SM 頻率熱圖、SD `SUBJECT.md` 與 SA 儀表板。
+2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
+3. **複審概念字典與跨科脈絡**：檢視 `concept_vocabulary.json`（167 項 `confirmed: false`）與 `cross_subject_links.json`（5 條）。
+4. **既有教材進度延續**：`SM-U2-1` 單元總覽改版、SA／SS 教科書專題教材與起點頁建置，以及 RC `U2-1` 敘述題數更正。
