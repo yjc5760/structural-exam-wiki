@@ -583,7 +583,7 @@ def fig_3_1():
     q1 = (n[0] + 52 * math.cos(perp), n[1] - 52 * math.sin(perp))
     q2 = (n[0] - 85 * math.cos(perp), n[1] + 85 * math.sin(perp))
     S.line(*q1, *q2, REAC, 1.8, dash='6 4')
-    S.text(q2[0] + 6, q2[1] + 4, 'n ⟂ 桿 1', 12, REAC, 'start', bold=True)
+    S.text(q1[0] - 8, q1[1] + 12, 'n ⟂ 桿 1', 12, REAC, 'end', bold=True)
     S.text(205, 200, 'ΣF_n = 0：桿 1 在 n 方向無分量', 12.5, INK)
     S.text(205, 220, '⟹ F₂ sinθ = 0 ⟹ F₂ = 0，再換方向 ⟹ F₁ = 0', 12.5, LOAD, bold=True)
     S.text(205, 244, '（兩桿不共線才成立）', 11.5, MUT)

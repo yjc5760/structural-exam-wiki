@@ -135,7 +135,8 @@ def k4():
     b.append(T(400, base + 62, "σ′ = σ − u：σ 掉 10、u 掉 24.5 → σ′ 淨增 14.5 kPa", 11.5, INK))
     return svg(800, base + 74, b)
 
-FIG.update(k1=k1(), k2=k2(), k3=k3(), k4=k4())
+# 2026-12-03：講義範圍改回淺基礎，k2（三層串聯）、k3（流網）、k4（抽水）已隨 §4–§6 移出，函式保留供日後 SM-U1-2 講義使用
+FIG.update(k1=k1())
 
 def inject(path):
     s = open(path, encoding='utf-8').read()

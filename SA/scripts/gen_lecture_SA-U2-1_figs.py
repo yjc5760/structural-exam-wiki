@@ -1005,7 +1005,7 @@ def fig_8_1():
     S.halo(pl.X(2600), pl.Y(190), f'Ⅰ 一度靜不定：斜率 EA/{f1:.2f}', 11.5, SFD, 'start', bold=True)
     S.halo(pl.X(U1 + 200), pl.Y(P1) - 12, 'DA 挫曲：P 不變、位移跳躍', 11, LOAD, 'start', bold=True)
     S.halo(pl.X(11800), pl.Y(390), f'Ⅱ 靜定：斜率 EA/{f2:g}', 11.5, GOOD, 'start', bold=True)
-    S.halo(pl.X(17000), pl.Y(Pu) - 10, 'AB 挫曲 → 機構', 11, MUT, 'end', bold=True)
+    S.halo(pl.X(Uu) + 10, pl.Y(Pu) + 18, 'AB 挫曲 → 機構', 11, MUT, 'start', bold=True)
     S.rect(616, 52, 272, 222, '#f3e5f5', '#ce93d8', 1, rx=9)
     x = 630
     for i, (t, col, bd) in enumerate((('第Ⅰ段（線彈性、1 度靜不定）', MOM, True),

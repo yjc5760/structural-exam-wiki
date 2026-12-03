@@ -341,6 +341,7 @@ CQC 組合：X_total = √[ΣΣρᵢⱼ·Xᵢ·Xⱼ]
 | 2026-11-01 | **廢止互動圖、移除補充筆記 PDF、儀表板優化、公式渲染修正**（比照 SS）：刪除 `raw/solutions/` 下 24 份 `*-viz.html` 與 1 份題目補充 PDF，清除 .md／problems-view 引用；`question_index.json` 移除 `hasViz`；`dashboard-data.js` 改 5 欄（`refresh-dashboard.ps1` 同步）；`index.html`「完整解析」改連 problems-view、刪「指令速查」分頁；新增 `scripts/render_problem_view.py` 並重新渲染 99 頁 problems-view | 互動圖與正本易不同步；problems-view 停在 09-02 版、10-05 勘誤未反映，且舊渲染吞掉 `\\`、`_`、`<` 等 |
 | 2026-11-26 | **新建起點頁 `start.html`**：依使用者清單建 `study/data/start-links.txt`／`start-links.json`（7 單元：單元總覽、觀念講義、教科書、公式記憶／觀念／教科書影片、各 5 支解題影片，共 57 支 YouTube），根目錄 `scripts/build_start.py` 產生 | parse_links 預設網址為舊站 exam-wiki-SD，已改指 structural-exam-wiki；U3-1、U2-3 觀念講義影片非動畫版（歸 `lecture_video`）；SD-2007-1 在 U2-2、U1-2 各一支不同影片 |
 | 2026-11-26 | **儀表板站內閱讀器提示修正**：`index.html` 授權提示與選錯資料夾的 alert 由「選擇 exam-wiki-SD 資料夾」改為「選擇 SD 科目資料夾」（比照共用樣板 `scripts/templates/dashboard-index.html` 用語） | 搬入後已無 exam-wiki-SD 資料夾，舊提示會讓人選錯；頁面標題、副標、頁尾的 exam-wiki-SD 字樣為名稱標籤，未動 |
+| 2026-12-03 | **7 份單元總覽同步 115 年考卷**：`study/data/unit-SD-*.json`、`unit-SD-*.html`／`.pdf` 重產；新增 SD-2026-1～4 的主副考點列與逐題公式用途（U1-3 主 42、U1-2 主 14、U2-2 主 16）；考點漂移表、題型表依 `Q[]` 重算；115 年整卷零公式 | unit-overview；115 年新題入索引後單元頁 `--check` 不過 |
 
 ---
 

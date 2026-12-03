@@ -464,7 +464,7 @@ def fig_phi():
     s.text(ax.X(ety / 2), ax.Y(0.70), '壓力控制', 12.5, RED, 'middle', True)
     s.text(ax.X(0.0042), ax.Y(0.607), '過渡區（線性內插）', 12.5, ORG, 'middle', True)
     s.text(ax.X(0.006), ax.Y(0.607), '拉力控制', 12.5, GRN, 'middle', True)
-    pts = [(eyb, phi_of(eyb, 4200), PUR, f'③ 平衡點：εt = fy/Es = {eyb:.5f} → φ = {phi_of(eyb, 4200):.3f}', 'below'),
+    pts = [(eyb, phi_of(eyb, 4200), PUR, f'③ 平衡點：εt = {eyb:.5f} → φ = {phi_of(eyb, 4200):.3f}', 'below'),
            (0.002606, phi_of(0.002606, 4200), ORG, f'RC-2011-3：εt = 0.002606 → {phi_of(0.002606, 4200):.3f}', 'above'),
            (0.005, 0.90, '#e65100', 'RC-2015-1 ★：εt = 0.005 → 0.90', 'above')]
     for x, y, col, t, pos in pts:
@@ -555,7 +555,7 @@ def fig_ss():
     fend = mander(ecu_c, fcc, ecc, Ec)
     s.add(f'<path d="M{f(ax.X(ecu_c)-7)},{f(ax.Y(fend)-7)} l14,14 M{f(ax.X(ecu_c)+7)},{f(ax.Y(fend)-7)} l-14,14" stroke="{GRN}" stroke-width="2.5"/>')
     s.line(ax.X(0.003), ax.Y(0), ax.X(0.003), ax.Y(440), INK, 1.2, '5 4')
-    s.text(ax.X(0.003) + 4, ax.Y(30), 'ACI εcu = 0.003', 11.5, INK, bold=True)
+    s.text(ax.X(0.003) - 4, ax.Y(120), 'ACI εcu = 0.003', 11.5, INK, 'end', True)
     s.circ(ax.X(ecc), ax.Y(fcc), 5, GRN, '#fff')
     label_box(s, ax.X(ecc) + 10, ax.Y(fcc) - 44, [(f"f′cc = f′c + 4.1fL = {fcc:.1f}", True), (f'fL = ρs·fyt/2 = {fL:.2f}', False)], GRN)
     s.circ(ax.X(eco), ax.Y(fc), 5, RED, '#fff')

@@ -211,7 +211,7 @@
   <!-- 歷年考卷 -->
   <section class="panel" id="p-exams">
     <div class="card">
-      <h2>原始考卷 PDF（2002–2025）</h2>
+      <h2>原始考卷 PDF（<span id="examRange">2002–2026</span>）</h2>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:10px">點擊在新分頁開啟原始考卷。</p>
       <div class="navgrid" id="examList"></div>
     </div>
@@ -397,6 +397,7 @@
   // ---- 歷年考卷 ----
   function renderExams(){
     const years=[...new Set(Q.map(q=>q.year))].sort((a,b)=>b-a);
+    if(years.length){const er=document.getElementById('examRange');if(er)er.textContent=Math.min(...years)+'–'+Math.max(...years);}
     document.getElementById('examList').innerHTML=years.map(y=>{
       const n=Q.filter(q=>q.year===y).length;
       return `<a class="navcard" href="${encodeURI('raw/exams/SM-'+y+'_土壤力學與基礎設計.pdf')}" target="_blank">

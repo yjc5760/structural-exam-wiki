@@ -126,3 +126,14 @@
 - `skills/exam-practice-sheet`：題首／共用公式區的 y 座標改取該行第一個非空白 span 頂端（原取行 bbox）。行內有高公式（如 SD-2023 第四題 k=16π²）時行 bbox 會往上撐到上一行，造成本題切入上一題最後一行、上一題末行被切掉。重新打包 `exam-practice-sheet.skill`。
 - 使用者電腦的 Cowork VM 無 Chromium（playwright 下載被白名單擋），HTML 在本機產生、PDF 於雲端 Chromium 轉印後寫回。
 - 同日：35 份 `XX/study/lecture-XX-Un-m.html` 的「精選 5 題」節，①–⑤ 每題題號旁加「🖨️ 練習卷」按鈕（`a.pdfbtn`，連到 `practice/<題號>-practice.pdf`，新分頁開啟可直接列印；列印講義時按鈕隱藏）；`<head>` 加一段 `#pdfbtn-css` 樣式。只動這兩處，重跑會先移除舊按鈕再加。
+
+## 2026-12-03 五科觀念講義優化（35 份）
+- 115 年（2026）新題同步進 20 份講義的對照表與題數敘述；5 份加註索引對帳；`.fig svg` CSS 修正 11 份；4 張舊圖標籤修正；新增 9 張程式繪製圖；35 份 PDF 全部重出。
+- 新增 `scripts/fixes/lecture_sync_2026.py`、`scripts/fixes/lecture_added_figs_2026_12.py`（一次性、可重跑）。細目見五科 `wiki/queries/log.md` 同日條目。
+
+## 2026-12-03 根目錄 index.html 更新＋SS／SA／SM 儀表板資料補 115 年
+- 根目錄 `index.html`：各科卡片下方加「從這裡開始／出題頻率／題庫」三個入口；加五科合計題數與考年範圍；收錄到最新考年的科目標「含 115 年」；SA、SM 的單元數改讀 `XX_UNITS`（原顯示「—」）；註解與頁尾說明更正為現況（SS／RC／SD 為 `KB_*`，SA／SM 仍是原 repo 格式）。
+- `SS/dashboard-data.js` 以 `refresh_dashboard.py SS` 重產（98 → 102 題）；`SA/`、`SM/dashboard-data.js` 沿用原格式由索引補 2026-1～4（各 96 → 100 題）。五科入口現為 SS 102／RC 104／SA 100／SD 103／SM 100，合計 509 題、2002–2026。
+- 原因：入口頁題數讀各科 `dashboard-data.js`，三科尚未同步 115 年新題，卡片仍顯示舊題數與 2002–2025。
+- 同日：五科 `XX/index.html`「原始考卷 PDF（2002–2025）」標題改為 2002–2026 並由題庫考年自動帶出（使用者指示，五科一起改）。
+| 2026-12-03 | **五科 `frequency-XX.html` 重產**（`scripts/build_frequency.py` v1.2，五科對帳皆通過）：SA、SM 由 24 考年／96 題更新為 25 考年／100 題（補 115 年 4 題），觀察記在各科 `wiki/queries/log.md`；SS（102 題）、RC（104 題）、SD（103 題）11-29 已含 2026，本次內容不變、只更新頁首日期 | 115 年題目入庫後，SA／SM 的頻率熱圖還停在 2025 |

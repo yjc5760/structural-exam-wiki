@@ -13,8 +13,16 @@
   h1{font-size:1.5rem}
   .sub{color:var(--muted);font-size:.9rem;margin:4px 0 20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:inherit;text-decoration:none;border-top:4px solid var(--c)}
-  a.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;border-top:4px solid var(--c);overflow:hidden}
+  .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .card a{color:inherit;text-decoration:none}
+  a.main{display:block;padding:16px 16px 12px;flex:1}
+  .links{display:flex;border-top:1px solid var(--line);font-size:.85rem}
+  .links a{flex:1;text-align:center;padding:8px 4px;white-space:nowrap}
+  .links a+a{border-left:1px solid var(--line)}
+  .links a:hover,.links a:focus-visible{background:rgba(127,127,127,.12);color:var(--c)}
+  .new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--c);color:#fff;font-size:.72rem;font-weight:700;vertical-align:middle}
+  .total{margin:-12px 0 16px;font-size:.9rem;color:var(--muted)}
   .code{font-weight:800;color:var(--c);font-size:1.1rem}
   .name{font-weight:700;margin:2px 0 8px}
   .meta{font-size:.85rem;color:var(--muted)}
@@ -30,32 +38,39 @@
 <body>
 <div class="wrap">
   <h1>📚 結構工程技師考試知識庫</h1>
-  <p class="sub">專技高考結構工程技師・五科共用架構・每科一個資料夾。點卡片進入該科儀表板。</p>
+  <p class="sub">專技高考結構工程技師・五科共用架構・每科一個資料夾。點卡片進入該科題庫儀表板；初次使用先看各科「從這裡開始」。</p>
+  <p class="total" id="total"></p>
   <div class="grid" id="grid"></div>
   <div class="tools">
     <a href="kb/search.html">🔎 五科全站搜尋</a><a href="kb/traps.html">⚠️ 陷阱字典</a><a href="kb/l3.html">🧠 L3 深層知識</a><a href="kb/concepts.html">🏷️ 概念與跨科</a><a href="kb/trust.html">🛡️ 可信度</a>
   </div>
-  <footer>題數來自各科 <code>dashboard-data.js</code>；索引變動後對 Cowork 說「更新五科儀表板資料」。分類依 <code>syllabus_taxonomy.json</code>（來源：命題大綱.pdf）。全站工具由 <code>python scripts/build_kb_index.py</code> 從正本產生。</footer>
+  <footer>題數來自各科 <code>dashboard-data.js</code>；索引變動後對 Cowork 說「更新五科儀表板資料」（SA、SM 仍用原 repo 格式，不能直接跑 <code>refresh_dashboard.py</code>）。分類依 <code>syllabus_taxonomy.json</code>（來源：命題大綱.pdf）。全站工具由 <code>python scripts/build_kb_index.py</code> 從正本產生。</footer>
 </div>
 <script>
 const SUBJ=[['SS','鋼結構設計','#2563eb'],['RC','鋼筋混凝土設計與預力混凝土設計','#d97706'],['SA','結構學','#059669'],['SD','結構動力分析與耐震設計','#7c3aed'],['SM','土壤力學與基礎設計','#b45309']];
 const grid=document.getElementById('grid');
+let LATEST=0;
 function card(code,name,color,info){
   const q=info&&info.q||[], years=[...new Set(q.map(r=>+r[0].split('-')[1]))].sort();
-  const units=info&&info.s&&info.s.unitOrder?info.s.unitOrder.length:'—';
-  return `<a class="card" href="${code}/index.html" style="--c:${color}">
+  const units=info&&info.s&&info.s.unitOrder?info.s.unitOrder.length:(info&&info.u?Object.keys(info.u).length:'—');
+  const last=years[years.length-1], isNew=last===LATEST&&LATEST>0;
+  return `<div class="card" style="--c:${color}"><a class="main" href="${code}/index.html" title="${code} 題庫儀表板">
     <div class="code">${code}</div><div class="name">${(info&&info.s&&info.s.name)||name}</div>
     <div class="n">${q.length} <span class="meta">題</span></div>
-    <div class="meta">${years.length?`${years[0]}–${years[years.length-1]}（${years.length} 考年）`:'尚未收錄題目'}</div>
-    <div class="units">命題大綱 ${units} 個單元</div></a>`;
+    <div class="meta">${years.length?`${years[0]}–${last}（${years.length} 考年）`:'尚未收錄題目'}${isNew?`<span class="new">含 ${last-1911} 年</span>`:''}</div>
+    <div class="units">命題大綱 ${units} 個單元</div></a>
+    <div class="links"><a href="${code}/start.html">🚀 從這裡開始</a><a href="${code}/study/frequency-${code}.html">📊 出題頻率</a><a href="${code}/index.html">🗂️ 題庫</a></div></div>`;
 }
 (async()=>{
   const out={};
   for(const [code] of SUBJ){
-    delete window.KB_SUBJECT;delete window.KB_QUESTIONS;delete window[code+'_QUESTIONS'];
+    delete window.KB_SUBJECT;delete window.KB_QUESTIONS;delete window[code+'_QUESTIONS'];delete window[code+'_UNITS'];
     await new Promise(res=>{const s=document.createElement('script');s.src=code+'/dashboard-data.js';s.onload=res;s.onerror=res;document.head.appendChild(s);});
-    out[code]={s:window.KB_SUBJECT,q:window.KB_QUESTIONS||window[code+'_QUESTIONS']};  // SS／SA／RC／SM／SD 暫用原 repo 儀表板（SS_*／SA_*／RC_*／SM_*／SD_*）
+    out[code]={s:window.KB_SUBJECT,q:window.KB_QUESTIONS||window[code+'_QUESTIONS'],u:window[code+'_UNITS']};  // SS／RC／SD 為 KB_*（refresh_dashboard.py）；SA／SM 仍是原 repo 格式（SA_*／SM_*）
   }
+  const all=Object.values(out).flatMap(o=>o.q||[]), ys=all.map(r=>+r[0].split('-')[1]);
+  if(all.length){LATEST=Math.max(...ys);
+    document.getElementById('total').textContent=`五科合計 ${all.length} 題・${Math.min(...ys)}–${LATEST} 年（民國 ${Math.min(...ys)-1911}–${LATEST-1911} 年）`;}
   grid.innerHTML=SUBJ.map(([c,n,col])=>card(c,n,col,out[c])).join('');
 })();
 grid.innerHTML=SUBJ.map(([c,n,col])=>card(c,n,col,null)).join('');
