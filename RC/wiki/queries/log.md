@@ -2693,3 +2693,16 @@ $T = \tfrac12 \times 15.63 \times 22.5 \times 30 = 5{,}275.125 \to \mathbf{5{,}2
 
 ## [2026-12-03] FIX | 儀表板「原始考卷 PDF」標題年份
 - `index.html`：標題寫死的「2002–2025」改為「2002–2026」，並由題庫考年自動帶出（`#examRange`），之後新增考年不必再改。考卷清單本來就由資料產生，未動。
+
+## [2026-12-05] FLASHCARDS-RC | 七份教科書講義的純文字閃卡
+
+- 新增 `study/data/flashcards-RC-{U1-1,U1-2,U2-1,U3-2,U3-3,U4-1,U4-2}.json`，以 `scripts/build_flashcards.py` 產生對應 `study/flashcards-*.html`；張數 19／19／17／16／17／15／16，共 119 張。
+- 來源：`study/textbook-RC-Un-m.html`（教科書講義，每單元一份；U4-1／U4-2 為預力上下冊）。卡片取自各章 30 秒重建卡、蓋住重推、陷阱總表與總整理的一頁公式卡。
+- 規範版本：φ 過渡式、梁須拉力控制（ε_t ≥ ε_ty + 0.003）、V_c 軸力式、單向剪力 ρ_w^{1/3} 式、λ_s、預力 kgf 制容許值皆為現行台灣規範寫法，未發現需回報的衝突。
+- `--repo RC --all --check` 無 ✗、無 ⚠。start.html 未加連結。
+
+## [2026-12-05] FLASHCARDS-LATEX | 閃卡數學式改用 LaTeX＋KaTeX 渲染
+
+- 使用者要求閃卡數學式改用 LaTeX 渲染。本科 7 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
+- 卡片文字內容未改，只改數學式寫法。`--repo RC --all --check` 無 ✗、無 ⚠。

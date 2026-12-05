@@ -63,6 +63,7 @@ XX/raw/json/question_index.json                  ──→ XX/dashboard-data.js�
                                                  ──→ XX/study/unit-XX-Un-m.html（scripts/build_unit_page.py，資料 XX/study/data/unit-*.json）
                                                  ──→ XX/study/frequency-XX.html（scripts/build_frequency.py）
 XX/study/data/start-links.json                   ──→ XX/start.html（scripts/build_start.py）
+XX/study/data/flashcards-*.json                  ──→ XX/study/flashcards-*.html（scripts/build_flashcards.py；純文字閃卡，2026-12-05 起）
 XX/raw/solutions/ ＋ question_index              ──→ XX/study/lecture-*、textbook-*（講義，Cowork 維護）
 Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wiki/queries/（直接存入）
 變更紀錄                                         ──→ XX/wiki/queries/log.md（append only）
@@ -116,6 +117,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── build_unit_page.py ＋ unit_page_template.html ← 單元總覽
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
+│   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡
 │   ├── audit_classification.py ← 主副分類稽核
 │   ├── build_kb_index.py       ← 五科知識索引（kb/）＋題目瀏覽頁信任標章
 │   └── templates/dashboard-index.html ← 五科共用儀表板樣板
@@ -252,7 +254,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 4. **wiki/ 只保留 `queries/`，由 Cowork 直接維護**；舊 wiki 在 `archive/wiki/`，唯讀、不再修改
 5. **`verificationStatus` 只有使用者人工複核後才可改為 `verified`**（Cowork 不得自行改）
 6. 題號連結使用 `[[XX-YYYY-N]]`（Obsidian 相容；儀表板閱讀器會導向 `study/problems-view/`）
-7. **study/ 頁面一律由正本產生**：單元總覽改 `study/data/unit-*.json` 後重跑腳本、起點頁改 `study/data/start-links.json` 後重跑腳本，不手改產出的 HTML
+7. **study/ 頁面一律由正本產生**：單元總覽改 `study/data/unit-*.json` 後重跑腳本、起點頁改 `study/data/start-links.json` 後重跑腳本、閃卡改 `study/data/flashcards-*.json` 後重跑腳本，不手改產出的 HTML
 8. **格式與命名規範見 CLAUDE-SPEC.md；操作指令（12 項）見 CLAUDE-CODE.md，全部由 Cowork 執行**
 9. **一個指令只動一科**：除非使用者明說跨科（例：「五科一起更新儀表板」），不要順手修改他科資料夾
 10. **科目專屬設定改兩處**：改 designMethod 允許值、常見圖解等時，`scripts/subject_profiles.json` 與 `XX/SUBJECT.md` 必須同步

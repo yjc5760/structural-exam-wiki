@@ -1943,3 +1943,24 @@ LATERAL-TORSIONAL-BUCKLING.md：`[[PLASTIC-MOMENT-MP]]` → `[塑性彎矩 Mp](P
 - **給／背等級更正（三張卡由「通常會給」降為「別賭」）**：U1-3「λc」「Fcr 兩段」——SS-2026-3、SS-2026-4 用到而考卷沒印（印出年份填 101、103、109、111）；U1-4「U 值替代表」——SS-2026-1 用到而沒印（印出年份填 92、94、96、104，與 U1-1 同卡一致）。
 - **敘述同步**：考年 24 → 25、主考點對切（U1-1 14／15、U1-3 6／7）、題型表與設計法表由腳本重算、近 6 考年改 2021–2026、命題風險空窗各 +1；U1-1 風險表新增「LRFD 柱設計強度」一列（2026 一卷兩題、零柱公式）。
 - 待複核：SS-2026-2 歸「柱挫屈強度」群（比照 2013-3），其關鍵其實在兩向 K 值判斷；Cb 新版式 115 年有印，但 SS-2026-3 題解依現行規範取 Cb＝1.0、未代式，U1-2 不標該卡。新題皆 unverified。
+
+## [2026-12-05] FLASHCARDS | SS-U1-1 拉力篇純文字閃卡（14 張）
+- 新增 `study/flashcards-SS-U1-1-tension.html`：單頁自足、無外部資源；正面問題、翻面答案＋理由，可標記「記住了」（只存瀏覽器）、只看未記住、洗牌。
+- 內容整理自 `study/textbook-SS-U1-1-tension.html`（必背數字、考卷不印的規定、種子 S2 來源、三個自我檢查數字），未新增講義以外的公式或數值；講義本身未改。
+- 卡片內容直接寫在該頁的 `<article>` 裡，無另外的資料檔與產生腳本；講義日後改動時需手動同步。未加入 `start.html`。
+
+## [2026-12-05] FLASHCARDS | SS-U1-1 拉力篇閃卡改由資料檔產生
+- 同日稍早手寫的 `study/flashcards-SS-U1-1-tension.html` 改為由 `study/data/flashcards-SS-U1-1-tension.json` 經根目錄 `scripts/build_flashcards.py` 產生（新 skill `unit-flashcards`，見根目錄 CHANGELOG）；上一筆「無另外的資料檔與產生腳本」自此不再適用。
+- 14 張卡片的問題、答案、理由文字不變；頁首改由腳本帶出科目名與單元名（讀 `syllabus_taxonomy.json`），並加回起點頁連結。`--check` 通過。
+
+## [2026-12-05] FLASHCARDS | SS 其餘教科書講義批次產生純文字閃卡（9 份）
+- 以 `unit-flashcards` 流程新增 9 份資料檔 `study/data/flashcards-*.json` 並產生對應 `study/flashcards-*.html`：U1-1 壓力篇 16、U1-2 撓曲篇 17、U1-2 剪力篇 16、U1-3 放大篇 17、U1-3 互制篇 17、U1-4 概念篇 17、U1-4 計算篇 19、U2-1 17、U2-3 20 張。已有的 U1-1 拉力篇略過。
+- 內容只取自各份 `study/textbook-SS-*.html`；`--repo SS --all --check` 無錯誤、無警告。
+- 來源問題回報：U2-3 第 2 章（與 U1-4 概念篇）工地銲接風速門檻教材數字不一致（題解 10 m/s、單元總覽 5 m/s／氣體遮護 2 m/s），講義標「待確認」，未做成卡片。
+- 未加入 `start.html`。
+
+## [2026-12-05] FLASHCARDS-LATEX | 閃卡數學式改用 LaTeX＋KaTeX 渲染
+
+- 使用者要求閃卡數學式改用 LaTeX 渲染。本科 10 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
+- 卡片文字內容未改，只改數學式寫法。`--repo SS --all --check` 無 ✗、無 ⚠。

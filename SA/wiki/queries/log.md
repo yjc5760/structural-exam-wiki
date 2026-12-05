@@ -2279,3 +2279,14 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 - **公式用途**依四題題解原文逐題標註（§5 討論不計）。115 年考卷四題皆無參考公式（題目正本 §2）；U2-4「勁度方程形式」卡印出年份補 2026（第四題題文寫 [K]{d}={f} 並指定自由度）。
 - **敘述同步**：考年 24 → 25、近 6 考年改 2021–2026、主考點對切（U1-3 6／7、U2-3 12／13、U2-4 7／7）、題型表、命題風險空窗各 +1；U2-1 風險表「2023–2025 連三年空白」與同頁「最後一題 2019-1」不一致，更正為「2020–2026 連七年空白」。
 - 待複核：SA-2026-2 歸「連續梁影響線」群（依結構型式），但解法是 Müller-Breslau——命題風險表已分列說明。新題皆 unverified。
+
+## [2026-12-05] FLASHCARDS | SA 教科書講義批次產生純文字閃卡（6 份）
+- 以 `unit-flashcards` 流程新增 `study/data/flashcards-SA-U1-2／U1-3／U2-1／U2-3／U2-4／U3-2.json`（17、16、15、16、17、17 張）並產生對應 `study/flashcards-*.html`。
+- 內容只取自各份 `study/textbook-SA-*.html`（以各章 30 秒重建卡、陷阱總表、總整理公式卡為主）；`--repo SA --all --check` 無錯誤、無警告。結構學無規範版本問題，未回報來源問題。
+- 未加入 `start.html`。
+
+## [2026-12-05] FLASHCARDS-LATEX | 閃卡數學式改用 LaTeX＋KaTeX 渲染
+
+- 使用者要求閃卡數學式改用 LaTeX 渲染。本科 6 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
+- 卡片文字內容未改，只改數學式寫法。`--repo SA --all --check` 無 ✗、無 ⚠。

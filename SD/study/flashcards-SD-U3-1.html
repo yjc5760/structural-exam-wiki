@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 由 scripts/build_flashcards.py 從 study/data/flashcards-SD-U3-1.json 產生，勿手改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD-U3-1 閃卡｜結構動力分析與耐震設計</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<style>
+/* 閃卡（數學式以 KaTeX 渲染）：單欄、一次一張；正面是問題，翻面是答案＋理由。本頁由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。配色沿用教科書講義（拉力＝綠、種子＝紫、剪力＝橘）。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--warn:#b55300;--warn-soft:#fff3e0;--must:#b71c1c;--must-soft:#ffebee;
+--body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--warn:#f0a35a;--warn-soft:#3a2a17;--must:#ef8a8a;--must-soft:#3d2020}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--warn:#f0a35a;--warn-soft:#3a2a17;--must:#ef8a8a;--must-soft:#3d2020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+button{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.dots button.known{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--ac);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card[hidden],.back[hidden]{display:none}
+.top{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700}
+.tg.must{background:var(--must-soft);color:var(--must)}
+.tg.bet{background:var(--warn-soft);color:var(--warn)}
+.tg.give{background:var(--ac-soft);color:var(--ac)}
+.tg.oth{background:var(--key-soft);color:var(--key)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums}
+sub{font-size:.72em}
+.katex{font-size:1.08em}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+header a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="bk" href="../start.html">← 從這裡開始（SD 學習路徑）</a><br>
+<h1>SD-U3-1 閃卡</h1>
+<p>結構動力分析與耐震設計｜結構耐震設計（含 RC 結構與鋼結構）｜必記重點 15 張｜內容整理自 <a href="textbook-SD-U3-1.html">教科書講義：結構耐震設計（含 RC 結構與鋼結構）</a>｜2026-12-05</p>
+</header>
+<div class="bar">
+<button id="prev" type="button">← 上一張</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<button id="next" type="button">下一張 →</button>
+<span class="sp"></span>
+<button id="know" type="button" aria-pressed="false">記住了</button>
+<button id="only" type="button" aria-pressed="false">只看還沒記住的</button>
+<button id="shuf" type="button">洗牌</button>
+</div>
+<div class="dots" id="dots" aria-label="卡片列表"></div>
+<article class="card" data-i="0">
+<div class="top"><span class="tg must">必背</span><span class="num">1 / 15</span></div>
+<h2>同層柱的側力分配？</h2>
+<div class="back" hidden>
+<p class="f">$V_i = k_{i}V/\sum k$，$k = 12EI/h^3$（柱頂不轉）或 $3EI/h^3$（柱頂可轉）</p>
+<p class="why">柱剪力 $V = (M_t + M_b)/h$。勁度與 $h^3$ 成反比，不是 h。四根柱邊界相同時改成鉸接，比例仍是 $1/h^3$、分配不變（2017-3：0.413V）。</p>
+</div>
+</article>
+<article class="card" data-i="1" hidden>
+<div class="top"><span class="tg oth">陷阱</span><span class="num">2 / 15</span></div>
+<h2>窗台牆造成短柱，為什麼危險？</h2>
+<div class="back" hidden>
+<p class="f">有效柱高從牆頂量到梁底；高度減半勁度 8 倍、剪力需求 $V = 2M_p/h_{eff}$ 變 2 倍</p>
+<p class="why">勁度大不代表安全，剪力需求同時放大，會在撓曲降伏前先剪壞。淨高 3 → 1.2 m，容量設計剪力變 2.5 倍。</p>
+</div>
+</article>
+<article class="card" data-i="2" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">3 / 15</span></div>
+<h2>懸臂梁法的柱軸力？</h2>
+<div class="back" hidden>
+<p class="f">$N_i = M\cdot A_i\cdot d_i/\sum A_{i}d_i^2$（d 從柱形心量）</p>
+<p class="why">假設平面保持平面，軸力與距形心距離成正比，所以中柱軸力很小。檢查柱剪力和 = 外力（2015-4）。</p>
+</div>
+</article>
+<article class="card" data-i="3" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">4 / 15</span></div>
+<h2>塑性彎矩與崩塌側力？</h2>
+<div class="back" hidden>
+<p class="f">$M_p = \sigma _y\cdot Z$（方形 $b^3/4$、實心圓 $d^3/6$）；每柱 $V = \sum M_p/L$</p>
+<p class="why">崩塌用塑性 Z 不用彈性 S。固–鉸柱鉸端彎矩 0，只有一個塑鉸。勁度比 12:3 對應強度比 2:1（2010-4：3 vs 4）。</p>
+</div>
+</article>
+<article class="card" data-i="4" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">5 / 15</span></div>
+<h2>韌性比與強度折減的關係？</h2>
+<div class="back" hidden>
+<p class="f">$\mu  = \Delta _u/\Delta _y$；長週期 $R = \mu$、中週期 $R = \sqrt{2\mu  - 1}$</p>
+<p class="why">等位移與等能量。$\mu  = 1$ 時兩式都是 1。</p>
+</div>
+</article>
+<article class="card" data-i="5" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">6 / 15</span></div>
+<h2>單筋矩形梁所需鋼筋比？</h2>
+<div class="back" hidden>
+<p class="f">$\rho  = (0.85f'_c/f_y)[1 - \sqrt{1 - 2R_n/0.85f'_c}]$，$R_n = M_u/(\phi bd^2)$</p>
+<p class="why">由 $C = T$ 與 $M_n = A_{s}f_y(d - a/2)$ 解二次式。2013-2 得 21.98 cm²。</p>
+</div>
+</article>
+<article class="card" data-i="6" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">7 / 15</span></div>
+<h2>特殊抗彎構架梁的撓曲規定？</h2>
+<div class="back" hidden>
+<p class="f">$\rho  \le  0.025$；上下各至少 2 根連續；柱面 $M_n^+ \ge  \tfrac12M_n^-$；任一斷面 ≥ ¼ 柱面最大</p>
+<p class="why">梁端是保險絲，要能雙向反覆降伏。正彎矩不能只照分析需求配。搭接不得在節點內與塑鉸區（2022-2）。</p>
+</div>
+</article>
+<article class="card" data-i="7" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">8 / 15</span></div>
+<h2>特殊抗彎構架梁塑鉸區箍筋？</h2>
+<div class="back" hidden>
+<p class="f">柱面起 2h 範圍閉合箍，第一支 $\le  5 \,\text{cm}$，間距 $\le  \min (d/4, 6d_b, 15 \,\text{cm})$</p>
+<p class="why">防主筋挫屈並圍束混凝土，不是只看剪力需求。要說得出每條規定防什麼。</p>
+</div>
+</article>
+<article class="card" data-i="8" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">9 / 15</span></div>
+<h2>最大可能彎矩 $M_{pr}$ 怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">鋼筋應力取 $1.25f_y$、$\phi  = 1$、用實配鋼筋</p>
+<p class="why">容量設計要的是保險絲強度的上限；乘 $\phi$ 或用 $f_y$ 反而不保守。</p>
+</div>
+</article>
+<article class="card" data-i="9" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">10 / 15</span></div>
+<h2>梁的容量設計剪力？</h2>
+<div class="back" hidden>
+<p class="f">$V_e = \sum M_{pr}/\ell _n + w_u\cdot \ell _n/2$，兩個側移方向取大</p>
+<p class="why">用淨跨 $\ell _n$ 不是跨長。地震引致剪力 $\ge  \tfrac12V_e$ 且軸力小時 $V_c$ 取 0（2013-2：32.06 tf，D13@12）。</p>
+</div>
+</article>
+<article class="card" data-i="10" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">11 / 15</span></div>
+<h2>強柱弱梁？</h2>
+<div class="back" hidden>
+<p class="f">$\sum M_{nc} \ge  1.2\sum M_{nb}$</p>
+<p class="why">讓塑鉸出現在梁端形成梁機構，柱維持完整。是 1.2 不是 1.0。容量剪力則避免柱在撓曲降伏前剪壞（2007-4）。</p>
+</div>
+</article>
+<article class="card" data-i="11" hidden>
+<div class="top"><span class="tg give">會給</span><span class="num">12 / 15</span></div>
+<h2>螺箍筋體積比？</h2>
+<div class="back" hidden>
+<p class="f">$\rho _s \ge  0.45(A_g/A_c - 1)f'_c/f_{yt}$ 且 $\ge  0.12f'_c/f_{yt}$</p>
+<p class="why">保護層剝落的損失＝圍束增益：側壓 $f_2 = \rho _{s}f_{yt}/2$，增益 $4.1f_{2}A_c$。兩式取大；$A_c$ 量到螺箍外緣（2009-4：1.399%）。</p>
+</div>
+</article>
+<article class="card" data-i="12" hidden>
+<div class="top"><span class="tg must">必背</span><span class="num">13 / 15</span></div>
+<h2>側推分析的側力分布指數 k？</h2>
+<div class="back" hidden>
+<p class="f">$F_i \propto  w_{i}h_i^k$；$k = 0$ 均勻、1 倒三角、2 上重；週期 1～2 s 間內插</p>
+<p class="why">$T = 1 s$ 以下 $k = 1$，2 s 以上 $k = 2$，$T = 1.5 s$ 時 1.25。2022-4 考五種分布。</p>
+</div>
+</article>
+<article class="card" data-i="13" hidden>
+<div class="top"><span class="tg oth">陷阱</span><span class="num">14 / 15</span></div>
+<h2>側推容量曲線能直接和反應譜比較嗎？</h2>
+<div class="back" hidden>
+<p class="f">不能，先換軸：$S_a = (V/W)/\alpha _1$、$S_d = \delta _{roof}/(PF_1\cdot \phi _{roof})$</p>
+<p class="why">由 $V = M^{eff}S_a$ 與 $\delta  = \Gamma \phi \cdot S_d$ 換成單自由度的譜座標。$\alpha _1$ 是第 1 振態有效質量比。</p>
+</div>
+</article>
+<article class="card" data-i="14" hidden>
+<div class="top"><span class="tg oth">觀念</span><span class="num">15 / 15</span></div>
+<h2>容量設計是什麼意思？</h2>
+<div class="back" hidden>
+<p class="f">先選定延性破壞位置（梁端撓曲），以它的最大強度 $M_{pr}$ 去設計不允許破壞的部分</p>
+<p class="why">例：$V_e$ 由 $M_{pr}$ 推、$\sum M_{nc} \ge  1.2\sum M_{nb}$。耐震設計就是決定哪裡先壞、怎麼壞（2025-4）。</p>
+</div>
+</article>
+<p class="hint">鍵盤：空白鍵翻面，← → 換卡，K 標記記住。「記住了」的紀錄只存在這個瀏覽器。</p>
+</main>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length,order=cards.map(function(_,i){return i}),pos=0,only=false,known={};
+var KEY='flashcards-SD-U3-1';
+try{known=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){known={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+var $=function(id){return document.getElementById(id)},dots=$('dots');
+cards.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','第 '+(i+1)+' 張');b.onclick=function(){pos=order.indexOf(i);show(false)};dots.appendChild(b)});
+function cur(){return order[pos]}
+function show(open){
+  cards.forEach(function(c,i){c.hidden=i!==cur();c.querySelector('.back').hidden=!(open&&i===cur())});
+  $('flip').textContent=open?'蓋住答案':'看答案';
+  $('know').setAttribute('aria-pressed',known[cur()]?'true':'false');
+  [].forEach.call(dots.children,function(b,i){b.className=(i===cur()?'cur ':'')+(known[i]?'known':'')});
+}
+function isOpen(){return !cards[cur()].querySelector('.back').hidden}
+function step(d){
+  for(var k=0;k<N;k++){pos=(pos+d+N)%N;if(!only||!known[cur()])break}
+  show(false);
+}
+$('flip').onclick=function(){show(!isOpen())};
+$('next').onclick=function(){step(1)};
+$('prev').onclick=function(){step(-1)};
+$('know').onclick=function(){var i=cur();if(known[i])delete known[i];else known[i]=1;save();show(isOpen())};
+$('only').onclick=function(){only=!only;this.setAttribute('aria-pressed',only?'true':'false');if(only&&known[cur()])step(1)};
+$('shuf').onclick=function(){for(var i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}pos=0;if(only&&known[cur()])step(1);else show(false)};
+cards.forEach(function(c){c.querySelector('h2').onclick=function(){show(!isOpen())};c.querySelector('h2').style.cursor='pointer'});
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;
+  if(e.key===' '){e.preventDefault();show(!isOpen())}
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='k'||e.key==='K')$('know').click();
+});
+show(false);
+function tex(){if(window.renderMathInElement)renderMathInElement(document.querySelector('main'),{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tex);else tex();
+})();
+</script>
+</body>
+</html>

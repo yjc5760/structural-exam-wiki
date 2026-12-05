@@ -18,7 +18,7 @@
 |------|--------|
 | 考卷與解題 | `exam-fetch`（下載新年度考古題）、`exam-solve`、`exam-problem-split` |
 | 品質：盲解、勘誤、稽核 | `exam-wiki-pipeline`、`exam-errata`、`exam-wiki-audit` |
-| 分析與教材 | `subject-frequency-map`、`unit-overview`、`unit-lecture`、`unit-textbook` |
+| 分析與教材 | `subject-frequency-map`、`unit-overview`、`unit-lecture`、`unit-textbook`、`unit-flashcards` |
 | 練習與入口 | `exam-practice-sheet`、`add-to-wiki`（改卷、卡關紀錄）、`exam-start-page` |
 | 圖與影片 | `struct-diagram`、`blackboard-solution-video`、`video-handout`、`youtube-upload` |
 | 知識庫維護 | `exam-subject-migrate`（科目從原 repo 搬入） |
@@ -143,6 +143,22 @@
 **附帶檔案：** `unit-textbook/`（scripts、references、assets、examples/SS-U1-1）；`new_unit.py` 從這裡複製工作檔
 
 **與 `unit-lecture` 的分工：** lecture 講物理直覺（較短）；textbook 講每條公式怎麼從種子推出來
+
+---
+
+### `unit-flashcards.skill`
+
+**功能：** 把某單元的講義或教科書濃縮成**純文字閃卡**：挑 12～16 個必記重點，一卡一事（問題／一行答案／一兩句理由），不放圖
+
+**觸發語句：** 「做 SS-U1-1 閃卡」「把這份講義做成閃卡」「必記重點做成閃卡保留到 study」
+
+**做法：** 讀來源教材全文 → 選卡（只收來源有的內容，數字逐一對回原文）→ 寫 `study/data/flashcards-<名稱>.json` → 根目錄 `python scripts/build_flashcards.py XX/study/data/flashcards-<名稱>.json`（`--repo XX --all --check` 只檢查）
+
+**輸出：** `study/flashcards-<名稱>.html`（單頁自足、離線可開；可標記記住、只看未記住、洗牌）＋資料檔
+
+**附帶檔案：** `unit-flashcards/`（`scripts/build_flashcards.py`、`assets/flashcards_template.html`，與根目錄 `scripts/` 同一份的備份）
+
+**跨科目：** 五科通用；科目名與單元名讀 `syllabus_taxonomy.json`。第一份：`SS/study/flashcards-SS-U1-1-tension.html`
 
 ---
 

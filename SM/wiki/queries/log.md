@@ -2572,3 +2572,14 @@ $P \to \infty$ 而溢出 925 處，改為只畫 $P \ge 0.45P_a$ 的視窗後解�
 - **給／背證據**：SM-2026-2 題解用小數形式 T＝(π/4)U²；小數版卡為「通常會給」（僅 114 年印過），115 年沒印，改記在百分比版（別賭）卡，證據改為「兩給兩不給」。
 - **敘述同步**：考年 24 → 25、全科題數 96 → 100（比例重算）、全科排名（U1-1 第四、U2-2／U3-2 並列第五、U1-4／U3-3 並列第七）、主考點對切（U1-1 4／5、U1-3 11／12、U3-2 4／4）、分析法表、近 6 考年改 2021–2026、命題風險空窗各 +1。
 - 新題皆 unverified。
+
+## [2026-12-05] FLASHCARDS | SM 教科書講義批次產生純文字閃卡（8 份）
+- 以 `unit-flashcards` 流程新增 `study/data/flashcards-SM-U1-1／U1-3／U1-5／U2-2／U2-3／U3-1／U3-2／U3-3.json`（16、16、15、15、15、15、15、16 張）並產生對應 `study/flashcards-*.html`。
+- 內容只取自各份 `study/textbook-SM-*.html`（各章 30 秒重建卡、陷阱總表、總整理公式卡）；未發現與現行規範牴觸的內容。`--repo SM --all --check` 無錯誤、無警告。
+- 未加入 `start.html`。
+
+## [2026-12-05] FLASHCARDS-LATEX | 閃卡數學式改用 LaTeX＋KaTeX 渲染
+
+- 使用者要求閃卡數學式改用 LaTeX 渲染。本科 8 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
+- 卡片文字內容未改，只改數學式寫法。`--repo SM --all --check` 無 ✗、無 ⚠。

@@ -137,3 +137,13 @@
 - 原因：入口頁題數讀各科 `dashboard-data.js`，三科尚未同步 115 年新題，卡片仍顯示舊題數與 2002–2025。
 - 同日：五科 `XX/index.html`「原始考卷 PDF（2002–2025）」標題改為 2002–2026 並由題庫考年自動帶出（使用者指示，五科一起改）。
 | 2026-12-03 | **五科 `frequency-XX.html` 重產**（`scripts/build_frequency.py` v1.2，五科對帳皆通過）：SA、SM 由 24 考年／96 題更新為 25 考年／100 題（補 115 年 4 題），觀察記在各科 `wiki/queries/log.md`；SS（102 題）、RC（104 題）、SD（103 題）11-29 已含 2026，本次內容不變、只更新頁首日期 | 115 年題目入庫後，SA／SM 的頻率熱圖還停在 2025 |
+
+## 2026-12-05 新增 skill `unit-flashcards`（單元純文字閃卡，五科通用）
+- 新增根目錄 `scripts/build_flashcards.py`、`scripts/flashcards_template.html`：`XX/study/data/flashcards-<名稱>.json` → `XX/study/flashcards-<名稱>.html`（單頁自足；`--check` 檢查資料檔與產出是否同步）。
+- 新增 `skills/unit-flashcards/`（SKILL.md＋腳本與樣板備份）與 `skills/unit-flashcards.skill`；`skills/README.md` 補說明；根目錄 `CLAUDE.md` 資料流、scripts 清單、規則 7 各補一句閃卡。
+- 原因：使用者讀完 SS-U1-1 教科書拉力篇後要一組可保留的必記重點閃卡，試過帶圖版後決定用純文字版，並要求打包成五科通用的 skill。第一份為 SS-U1-1 拉力篇（14 張）。
+
+## 2026-12-05 五科教科書講義純文字閃卡全數產出＋數學式改用 KaTeX LaTeX（38 份、616 張）
+- 依 `unit-flashcards` 流程補齊五科其餘教科書講義閃卡：RC 7 份（119 張）、SA 6 份（98 張）、SD 7 份（106 張）、SM 8 份（123 張）、SS 10 份（170 張，含 U1-1 拉力篇），合計 38 份 `XX/study/data/flashcards-*.json` 與對應 `XX/study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 與 `skills/unit-flashcards` 改版：頁面改載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`，並檢查 `$` 不成對與 `$` 外上下標；38 份資料檔同步將數學式改寫為 `$...$` LaTeX 並重產 HTML，五科 `--all --check` 全數無錯誤、無警告。
+- 尚待處理：各科 `start.html` 尚未加入閃卡入口連結；`SS-U2-3`（與 `U1-4` 概念篇）工地銲接風速門檻教材數字不一致（題解 10 m/s、單元總覽 5 m/s／氣體遮護 2 m/s），待確認後補卡。

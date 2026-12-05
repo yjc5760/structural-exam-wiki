@@ -629,3 +629,15 @@
 - 115 年四題全部零公式（題目正本 §2）：設參考公式區次數維持 19（25 年中），整卷零公式年補 2026。
 - **敘述同步**：考點漂移表與題型表由腳本依 `Q[]` 與索引 `designMethod` 重算（先以原資料驗證重算結果與原表逐字相同，再套用新題）；對切 U1-1 主副 11／12、U1-2 7／7、U1-3 21／21、U2-2 8／8；近 6 年改 2021–2026；命題風險空窗各 +1。
 - 新題皆 unverified。
+
+## [2026-12-05] FLASHCARDS | SD 教科書講義批次產生純文字閃卡（7 份）
+- 以 `unit-flashcards` 流程新增 `study/data/flashcards-SD-U1-1／U1-2／U1-3／U2-2／U2-3／U3-1／U3-2.json`（16、17、15、17、11、15、15 張）並產生對應 `study/flashcards-*.html`。
+- 內容只取自各份 `study/textbook-SD-*.html`（各章 30 秒重建卡、陷阱總表、總整理公式卡）；規範係數依講義所載現行台灣規範寫法，未發現與現行規範牴觸的內容。`--repo SD --all --check` 無錯誤、無警告。
+- U2-3 只有 11 張：本單元僅 5 題、式子多半會印，配分在推導，未硬湊。
+- 未加入 `start.html`。
+
+## [2026-12-05] FLASHCARDS-LATEX | 閃卡數學式改用 LaTeX＋KaTeX 渲染
+
+- 使用者要求閃卡數學式改用 LaTeX 渲染。本科 7 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
+- 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
+- 卡片文字內容未改，只改數學式寫法。`--repo SD --all --check` 無 ✗、無 ⚠。
