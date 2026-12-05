@@ -44,7 +44,7 @@ SS-2013-3 兩平面有效長度 https://youtu.be/xxxx
 SS-2005-4 https://youtu.be/xxxx                         ← 沒標題就沿用舊標題
 ```
 
-段落標題以關鍵字辨識（長的優先）：觀念講義影片、教科書講解影片、解題過程影片／解題影片、公式記憶影片、影片講義、主題影片、單元總覽、觀念講義、教科書、NotebookLM／筆記本、簡報、出題頻率、考古題知識庫／題庫儀表板、從這裡開始（略過）。
+段落標題以關鍵字辨識（長的優先）：觀念講義影片、教科書講解影片、解題過程影片／解題影片、公式記憶影片、影片講義、主題影片、單元總覽、觀念講義、閃卡、教科書、NotebookLM／筆記本、簡報、出題頻率、考古題知識庫／題庫儀表板、從這裡開始（略過）。
 單元代號從標題或網址抓（`XX-Un-m`）；解題影片的單元取小標題，沒有小標題時查 `question_index.json` 的 `primaryTopicId`。
 指向本站的網址轉成相對路徑（並把 %xx 解碼成中文檔名）。
 
@@ -71,6 +71,7 @@ SS-2005-4 https://youtu.be/xxxx                         ← 沒標題就沿用�
   "lecture": "study/lecture-SS-U1-1.html",
   "textbook": [["拉力桿件", "study/textbook-SS-U1-1-tension.html"]],
   "textbook_videos": [["(上) 拉力篇", "https://youtu.be/..."]],
+  "flashcards": [["拉力桿件", "study/flashcards-SS-U1-1-tension.html"]],
   "lecture_video": "", "lecture_anim": "https://youtu.be/...",
   "video_handout": "影片講義/SS-U1-1_拉力及壓力桿件.html",
   "slides_pdf": "", "formula_video": "https://youtu.be/...", "notebooklm": "",
@@ -94,6 +95,6 @@ SS-2005-4 https://youtu.be/xxxx                         ← 沒標題就沿用�
 | 清單有、JSON 沒有 | 新增（報告 `+`） |
 | 清單有、JSON 有且不同 | 用清單（報告 `~`） |
 | 清單沒提到 | 保留 JSON 舊值（報告 `=`） |
-| 清單式欄位（textbook、textbook_videos、solutions） | 該單元在該段出現 → 整組換成清單版本 |
+| 清單式欄位（textbook、textbook_videos、flashcards、solutions） | 該單元在該段出現 → 整組換成清單版本 |
 | 「主題影片」段存在 | 整組換掉；段不存在 → 保留 |
 | 清單有新單元 | 新增單元，名稱由 build 時從 taxonomy 補 |

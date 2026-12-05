@@ -147,3 +147,8 @@
 - 依 `unit-flashcards` 流程補齊五科其餘教科書講義閃卡：RC 7 份（119 張）、SA 6 份（98 張）、SD 7 份（106 張）、SM 8 份（123 張）、SS 10 份（170 張，含 U1-1 拉力篇），合計 38 份 `XX/study/data/flashcards-*.json` 與對應 `XX/study/flashcards-*.html`。
 - 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 與 `skills/unit-flashcards` 改版：頁面改載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`，並檢查 `$` 不成對與 `$` 外上下標；38 份資料檔同步將數學式改寫為 `$...$` LaTeX 並重產 HTML，五科 `--all --check` 全數無錯誤、無警告。
 - 尚待處理：各科 `start.html` 尚未加入閃卡入口連結；`SS-U2-3`（與 `U1-4` 概念篇）工地銲接風速門檻教材數字不一致（題解 10 m/s、單元總覽 5 m/s／氣體遮護 2 m/s），待確認後補卡。
+
+## 2026-12-05 五科 start.html 加入閃卡入口
+- `scripts/parse_links.py` 新增清單段落「閃卡」（→ `start-links.json` 單元欄位 `flashcards`，標籤沿用教科書檔名尾碼對照，無尾碼為「閃卡」）；`scripts/build_start.py` 在各單元「記公式」欄列出閃卡、頂部統計加「組閃卡」、STEP 4 說明提到閃卡。`skills/exam-start-page/` 腳本備份與 `references/format.md` 同步、重新打包。
+- 五科 `study/data/start-links.txt` 末尾加「閃卡」段（使用者 2026-12-05 提供的 38 個 GitHub Pages 連結），合併進 `start-links.json` 並重產 `start.html`；找不到的相對連結 0。
+- 順帶：重產時題數依現行 `question_index.json` 更新（如 SS 98 → 102 題）。SM-U1-5 動畫版講義影片標題沿用 JSON 原值（清單版標題空白不同，未覆蓋）。

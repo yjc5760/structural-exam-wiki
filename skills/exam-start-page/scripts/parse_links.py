@@ -27,6 +27,7 @@ HEADINGS = [
     ("主題影片", "topic"),
     ("單元總覽", "overview"),
     ("觀念講義", "lecture"),
+    ("閃卡", "flashcards"),
     ("教科書", "textbook"),
     ("NotebookLM", "notebooklm"), ("筆記本", "notebooklm"),
     ("簡報", "slides_pdf"),
@@ -194,6 +195,11 @@ def main():
             suf = slug.split(uid, 1)[-1].lstrip("-")
             lab = old_tb_labels.get(href) or labels.get(suf, suf) or "教科書"
             U(uid).setdefault("textbook", []).append([lab, href])
+        elif section == "flashcards":
+            slug = Path(unquote(href)).stem
+            suf = slug.split(uid, 1)[-1].lstrip("-")
+            lab = labels.get(suf, suf) if suf else "閃卡"
+            U(uid).setdefault("flashcards", []).append([lab, href])
         elif section == "textbook_video":
             tm = unit_re.search(title)
             lab = title[tm.end():] if tm else title
@@ -217,7 +223,7 @@ def main():
 
     # ---- 合併 ----
     FIELDS = ["overview", "lecture", "textbook", "textbook_videos", "lecture_video", "lecture_anim",
-              "video_handout", "slides_pdf", "formula_video", "notebooklm", "solutions"]
+              "video_handout", "slides_pdf", "formula_video", "flashcards", "notebooklm", "solutions"]
     ids = order + [u for u in new if u not in order] + [u for u in old_units if u not in order and u not in new]
     report, units = [], []
     for uid in ids:

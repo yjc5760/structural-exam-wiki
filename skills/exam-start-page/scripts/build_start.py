@@ -49,7 +49,7 @@ class Site:
         self.units = self.cfg["units"]
         for u in self.units:
             u.setdefault("name", self.item_names.get(u["id"], u["id"]))
-            for k in ("textbook", "textbook_videos", "solutions", "practice"):
+            for k in ("textbook", "textbook_videos", "flashcards", "solutions", "practice"):
                 u.setdefault(k, [])
         self.g = self.cfg["global"]
         self.missing = []
@@ -76,6 +76,12 @@ class Site:
             vh_line = li(vh, '影片講義（圖文）')
         tb = "".join(f"<li>{a(c(h), '教科書' if t == '教科書' else '教科書：' + escape(t))}</li>"
                      for t, h in u["textbook"])
+        fc = u["flashcards"]
+        for _, h in fc:
+            c(h)
+        fc_line = ("" if not fc else
+                   f"<li>{a(fc[0][1], '閃卡：必記重點自我測驗')}</li>" if len(fc) == 1 else
+                   f"<li>閃卡（必記重點自我測驗）：{inline_links(fc)}</li>")
         tv = [list(x) for x in u["textbook_videos"]]
         heads = {t.split(" ", 1)[0] for t, _ in tv if " " in t}
         if len(tv) > 1 and len(heads) == 1 and all(" " in t for t, _ in tv):
@@ -139,6 +145,7 @@ class Site:
       <ul>
         {li(u.get('formula_video', ''), '公式記憶影片')}
         {li(overview, '單元總覽的「必須自己背」清單')}
+        {fc_line}
       </ul>
       <h4><span class="dot d5"></span>問到懂</h4>
       <ul>
@@ -209,9 +216,12 @@ class Site:
         n_vid = sum(len(u["solutions"]) for u in self.units)
         n_tb = sum(len(u["textbook"]) for u in self.units)
         n_nb = sum(1 for u in self.units if u.get("notebooklm"))
+        n_fc = sum(len(u["flashcards"]) for u in self.units)
         stats = [(len(self.units), "個重點單元"), (self.n_q, "題歷屆考題")]
         if n_tb:
             stats.append((n_tb, "冊教科書"))
+        if n_fc:
+            stats.append((n_fc, "組閃卡"))
         if n_vid:
             stats.append((n_vid, "支解題影片"))
         if n_nb:
@@ -285,7 +295,7 @@ class Site:
     <li style="--c:var(--d1)"><div class="n">STEP 1</div><h3>定方向</h3><p>全科先看出題頻率熱圖和讀書策略影片；每個單元開始前，先花 15 分鐘看單元總覽，知道這單元考什麼。</p><span class="t">全科 30 分鐘＋每單元 15 分鐘</span></li>
     <li style="--c:var(--d2)"><div class="n">STEP 2</div><h3>懂原理</h3><p>讀觀念講義，或看講義影片，選一種就好。第一次接觸、覺得抽象，先看動畫版；想知道公式怎麼來，讀教科書。</p><span class="t">每單元 2–3 小時</span></li>
     <li style="--c:var(--d6)"><div class="n">STEP 3</div><h3>試一題</h3><p>還沒準備好也先寫一題。寫不出來沒關係，卡過一次，後面看講義和解答時才知道自己在找什麼。</p><span class="t">30 分鐘</span></li>
-    <li style="--c:var(--d3)"><div class="n">STEP 4</div><h3>記公式</h3><p>懂了原理再背。用公式記憶影片，配合單元總覽的「必須自己背」清單。</p><span class="t">每單元約 1 小時</span></li>
+    <li style="--c:var(--d3)"><div class="n">STEP 4</div><h3>記公式</h3><p>懂了原理再背。用公式記憶影片，配合單元總覽的「必須自己背」清單；有閃卡的單元，翻閃卡自我測驗。</p><span class="t">每單元約 1 小時</span></li>
     <li style="--c:var(--d4)"><div class="n">STEP 5</div><h3>練題目</h3><p>列印考題限時自己寫，只看考卷會給的公式。寫完或卡住 5 分鐘以上，才看解題影片。</p><span class="t">每題 30–40 分鐘</span></li>
     <li style="--c:var(--d5)"><div class="n">STEP 6</div><h3>問到懂</h3><p>讓 AI 改你的手寫解答、指出盲點；還是不懂就丟進 NotebookLM 追問，直到能自己講給別人聽。</p><span class="t">隨時</span></li>
   </ol>

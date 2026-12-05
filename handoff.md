@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-05 21:30
+> 更新時間：2026-12-05 21:58
 
 ---
 
@@ -23,6 +23,10 @@
 - 改版 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 與 `skills/unit-flashcards`：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`，並新增 `$` 不成對（✗）與 `$` 外上下標（⚠）檢查。
 - 38 份 `flashcards-*.json` 的 `q`／`a`／`why` 數學式全數改寫為 `$...$` LaTeX 並重產 HTML；執行 `python scripts/build_flashcards.py --repo <XX> --all --check` 五科皆通過（無 ✗、無 ⚠）。
 
+### 4. 五科 `start.html` 加入閃卡入口
+- `scripts/parse_links.py` 新增「閃卡」段落解析（寫入 `start-links.json` 之 `flashcards` 欄位）；`scripts/build_start.py` 於各單元「記公式」欄列出閃卡、頂部統計加「組閃卡」、STEP 4 說明提到閃卡；`skills/exam-start-page/` 腳本備份、`references/format.md` 與 `.skill` 同步更新。
+- 五科 `XX/study/data/start-links.txt` 補齊 38 個閃卡連結，合併進 `start-links.json` 並重產五科 `start.html`（找不到的相對連結 0；順帶依現行 `question_index.json` 同步題數）。
+
 ---
 
 ## 二、本次變更檔案清單（2026-12-05）
@@ -30,20 +34,22 @@
 1. **根目錄文件、Skill 與共用腳本**：
    - `CLAUDE.md`、`CHANGELOG.md`、`handoff.md`
    - `scripts/build_flashcards.py`、`scripts/flashcards_template.html`
+   - `scripts/build_start.py`、`scripts/parse_links.py`
    - `skills/README.md`、`skills/unit-flashcards/`、`skills/unit-flashcards.skill`
-2. **五科閃卡資料檔、產出頁與紀錄**：
+   - `skills/exam-start-page/`、`skills/exam-start-page.skill`
+2. **五科閃卡、起點頁與紀錄**：
    - `RC/study/data/flashcards-*.json` & `RC/study/flashcards-*.html`（7 份）
    - `SA/study/data/flashcards-*.json` & `SA/study/flashcards-*.html`（6 份）
    - `SD/study/data/flashcards-*.json` & `SD/study/flashcards-*.html`（7 份）
    - `SM/study/data/flashcards-*.json` & `SM/study/flashcards-*.html`（8 份）
    - `SS/study/data/flashcards-*.json` & `SS/study/flashcards-*.html`（10 份）
+   - 五科 `*/start.html`、`*/study/data/start-links.txt`、`*/study/data/start-links.json`
    - 五科 `*/wiki/queries/log.md`
 
 ---
 
 ## 三、踩坑與注意事項
 - **SS 工地銲接風速門檻待確認**：`SS-U2-3` 第 2 章（與 `SS-U1-4` 概念篇）工地銲接風速門檻教材數字不一致（題解 10 m/s、單元總覽 5 m/s／氣體遮護 2 m/s），講義標「待確認」，本次未做成閃卡。
-- **閃卡尚未掛入 `start.html`**：38 份閃卡目前僅放在各科 `study/flashcards-*.html`，尚未在各科 `study/data/start-links.json` 加入入口連結。
 - **既有待補與待複核項目（延續 2026-12-03）**：
   - `SM-U1-2` 尚無觀念講義（`SM-U2-1` 移出之滲流 §4–§6 可作底稿）；`SM-2026-3` 主考點 `SM-U1-4` 尚無單元總覽。
   - `lecture-SS-U1-2` §5.1／§5.2（ASD 三段與 $L_c$、$L_u$）尚未繪圖。
@@ -53,6 +59,5 @@
 ---
 
 ## 四、下一步建議
-1. **將閃卡掛入各科起點頁**：依需求更新五科 `study/data/start-links.json` 並重跑 `scripts/build_start.py`，讓學習者能從 `start.html` 直接點開閃卡。
-2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
-3. **補齊缺口與細節複核**：確認 `SS` 工地銲接風速門檻、補齊 `SM-U1-2` 觀念講義與 `SM-U1-4` 單元總覽、修正 `RC/study/unit-RC-U2-1` 敘述題數、複查 `SS-2026-2` 分群歸類與 `SM-2026-4` §5 規範條號，以及複審 `concept_vocabulary.json` 與 `cross_subject_links.json`。
+1. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
+2. **補齊缺口與細節複核**：確認 `SS` 工地銲接風速門檻、補齊 `SM-U1-2` 觀念講義與 `SM-U1-4` 單元總覽、修正 `RC/study/unit-RC-U2-1` 敘述題數、複查 `SS-2026-2` 分群歸類與 `SM-2026-4` §5 規範條號，以及複審 `concept_vocabulary.json` 與 `cross_subject_links.json`。
