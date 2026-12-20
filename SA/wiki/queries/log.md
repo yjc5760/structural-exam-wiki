@@ -2290,3 +2290,7 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 - 使用者要求閃卡數學式改用 LaTeX 渲染。本科 6 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
 - 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
 - 卡片文字內容未改，只改數學式寫法。`--repo SA --all --check` 無 ✗、無 ⚠。
+
+## [2026-12-20] VIEW-HEADER | SA-2022-1、SA-2022-4 題目頁頁首同步索引
+
+- `python scripts/render_problem_view.py --fix-header SA-2022-1 SA-2022-4`：頁首 `<h1>`、meta2、單元／講義按鈕改為索引主分類（SA-2022-1：U2-1 → U1-2；SA-2022-4：U2-4 → U3-2）。改分類時頁首沒跟著重產；解析正本與內文不變，diff 只有頁首這三處。

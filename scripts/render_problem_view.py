@@ -9,12 +9,13 @@
   - 清單前一行是普通文字時先補空行，否則 Python-Markdown 不認清單（2026-11-09 由 SA 的 md2view.py 併入）
   - 引言（> …）後緊接清單時也補空行，否則清單被吃進引言（2026-11-11 RC 搬入時加）
   - 正本有 **分析法：** 且頁首有 <p class="meta2">（SA 頁面）時，同步頁首的分析法欄位
-  - [[ID]] 轉為藍色徽章；相對路徑圖片改指 ../../raw/solutions/<id>/
-  - 頁面不存在時，以同目錄任一既有頁為版型，並依索引主分類設定單元按鈕
+  - [[ID]] 轉為藍色徽章；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
+  - 頁面不存在時，以同目錄任一既有頁為版型，頁首（題號、年份、主副分類、單元／講義按鈕）依索引重設
+  - 加 --fix-header：既有頁也依索引重設頁首（python scripts/render_problem_view.py --fix-header SA-2026-1 …）
   - 頁首的信任標章（<!--trust-->…<!--/trust-->）不在 <main> 內，重渲染會保留；狀態更新請跑 scripts/build_kb_index.py
 需要：pip install markdown
 """
-import html, json, re, sys
+import html, json, posixpath, re, sys
 from pathlib import Path
 import markdown
 
@@ -72,21 +73,103 @@ def render_md(qid, text):
                    for i, pt in enumerate(parts))
     out = markdown.markdown(pre(text), extensions=["tables", "fenced_code", "nl2br"])
 
-    def img(m):
-        src = m.group(1)
-        if not re.match(r"(https?:|/|\.\./)", src):
-            src = f"../../raw/solutions/{qid}/{src}"
-        return f'src="{src}"'
+    def rel(m):
+        # 正本裡的相對路徑以 raw/solutions/<id>/ 為基準；頁面在 study/problems-view/，要改指回去
+        # （2026-12-20 起 href 也改：舊版只改圖片 src，XX-YYYY-N-problem.md 與跨題 ../XX-…/….md 連結全 404）
+        attr, url = m.group(1), m.group(2)
+        if not re.match(r"(https?:|mailto:|data:|#|/|\.\./\.\./)", url):
+            url = "../../" + posixpath.normpath(f"raw/solutions/{qid}/{url}")
+        return f'{attr}="{url}"'
 
-    out = re.sub(r'src="([^"]+)"', img, out)
+    out = re.sub(r'\b(src|href)="([^"]+)"', rel, out)
     out = re.sub("\u0000M(\\d+)\u0000", lambda m: html.escape(store[int(m.group(1))], quote=False), out)
     return out
 
 
+def _load_meta():
+    """索引（moduleId → 紀錄）與命題大綱子項名稱（id → name）"""
+    idx = json.loads((ROOT / "raw/json/question_index.json").read_text(encoding="utf-8"))
+    rows = idx["questions"] if isinstance(idx, dict) else idx
+    rows = {r["moduleId"]: r for r in rows} if isinstance(rows, list) else rows
+    names = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "id" in o and "name" in o:
+                names[o["id"]] = o["name"]
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads((REPO / "syllabus_taxonomy.json").read_text(encoding="utf-8")))
+    return rows, names
+
+
+def sync_header(t, qid, rows, names, method=None):
+    """頁首（<title>、<h1>、SA meta2／SD sub、單元／講義按鈕）依索引重設（2026-12-20 修正：
+    借他題頁當版型時，舊版只換 SS/RC/SM 的標題格式，SA/SD 頁首與所有科的按鈕都留著版型題的題號、年份、單元）"""
+    rec = rows.get(qid)
+    hm = re.search(r"<header>.*?</header>", t, re.S)
+    if not rec or not hm:
+        print(f"  ⚠️ {qid}：索引無此題或頁面無 <header>，頁首未同步")
+        return t
+    h = re.sub(r"<!--trust-->.*?<!--/trust-->", "\u0001", hm.group(0), flags=re.S)
+    trust = re.search(r"<!--trust-->.*?<!--/trust-->", hm.group(0), re.S)
+    new, subj = rec["primaryTopicId"], qid.split("-")[0]
+    nshort, nname = new.split("-", 1)[1], names.get(new, rec.get("primaryTopicName", ""))
+    secs = [s for s in rec.get("secondaryTopicIds") or [] if s]
+    yr = f'{rec["year"]} 年（民國 {rec.get("rocYear", rec["year"] - 1911)}）'
+    oq = re.search(r"<h1>\s*([A-Z]{2}-\d{4}-\d+)", h)
+    if oq and oq.group(1) != qid:
+        h = h.replace(oq.group(1), qid)
+        t = re.sub(r"(<title>[^<]*?)" + re.escape(oq.group(1)), lambda m: m.group(1) + qid, t, count=1)
+    # 按鈕：版型題的子項 → 本題主分類
+    om = re.search(rf"(?:unit|lecture)-({subj}-U\d+-\d+)\.html", h)
+    if om and om.group(1) != new:
+        old = om.group(1)
+        oshort, oname = old.split("-", 1)[1], names.get(old)
+        h = h.replace(old, new)
+        if oname:
+            h = h.replace(oname, nname)
+        h = re.sub(rf"(?<![\w-]){re.escape(oshort)}(?![\w-])", nshort, h)
+    # SA／SD：<h1>題號　子項名稱</h1>
+    h = re.sub(rf"<h1>{re.escape(qid)}　[^<]*</h1>", f"<h1>{qid}　{nname}</h1>", h)
+    # SA：meta2（分析法由正本 **分析法：** 同步，無則用索引）
+    if '<p class="meta2">' in h:
+        segs = [f"主分類 <b>{new}</b> {nname}"]
+        if secs:
+            segs.append("副分類 " + "、".join(f"<b>{s}</b> {names.get(s, '')}".rstrip() for s in secs))
+        segs.append(yr)
+        if method or rec.get("analysisMethod"):
+            segs.append(html.escape(method or rec["analysisMethod"], quote=False))
+        h = re.sub(r'(<p class="meta2">).*?(</p>)', lambda m: m.group(1) + " ｜ ".join(segs) + m.group(2), h, count=1, flags=re.S)
+    # SD：<div class="sub">
+    if '<div class="sub">' in h:
+        segs = [f"主分類 {new} {nname}"] + (["副分類 " + "、".join(secs)] if secs else []) + [yr]
+        line = " ｜ ".join(segs) + (f"｜ {rec['analysisMethod']}" if rec.get("analysisMethod") else "")
+        h = re.sub(r'(<div class="sub">).*?(</div>)', lambda m: m.group(1) + line + m.group(2), h, count=1, flags=re.S)
+    # 該子項沒有單元總覽／講義頁時拿掉那顆按鈕（與既有頁的慣例相同，如 SA 的空 hbtns）
+    def _drop(a):
+        if (ROOT / "study" / a.group(1)).exists():
+            return a.group(0)
+        print(f"  ・{qid}：study/{a.group(1)} 不存在，頁首拿掉這顆按鈕")
+        return ""
+    h = re.sub(r'<a\b[^>]*href="\.\./((?:unit|lecture)-[^"]+\.html)"[^>]*>.*?</a>\n?', _drop, h, flags=re.S)
+    if 'class="back' in hm.group(0) and 'class="back' not in h:
+        # SM 頁首按鈕全被拿掉時，比照既有頁改放「回題庫瀏覽」
+        h = h.replace("</header>", '<a class="back quick" href="../../index.html">&#128218; 回題庫瀏覽</a></header>', 1)
+    h = h.replace("\u0001", trust.group(0) if trust else "")
+    return t[:hm.start()] + h + t[hm.end():]
+
+
 def main(ids):
+    fix = "--fix-header" in ids
+    ids = [i for i in ids if not i.startswith("--")]
     if len({q.split("-")[0] for q in ids}) > 1:
         sys.exit("一次只處理同一科的題號")
     set_subject(ids[0])
+    rows, names = _load_meta()
     for qid in ids:
         md = ROOT / f"raw/solutions/{qid}/{qid}.md"
         page = VIEW / f"{qid}.html"
@@ -117,8 +200,10 @@ def main(ids):
             # 借他題頁面當版型時，拿掉該題的信任標章（由 build_kb_index.py 重新加上，2026-11-28）
             new = re.sub(r"<!--trust-->.*?<!--/trust-->", "", new, flags=re.S)
             old = tpl.stem
-            new = new.replace(f"{old} — 題目解析", f"{qid} — 題目解析").replace(f"<h1>{old} 題目解析</h1>", f"<h1>{qid} 題目解析</h1>")
             new = new.replace(f"raw/solutions/{old}/{old}.md", f"raw/solutions/{qid}/{qid}.md")
+        if tpl != page or fix:
+            # 新頁一律、既有頁加 --fix-header 時，頁首依索引重設（題號、年份、主副分類、單元／講義按鈕）
+            new = sync_header(new, qid, rows, names, m.group(1) if m else None)
         page.write_text(new, encoding="utf-8")
         print(f"{qid} → {page.relative_to(ROOT)}（{len(body):,} 字元）")
 

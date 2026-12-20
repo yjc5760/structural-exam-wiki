@@ -67,7 +67,13 @@ EVIDENCE_DIRS = ["raw/solutions"]
 DERIVED_DIRS = ["wiki/code-ref", "wiki/traps", "wiki/diagnosis", "wiki/concepts",
                 "wiki/methods", "wiki/philosophy", "wiki/failure-modes", "wiki/materials"]
 # 2026-11-01 起 SS 已將上列目錄封存至 archive/wiki/，衍生層改為 study/ 的教材 HTML；舊目錄不存在時改掃封存處
-DERIVED_DIRS = [d if os.path.isdir(d) or not os.path.isdir(os.path.join("archive", d)) else os.path.join("archive", d) for d in DERIVED_DIRS]
+
+
+def derived_dirs(repo):
+    """2026-12-20 修正：舊版在 import 時對「目前工作目錄」判斷，從根目錄跑 `xcheck.py SS` 時
+    找不到 SS/archive/wiki/，衍生層讀到 0 個檔案卻回報無異常。改以 repo 為基準判斷。"""
+    return [d if os.path.isdir(os.path.join(repo, d)) or not os.path.isdir(os.path.join(repo, "archive", d))
+            else os.path.join("archive", d) for d in DERIVED_DIRS]
 
 RE_ANY_COEF = re.compile(r"\d+\.?\d*\s*\\?(?:sqrt|√|times|cdot)")
 
@@ -95,7 +101,7 @@ def to_float(g):
 
 def scan_A(repo):
     res = defaultdict(lambda: {"ev": defaultdict(list), "de": defaultdict(list)})
-    for layer, dirs in [("ev", EVIDENCE_DIRS), ("de", DERIVED_DIRS)]:
+    for layer, dirs in [("ev", EVIDENCE_DIRS), ("de", derived_dirs(repo))]:
         for path in md_files(repo, dirs):
             rel = os.path.relpath(path, repo).replace("\\", "/")
             for i, line in enumerate(open(path, encoding="utf-8", errors="replace").read().split("\n"), 1):
@@ -125,7 +131,7 @@ def ratio_hints(vals):
 
 def scan_B(repo):
     out = []
-    for path in md_files(repo, DERIVED_DIRS):
+    for path in md_files(repo, derived_dirs(repo)):
         rel = os.path.relpath(path, repo).replace("\\", "/")
         for i, line in enumerate(open(path, encoding="utf-8", errors="replace").read().split("\n"), 1):
             if any(a in line for a in ABSOLUTE) and any(mb in line for mb in MEMBERS) \
@@ -136,7 +142,7 @@ def scan_B(repo):
 
 def scan_C(repo):
     out = []
-    for path in md_files(repo, DERIVED_DIRS):
+    for path in md_files(repo, derived_dirs(repo)):
         rel = os.path.relpath(path, repo).replace("\\", "/")
         txt = open(path, encoding="utf-8", errors="replace").read()
         n = len(RE_ANY_COEF.findall(txt))
@@ -221,6 +227,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if not os.path.isdir(a.repo):
         sys.exit(f"找不到資料夾：{a.repo}")
+    if not md_files(a.repo, derived_dirs(a.repo)):
+        print(f"⚠️ 衍生層（wiki/ 或 archive/wiki/）在 {os.path.abspath(a.repo)} 下找不到任何 .md，B／C 與 A 的衍生層比對都會是 0", file=sys.stderr)
     txt, nA, nR, nB, nC = report(a.repo, a.out)
     print(f"報告已寫入 {a.out}" if a.out else txt)
     print(f"[{os.path.basename(os.path.abspath(a.repo))}] A={nA}(🔴{nR})  B={nB}  C={nC}", file=sys.stderr)

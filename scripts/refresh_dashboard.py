@@ -89,6 +89,13 @@ def build(subj, check=False):
         print(f"  ⚠️ 主考點不在 taxonomy：{bad}")
     if check:
         return
+    page = os.path.join(sdir, "index.html")
+    if os.path.isfile(page):
+        with open(page, encoding="utf-8") as f:
+            if "KB_QUESTIONS" not in f.read():
+                print(f"  ⚠️ 略過寫檔：{subj}/index.html 只讀舊版 {subj}_* 變數、沒有 KB_* 相容橋接，"
+                      f"改寫 dashboard-data.js 會讓儀表板空白。請先在 index.html 補橋接再重跑。")
+                return
     dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
     js = ("// 自動生成：請勿手動修改\n"
           "// 生成指令：REFRESH-DASHBOARD（更新儀表板資料）→ python scripts/refresh_dashboard.py " + subj + "\n\n"

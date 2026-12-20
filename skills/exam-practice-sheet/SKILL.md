@@ -40,7 +40,7 @@ mkdir -p /tmp/katexdl && cd /tmp/katexdl && npm init -y >/dev/null && npm i kate
 export KATEX_DIR=/tmp/katexdl/node_modules/katex
 export CHROME=$(which google-chrome chromium chromium-browser 2>/dev/null | head -1)
 ```
-CDN 連不到，所以 KaTeX 一定要用本機套件；沒有 Chromium 就 `playwright install chromium`。
+練習卷 HTML 的 KaTeX 指向科目資料夾的 `study/assets/katex/`（2026-12-20 起，不再用 CDN），clone 下來就有；上面的 katex 套件只在重印舊版 CDN 練習卷時用到。沒有 Chromium 就 `playwright install chromium`。
 
 把文末「產生器原始碼」一字不改地用 Write 寫到 `/tmp/exam-practice-sheet/make_practice_sheet.py`（不要寫進 repo）。
 
@@ -124,8 +124,8 @@ pdftoppm -r 45 -png <repo>/study/practice/<名稱>-practice.pdf /tmp/pv
 題首偵測：「一、」文字 → 只剩「、」的缺字行 → 左邊界小圖（2020 年各科題號是圖片）；有缺號時依位置重新編號。
 退路：切不出題目時用題目正本 §1 排版；掃描檔又沒有題目正本時附整份考卷影本並註明只作答本題。
 建議時間：依考試 2 小時／100 分換算，每 1 分 1.2 分鐘。
-需要：pip install markdown pymupdf playwright；PDF 用 Chromium 列印，KaTeX 由 KATEX_DIR 指定本機 katex 套件
-（npm i katex），Chromium 執行檔可用 CHROME 指定。
+需要：pip install markdown pymupdf playwright；PDF 用 Chromium 列印，Chromium 執行檔可用 CHROME 指定。
+KaTeX 用科目資料夾的 study/assets/katex/（2026-12-20 起，離線可開）；KATEX_DIR 只在重印舊版 CDN 練習卷時用到。
 """
 import argparse, base64, html, os, re, sys, unicodedata
 from pathlib import Path
@@ -147,7 +147,8 @@ def set_root(p=None):
     global ROOT, SOL, OUT
     ROOT = _root(p)
     SOL, OUT = ROOT / "raw/solutions", ROOT / "study/practice"
-KATEX_CDN = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
+KATEX_CDN = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"  # 舊版練習卷用；2026-12-20 起改用本機副本
+KATEX_LOCAL = "../assets/katex"  # study/practice/ → study/assets/katex/（各科都有，離線可用）
 SUBJECT = {"SS": "鋼結構設計", "RC": "鋼筋混凝土設計與預力", "SA": "結構學",
            "SD": "結構動力分析與耐震設計", "SM": "土壤力學與基礎設計", "MM": "材料力學"}  # 以考卷檔名為準，此表僅備用
 NUM = "一二三四五六七八"
@@ -422,9 +423,9 @@ def build(ids, name, pages, force_typeset):
                    f'<span>{tag}　第 {i}／{pages} 頁</span></div><div class="grid"></div></div>')
     page = f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>{html.escape(name)} 限時練習</title>
-<link rel="stylesheet" href="{KATEX_CDN}/katex.min.css">
-<script defer src="{KATEX_CDN}/katex.min.js"></script>
-<script defer src="{KATEX_CDN}/contrib/auto-render.min.js"
+<link rel="stylesheet" href="{KATEX_LOCAL}/katex.min.css">
+<script defer src="{KATEX_LOCAL}/katex.min.js"></script>
+<script defer src="{KATEX_LOCAL}/auto-render.min.js"
  onload="renderMathInElement(document.body,{{delimiters:[{{left:'$$',right:'$$',display:true}},{{left:'$',right:'$',display:false}}]}});document.body.dataset.ready=1"></script>
 <style>{CSS}</style></head><body>
 {''.join(out)}

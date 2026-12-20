@@ -641,3 +641,11 @@
 - 使用者要求閃卡數學式改用 LaTeX 渲染。本科 7 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
 - 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
 - 卡片文字內容未改，只改數學式寫法。`--repo SD --all --check` 無 ✗、無 ⚠。
+
+## [2026-12-20] HEADER-SYNC | 10 份解析正本標頭主副分類同步索引（非勘誤）
+
+- 使用者 2026-12-20 指示「要把這 10 份解析的標頭也改成跟索引一致」。
+- 改了什麼：`raw/solutions/<id>/<id>.md` 只改標頭的主分類／副分類兩行（子項名稱取 `syllabus_taxonomy.json`），頁尾加「修正日期（非勘誤）」；內文與答案不變。SD-2022-3（主副對調為主 U1-3／副 U2-2）、SD-2008-3（副分類補 U3-2、U2-2）、SD-2002-1、2003-2、2003-3、2003-5、2005-2、2005-4（主分類由單元層級 SD-U1 改為 SD-U1-3，副分類依索引）、SD-2016-4、2016-5（舊式 `primaryTopicId：` 改為標準 **主分類／副分類** 兩行；2016-4 主分類由 U2-1 改為 U1-3）。
+- 為什麼：2026-11-15 RECLASSIFY 只改 `question_index.json`，正本標頭依規則 1 未跟上，`audit_classification.py SD SD` 一直報 10 題 11 筆。
+- 連動：`render_problem_view.py --fix-header` 重產這 10 頁 problems-view（只差標頭兩行、SD-2016-4 頁首 sub 行、頁尾修正日期）；`build_kb_index.py` 重跑。verificationStatus 原本就是 unverified，不變。
+- 怎麼驗證的：逐檔 diff 確認只動標頭兩行與頁尾；`audit_classification.py SD SD` 10 題 11 筆 → 0。

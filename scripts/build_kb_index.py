@@ -621,7 +621,12 @@ let shown=40,last=[];
 function terms(){return qi.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(t=>[...(syn[t]||new Set([t]))])}
 function snip(text,vars){const low=text.toLowerCase();let pos=-1,len=0;for(const v of vars){const re=R(v);re.lastIndex=0;const m=re.exec(low);const p=m?m.index:-1;if(p>=0&&(pos<0||p<pos)){pos=p;len=v.length}}
  if(pos<0)return null;const line0=text.lastIndexOf('\n',pos)+1,line1=(text.indexOf('\n',pos)+1||text.length+1)-1;let a=Math.max(line0,pos-70),b=Math.min(line1,pos+len+110);
- let s=esc(text.slice(a,b));for(const v of vars){if(!v)continue;s=s.replace(R(v),m=>`<mark>${m}</mark>`)}return (a>line0?'…':'')+s+(b<line1?'…':'')}
+ // 2026-12-20：先在原文上找命中區段、合併重疊、略過 $…$ 公式內的命中，再逐段 esc；
+ // 舊版在已 esc、已插 <mark> 的字串上連續 replace，搜 mark／lt／amp 或重疊詞會切壞標籤，命中公式會打斷 KaTeX
+ const t=text.slice(a,b),mth=[],rg=[];t.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g,(m,o)=>{mth.push([o,o+m.length]);return m});
+ for(const v of vars){if(!v)continue;const re=R(v);re.lastIndex=0;let m;while((m=re.exec(t))){if(!m[0].length){re.lastIndex++;continue}const x=m.index,y=x+m[0].length;if(!mth.some(([p,q])=>x<q&&y>p))rg.push([x,y])}}
+ rg.sort((p,q)=>p[0]-q[0]);let s='',c=0;for(const [x,y] of rg){if(y<=c)continue;const x2=Math.max(x,c);s+=esc(t.slice(c,x2))+'<mark>'+esc(t.slice(x2,y))+'</mark>';c=y}s+=esc(t.slice(c));
+ return (a>line0?'…':'')+s+(b<line1?'…':'')}
 function run(){const ts=terms(),fld=fi.value,tier=ti.value;location.hash=qi.value?('q='+encodeURIComponent(qi.value)):'';
  if(!ts.length){out.innerHTML='';info.textContent=`共 ${KB.q.length} 題；輸入關鍵字開始搜尋（空白分隔＝且；同義詞自動展開，例：Mp、block shear、剪力屋架）`;return}
  last=docs.filter(d=>on.has(d.r.s)&&(!tier||d.r.tr===tier)&&ts.every(vs=>(fld?[fld]:Object.keys(FIELDS)).some(k=>vs.some(v=>has(d.low[k],v)))));

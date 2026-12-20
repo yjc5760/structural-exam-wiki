@@ -152,3 +152,21 @@
 - `scripts/parse_links.py` 新增清單段落「閃卡」（→ `start-links.json` 單元欄位 `flashcards`，標籤沿用教科書檔名尾碼對照，無尾碼為「閃卡」）；`scripts/build_start.py` 在各單元「記公式」欄列出閃卡、頂部統計加「組閃卡」、STEP 4 說明提到閃卡。`skills/exam-start-page/` 腳本備份與 `references/format.md` 同步、重新打包。
 - 五科 `study/data/start-links.txt` 末尾加「閃卡」段（使用者 2026-12-05 提供的 38 個 GitHub Pages 連結），合併進 `start-links.json` 並重產 `start.html`；找不到的相對連結 0。
 - 順帶：重產時題數依現行 `question_index.json` 更新（如 SS 98 → 102 題）。SM-U1-5 動畫版講義影片標題沿用 JSON 原值（清單版標題空白不同，未覆蓋）。
+
+## 2026-12-20 全庫稽核報告修正（儀表板、題目頁、斷鏈、工具、部署）
+- 儀表板：SA／SD／SM `index.html` 補 `KB_* → XX_*` 相容橋接（SA 欄位解析相容 7 欄格式）；`scripts/refresh_dashboard.py` 寫檔前檢查 `index.html` 是否有橋接，沒有就略過並警告（`--all` 不會再把舊頁弄成空白）。五科儀表板在瀏覽器實測題數正常。
+- `scripts/render_problem_view.py`：借他題頁當版型時，頁首（`<title>`、`<h1>`、SA `meta2`、SD `sub`、單元／講義按鈕）依索引重設，目標頁不存在就拿掉按鈕（SM 全拿掉時放「回題庫瀏覽」）；新增 `--fix-header` 讓既有頁也能重設。正本裡的相對 `href` 也改指 `../../raw/solutions/<id>/`。以 `--fix-header` 重渲染 115 年 20 頁（只有頁首與 problem.md 連結變動，內文不變）。
+- 題目瀏覽頁斷鏈：其餘 420 頁 `<main>` 內 424 個相對連結（`XX-YYYY-N-problem.md`、跨題 `../XX-…/….md`）就地改指 `raw/solutions/`；五科 problems-view 相對 href／src 斷鏈 444 → 0。`SA/raw/solutions/SA-2025-1/figs/SA-2025-1-figures-preview.html` 圖片路徑 `figs/…` → 同層。
+- `scripts/xcheck.py`：衍生層資料夾改以 repo 為基準判斷（從根目錄跑 `xcheck.py SS` 原本衍生層 0 檔、A=B=C=0，修正後與在科目資料夾跑一致：A=52、B=1、C=8）；衍生層找不到檔時印警告。
+- `scripts/build_kb_index.py`：全站搜尋高亮改為先在原文找命中區段、合併重疊、略過 `$…$` 內的命中再逐段跳脫（搜 mark／lt／amp 不再切壞標籤）；已重跑，`kb/` 重產。
+- KaTeX 改本機：五科 173 份練習卷 → `../assets/katex/`；SS／SA／SD／SM `index.html` 與 `scripts/templates/dashboard-index.html` → `study/assets/katex/`；`skills/exam-practice-sheet` 產生器同步改本機並重新打包 `.skill`。
+- 起點頁：`SS/study/data/start-links.json` 加 SS-U2-2 單元總覽、`SM/study/data/start-links.json` 加 SM-U2-1 觀念講義，重跑 `build_start.py`。
+- `skills/struct-diagram.skill` 依目錄重新打包（排除 `__pycache__`，12 個項目逐檔比對一致）。
+- 部署瘦身：新增 `scripts/prune_deploy.py`，`deploy-pages.yml` 上傳前在 CI 副本刪除工具資料夾、`.py`、`raw/solutions` 未被任何頁面或 .md 以檔名引用的 PNG／SVG／PPTX（約 192 MB；HEAD 測試部署包 887 → 約 695 MB），repo 不動；在暫存 worktree 實測刪除前後頁面斷鏈沒有增加。講義／教科書 PDF（約 364 MB）仍在部署包內，長期要再省需另做決定。
+- SD 10 題解析正本標頭主副分類同步索引（使用者同日指示；非勘誤，內文不變），`audit_classification.py SD SD` 10 題 → 0，細目見 `SD/wiki/queries/log.md` HEADER-SYNC。
+
+## 2026-12-20 複查後補修
+- `scripts/prune_deploy.py`：`--apply` 只在 GitHub Actions（`GITHUB_ACTIONS=true`）執行，本機要刪須另加 `--force`；本機未追蹤的 `.work`、`_archive`、`解題過程影片` 不列入試算。
+- SA-2022-1、SA-2022-4 題目頁頁首依索引重設（`render_problem_view.py --fix-header`）。
+- 根目錄 `index.html` 頁尾與註解拿掉「SA、SM 仍用原 repo 格式」的過時說明（五科都已是 `KB_*`）。
+- `SS/study/data/start-links.txt` 補 SS-U2-2 單元總覽、`SM/study/data/start-links.txt` 補 SM-U2-1 觀念講義，與 `start-links.json` 一致。

@@ -23,6 +23,10 @@ jobs:
       
       - name: Remove large exports folder to stay under 1GB Pages limit
         run: rm -rf exports/
+
+      # 只刪 CI 副本裡網站用不到的檔（工具資料夾、.py、raw/solutions 未被引用的 PNG／SVG／PPTX），repo 不動
+      - name: Prune files the site never links to
+        run: python3 scripts/prune_deploy.py --apply
         
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -226,7 +226,7 @@
 <div id="reader">
   <div id="readerBar">
     <span class="t" id="readerTitle">解析</span>
-    <span id="mathHint">⚠ 離線：公式以原始 LaTeX 顯示</span>
+    <span id="mathHint">⚠ 找不到 study/assets/katex/：公式以原始 LaTeX 顯示</span>
     <button id="btnPdf">⬇ 匯出 PDF</button>
     <button id="btnRawOpen">開啟原始檔</button>
     <button id="btnClose">✕ 關閉</button>
@@ -235,6 +235,7 @@
 </div>
 
 <script src="dashboard-data.js"></script>
+<script>/* 相容 scripts/refresh_dashboard.py 產生的 KB_* 變數；舊版 SM_* 檔仍可讀 */if(window.KB_QUESTIONS){window.SM_QUESTIONS=window.KB_QUESTIONS;window.SM_TOPICS=window.KB_TOPICS;window.SM_UNITS=window.KB_UNITS;}</script>
 <script>
 (function(){
   if(!window.SM_QUESTIONS){document.getElementById('list').innerHTML='<div class="empty">找不到 dashboard-data.js，請確認檔案與本頁在同一資料夾。</div>';return;}
@@ -439,10 +440,10 @@
     setTimeout(()=>{window.print();setTimeout(cleanup,2000);},50);
   });
 
-  // ---- KaTeX 動態載入（CDN；離線時優雅降級） ----
+  // ---- KaTeX 動態載入（本機副本 study/assets/katex/，2026-12-20 起不用 CDN；載入失敗時優雅降級） ----
   let katexState='loading';
   (function loadKatex(){
-    const base='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+    const base='study/assets/katex/';
     const css=document.createElement('link');css.rel='stylesheet';css.href=base+'katex.min.css';
     document.head.appendChild(css);
     const s=document.createElement('script');s.src=base+'katex.min.js';
