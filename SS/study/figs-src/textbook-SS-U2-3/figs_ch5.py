@@ -48,7 +48,7 @@ def fig5_1():
 def fig5_2():
     W, H = 900, 380
     pl = Plot(90, 56, 520, 250, 0, 1.0, 0, 1100)
-    o = T(350, 26, 'M22 F10T 的螺栓拉應力：0.70*F*_{u} 還在彈性，轉角法才推過降伏', 16, INK, 'middle', 'bold')
+    o = T(350, 26, 'M22 F10T：規範解說「預拉力已超過其降伏拉力」', 16, INK, 'middle', 'bold')
     def sig(x):           # 示意的應力–伸長（彈性斜線＋降伏後硬化），x：無因次伸長
         xe = 0.18
         if x <= xe:
@@ -60,18 +60,18 @@ def fig5_2():
     o += pl.hline(B['sig_T0'], 0, 1.0, WARN, 1.6) + pl.hline(B['Fy'], 0, 1.0, COMP, 1.4)
     x70 = B['sig_T0'] / B['Fy'] * 0.18
     o += pl.dot(x70, B['sig_T0'], WARN, 7)
-    o += T(pl.X(x70) + 10, pl.Y(B['sig_T0']) + 22, f'0.70*F*_{{u}} = {B["sig_T0"]:.0f}（{B["ratio_y"]*100:.0f}% *F*_{{y}}）彈性段', 14, WARN, 'start', 'bold')
+    o += T(pl.X(x70) + 10, pl.Y(B['sig_T0']) + 22, f'規定最小值 0.70*F*_{{u}} = {B["sig_T0"]:.0f}（{B["ratio_y"]*100:.0f}% *F*_{{y}}），只是下限', 14, WARN, 'start', 'bold')
     o += T(pl.X(0.98), pl.Y(B['Fy']) - 8, f'*F*_{{y}} = {B["Fy"]:.0f}', 14, COMP, 'end', 'bold')
     o += R(pl.X(0.3), pl.Y(1080), pl.X(0.7) - pl.X(0.3), pl.Y(900) - pl.Y(1080), COMP2, None, 0, op=0.6)
-    o += T(pl.X(0.5), pl.Y(1050), '轉角法鎖緊常落在這裡（已降伏）', 14, COMP, 'middle', 'bold')
+    o += T(pl.X(0.5), pl.Y(1050), '實際鎖緊值落在這裡（已超過降伏）', 14, COMP, 'middle', 'bold')
     o += R(640, 64, 248, 242, KEY2, KEY, 1.4, 10)
-    rows = [('為什麼不能重用？', KEY, True), ('', INK, False), ('初鎖已推過降伏', INK, False), ('→ 永久伸長', INK, False),
-            ('再鎖一次，塑性伸長', INK, False), ('在舊的上面累加', INK, False), ('→ 延性餘裕不足', COMP, True), ('', INK, False),
+    rows = [('為什麼不能重用？', KEY, True), ('（施工 §5.3.1 解說）', MUT, False), ('預拉力已超過降伏拉力', INK, False), ('→ 拆後永久變形', INK, False),
+            ('再裝，塑性變形量加大', INK, False), ('', INK, False), ('→ 安全度不足', COMP, True), ('', INK, False),
             ('次因：螺紋狀態改變', MUT, False), ('扭力係數 *K* 偏移', MUT, False)]
     for i, (s, c, b) in enumerate(rows):
         if s:
             o += T(764, 90 + i * 21, s, 14.5, c, 'middle', 'bold' if b else None)
-    o += T(350, 366, f'規範 *T*_{{0}} = 0.70*F*_{{u}}*A*_{{t}} = 0.70×1000×303 = {B["T0"]:.0f} kN（M22，*A*_{{t}} 為螺紋有效面積）', 14, MUT, 'middle')
+    o += T(350, 366, f'表 10.3-1：M22 F10T 最小預拉力 *T*_{{0}} = {B["T0_tf"]} tf ≈ {B["T0"]:.0f} kN（＝ 0.7 × 最小抗拉強度）', 14, MUT, 'middle')
     return svg(W, H, o, '螺栓應力')
 
 
@@ -109,7 +109,7 @@ def fig5_4():
     W, H = 900, 200
     o = T(450, 26, 'SS-2004-1㈡ 螺栓穿不進孔：先後順序就是配分', 16, INK, 'middle', 'bold')
     steps = [(AC, '① 沖梢校正', '鐵鎚 < 2.5 kg'), (WARN, '② 鉸孔擴孔', f'孔徑 ≤ 設計孔 + 2 mm'),
-             (COMP, '③ 仍超出', '該孔不得使用'), (KEY, '④ 補救', '增設螺栓／換板＋驗算')]
+             (COMP, '③ 超出 + 2 mm', '應補銲'), (KEY, '④ 檢測合格', '重新鑽孔')]
     bw = 190; x = 30
     for i, (c, a, b) in enumerate(steps):
         o += R(x, 60, bw, 90, '#fff', c, 2, 10)
@@ -117,7 +117,7 @@ def fig5_4():
         if i < 3:
             o += A(x + bw + 2, 105, x + bw + 22, 105, MUT, 2, 8)
         x += bw + 24
-    o += T(450, 182, f'M22 標準孔 {B["hole"]} mm → 鉸孔後上限 {B["ream_max"]} mm；鉸孔須疊合後一次鉸、清除毛邊（施工規範 §5.3.1）', 14, MUT, 'middle')
+    o += T(450, 182, f'M22 標準孔 {B["hole"]} mm → 擴孔後上限 {B["ream_max"]} mm；超出應補銲、檢測合格後重新鑽孔（施工規範 §5.3.1）', 14, MUT, 'middle')
     return svg(W, H, o, '孔位校正')
 
 

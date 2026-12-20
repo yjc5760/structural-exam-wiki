@@ -221,7 +221,9 @@ MU_A, MU_PAINT = 0.33, 0.15
 
 def bolt_calc():
     b = dict(BOLT)
-    b['T0'] = 0.70 * b['Fu'] * b['At'] / 1000           # kN
+    b['T0_tf'] = 19.9                                    # 極限 表 10.3-1：F10T M22 最小預拉力（tf）
+    b['T0'] = b['T0_tf'] * 9.80665                       # kN（≈ 195）
+    b['T0_At'] = 0.70 * b['Fu'] * b['At'] / 1000         # 以 A_t 公式估（212 kN，對照）
     b['T0_Ab'] = 0.70 * b['Fu'] * b['Ab'] / 1000
     b['over'] = b['T0_Ab'] / b['T0'] - 1
     b['sig_T0'] = 0.70 * b['Fu']                         # MPa
@@ -230,6 +232,7 @@ def bolt_calc():
     b['slip_paint'] = MU_PAINT * b['T0']
     b['ream_max'] = b['hole'] + 2.0
     b['s_min'] = 3 * b['d']; b['s_abs'] = 8 / 3 * b['d']; b['Le'] = 1.5 * b['d']
+    b['Le_sheared'], b['Le_rolled'] = 38.0, 28.5           # 極限 表 10.3-7（M22）
     return b
 
 

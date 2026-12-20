@@ -55,7 +55,7 @@ Step 6  P-M 互制圖繪製（若題目要求）
 
 ## ASD 梁柱互制方程式
 
-$$\frac{f_a}{F_a} + \frac{C_m f_{bx}}{(1 - f_a/F'_{ex})F_{bx}} + \frac{f_{by}}{(1-f_a/F'_{ey})F_{by}} \leq 1.0$$
+$$\frac{f_a}{F_a} + \frac{C_{mx} f_{bx}}{(1 - f_a/F'_{ex})F_{bx}} + \frac{C_{my} f_{by}}{(1-f_a/F'_{ey})F_{by}} \leq 1.0$$
 
 $$\frac{f_a}{0.6F_y} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
 
@@ -88,3 +88,5 @@ $$\frac{f_a}{0.6F_y} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
 | [[SS-2022-1]] | 111年 | 雙軸彎矩梁柱 + P-M |
 
 > 修正日期：2026-11-01（Step 6 P-M 折線轉折點由 (1/9, 0.2) 更正為 (0.9, 0.2)：H1-1a 於 $P_u/\phi P_n = 0.2$ 時 $M/\phi M_n = 0.8 \times 9/8 = 0.9$，與 H1-1b 相接。）
+
+> 修正日期：2026-12-21（ASD 互制穩定式第三項補 $C_{my}$、第二項標為 $C_{mx}$。依 SS 稽核報告 2026-12-20。）

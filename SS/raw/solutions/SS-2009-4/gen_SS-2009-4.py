@@ -20,8 +20,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_HERE, "figs")
 # ══════════════════════════════════════════════════════════════
 # 由 SS-2009-4 §4 之規範原文取得
 # ══════════════════════════════════════════════════════════════
-S_MIN_K   = 8/3          # 一般強制下限（§10.3.9）           §4 四
-S_PREF_K  = 3.0          # 沿力方向且 F_p 依式(10.3-1a/b) 時   §4 四
+S_MIN_K   = 8/3          # 容許應力法一般下限（ASD §10.3.9）  §4 四
+S_PREF_K  = 3.0          # 極限設計法一律（LRFD §10.3.11）；ASD 沿力方向  §4 四
 DB_EX     = 25.0         # mm 數值示例用之螺栓標稱直徑         §4 四
 PRELOAD_K = 0.70         # T_0 = 0.70 F_u A_t                 §4 五
 # 3/4 in A325 之驗核（AISC 表 J3.1 列 28 kips）                §4 五
@@ -117,16 +117,16 @@ def fig2_bolt_spacing():
     cv.line((S_PREF_K, -1.3), (S_PREF_K, 1.3), C["accent"], 1.6, dash="5 4")
 
     cv.legend(W - Rm + 12, 168,
-              [(C["bmd"], "① 一般強制下限"), (C["accent"], "② 沿力方向之加嚴")],
+              [(C["accent"], "極限設計法：3d"), (C["bmd"], "容許應力法一般：8/3 d")],
               size=12, gap=22)
-    cv.text_px(W - Rm + 12, 226, "① 所有孔型、所有方向", 12.5, C["bmd"], "start", weight="700")
+    cv.text_px(W - Rm + 12, 226, "① 容許應力法 §10.3.9 一般", 12.5, C["bmd"], "start", weight="700")
     cv.math_px(W - Rm + 12, 248, f"s ≥ (8/3) d_{{b}}", 13, C["bmd"], "start", weight="700")
-    cv.text_px(W - Rm + 12, 268, "← 本題所問的答案", 11.5, C["bmd"], "start")
-    cv.text_px(W - Rm + 12, 302, "② 當 F_p 依式(10.3-1a)/(10.3-1b)", 12, C["accent"],
+    cv.text_px(W - Rm + 12, 268, "（只適用容許應力法）", 11.5, C["bmd"], "start")
+    cv.text_px(W - Rm + 12, 302, "② 極限設計法 §10.3.11：一律", 12, C["accent"],
                "start", weight="700")
-    cv.text_px(W - Rm + 12, 322, "　 取用時，沿力量傳遞方向", 12, C["accent"], "start")
+    cv.text_px(W - Rm + 12, 322, "　 容許法沿力方向且 F_p 依式 10.3-1", 12, C["accent"], "start")
     cv.math_px(W - Rm + 12, 344, f"s ≥ 3 d_{{b}}", 13, C["accent"], "start", weight="700")
-    cv.text_px(W - Rm + 12, 378, "③ 承壓需求（式 10.3-2）", 12, C["muted"], "start",
+    cv.text_px(W - Rm + 12, 378, "③ 容許法承壓需求（式 10.3-2）", 12, C["muted"], "start",
                weight="700")
     cv.math_px(W - Rm + 12, 400, "s ≥ P/(F_{u}t) + d/2", 12.5, C["muted"], "start")
     cv.text_px(W - Rm + 12, 434, f"數值示例（d_b = {DB_EX:g} mm）：", 12, C["text"], "start",
@@ -134,15 +134,15 @@ def fig2_bolt_spacing():
     cv.text_px(W - Rm + 12, 456, f"① {S_MIN_K*DB_EX:.1f} mm　② {S_PREF_K*DB_EX:.0f} mm",
                12.5, C["text"], "start", weight="700")
 
-    cv.text_px(W/2, 34, "圖 2　螺栓中心距的三個層次（層次別搞反）", 17.5, C["text"], weight="700")
+    cv.text_px(W/2, 34, "圖 2　螺栓中心距：兩本規範規定不同", 17.5, C["text"], weight="700")
     cv.text_px(W/2, 58,
-               "台灣規範 §10.3.9 強制的一般下限是 8/3 d；3d 是「有條件」的加嚴，不是一般規定",
+               "極限設計法 §10.3.11 一律 s ≥ 3d；容許應力法 §10.3.9 一般 8/3 d、沿力方向 3d",
                13, C["muted"])
     cv.text_px(W/2, 84,
-               "舊版與許多考生記成「規範規定 3d、絕對下限 2又2/3 d」——把兩者的層次顛倒了",
+               "作答寫 3 倍（極限設計法），並註明容許應力法一般為 8/3 倍",
                12.5, C["accent"])
     cv.text_px(W/2, H - 26,
-               "AISC 360-16 §J3.3 把 3d 明寫為「preferred（建議值）」，強制下限同為 8/3 d",
+               "AISC 360-16 §J3.3：2又2/3 d 為強制下限、3d 為 preferred（建議值）",
                13, C["muted"])
     cv.save(os.path.join(OUT, "SS-2009-4-fig-2-bolt-spacing.svg"))
 
@@ -304,7 +304,7 @@ if __name__ == "__main__":
     for fn, section, catches in FIGURES:
         print(f"{os.path.basename(fn()):<34} {section:<20} 攔：{catches}")
     fig1_groove(); fig2_bolt_spacing(); fig3_preload()
-    print(f"中心距：一般 {S_MIN_K:.4f}d（d={DB_EX:g}mm → {S_MIN_K*DB_EX:.1f}mm）；"
+    print(f"中心距：容許法一般 {S_MIN_K:.4f}d（d={DB_EX:g}mm → {S_MIN_K*DB_EX:.1f}mm）；極限法一律 3d；"
           f"沿力方向 {S_PREF_K:g}d → {S_PREF_K*DB_EX:g}mm")
     print(f"預拉力：0.7×{FU_A325:g}×A_t({AT_34:g}) = {T_AT:.1f} kips（表列 {T_TABLE:g} ✓）")
     print(f"        0.7×{FU_A325:g}×A_b({AB_34:g}) = {T_AB:.1f} kips（高估 "

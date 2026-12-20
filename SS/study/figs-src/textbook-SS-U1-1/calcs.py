@@ -180,9 +180,12 @@ def block_shear():
     d['Anv'] = (Lv - (d['nb'] - 0.5) * dh) * t
     d['Agt'] = 4.5 * t
     d['Ant'] = (4.5 - 0.5 * dh) * t
-    d['rup'] = 0.6 * d['Fu'] * d['Anv'] + d['Fu'] * d['Ant']
-    d['cap'] = 0.6 * d['Fy'] * d['Agv'] + d['Fu'] * d['Ant']
-    d['BS'] = 0.75 * min(d['rup'], d['cap'])
+    d['rup'] = 0.6 * d['Fu'] * d['Anv'] + d['Fu'] * d['Ant']      # 上限：兩面都斷
+    d['cap'] = 0.6 * d['Fy'] * d['Agv'] + d['Fu'] * d['Ant']      # 第一式：拉力面斷、剪力面降伏
+    d['tw2'] = 0.6 * d['Fu'] * d['Anv'] + d['Fy'] * d['Agt']      # 第二式：剪力面斷、拉力面降伏
+    d['case1'] = d['Fu'] * d['Ant'] >= 0.6 * d['Fu'] * d['Anv']    # 極限 §10.4 擇式條件
+    d['BS'] = 0.75 * min(d['cap'] if d['case1'] else d['tw2'], d['rup'])   # 現行台灣規範（主線）
+    d['BS_aisc'] = 0.75 * min(d['rup'], d['cap'])                 # AISC 360 單一式（U_bs=1，對照）
     d['BS_a'] = 0.30 * d['Fu'] * d['Anv'] + 0.50 * d['Fu'] * d['Ant']
     return d
 

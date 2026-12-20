@@ -115,10 +115,14 @@ def ss2012_4(t=None, dh_net=None):
     d['bs_Agv_t'] = d['Le'] + (d['n'] - 1) * d['s']            # 150
     d['bs_Anv_t'] = d['bs_Agv_t'] - (d['n'] - 0.5) * dhn       # 95
     d['bs_Ant_t'] = d['Leh'] - 0.5 * dhn                       # 29
-    r1 = 0.6 * d['Fu'] * d['bs_Anv_t'] + d['Fu'] * d['bs_Ant_t']
-    r2 = 0.6 * d['Fy'] * d['bs_Agv_t'] + d['Fu'] * d['bs_Ant_t']
-    d['bs_rupture_t'], d['bs_yield_t'] = r1, r2
-    d['phiBS_t'] = 0.75 * min(r1, r2)
+    d['bs_Agt_t'] = d['Leh']                                    # 40
+    # 現行台灣規範 極限 §10.4：依 F_uA_nt 與 0.6F_uA_nv 大小擇一式，皆不大於上限（兩面都斷）
+    up = 0.6 * d['Fu'] * d['bs_Anv_t'] + d['Fu'] * d['bs_Ant_t']
+    r1 = 0.6 * d['Fy'] * d['bs_Agv_t'] + d['Fu'] * d['bs_Ant_t']   # 拉力面斷、剪力面降伏
+    r2 = 0.6 * d['Fu'] * d['bs_Anv_t'] + d['Fy'] * d['bs_Agt_t']   # 剪力面斷、拉力面降伏
+    d['bs_case1'] = d['Fu'] * d['bs_Ant_t'] >= 0.6 * d['Fu'] * d['bs_Anv_t']
+    d['bs_upper_t'], d['bs_r1_t'], d['bs_r2_t'] = up, r1, r2
+    d['phiBS_t'] = 0.75 * min(r1 if d['bs_case1'] else r2, up)
     d['t_bs'] = d['Vu'] / d['phiBS_t']
     d['t_list'] = [('孔壁承壓', d['t_bear']), ('塊狀剪力', d['t_bs']), ('剪力降伏', d['t_yld']), ('剪力斷裂', d['t_rup'])]
     d['t_req'] = max(v for _, v in d['t_list'])

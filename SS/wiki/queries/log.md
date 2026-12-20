@@ -1964,3 +1964,104 @@ LATERAL-TORSIONAL-BUCKLING.md：`[[PLASTIC-MOMENT-MP]]` → `[塑性彎矩 Mp](P
 - 使用者要求閃卡數學式改用 LaTeX 渲染。本科 10 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
 - 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
 - 卡片文字內容未改，只改數學式寫法。`--repo SS --all --check` 無 ✗、無 ⚠。
+
+## [2026-12-21] AUDIT-FIX | SS 稽核報告（2026-12-20）逐項修正
+
+使用者貼上 SS 唯讀稽核報告，要求處理所列項目。改動如下（未 commit）：
+
+**方法論（規則 1 methods/ 例外；每項皆先驗算）**
+- `block-shear.md` 孔徑表：原把 +3 mm 加在已擴大的孔徑上（M20 寫 22＋3＝25 mm，等於 $d_b+5$），與同檔「孔徑＝螺栓直徑＋3 mm」自相矛盾。改為標稱孔徑 $d_b+1.5$（M20／M22／M24＝21.5／23.5／25.5 mm）、計算孔寬 $d_b+3$（23／25／27 mm）。依據：SS-2026-1 §5.3（規範表 10.3-5 與 §4.2）、unit-SS-U2-3 已勘誤卡（施工規範 §5.3.1，M22：23.5 mm）。陷阱 2 措辭、出現題數 8→7（與表列一致）一併改。
+- `pm-interaction.md` ASD 互制穩定式第三項補 $C_{my}$、第二項標 $C_{mx}$（AISC ASD H1-1 原式兩項各有 $C_m$）。
+- `ltb-3zone.md` $M_{cr}$ 第二式原含 $C_b$，而 $M_n=C_bM_{cr}$ 又乘一次。改為以 $C_b=1$ 的基本值定義 $M_{cr}$，並加註「考卷常印含 $C_b$ 的版本，此時不可重乘」；驗算：兩式在 $C_b=1$ 時相同（$X_1$、$X_2$ 定義代入展開）。$C_b$ 補端彎矩比式 $1.75+1.05r+0.3r^2\le2.3$（歷屆 7 年考卷印過），**現行台灣規範 §7.2 採哪一式標為待核對原文**。死連結 `[[asd-beam]]`、`[[asd-beam-fb-derivation]]` 改指 `textbook-SS-U1-2-flexure.html`。$G=800$ 待核對未動。
+- `b1b2-amplification.md` 補台灣式 (8.2-3) 為主線（2026-08-22 已依 rootlaw 原文與 109 年考卷第 3-3 頁確認），AISC 式降為指定 AISC 時用；代數驗證：$0.64(1-r)/(1-\alpha)+0.32r=[0.64-0.32r(1+\alpha)]/(1-\alpha)$，與 $C_m/(1-\alpha)$ 不等價。Step 3c「ΣPeK＝所有柱」改為只加抗側柱（與同檔陷阱 3 一致）；死連結 `[[b1-m1m2-sign-convention]]` 改為封存路徑。
+- `lrfd-column.md` 圓管 $D/t\le0.15E/F_y$（AISC 360-16 值）更正為 $3300/F_y$ ksi＝$232/F_y$ tf/cm²（3300×0.0703＝232，≈0.114E/F_y）；腹板 67／68 待核對原文。
+- `shear-lag-u.md` $U=1-\bar x/L\le0.9$ 由待核對改為已確認（依 SS-2026-1 §5.2 對照規範解說）。
+
+**解析正本（規則 1 勘誤例外；皆為文字／標記修正，數值不變）**
+- `SS-2006-2.md`：Turn-of-Nut 譯名「扭矩法」→「螺帽旋轉法（轉角法）」，扭矩法對應 Torque Control；刪 L3 表無關條目「端板格不得用張力場效應」；§5 風速 10 m/s、溼度 90% 標為待核對規範原文（題目正本與考卷第 1 頁題二原文已核對）。
+- `SS-2019-4.md`：刪 Step 1 殘留草稿「Wait：…」與重複算式（$A_H=106.12$ cm² 不變）。
+- `SS-2004-4.md`：§1「判讀清單（待確認）」→「已確認」，與題目正本一致。
+- `SS-2005-3.md`＋`gen_SS-2005-3.py`：「清單 #4 待確認」改為已確認（照雙面符號計入、取 30 cm；26.4 cm 僅供對照），重跑 gen 產生 `figs/SS-2005-3-fig-1-section.svg`（PNG 未重出）。
+- 四題重出 problems-view；verificationStatus 原本即為 unverified，不變。
+
+**單元總覽資料（重跑 build_unit_page.py U1-1／U1-3／U1-4／U2-3，皆 OK）**
+- `unit-SS-U1-4.json` 預拉力卡 eq $A_b\to A_t$；孔徑卡 eq 改「標準孔 $d_b+1.5$ 再加 1.5」。
+- `unit-SS-U2-3.json` 預拉力卡 eq $A_b\to A_t$；螺栓不可重用卡主因改為「轉角法實際鎖過降伏，$0.7F_u$ 本身仍在彈性段」（同 2026-10-23 講義勘誤）。
+- `unit-SS-U1-3.json` B1 台灣版卡刪「與 AISC 同一條的變形」，改寫不等價說明。
+- `unit-SS-U1-1.json` 孔徑說明「標準孔 +2 mm 再加 1 mm」→「標準孔 $d_b+1.5$、再加 1.5」。
+
+**講義／教科書（Cowork 維護之 HTML，PDF 未重出）**
+- `lecture-SS-U1-4.html` 三處、`lecture-SS-U1-1.html` 一處孔徑說明同上更正。
+- `textbook-SS-U1-4-calc.html` SS-2005-3 待確認句改為已確認。
+- 5 份教科書前言「依 2002–2025 共 24 份考卷」後加註 115 年已併入單元總覽、以單元總覽為準。
+
+**文件**：SUBJECT.md 收錄範圍 102 題、機率分析題代號改本科 SS-U1-3、§10 儀表板列改為已完成；README、檔案架構索引表、知識庫使用說明書 98→102 題、24→25 年；`index.html` 副標去「第三科」並補「← 回五科總覽」；刪空資料夾 `解題過程影片/`。
+
+**驗證**：`build_unit_page.py` ×4 OK、`build_flashcards.py --repo SS --all --check` 無錯、`audit_classification.py SS SS` 0 問題、`build_kb_index.py` 重跑（4 頁信任標章在）、`xcheck.py SS` A=52／B=1／C=8 與改前相同。
+
+**未處理（待使用者決定）**：工地銲接風速／溼度門檻、$C_b$ 現行式、$G$ 值、腹板 67／68、SS-2026-3 §5.3 附錄 1 原文、115 年 4 題盲解入帳本、12 題舊解缺陷阱段、練習卷／講義／教科書／單元總覽 PDF 重出、`index.html` 改回共用樣板、`start.html` Google Fonts（共用 build_start.py，跨五科）。
+
+## [2026-12-21] CODE-VALUES | 使用者核定規範數值，同步全科
+
+使用者對照《鋼構造建築物鋼結構施工規範》與《鋼結構極限設計法規範》（99 年版）原文後定案（回覆稽核修正的待確認清單）：
+① 工地銲接：雨中嚴禁施銲；表面受潮且相對溼度 > **85%** 須先烘乾除溼；氣體遮護電弧銲（GMAW／GTAW／EGW／FCAW-G）風速 > **2 m/s** 須設防風設施。掩弧銲 SAW 10 m/s 屬公共工程施工綱要規範，列附註；5 m/s 無規範依據。
+② $C_b$：§7.2 為端彎矩比式 $1.75+1.05r+0.3r^2\le2.3$（雙曲率為正；段內任一點彎矩 ≥ $M_2$ 或懸臂取 1.0）；四分點式屬 AISC。
+③ $G = $ **810** tf/cm²（第一章常數；785＝E/2.6、790＝AISC 換算、800＝舊筆記取整）。與本 log FIX-SS-2024-3-PROBLEM（2026-11-14）查證一致。
+④ 表 4.5-1 受壓腹板 $\lambda_r = 68/\sqrt{F_y}$（67 為 AISC 253 ksi 換算取整）。
+
+改動：
+- 方法論：`ltb-3zone.md`（$C_b$ 主線改台灣式、$G$ 800→810）、`cb-factor.md`（補台灣 §7.2 為主線，四分點式降為 AISC 對照；驗算 r=−1/0/+1 → 1.0/1.75/3.10→2.3）、`lrfd-column.md`（腹板 67→68）。
+- 解析正本 `SS-2006-2.md` ㈣：90%→85%、10 m/s→氣體遮護銲 2 m/s（§2、§3.5 L1／L2、§4、§5 同步，頁尾修正日期），重出 problems-view；verificationStatus 維持 unverified。
+- 單元總覽：`unit-SS-U1-4.json`、`unit-SS-U2-3.json` 工地銲接卡 eq 與勘誤註；`unit-SS-U1-2.json` 兩張 $C_b$ 卡改名（三項式＝現行台灣 §7.2／四分點＝AISC）並加定案註。重跑 build_unit_page U1-2／U1-4／U2-3 皆 OK。
+- 閃卡：`flashcards-SS-U1-4-concept.json` 銲接卡改為 85%／2 m/s；`flashcards-SS-U1-2-flexure.json` 四分點卡改為台灣 §7.2 三項式（別賭→必背）。build_flashcards --check 0 錯。
+- 教科書：`textbook-SS-U1-4-concept.html` 12.4 節、數字卡、SS-2006-2 答題摘要；`textbook-SS-U2-3.html` 環境限制表、範例 2.5、答題骨架、數字卡、第 8 章摘要、待確認框改為定案框；`textbook-SS-U1-2-flexure.html` 第 5 章加規範版本框、5.4 節標題改為「三項式（現行台灣規範 §7.2）」。
+- 講義：`lecture-SS-U1-2.html` $G$ 800→810，例題重算 $X_1$ 133.6→134.5、$X_2$ 2.42→2.36、$L_r$ 681→682 cm，$M_n$ 2785 與 $\phi_bM_n$ 28.6 tf·m 不變；加註依台灣 §7.2 簡支均佈 $C_b=1.0$ 得 25.1 tf·m。
+- `build_kb_index.py` 重跑；`audit_classification.py SS SS` 0 問題。PDF 未重出（使用者尚未決定）。
+
+未處理：其他解析正本中依四分點式或 $G\ne810$ 寫成者（如 SS-2026-3 題給 785 照用、歷年用四分點式的題解），依「規範版本」規則於日後勘誤／盲解時逐題改，不整批重解。
+
+## [2026-12-21] CODES | 下載現行三本規範原文至 raw/codes/
+
+- 新增 `SS/raw/codes/`：`鋼結構極限設計法規範及解說_99年版.pdf`（211 頁）、`鋼結構容許應力設計法規範及解說_99年版.pdf`（191 頁）、`鋼構造建築物鋼結構施工規範_96年版.pdf`（139 頁），以及 `SOURCES.md`。
+- 來源：內政部國土管理署法規查詢頁 regsearch/7176（設計技術規範，96.6.11 修正發布、99.9.16 修正第十三．二點）與 regsearch/157（施工規範，96.7.5 發布、96.8.1 生效）。官網只提供逐章 PDF，依目錄順序以 pypdf 合併成冊，頁數與各章加總相符；逐章網址與 SHA-256 記於 `SOURCES.md`。
+- 用途：解題、勘誤時對照規範原文（含 `codeClauses` 條號查核）。本資料夾視同證據，只新增不修改。
+
+## [2026-12-21] CODE-TABLE-FIX | 依規範原文改正《規範數字總表》的不一致與部分一致項目
+
+使用者看過 `wiki/queries/規範數字總表-SS-2026-12-21.md` 後同意「全部照規範原文改正」（含螺栓不可重用的理由）。對照來源：`raw/codes/` 三本規範（極限設計法、容許應力設計法 99 年版；施工規範）。未 commit。
+
+**更正總表本身**：D5（梁翼板 λr）原列 ❌，再核容許應力法表 4.5-1 梁翼板確為 $25/\sqrt{F_y}$，屬「ASD／LRFD 沒分清」而非數值錯，改列 ⚠️；SS-2016-1（ASD）不用改。總表改為 ❌ 6、⚠️ 12。
+
+**改正內容（依項目）**
+- F4 塊狀剪力：主線改極限 §10.4 兩式取一（$F_uA_{nt}\ge0.6F_uA_{nv}$ 用 $0.6F_yA_{gv}+F_uA_{nt}$，否則 $0.6F_uA_{nv}+F_yA_{gt}$；上限 $0.6F_uA_{nv}+F_uA_{nt}$，$\phi=0.75$），AISC $U_{bs}$ 式改列對照。數值變動：U1-1 教科書範例 LRFD 30.1 → **30.2 tf**（第二式控制 40.245，上限 42.64；AISC 30.15 對照）；U1-4 教科書 SS-2012-4 所需板厚 7.08 → **7.33 mm**、10 mm 板容量 **245.4 kN**。
+- F7／F8 間距與邊距：極限 §10.3.11 一律 $3d$；容許 §10.3.9 一般 $\tfrac83d$、沿力方向 $3d$。邊距改為表 10.3-7 表列值（M20 32／25、M22 38／28.5 mm），$1.5d$ 註明只見於解說。
+- F10 預拉力：數例改表 10.3-1（F10T M20 16.5、M22 19.9、M24 23.7 tf）。U2-3 教科書 $T_0$ 212 → **195 kN**（19.9 tf），滑動強度例 70 → **64 kN**；誤用 $A_b$ 高估約三成（28～33%）。
+- G2 最大銲腳：$t-2$ → 極限 §10.2.2／施工 §4.1.5 之 **$t>6$ mm 時 $t-1.5$**、$t\le6$ 時不大於板厚。
+- G5 PJP：剪力 $\phi=0.75$、垂直有效面積拉應力 $\phi=0.80$（表 10.2-5）。G3 標出處用極限表 10.2-4。
+- J4 低氫銲條：施工表 4.4-2（EXXXX 260～430°C 2 h；EXXXX-X 370～430°C 1 h；保持 120°C）、表 4.4-1 曝露 4 h。
+- K3 螺栓不可重用：理由改照施工 §5.3.1 解說原文「其預拉力已超過其降伏拉力，若拆後將產生永久變形…致安全度不足」。**同時更正本 log AUDIT-FIX（同日）與 2026-10-23 講義勘誤寫的「0.7Fu 仍在彈性段、推過降伏的是轉角法」**——那是與解說對立的說法；0.7Fu 只是規定最小值。
+- K4 鉸孔超出：改照 §5.3.1「如超出時應補銲，經檢測合格後重新鑽孔」（原「該孔不得使用、檢討補救」無依據）。
+- L6 金屬噴塗：§7.4.2 的「4 小時內」是對防銹底漆的規定，金屬噴塗與封孔規範未訂時限，改「儘速」；Sa 3 註明為解說用語、規範未明定金屬噴塗等級。
+- I2 SN-C：本文「大於 40mm」、解說「40mm 以上(含)」；全面改寫為「超過 40 mm」並在定義處註明兩處用語（SS-2009-2 題問「大於或等於」答 40 mm）。
+- D5 梁翼板 λr：LRFD $37/\sqrt{F_y-F_r}$（銲接 $28/\sqrt{F_{yw}-F_r}$），ASD 表 4.5-1 為 $25/\sqrt{F_y}$。D9：$L_u$ 註明為 AISC 手冊用語。B2：標準孔 $d+1.5$。B5：剪力遲滯本文用表列 U，$1-\bar x/L\le0.9$ 屬解說。E3：$C_m$ 式標 ASD；台灣 LRFD 用 (8.2-3)。H6：RBS 柱面彎矩本國解說 0.90～0.95Mp，接頭須達 Mp。
+
+**動到的檔案**
+- 方法論：`methods/shear-lag-u.md`（B5；依據即規範本文與解說原文，無數值變更）。
+- 解析正本（規則 1 勘誤例外，皆回題目正本核對題意未變、加頁尾修正日期、`verify_*.py` 新增且 MISMATCHES: 0、verificationStatus 原為 unverified 維持不變）：SS-2002-1（J4）、SS-2003-1（D5 舉例）、SS-2004-1（K3、K4；圖 2、圖 3 重繪）、SS-2009-4（F7 主答改極限 3d；圖 2 重繪）、SS-2015-2（G2 14 → 14.5 mm，答案 8 mm 不變；圖 4 重繪）、SS-2023-4（F4）、SS-2009-2（I2 補註）、SS-2014-2（I2；B 級不管 Z 向）、SS-2019-1（L6；圖 1 重繪）。9 題重出 problems-view。gen 腳本以 `SD_SKILL=<根目錄>/skills/struct-diagram` 重跑（預設路徑仍指舊 repo 結構），`render.py` 0 錯；PNG 未重出（本機無 cairosvg）。
+- 閃卡 JSON 6 份（U1-1 拉力、U1-2 撓曲、U1-3 放大、U1-4 計算／觀念、U2-3），`build_flashcards.py --repo SS --all` 0 警告。
+- 單元總覽 JSON：U1-2、U1-4、U2-2、U2-3，重跑 `build_unit_page.py` 皆 OK。
+- 教科書原始檔：U1-1（calcs.py、ch2／4／5／6、figs_ch5／6）、U1-2（ch2／6／7）、U1-4（calcs.py、ch0／1／2／3／4／5／9／10／12／13）、U2-3（calcs.py、ch1／2／3／5／6／7／8、figs_ch3／5／7），重跑各 build.py。
+- 講義：`lecture-SS-U1-4.html`（間距、邊距、最大銲腳）、`lecture-SS-U2-3.html`（重用理由 SVG 與內文、烘乾、最大銲腳、SN-C、圖 4-2 孔位偏差改標準孔 Ø23.5＝d+1.5、淨開口 20.5 mm）。
+- `SUBJECT.md` 變更紀錄加一列。`build_kb_index.py` 重跑。
+
+**驗證**：每項以 `raw/codes/` 原文逐條對照（條號見總表）；數值以 calcs.py／verify 腳本重算（塊狀剪力兩式與上限、t−1.5、3d／8/3d、表 10.3-1 值 ×9.80665 換 kN）。`xcheck.py SS`：A=52（🔴40 全在 archive/wiki，唯讀）、B=1（archive）、C=8（archive），與本次無關。PDF（講義、教科書、單元總覽）未重出。
+
+## [2026-12-21] PDF-REFRESH | 重出今天改過的講義、教科書、單元總覽 PDF
+
+使用者指示「pdf 重新輸出」（含另一個工作串改過的頁面）。以本機 Chrome＋Python Playwright（`channel='chrome'`）照各 skill 的列印設定重出，未 commit：
+- 觀念講義 4 份（skills/unit-lecture §8.1：攤平 details、去 nav、A4、頁尾「SS-Un-m 觀念講義 n / N」）：lecture-SS-U1-1、U1-2、U1-4、U2-3（29→30 頁）。
+- 教科書 7 份（skills/unit-textbook render_check 設定：展開 details、A4、邊界 14/16/13/13 mm）：textbook-SS-U1-1-tension、U1-2-flexure（67→68）、U1-2-shear、U1-3-amplification（63→64）、U1-4-calc（88→87）、U1-4-concept、U2-3（75→77）。
+- 單元總覽 6 份（skills/unit-overview §6：#mxBox 展開、print media、A4、scale 0.85）：unit-SS-U1-1、U1-2、U1-3、U1-4、U2-2、U2-3。
+- 每份 KaTeX 錯誤 0；抽看 unit-SS-U2-3 第 1 頁、textbook-SS-U2-3 第 20 頁、lecture-SS-U2-3 第 15 頁（圖 4-2 標準孔 Ø23.5、重用理由）版面正常。
+- 未重出：lecture-SS-U1-3、textbook-SS-U1-1-compression、U1-3-interaction、U2-1、unit-SS-U2-1（HTML 今天未變）；`study/practice/` 練習卷（今天未改；上次 commit 只改 KaTeX 載入路徑，PDF 內容不受影響）。
+- 規範 PDF 的部署設定維持現狀（使用者：部署時不要排除規範 PDF）。

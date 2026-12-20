@@ -170,3 +170,9 @@
 - SA-2022-1、SA-2022-4 題目頁頁首依索引重設（`render_problem_view.py --fix-header`）。
 - 根目錄 `index.html` 頁尾與註解拿掉「SA、SM 仍用原 repo 格式」的過時說明（五科都已是 `KB_*`）。
 - `SS/study/data/start-links.txt` 補 SS-U2-2 單元總覽、`SM/study/data/start-links.txt` 補 SM-U2-1 觀念講義，與 `start-links.json` 一致。
+
+## 2026-12-21 SS 稽核報告修正
+- 只動 SS：方法論 6 份、解析正本 4 題（文字修正，數值不變）、單元總覽資料 4 份、講義／教科書 HTML、說明文件 98→102 題；細目見 `SS/wiki/queries/log.md` AUDIT-FIX。
+- 重跑 `build_kb_index.py`，`kb/kb-data.js` 重產。
+- 未 commit；規範數值（工地銲接風速／溼度、$C_b$ 現行式、$G$、腹板寬厚比）待使用者核對原文。
+- 同日續：使用者核定規範數值（工地銲接 85%／氣體遮護銲 2 m/s、$C_b$ 用台灣 §7.2 端彎矩比式、$G=810$、腹板 $68/\sqrt{F_y}$），已同步 SS 方法論、SS-2006-2、單元總覽、閃卡、教科書與講義，`kb/` 重產；細目見 `SS/wiki/queries/log.md` CODE-VALUES。

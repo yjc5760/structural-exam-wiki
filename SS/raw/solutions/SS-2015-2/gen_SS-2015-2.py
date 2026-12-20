@@ -68,7 +68,7 @@ W_USE  = math.ceil(max(W_REQ, W_MIN))              # 8 mm
 THETA  = math.degrees(math.atan2(4, 3))            # T 與鉛垂銲軸夾角 53.13°
 K_DIR  = 1.0 + 0.5*math.sin(math.radians(THETA))**1.5   # AISC 方向性 1.358
 W_AISC = PHI_PN / (Q_UNIT*K_DIR) * 10              # 5.63 mm
-W_MAX  = TP*10 - 2                                 # 沿板緣上限 14 mm
+W_MAX  = TP*10 - 1.5                               # 沿板緣上限 14.5 mm（極限 §10.2.2：t > 6 mm 時 t − 1.5）
 
 # ── 補充檢核（§4 接合端）──
 CHK_BOLT_N, CHK_BOLT_X, CHK_BEAR = 99.0, 123.8, 85.5     # tf

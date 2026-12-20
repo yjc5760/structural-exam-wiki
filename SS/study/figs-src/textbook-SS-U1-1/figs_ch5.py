@@ -91,24 +91,25 @@ def fig5_2():
 def fig5_3():
     W, H = 900, 390
     Fu, Fy = B['Fu'], B['Fy']
-    sv_r = 0.6 * Fu * B['Anv']; sv_y = 0.6 * Fy * B['Agv']; tt = Fu * B['Ant']
+    sv_r = 0.6 * Fu * B['Anv']; tt = Fu * B['Ant']; ty = Fy * B['Agt']
     o = ''
     x0, sc = 260, 12.5
-    rows = [('式①：剪力面斷裂＋拉力面斷裂', sv_r, '0.6*F*_{u}*A*_{nv}', COMP, B['rup']),
-            ('式②：剪力面降伏＋拉力面斷裂', sv_y, '0.6*F*_{y}*A*_{gv}', WARN, B['cap'])]
-    for i, (lab, sv, svl, c, tot) in enumerate(rows):
+    # 現行台灣規範 極限 §10.4：F_uA_nt < 0.6F_uA_nv → 第二式（剪力面斷、拉力面降伏），且不大於上限
+    rows = [('第二式（本例適用）：剪力面斷裂＋拉力面降伏', sv_r, '0.6*F*_{u}*A*_{nv}', COMP, B['tw2'], ty, '*F*_{y}*A*_{gt}'),
+            ('上限：兩面都斷', sv_r, '0.6*F*_{u}*A*_{nv}', WARN, B['rup'], tt, '*F*_{u}*A*_{nt}')]
+    for i, (lab, sv, svl, c, tot, tt, ttl) in enumerate(rows):
         y = 70 + i * 120
         o += T(x0, y - 14, lab, 16, c, 'start', 'bold')
         o += R(x0, y, sv * sc, 44, c, None, 0, 4, op=0.85)
         o += T(x0 + sv * sc / 2, y + 28, f'{svl} = {sv:.1f}', 15, '#fff', 'middle', 'bold')
         o += R(x0 + sv * sc, y, tt * sc, 44, AC, None, 0, 4, op=0.85)
         o += T(x0 + sv * sc + tt * sc / 2, y + 28, f'{tt:.1f}', 15, '#fff', 'middle', 'bold')
+        o += T(x0 + sv * sc + tt * sc / 2, y + 62, ttl, 13.5, AC, 'middle')
         o += T(x0 + (sv + tt) * sc + 10, y + 28, f'= {tot:.1f} tf', 16, c, 'start', 'bold')
         o += T(x0 - 14, y + 28, '剪力面 ＋ 拉力面', 14, MUT, 'end')
-    o += T(x0 + sv_r * sc + tt * sc / 2, 60 + 120 + 44 + 30, '拉力面都是 *F*_{u}*A*_{nt}', 14, AC, 'middle')
     o += R(120, 296, 660, 80, KEY2, KEY, 1.4, 8)
-    o += T(450, 322, f'取小：min({B["rup"]:.1f}, {B["cap"]:.1f}) = {min(B["rup"], B["cap"]):.1f}　→　φ*R*_{{n}} = 0.75 × {min(B["rup"], B["cap"]):.1f} = {B["BS"]:.1f} tf', 16, KEY, 'middle', 'bold')
-    o += T(450, 352, '式② 較小：剪力面「先降伏」就已經撐不住，不必等到它斷裂（本例由上限式控制）', 14.5, INK, 'middle')
+    o += T(450, 322, f'*F*_{{u}}*A*_{{nt}} = {Fu * B["Ant"]:.1f} < 0.6*F*_{{u}}*A*_{{nv}} = {sv_r:.1f} → 第二式；min({B["tw2"]:.1f}, {B["rup"]:.1f}) → φ*R*_{{n}} = 0.75 × {B["tw2"]:.1f} = {B["BS"]:.1f} tf', 15.5, KEY, 'middle', 'bold')
+    o += T(450, 352, f'剪力面斷裂強度較大：剪力面斷、拉力面只到降伏（AISC 360 單一式得 {B["BS_aisc"]:.1f} tf，對照用）', 14.5, INK, 'middle')
     return svg(W, H, o, '塊狀剪力兩式')
 
 

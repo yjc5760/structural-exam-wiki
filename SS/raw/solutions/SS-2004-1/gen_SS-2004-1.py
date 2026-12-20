@@ -132,7 +132,7 @@ def fig2_hole_correction():
     xr = x0 + bw*REAM_MAX/peak
     cv.parts.append(f'<line x1="{xr}" y1="128" x2="{xr}" y2="{158+2*62+24}" '
                     f'stroke="{C["load"]}" stroke-width="1.8" stroke-dasharray="6 4"/>')
-    cv.text_px(xr, 120, "超過即不得使用", 12, C["load"], weight="700")
+    cv.text_px(xr, 120, "超過應補銲再重新鑽孔", 12, C["load"], weight="700")
 
     # ── 左下：三項絕對禁止 ──
     cv.text_px(x0 - 14, 372, "絕對禁止：", 12.5, C["load"], "end", weight="700")
@@ -149,7 +149,7 @@ def fig2_hole_correction():
               C["bmd"]),
              ("② 鉸孔（reaming）擴孔", f"擴孔後孔徑 ≤ 設計孔徑 + {REAM_EXTRA:g} mm",
               C["accent"]),
-             ("③ 超出上限", "該孔不得使用，須檢討補救並重新驗算", C["load"]))
+             ("③ 超出上限", "應補銲，經檢測合格後重新鑽孔", C["load"]))
     for i, (nm, note, col) in enumerate(steps):
         y = 158 + i*86
         cv.rect_px(sx0, y-25, 300, 52, "#F5F7FA", 10, col, 1.8)
@@ -220,11 +220,11 @@ def fig3_reuse():
                         f'stroke="{col}" stroke-width="1.6" stroke-dasharray="6 4"/>')
         cv.text_px(X(XMAX) + 12, Y(v), lab, 12, col, "start", weight="700")
 
-    # A：扭矩法之目標（0.7F_u，仍在彈性段）
+    # A：規定最小預拉力 0.7F_u（F_y 的 78%，只是下限）
     EA = SIG_PL/SLOPE
     cv.parts.append(f'<circle cx="{X(EA):.2f}" cy="{Y(SIG_PL):.2f}" r="6.2" '
                     f'fill="{C["bmd"]}" stroke="#FFFFFF" stroke-width="2"/>')
-    cv.text_px(X(EA) - 12, Y(SIG_PL) - 16, "A 扭矩法目標", 12.5, C["bmd"], "end",
+    cv.text_px(X(EA) - 12, Y(SIG_PL) - 16, "A 規定最小預拉力", 12.5, C["bmd"], "end",
                weight="700")
 
     # B：轉角法刻意進入塑性區 → 卸載後留下永久伸長
@@ -232,7 +232,7 @@ def fig3_reuse():
     SB = curve(EB)
     cv.parts.append(f'<circle cx="{X(EB):.2f}" cy="{Y(SB):.2f}" r="6.6" '
                     f'fill="{C["load"]}" stroke="#FFFFFF" stroke-width="2"/>')
-    cv.text_px(X(EB) + 16, Y(SB) + 22, "B 轉角法目標區（塑性）", 12.5, C["load"],
+    cv.text_px(X(EB) + 16, Y(SB) + 22, "B 實際鎖緊落點（轉角法塑性區）", 12.5, C["load"],
                "start", weight="700")
     e_res = EB - SB/SLOPE
     cv.parts.append(f'<line x1="{X(EB):.2f}" y1="{Y(SB):.2f}" x2="{X(e_res):.2f}" '
@@ -271,10 +271,10 @@ def fig3_reuse():
                f"以 F10T 為例：F_u = {FU_B:.0f}、降伏比約 {YR:g} ⇒ F_y ≈ {FY_B:.0f} MPa",
                13, C["muted"])
     cv.text_px(W/2, 84,
-               f"0.7F_u = {SIG_PL:.0f} MPa 本身仍在彈性段（為 F_y 的 {100*SIG_PL/FY_B:.0f}%）；",
+               f"0.7F_u = {SIG_PL:.0f} MPa（F_y 的 {100*SIG_PL/FY_B:.0f}%）只是規定的最小預拉力；實際鎖緊值會越過它，",
                12.5, C["accent"])
     cv.text_px(W/2, 106,
-               "是「轉角法再轉 1/3～2/3 圈」把螺栓推過降伏，規範解說所稱「已超過降伏拉力」即指此",
+               "施工規範 §5.3.1 解說：「其預拉力已超過其降伏拉力」；轉角法再轉 1/3～2/3 圈更是刻意進入塑性區",
                12.5, C["accent"])
     cv.text_px(W/2, H - 26,
                "這是單調靜力造成的塑性耗損，不是疲勞——把理由寫成「疲勞」是本小題最常見的錯",
@@ -288,6 +288,6 @@ if __name__ == "__main__":
     print(f"門檻：板厚差 {GAP_LIMIT:g} mm；鐵鎚 {HAMMER_MAX:g} kg；擴孔 +{REAM_EXTRA:g} mm")
     print(f"孔徑（d = {DB:g}）：標準孔 {STD_HOLE:g}、鉸孔上限 {REAM_MAX:g} mm")
     print(f"F10T：F_u = {FU_B:.0f}、F_y ≈ {FY_B:.0f}、0.7F_u = {SIG_PL:.0f} MPa"
-          f"（F_y 的 {100*SIG_PL/FY_B:.0f}%，仍在彈性段）")
-    print("越過降伏的是『轉角法再轉 1/3～2/3 圈』，非 0.7F_u 本身——圖 3 已據此區分 A、B 兩點")
+          f"（F_y 的 {100*SIG_PL/FY_B:.0f}%，規定下限）")
+    print("規範解說：鎖緊後預拉力已超過其降伏拉力；圖 3 以 A（規定下限）、B（實際落點）區分")
     print("done ->", OUT)

@@ -3,7 +3,7 @@
 """SS-2019-1 圖解產生腳本（鋼結構三種防蝕方法）
 
 數字全部取自解題檔 §4（Sa 2½／Sa 3、粗糙度 25–75 μm、上緣 ≥60 μm、
-鋅噴塗 100–150 μm、鋁噴塗 80–120 μm、封孔 4 h、鍍鋅槽 450 °C、
+鋅噴塗 100–150 μm、鋁噴塗 80–120 μm、儘速封孔、鍍鋅槽 450 °C、
 §7.4.4 之四項環境限制、§7.4.5 之現場銲接兩側各 100 mm）。
 圖 3 之露點界線由 Magnus 式現算，改溫度範圍會跟著變。
 執行：python3 gen_SS-2019-1.py   →   figs/*.svg
@@ -25,7 +25,7 @@ RG_LO, RG_HI = 25.0, 75.0      # μm  §7.2.3 表面粗糙度一般範圍
 RG_SPRAY_MIN = 60.0            # μm  金屬噴塗取上緣，一般 ≧ 60
 ZN_LO, ZN_HI = 100.0, 150.0    # μm  鋅噴塗常用厚度
 AL_LO, AL_HI = 80.0, 120.0     # μm  鋁噴塗常用厚度
-SEAL_HR = 4.0                  # h   噴塗後封孔時限
+# 封孔時限：規範未訂（§7.4.2 之 4 h 為防銹底漆），圖只寫「儘速」
 GALV_T  = 450.0                # °C  熔融鋅液溫度
 NOPAINT_MM = 100.0             # mm  §7.4.5 工地銲接部位相鄰兩側各 100 mm
 
@@ -124,7 +124,7 @@ def fig1_mechanism():
     for dx in (-16, 16):
         p3.arrow((XB + dx, 9), (XB + dx*0.25, 1.5), C["bmd"], 2.2, 7)
     p3.text_px(p3.X(XB), p3.Y(-8), "同樣有犧牲陽極", 11.5, C["bmd"], weight="700")
-    p3.text_px(PWD/2, PH - 84, f"塗層天生多孔，須於 {SEAL_HR:.0f} 小時內封孔",
+    p3.text_px(PWD/2, PH - 84, "塗層天生多孔，噴後須儘速封孔",
                12.5, C["load"], weight="700")
     p3.text_px(PWD/2, PH - 62, "未封孔＝把腐蝕介質的通道留著", 11.5, C["load"])
     p3.text_px(PWD/2, PH - 36, "可現場施工、構件尺寸不受限", 12, C["muted"])
@@ -326,7 +326,7 @@ if __name__ == "__main__":
     fig1_mechanism(); fig2_surface_prep(); fig3_env_window()
     print(f"粗糙度 {RG_LO:.0f}～{RG_HI:.0f} μm；金屬噴塗取上緣 ≧ {RG_SPRAY_MIN:.0f} μm")
     print(f"鋅噴塗 {ZN_LO:.0f}～{ZN_HI:.0f}、鋁噴塗 {AL_LO:.0f}～{AL_HI:.0f} μm；"
-          f"封孔 {SEAL_HR:.0f} h")
+          "儘速封孔")
     for t in (5, 10, 20, 30, 40, 50):
         print(f"  露點界線 @ {t:>2} °C：RH ≦ {rh_at_dew_limit(float(t)):.1f}%"
               f"（露點 {dew_point(float(t), rh_at_dew_limit(float(t))):.1f} °C）")

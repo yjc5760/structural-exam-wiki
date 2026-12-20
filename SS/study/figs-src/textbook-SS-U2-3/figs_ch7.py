@@ -81,7 +81,7 @@ def fig7_3():
     o += R(600, 64, 288, 252, KEY2, KEY, 1.4, 10)
     rows = [('防治（四招）', KEY, True), ('', INK, False), ('① Z 向鋼材 SN-C', INK, True), ('（Z 向斷面收縮率 ≥ 25%）', INK, False),
             ('② 銲接順序降低拘束', INK, False), ('③ 奶油層（buttering）', INK, False), ('④ 改接頭細節，', INK, False), ('不讓拉力走板厚方向', INK, False),
-            ('', INK, False), ('箱型柱板厚 ≥ 40 mm', COMP, True), ('→ 須用 SN400C／SN490C', COMP, True)]
+            ('', INK, False), ('箱型柱板厚超過 40 mm', COMP, True), ('→ 須用 SN400C／SN490C', COMP, True)]
     for i, (s, c, b) in enumerate(rows):
         if s:
             o += T(744, 90 + i * 21, s, 14.5, c, 'middle', 'bold' if b else None)
