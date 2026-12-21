@@ -259,6 +259,16 @@ def ex2015_1():
     return d
 
 
+def ex2026_2():
+    """115 年第二題：t50（單面排水；雙面為誤判對照）"""
+    d = dict(H=8.0, cv=2.0e-3)
+    d['cv_m2d'] = d['cv'] * 1e-4 * 86400
+    d['T50'] = Tv_from_U(0.5)
+    d['t50'] = d['T50'] * d['H'] ** 2 / d['cv_m2d']
+    d['t50_double'] = d['T50'] * (d['H'] / 2) ** 2 / d['cv_m2d']
+    return d
+
+
 if __name__ == '__main__':
     def show(name, d):
         print('==', name)
@@ -284,6 +294,7 @@ if __name__ == '__main__':
     show('Tv consts', tv_consts())
     show('2018-1', ex2018_1())
     show('2025-1', ex2025_1())
+    show('2026-2', ex2026_2())
     show('2015-1', ex2015_1())
     for U in (0.2, 0.5, 0.6, 0.7, 0.9):
         print(f'U={U}: Tv(公式)={Tv_from_U(U):.4f}  U_exact(Tv)={U_exact(Tv_from_U(U)):.4f}')

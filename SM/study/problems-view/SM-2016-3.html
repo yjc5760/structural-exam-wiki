@@ -28,7 +28,7 @@ blockquote{border-left:4px solid #90caf9;background:#f4f9ff;margin:14px 0;paddin
 footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top:1px solid var(--bd)}
 </style></head><body>
 <header><h1>SM-2016-3 題目解析</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SM-2016-3" title="盲解 2026-11-15：分歧-答案改變；裁定：使用者授權依建議判定：盲解對（考卷第 4 頁形狀、深度與傾斜修正因數表適用本題㈡；回考卷第 2、4 頁原圖確認）；勘誤 2026-11-15；落實檢查 2026-11-15：落實" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#1d4ed8;border:1.5px solid #1d4ed8;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🔵 勘誤已落實</a><!--/trust--><a class="back quick" href="../unit-SM-U3-2.html">&#128269; U3-2 單元總覽</a>
-<a class="back lect" href="../lecture-SM-U2-1.html">&#128218; U2-1 淺基礎之支承力與沉陷量 講義</a></header>
+<a class="back lect" href="../lecture-SM-U3-2.html">&#128218; U3-2 擋土結構物穩定分析 講義</a></header>
 <main><details class="prob" open style="background:#fffde7;border:1px solid #ffe082;border-left:5px solid #f9a825;border-radius:0 10px 10px 0;padding:10px 18px;margin:0 0 26px"><summary style="cursor:pointer;font-weight:700;color:#e65100">📄 題目正本：考卷原文・附圖・判讀清單（已確認）</summary><h1>SM-2016-3 題目正本</h1>
 <blockquote>
 <p>本檔只記錄<strong>考卷上寫了什麼、圖上畫了什麼</strong>，不含任何解法。解析見同資料夾 <code>SM-2016-3.md</code>。<br />
@@ -287,6 +287,13 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 <li><strong>承載力檢核</strong>：由於合力偏心，利用合力矩與總垂直力求出偏心距 $e$。採用 Meyerhof 有效寬度法 $L' = L - 2e$ 求出基礎底面等值均佈應力 $q'_{max}$，並以此寬度及考卷第 4 頁的傾斜修正因數（荷載傾角 $\theta = \tan^{-1}(P_h/V)$）計算極限承載力 $q_{ult}$，進而求出 $FS_{BC}$。</li>
 <li><strong>改善措施與注意事項</strong>：針對未達標的安全係數提出實務對策（如增加加勁長度、深埋等），並補充設計與施工之通則。</li>
 </ol>
+<p><strong>陷阱分析：</strong></p>
+<ol>
+<li><strong>承載力漏乘傾斜因數</strong>：考卷第 4 頁修正因數表沒標題號，容易以為只給第四題用。底面合力傾角 $\theta$ = 14.55°，$i_\gamma$ 只剩 0.298；漏乘會把 $FS_{BC}$ 由 2.98 高估成 6.21，結論由「不足」變成「很安全」。</li>
+<li><strong>$q_s$ 只算一邊</strong>：超載同時在背填土上（增加推力與 $M_O$）與加勁區上（增加 $V$ 與 $M_R$），兩邊都要計入。</li>
+<li><strong>有效寬度與梯形峰值混用</strong>：$q_{ult}$ 用 $L'=L-2e$ 計算時，接觸壓力也要用 $V/L'$，不可改除以梯形分布的 $q_{max}$。</li>
+<li><strong>單位重取錯層</strong>：三種土都印成 $\gamma_m$；算推力用背填土 18、算自重用加勁土 20、算承載力用基礎土 18。</li>
+</ol>
 <h2>3.5 變數層次分析 (Variable Hierarchy Analysis)</h2>
 <h3>最終目標</h3>
 <p>計算加勁擋土牆之抗滑、抗傾覆與基礎承載力安全係數，並針對不足項目提出改善對策。</p>
@@ -526,11 +533,12 @@ $$ FS_{BC} = \frac{q_{ult}}{q'_{max}} = \frac{756.97}{254.08} = \boxed{2.98} $$<
 <ul>
 <li><strong>超載重之考量</strong>：在台灣考題中，通常未特別區分超載重為活載重 (Live Load) 或靜載重 (Dead Load)，皆直接全數計入驅動力與抵抗力之計算。若考題特別聲明 $q_s$ 為活載重，則在進行保守設計時，計算抵抗傾覆力矩與底部摩擦力時會<strong>忽略</strong>作用於加勁區上方之活載重（即 $V$ 不計 $q_s \times L$），但推力計算仍包含其造成之主動土壓力。本解析依據常規考題慣例，將其視為均佈常設荷載全數列入。</li>
 <li><strong>傾斜修正因數（本題㈡的關鍵）</strong>：考卷第 4 頁的修正因數表未標題號，但第三、四題都問基礎承載力，且加勁土體底面合力傾斜 14.55°，傾斜修正必須做。不修正時 $q_{ult} = 1577.2$ kPa、$FS_{BC} = 6.21$（本解 2026-11-15 前的答案），高估一倍以上，結論也由「略不足」變成「非常安全」。$i_\gamma = (1-\theta/\phi')^2$ 對傾角特別敏感，是擋土結構承載力檢核最常漏的一項。</li>
-<li><strong>安全係數要求值的依據</strong>：現行「建築物基礎構造設計規範」第 7 章擋土牆：滑動長期 1.5／地震 1.2、傾覆長期 2.0／地震 1.5，基礎支承力安全係數依淺基礎章節（長期 3.0／地震 2.0）。條號依營建署公開之第 7 章條文（7.4.1–7.4.3）；112 年修正版條號是否變動未逐條核對原文。加勁擋土牆若依 FHWA／AASHTO 慣用值（承載 2.5），本題 2.98 則可接受——作答時寫明所依標準。</li>
+<li><strong>安全係數要求值的依據</strong>：現行「建築物基礎構造設計規範」第 7 章擋土牆：滑動長期 1.5／地震 1.2、傾覆長期 2.0／地震 1.5，基礎支承力安全係數依淺基礎章節（長期 3.0／地震 2.0）。條號為 7.4.1（滑動）、7.4.2（傾覆）、7.4.3（基礎支承力），2026-11-22 已對照 112 年修正版公開 PDF。加勁擋土牆若依 FHWA／AASHTO 慣用值（承載 2.5），本題 2.98 則可接受——作答時寫明所依標準。</li>
 <li><strong>承載力計算方法</strong>：傳統做法可能採用偏心應力公式 $q_{max} = \frac{V}{L}(1+\frac{6e}{L}) = 337.3$ kPa 配合原寬度計算 $FS = q_{ult}/q_{max} = 2.24$，但對於加勁擋土牆，現行主流設計規範（如 AASHTO、FHWA）強烈建議採用 Meyerhof 有效寬度法 ($L' = L - 2e$) 計算極限承載力，這更能真實反映基底應力集中之破壞模式，也是本解析採用的方法。</li>
 </ul>
 <p><em>修正日期：2026-11-15（§1 改為指向題目正本 <code>SM-2016-3-problem.md</code>，重繪附圖 figs/SM-2016-3-fig-1-problem.svg；§4 補解題圖解 figs/SM-2016-3-fig-2-fbd.svg；非勘誤）</em></p>
-<p><em>修正日期：2026-11-15（FIX：承載力補傾斜修正因數——㈡ $q_{ult}$ 1576.71 → 756.97 kPa、$FS_{BC}$ 6.21 → 2.98，結論由「適宜（非常安全）」改為「略不足（&lt; 3.0）」並補承載力補救措施；原解漏用考卷第 4 頁形狀、深度與傾斜修正因數表（題目正本 #10）。§1 常見誤讀、§2、§3、§3.5、§4（二）、§5 同步；安全係數要求值改註現行建築物基礎構造設計規範。驗證：腳本重算 26 個數值 MISMATCHES: 0，$FS_{BC}$ 以 $q_{ult}/(V/L')$ 與 $q_{ult}L'/V$ 雙路徑一致；依 2026-11-15 獨立盲解比對）</em></p></main>
+<p><em>修正日期：2026-11-15（FIX：承載力補傾斜修正因數——㈡ $q_{ult}$ 1576.71 → 756.97 kPa、$FS_{BC}$ 6.21 → 2.98，結論由「適宜（非常安全）」改為「略不足（&lt; 3.0）」並補承載力補救措施；原解漏用考卷第 4 頁形狀、深度與傾斜修正因數表（題目正本 #10）。§1 常見誤讀、§2、§3、§3.5、§4（二）、§5 同步；安全係數要求值改註現行建築物基礎構造設計規範。驗證：腳本重算 26 個數值 MISMATCHES: 0，$FS_{BC}$ 以 $q_{ult}/(V/L')$ 與 $q_{ult}L'/V$ 雙路徑一致；依 2026-11-15 獨立盲解比對）</em></p>
+<p><em>修正日期：2026-12-22（§3 補「陷阱分析」段，內容整理自本檔 §1 常見誤讀、§4、§5；答案與計算未變；非勘誤）</em></p></main>
 <footer>來源：raw/solutions/SM-2016-3/SM-2016-3.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>
 /* 跟隨來源單元：若由 study-/lecture-/formula-given-SM-Un-m.html 開啟，兩顆按鈕改指向來源單元。

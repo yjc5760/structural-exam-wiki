@@ -23,26 +23,26 @@
 
 ## 2. 命題大綱子項（primaryTopicId／secondaryTopicIds 的合法值）
 
-| topicId | 子項 | 單元 | 主／副（搬入時） |
+| topicId | 子項 | 單元 | 主／副（2026-12-22，100 題） |
 |---------|------|------|:--:|
-| `SM-U1-1` | 土壤基本性質 | 第一單元 | 8／10 |
-| `SM-U1-2` | 土壤滲透 | 第一單元 | 4／9 |
-| `SM-U1-3` | 土壤夯實及壓密 | 第一單元 | 22／8 |
-| `SM-U1-4` | 土體內應力 | 第一單元 | 5／11 |
+| `SM-U1-1` | 土壤基本性質 | 第一單元 | 9／11 |
+| `SM-U1-2` | 土壤滲透 | 第一單元 | 3／10 |
+| `SM-U1-3` | 土壤夯實及壓密 | 第一單元 | 23／8 |
+| `SM-U1-4` | 土體內應力 | 第一單元 | 6／11 |
 | `SM-U1-5` | 土壤強度特性與變形性 | 第一單元 | 12／4 |
 | `SM-U2-1` | 淺基礎之支承力與沉陷量 | 第二單元 | 4／6 |
 | `SM-U2-2` | 深基礎之支承力與沉陷量 | 第二單元 | 8／3 |
-| `SM-U2-3` | 開挖之穩定性分析 | 第二單元 | 12／5 |
-| `SM-U2-4` | 基礎型式之選擇與評估 | 第二單元 | 3／1 |
+| `SM-U2-3` | 開挖之穩定性分析 | 第二單元 | 13／4 |
+| `SM-U2-4` | 基礎型式之選擇與評估 | 第二單元 | 3／0 |
 | `SM-U2-5` | 地層改良方法 | 第二單元 | 1／6 |
-| `SM-U3-1` | 側向土壓力理論 | 第三單元 | 4／13 |
-| `SM-U3-2` | 擋土結構物穩定分析 | 第三單元 | 7／2 |
+| `SM-U3-1` | 側向土壓力理論 | 第三單元 | 4／14 |
+| `SM-U3-2` | 擋土結構物穩定分析 | 第三單元 | 8／2 |
 | `SM-U3-3` | 坡地工程 | 第三單元 | 6／1 |
 | `SM-U3-4` | 生態工法在邊坡工程之應用 | 第三單元 | 0／0 |
 
 **分類原則（五科一律）：** `primaryTopicId`、`secondaryTopicIds` **只能填本科子項**，不引用他科的單元。題目涉及他科觀念時，歸到本科最接近的子項（例：見根目錄 CLAUDE.md「命題大綱分類」）。
-（SM 搬入時以 `audit_classification.py SM SM` 稽核：96 題主副分類全部是 SM 子項，無須改歸。）
-> `SM-U3-4` 生態工法 24 個考年從未出題（原 repo 2026-08-14 全庫稽核後確認），不是漏分類。
+（SM 搬入時以 `audit_classification.py SM SM` 稽核，當時 96 題主副分類全部是 SM 子項，無須改歸。）
+> `SM-U3-4` 生態工法 25 個考年從未出題（原 repo 2026-08-14 全庫稽核後確認），不是漏分類。
 
 ---
 
@@ -59,7 +59,7 @@
 > 單元總覽（`unit-overview`）的分析法標註與儀表板篩選選項，在本科一律用上表的分類軸；`subject_profiles.json` 已同步
 > （10-29 scaffold 誤設為「題型：分析計算／設計檢核／概念題／混合」，搬入時依實際索引更正）。
 > 解析標頭寫法：`**分析法：** 有效應力法`（四值之一，須與索引一致）。
-> 搬入時索引分布：有效應力法 41、混合 25、概念題 21、總應力法 9。
+> 索引分布（2026-12-22，100 題）：有效應力法 44、混合 26、概念題 21、總應力法 9。
 
 ### 3.1 標準標籤詞彙（`tags`，原 repo `CLAUDE-SPEC.md` §8）
 
@@ -335,6 +335,7 @@ Coulomb 理論（可考慮牆背傾角、填土坡度、牆土摩擦角 δ）：
 
 | 日期 | 變更 | 原因 |
 |------|------|------|
+| 2026-12-22 | **SM 科稽核報告 10 項修正**：方法論 5 檔觀念與單位更正；儀表板死連結、教科書與閃卡入口、起點頁入口；題目瀏覽頁頁首統一連主分類單元；7 份講義題數與占比、8 本教科書補 115 年；115 年 4 題盲解比對（全部一致）、SM-2016-4 落實檢查；7 題補陷阱／L3；新建 `unit-SM-U1-4`、`unit-SM-U2-1`、`lecture-SM-U1-2`、`lecture-SM-U1-4`；`_staging/` 封存。細目見 `wiki/queries/log.md` | 使用者提供的唯讀稽核報告，指示全部處理；`verificationStatus` 未動 |
 | 2026-12-03 | **8 份單元總覽同步 115 年考卷**：`study/data/unit-SM-*.json`、`unit-SM-*.html`／`.pdf` 重產；新增 SM-2026-1～4 的主副考點列與逐題公式用途（U1-1 主 9、U1-3 主 23、U3-2 主 8）；全科排名、比例（100 題）、對切、近 6 考年 2021–2026 與命題風險同步；Tv–U 百分比版卡證據改「兩給兩不給」 | unit-overview；115 年新題入索引後單元頁 `--check` 不過 |
 | 2026-11-29 | **新增 2026（115 年）4 題**：SM-2026-1～4 題目正本（使用者確認）＋解析＋`verify_*.py`（皆 MISMATCHES 0）；SM-2026-4 題目附圖重繪與抗滑自由體圖；索引 96 → 100 題；problems-view 4 頁、kb 索引重產 | exam-solve；考卷 2026-11-28 由 fetch_exams.py 下載 |
 | 2026-11-23 | **U1-1、U3-1 改成單元總覽**：新建 `study/data/unit-SM-U1-1.json`（19 條公式卡、主 8＋副 10）、`unit-SM-U3-1.json`（17 條、主 4＋副 13）→ `unit-SM-*.html`／`.pdf`；problems-view 12 頁返回鍵改連 `unit-`；`lecture-SM-U1-1／U3-1.html` 導覽加單元總覽；儀表板 `UNIT_PAGES` U1-1、U3-1 改 `unit`；`frequency-SM.html` 重產 | 舊給背頁為年份層級；U3-1 舊頁的「φ＝0 基礎抗滑」「牆底揚壓」屬擋土牆穩定，已由 U3-2 單元總覽涵蓋 |
@@ -371,14 +372,14 @@ Coulomb 理論（可考慮牆背傾角、填土坡度、牆土摩擦角 δ）：
 | 項目 | 根目錄 | SM |
 |------|--------|----|
 | 規則 1 例外範圍 | 五處例外（含解析勘誤四條件、題目正本）；`-fig-*`／`-chart-*`／`-eqn-*`／`-hand-*` 圖檔一律是證據、不可改 | 原 repo 三處：`question_index.json`、methods、**1-C「附圖引用補正」**（2026-07-30）。1-C 的「補引用行與圖說」已被根目錄解析勘誤涵蓋；但 1-C 另允許**圖檔改名成合規檔名、刪除確認為重複／暫存的圖檔**，根目錄不允許。**待使用者決定**是否把這一小段升為五科通用；決定前以根目錄為準（不改名、不刪圖） |
-| 題目正本 | 解題前先寫 `-problem.md`、確認後凍結 | 2026-11-15 已全部補齊（96 題 `problemStatus: confirmed`，exam-problem-split）；不重繪的附圖（試驗曲線、流網、表格、Newmark 圖）以考卷擷取圖為準 |
-| 單元教材 | 單元總覽 `unit-SM-Un-m.html`（unit-overview，`study/data/unit-*.json` ＋ `build_unit_page.py`）；`unit-exam-intel`、`unit-formula-map` 已於 11-11 停用 | **逐子項改版中**：U2-3 已改成單元總覽（2026-11-15，`study/data/unit-SM-U2-3.json` → `unit-SM-U2-3.html`／`.pdf`；舊 `study-SM-U2-3.html`、`formula-given-SM-U2-3.html`／`.pdf` 已刪，依 unit-overview 不做轉址頁，problems-view 返回鍵、講義導覽、其他給／背頁導覽、儀表板 `UNIT_PAGES` 已改連 `unit-`）。2026-11-22 再完成 U2-2、U3-2、U3-3（`study/data/unit-SM-U2-2／U3-2／U3-3.json` → `.html`／`.pdf`）。舊式命題分析與給／背頁已歸檔 `archive/study/`2026-11-23 再完成 U1-3、U1-5、U1-1、U3-1，並複核 U2-3 逐題公式用途（尚未改版：U2-1；U1-2、U1-4、U2-4、U2-5 從未有舊頁也尚未建立；U3-2 從未有舊頁、已建立）。改下一個子項時照 U2-3 做法，並同步儀表板 `index.html` 的 `UNIT_PAGES` |
+| 題目正本 | 解題前先寫 `-problem.md`、確認後凍結 | 100 題全部已確認（2026-11-15 補齊 96 題，115 年 4 題於 2026-11-29 新增）；不重繪的附圖（試驗曲線、流網、表格、Newmark 圖）以考卷擷取圖為準 |
+| 單元教材 | 單元總覽 `unit-SM-Un-m.html`（unit-overview，`study/data/unit-*.json` ＋ `build_unit_page.py`）；`unit-exam-intel`、`unit-formula-map` 已於 11-11 停用 | 單元總覽 10 個子項（U1-1、U1-3、U1-4、U1-5、U2-1、U2-2、U2-3、U3-1、U3-2、U3-3）；講義 11 個（U1-1～U1-5、U2-1～U2-3、U3-1～U3-3）；教科書與閃卡 8 個（U1-1、U1-3、U1-5、U2-2、U2-3、U3-1、U3-2、U3-3）。**缺口**：U1-2 只有講義；U2-4、U2-5 尚無教材；U3-4 未出題。舊式命題分析與給／背頁已封存 `archive/study/`，不做轉址頁。題目瀏覽頁頁首一律連**主分類**單元的總覽與講義，該單元沒有教材時只放「回題庫瀏覽」 |
 | 頻率熱圖 | `build_frequency.py` v1.2（教材欄只認 `unit-*.html`） | 2026-11-15 已改用 v1.2 重產（使用者同意）：題數依最新分類，教材欄列單元總覽與講義；尚未改版子項的舊命題分析／給背頁不在熱圖上（頁面仍在，從講義導覽或儀表板進入）。之後可照常重產 |
-| 題目瀏覽頁 | `render_problem_view.py` 由正本產生 | 96 頁保留原 repo 版（08-29 同一管線重生、11-01 去 viz）。根目錄腳本已抽查相容（見 §9），勘誤後重產單題沒問題 |
+| 題目瀏覽頁 | `render_problem_view.py` 由正本產生 | 100 頁；部分仍是原 repo 08-29 的版本，正文與正本一致，勘誤後重產單題即可 |
 | 解析標頭 | `**設計法：**` 值須與索引 `designMethod` 一致 | SM 標頭寫 `**分析法：**`（原 repo 08-29 全庫 96 題標頭已與索引同步）。工具若找「設計法」字樣須同時認「分析法」 |
-| 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **待辦**：暫用原 repo 的 `index.html`／`dashboard-data.js`（`SM_*`、5 欄格式、篩選選單為分析法四值）。改回共用樣板前**不要**對 SM 執行 `refresh_dashboard.py`。已知殘留：「⌨️ 指令清單」卡片讀 `SM/CLAUDE-CODE.md`，該檔已在根目錄（RC 儀表板同樣情形）。根目錄 `index.html` 讀 `window[code+'_QUESTIONS']`，五科入口讀得到 SM 96 題 |
+| 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | `dashboard-data.js` 已是 `KB_*` 格式，可照常執行 `refresh_dashboard.py SM`；`index.html` 為 SM 版（篩選選單為分析法四值，內建 `KB_*`／`SM_*` 相容層）。新增單元教材時要一併更新 `index.html` 的 `UNIT_PAGES` |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SM` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 2026-11-24 建立，正本 `study/data/start-links.json` |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/lecture-figs/U1-1/`（`gen_figs.py`＋`svglib.py`，U1-1 講義附圖）、`scripts/lecture-figs/U2-1/`、`U2-2/`、`U3-2/`、`U3-3/`（`calcs.py`＋`gen_figs.py`，講義附圖；U2-1 另有 `flownet.py`），共用 U1-1 的 `svglib.py`、`study/gen_lecture-SM-U1-5_figs.py`（U1-5 講義附圖，原 repo 就放在 study/，未搬動以免講義內引用失效）；兩者都寫到執行目錄下的 `figs/` |
-| 影片 | — | `影片講義/` 9 份圖文講義（`video/` 約 204 MB，原 repo 即納入 git）；`解題過程影片/` 為 gitignore 的本機資料夾，未建立 |
+| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/lecture-figs/U1-1/`（`gen_figs.py`＋`svglib.py`，U1-1 講義附圖）、`scripts/lecture-figs/U2-1/`、`U2-2/`、`U3-2/`、`U3-3/`、`U1-4/`、`U1-2/`（`calcs.py`＋`gen_figs.py`，講義附圖；U2-1 另有 `flownet.py`，U1-2 的數值檔名為 `seepage_calcs.py` 並沿用 U2-1 的 k2、k3 圖），共用 U1-1 的 `svglib.py`、`study/gen_lecture-SM-U1-5_figs.py`（U1-5 講義附圖，原 repo 就放在 study/，未搬動以免講義內引用失效）；兩者都寫到執行目錄下的 `figs/` |
+| 影片 | — | `影片講義/` 搬入時有 9 份圖文講義，現由 `.gitignore` 排除、資料夾內已無此目錄；影片連結見 `start.html`；`解題過程影片/` 為 gitignore 的本機資料夾，未建立 |
 | `raw/exams/命題大綱.pdf`、`raw/json/pdf_*.txt` | 命題大綱正本在根目錄 | 原 repo 的副本與考卷文字抽取，屬 raw 證據，保留不動 |

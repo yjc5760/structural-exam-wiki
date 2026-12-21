@@ -176,3 +176,15 @@
 - 重跑 `build_kb_index.py`，`kb/kb-data.js` 重產。
 - 未 commit；規範數值（工地銲接風速／溼度、$C_b$ 現行式、$G$、腹板寬厚比）待使用者核對原文。
 - 同日續：使用者核定規範數值（工地銲接 85%／氣體遮護銲 2 m/s、$C_b$ 用台灣 §7.2 端彎矩比式、$G=810$、腹板 $68/\sqrt{F_y}$），已同步 SS 方法論、SS-2006-2、單元總覽、閃卡、教科書與講義，`kb/` 重產；細目見 `SS/wiki/queries/log.md` CODE-VALUES。
+
+## 2026-12-21 卡關紀錄新增兩欄
+- `skills/add-to-wiki/SKILL.md`：卡關紀錄格式加上「我當時假設了什麼」「追問到底的原因」兩欄與填寫規則（不可替使用者編造假設；原因要追到能直接改正為止），回報時集中詢問待補項目；已重新打包 `skills/add-to-wiki.skill`。
+- 五科目前都還沒有卡關紀錄，沒有舊檔需要補欄。
+
+## 2026-12-22 SM 科稽核報告 10 項修正
+- 依使用者提供的唯讀稽核報告全部處理：方法論 5 檔、儀表板與題目頁導覽、講義與教科書同步 115 年、稽核帳本、說明文件、7 題補陷阱／L3、新增 U1-2 講義、U1-4 單元總覽與講義、U2-1 單元總覽；`SM/wiki/queries/_staging/` 移到 `SM/archive/_staging/`（未刪）。細目見 `SM/wiki/queries/log.md` 與 `SM/SUBJECT.md` §9。
+- `kb/` 重產（只有 SM 資料變動）；`verificationStatus` 未動。未 commit。
+
+## 2026-12-22 SM 複檢後補修（影響共用腳本）
+- `scripts/build_kb_index.py` 的 `SAFE_EDIT` 補認「答案與計算未變」，修正 SM 7 題信任標章誤標「盲解後有修改」；其他四科標章不變。`kb/` 重產。
+- `SM/study/data/start-links.txt` 補 4 份新教材；SM-2026-4 補 `codeClauses`。細目見 `SM/wiki/queries/log.md` AUDIT-FIX-2。未 commit。

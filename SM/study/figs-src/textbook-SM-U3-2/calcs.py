@@ -173,6 +173,27 @@ def ex2015_2():
     return d
 
 
+def ex2026_4():
+    """115 年第四題：重力牆抗滑（μ 題給，ca = 2/3 cf 為假設）"""
+    d = dict(H=6.0, B=2.8, b1=1.2, toe=0.2, t=0.5, g=18.0, gc=24.0, phi=30.0, mu=0.30, cf=15.0)
+    d['Ka'] = Ka_r(d['phi'])
+    d['Pa'] = 0.5 * d['Ka'] * d['g'] * d['H'] ** 2
+    hs = d['H'] - d['t']
+    d['W1'] = d['B'] * d['t'] * d['gc']
+    d['W2'] = d['b1'] * hs * d['gc']
+    tri = d['B'] - d['toe'] - d['b1']
+    d['W3'] = 0.5 * tri * hs * d['gc']
+    d['V'] = d['W1'] + d['W2'] + d['W3']
+    d['xw'] = (d['W1'] * d['B'] / 2 + d['W2'] * (d['B'] - d['b1'] / 2) + d['W3'] * (d['toe'] + 2 * tri / 3)) / d['V']
+    d['fric'] = d['mu'] * d['V']
+    d['ca'] = 2 / 3 * d['cf']
+    d['coh'] = d['ca'] * d['B']
+    d['FS'] = (d['fric'] + d['coh']) / d['Pa']
+    d['FS_0'] = d['fric'] / d['Pa']
+    d['FS_1'] = (d['fric'] + d['cf'] * d['B']) / d['Pa']
+    return d
+
+
 if __name__ == '__main__':
     def show(n, d):
         print('==', n)
@@ -182,6 +203,7 @@ if __name__ == '__main__':
     show('2018-4', ex2018_4())
     show('2009-4', ex2009_4())
     show('2025-3', ex2025_3())
+    show('2026-4', ex2026_4())
     show('2004-3', ex2004_3())
     show('2016-3', ex2016_3())
     show('2015-2', ex2015_2())

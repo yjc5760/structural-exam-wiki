@@ -183,6 +183,35 @@ def aline(LL):
     return 0.73 * (LL - 20)
 
 
+def ex2026_1():
+    """115 年第一題：加水到飽和（鎖 Ws 與 V）"""
+    d = dict(V=100.0, M=185.0, Ms=152.0, Gs=2.70)
+    d['Vw'] = d['M'] - d['Ms']
+    d['w'] = d['Vw'] / d['Ms']
+    d['Vs'] = d['Ms'] / d['Gs']
+    d['Vv'] = d['V'] - d['Vs']
+    d['Va'] = d['Vv'] - d['Vw']
+    d['dMw'] = d['Va']
+    d['e'] = d['Vv'] / d['Vs']
+    d['S'] = d['Vw'] / d['Vv']
+    d['wsat'] = d['e'] / d['Gs']
+    assert abs(d['Ms'] * (d['wsat'] - d['w']) - d['dMw']) < 1e-9
+    return d
+
+
+def ex2026_3():
+    """115 年第三題（副考點）：水位升到地表，2 m 深處有效應力"""
+    d = dict(Gs=2.68, w=0.24, S=0.70, z=2.0)
+    d['e'] = d['w'] * d['Gs'] / d['S']
+    d['gt'] = gamma(d['Gs'], d['e'], d['S'])
+    d['gsat'] = gamma(d['Gs'], d['e'], 1.0)
+    d['gp'] = d['gsat'] - GW
+    d['s0'] = d['gt'] * d['z']
+    d['s1'] = d['gp'] * d['z']
+    d['ds'] = d['s1'] - d['s0']
+    return d
+
+
 # ---------- 第 7 章綜合練習（自編） ----------
 def practice():
     d = dict(V=0.5, Wt=9.5, Wd=8.2, Gs=2.68)          # m³、kN
@@ -205,7 +234,8 @@ def practice():
 
 if __name__ == '__main__':
     for nm, fn in [('2004-1', ex2004_1), ('2007-1', ex2007_1), ('2016-2', ex2016_2), ('2008-1', ex2008_1),
-                   ('2020-3', ex2020_3), ('2019-3', ex2019_3), ('2023-4', ex2023_4), ('practice', practice)]:
+                   ('2020-3', ex2020_3), ('2019-3', ex2019_3), ('2023-4', ex2023_4), ('2026-1', ex2026_1), ('2026-3', ex2026_3),
+                   ('practice', practice)]:
         print('=====', nm)
         for k, v in fn().items():
             print(f'  {k} = {v:.5f}' if isinstance(v, float) else f'  {k} = {v}')

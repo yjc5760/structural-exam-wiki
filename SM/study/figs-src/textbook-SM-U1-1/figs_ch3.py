@@ -61,4 +61,32 @@ def fig3_2():
     return svg(W_, H, o, 'SM-2004-1 夯實前後三相圖')
 
 
-ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2}
+
+def fig3_3():
+    d = ex2026_1()
+    W_, H = 900, 390
+    sc = 3.0          # px per cm3
+    ybot = 360
+    o = ''
+    for x, add, title in ((80, 0.0, f"現況 *S* = {d['S'] * 100:.1f}%"), (330, d['Va'], '加水後 *S* = 100%')):
+        o, _ = _bar(o, x, ybot, 150, sc, d['Vs'], d['Vw'], 0 if add else d['Va'])
+        ya = ybot - (d['Vs'] + d['Vw']) * sc
+        if add:
+            o += R(x, ya - add * sc, 150, add * sc, KEY2, KEY, 1.8)
+            o += T(x + 75, ya - add * sc / 2 + 5, '補的水', 15, KEY, 'middle', 'bold')
+            o += T(x + 160, ya - add * sc / 2 + 8, f"{add:.2f} cm³ = {d['dMw']:.2f} g", 15, KEY, 'start', 'bold')
+        else:
+            o += T(x + 160, ya - d['Va'] * sc / 2 + 8, f"{d['Va']:.2f}", 15, MUT)
+        o += T(x + 160, ybot - (d['Vs'] + d['Vw'] / 2) * sc + 5, f"{d['Vw']:.2f}", 15, AC, 'start', 'bold')
+        o += T(x + 160, ybot - d['Vs'] / 2 * sc + 5, f"{d['Vs']:.2f}", 15, INK)
+        o += T(x + 75, ybot - d['V'] * sc - 14, title, 16, INK, 'middle', 'bold')
+    o += L(70, ybot - d['V'] * sc, 490, ybot - d['V'] * sc, TEN, 2.4, '8 5')
+    o += T(498, ybot - d['V'] * sc + 5, '總體積 100 cm³ 不變', 15, TEN, 'start', 'bold')
+    o += R(650, 200, 240, 120, KEY2, KEY, 1.4, 8)
+    o += T(770, 228, '鎖 *W*_{s} 與 *V*', 15, KEY, 'middle', 'bold')
+    o += T(770, 258, f"*V*_{{v}} = 100 − {d['Vs']:.2f} = {d['Vv']:.2f}", 15, INK, 'middle')
+    o += T(770, 288, f"*V*_{{a}} = {d['Vv']:.2f} − {d['Vw']:.2f} = {d['Va']:.2f}", 15, INK, 'middle')
+    return svg(W_, H, o, 'SM-2026-1 加水到飽和前後三相圖')
+
+
+ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2, 'fig3_3': fig3_3}

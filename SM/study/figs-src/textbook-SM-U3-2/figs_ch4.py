@@ -58,4 +58,29 @@ def fig4_3():
     return svg(W, H, o, 'P_av 放哪')
 
 
-ALL = {'fig4_1': fig4_1, 'fig4_2': fig4_2, 'fig4_3': fig4_3}
+
+def fig4_4():
+    d = ex2026_4()
+    W, H = 900, 440
+    s = 52
+    ox, oy = 170, 370
+    X = lambda x: ox + x * s
+    Y = lambda y: oy - y * s
+    B, t, toe, b1, Hh = d['B'], d['t'], d['toe'], d['b1'], d['H']
+    o = ''
+    o += P([(X(0), Y(0)), (X(B), Y(0)), (X(B), Y(Hh)), (X(B - b1), Y(Hh)), (X(toe), Y(t)), (X(0), Y(t))], INK, 2, fill=STEEL2, close=True)
+    o += L(X(B), Y(Hh), X(B) + 250, Y(Hh), INK, 1.4) + T(X(B) + 246, Y(Hh) - 8, '填土面', 14, INK, 'end')
+    o += hatch_ground(X(-1.8), Y(0), 1.8 * s)
+    o += P([(X(B), Y(Hh)), (X(B) + 90, Y(0)), (X(B), Y(0))], TEN, 1.4, fill=TEN2, close=True)
+    o += A(X(B) + 170, Y(Hh / 3), X(B) + 4, Y(Hh / 3), TEN, 3.2, 13)
+    o += T(X(B) + 176, Y(Hh / 3) + 5, f"*P*_{{a}}={d['Pa']:.1f}", 15, TEN, 'start', 'bold')
+    o += dim(X(B) + 125, Y(0), X(B) + 125, Y(Hh / 3), '', MUT) + T(X(B) + 135, Y(Hh / 6) + 5, '2.0 m', 14, MUT)
+    o += A(X(d['xw']), Y(3.4), X(d['xw']), Y(1.7), AC, 2.8, 12) + T(X(d['xw']) + 8, Y(3.0), f"{d['V']:.1f}", 15, AC, 'start', 'bold')
+    o += A(X(0.1), Y(0) + 16, X(B - 0.1), Y(0) + 16, COMP, 3, 12)
+    o += T(X(B / 2), Y(0) + 44, f"*μ*Σ*V*+*c*_{{a}}*B* = {d['fric']:.2f}+{d['coh']:.1f} = {d['fric'] + d['coh']:.1f}", 15, COMP, 'middle', 'bold')
+    o += T(X(-0.15), Y(0) - 34, '牆前無土', 14, MUT, 'end') + T(X(-0.15), Y(0) - 12, '*P*_{p}=0', 14, MUT, 'end')
+    o += box(620, 60, 265, 100, '*FS*_{SL}（門檻 1.5）', [f"*c*_{{a}}=0：{d['FS_0']:.2f}", f"*c*_{{a}}=2*c*_{{f}}/3：{d['FS']:.2f}", f"*c*_{{a}}=*c*_{{f}}：{d['FS_1']:.2f}"], KEY2, KEY)
+    return svg(W, H, o, 'SM-2026-4 抗滑自由體圖')
+
+
+ALL = {'fig4_1': fig4_1, 'fig4_2': fig4_2, 'fig4_3': fig4_3, 'fig4_4': fig4_4}

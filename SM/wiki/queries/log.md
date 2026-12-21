@@ -2583,3 +2583,26 @@ $P \to \infty$ 而溢出 925 處，改為只畫 $P \ge 0.45P_a$ 的視窗後解�
 - 使用者要求閃卡數學式改用 LaTeX 渲染。本科 8 份 `study/data/flashcards-*.json` 的 q／a／why 中的數學式改寫成 `$...$` LaTeX（程式轉換後逐條以 KaTeX 解析檢查，0 錯誤），重產 `study/flashcards-*.html`。
 - 共用腳本 `scripts/build_flashcards.py`、`scripts/flashcards_template.html` 改版：頁面載入 `study/assets/katex/`（離線可用）以 auto-render 渲染 `$...$`；檢查 `$` 不成對（✗）與 `$` 外的上下標（⚠）。skill `unit-flashcards` 同步改版並重新打包。
 - 卡片文字內容未改，只改數學式寫法。`--repo SM --all --check` 無 ✗、無 ⚠。
+
+## [2026-12-22] AUDIT-FIX | SM 科稽核報告 10 項修正（使用者提供報告，指示全部處理）
+- **方法論（第 1 項）**，`raw/solutions/methods/` 5 檔：
+  - `bishop-simplified-method`：原寫「考慮切片間垂直作用力、忽略水平剪力」方向相反，改為切片間合力水平（ΔX＝0），計入水平正向力、忽略垂直剪力。驗證：以每片鉛直力平衡推得 $m_\alpha$ 式，與假設一致。
+  - `consolidation-settlement-method`：$T_v=\frac{\pi}{4}(U/100)^2$ 統一用百分比；$k=T_v/t$ 誤稱壓密係數，改為 $C_v=T_vH_{dr}^2/t$；舊概念連結改指 `SM-U1-4`。驗證：U＝50% 得 0.196，U＝60% 兩式相接（0.283／0.286）。
+  - `flow-net-method`：總水頭改寫 $h=h_{上游}-n_d(\Delta H/N_d)$，$u=\gamma_w(h-z)$。驗證：代回 SM-2018-3，e 點 28.1 kPa。
+  - `pile-capacity-method`：失效連結改寫為群樁效率 $E_g=Q_g/(nQ_u)$ 與塊體破壞檢核。
+  - `retaining-wall-stability-check`：梯形分布（e ≤ B/6）與有效寬度法擇一、不可混用。驗證：SM-2016-4，分母用 $\Sigma V/B'$ 得 2.52，混用得 1.89。
+- **題解正本**：SM-2016-3、2013-1、2012-2、2010-1、2003-4 補 §3 陷阱段；SM-2002-1、2002-3 補 L3（第 8 項）。SM-2026-4 §5 補基礎規範 4.6.2 式（4.6-1）條號，SM-2016-3 §5 補條號註記。**答案都沒有改。**
+- **稽核（第 6 項）**：115 年 4 題獨立重算與題解全部一致；SM-2016-4 落實檢查通過（`verify_SM-2016-4.py` MISMATCHES 0）；帳本補 5 筆。`verificationStatus` 100 題仍為 unverified，待使用者人工複核。
+- **頁面**：`index.html` 移除 U2-1 兩個 404、補 U3-2／U3-3 講義、教科書與閃卡入口、起點頁入口（第 2 項）；題目瀏覽頁頁首依主分類統一（第 3 項；U2-4、U2-5 沒有教材，只放「回題庫瀏覽」）；7 份講義題數與占比更新（第 4 項）。
+- **教科書（第 5 項）**：8 本改 25 考年；新增 U1-1 例 2-A（2026-3）、例 3-A（2026-1），U1-3 例 6-1 變化題（2026-2），U3-2 例 4-1 變化題（2026-4）；PDF 重出。
+- **新教材（第 10 項）**：`unit-SM-U1-4`、`unit-SM-U2-1`、`lecture-SM-U1-2`、`lecture-SM-U1-4`（各附 PDF；附圖由 `scripts/lecture-figs/U1-2`、`U1-4` 依題解數值繪製）。
+- **文件（第 7 項）**：README、檔案架構索引表、知識庫使用說明書、SUBJECT §1–§3／§9／§10、`question_index.json` 說明、`wiki/queries/index.md` 同步到 100 題現況。
+- **暫存檔（第 9 項）**：`wiki/queries/_staging/` 移到 `archive/_staging/2026-11-15/`（未刪、不納入 git）。
+- **報告中不成立的一點**：`unit-SM-U1-3.json`、`unit-SM-U1-5.json` 的 `judgeMore` 所謂殘留「24 年」，其實是「2024 年」的後兩碼，不必改。
+- `kb/`、`frequency-SM.html`、`start.html` 重產。
+
+## [2026-12-22] AUDIT-FIX-2 | 複檢後三處補修（使用者提供複檢報告）
+- **信任標章誤降**：7 題（SM-2002-1、2002-3、2003-4、2010-1、2012-2、2013-1、2016-3）只補陷阱／L3 段，頁尾寫「答案與計算未變」，但 `scripts/build_kb_index.py` 的 `SAFE_EDIT` 不認得這個寫法，被標成「盲解後有修改」。已在 `SAFE_EDIT` 補上「答案與計算未變」，重產 `kb/` 與 7 頁標章；題解正本未動。SM 現況：盲解一致 85、勘誤已落實 15。
+- **`study/data/start-links.txt`** 補 `unit-SM-U2-1`、`unit-SM-U1-4`、`lecture-SM-U1-4`、`lecture-SM-U1-2`；`parse_links.py --dry-run` 對這三個單元無變動，與 `start-links.json` 一致。
+- **`question_index.json`** SM-2026-4 補 `codeClauses`：`TW-FOUND@112:7.4.1`（2026-11-22 已對照原文）、`TW-FOUND@112:4.6.2`（本次對照國土管理署公開之 112 年版 PDF）。
+- `verificationStatus` 未動。

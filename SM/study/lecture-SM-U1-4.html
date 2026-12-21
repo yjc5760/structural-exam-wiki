@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM-U1-4 土體內應力：重量看 σ，水頭看 u — 觀念講義</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+:root{--ac:#1565c0;--ac2:#e3f2fd;--tension:#2e7d32;--tension2:#e8f5e9;
+--comp:#c62828;--comp2:#ffebee;--warn:#ef6c00;--warn2:#fff3e0;
+--key:#6a1b9a;--key2:#f3e5f5;--bg:#f7f9fb;--card:#fff;--ink:#263238;--mut:#607d8b;--bd:#dfe6ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
+header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:34px 26px}
+header h1{margin:0 0 8px;font-size:1.6em}header .sub{opacity:.9;font-size:.93em;margin:0}
+header .meta{margin-top:12px;font-size:.82em;opacity:.8}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--bd);
+padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+nav a{text-decoration:none;color:var(--ac);font-size:.85em;padding:4px 11px;border-radius:14px;background:var(--ac2)}
+nav a:hover{background:var(--ac);color:#fff}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+section{margin-bottom:46px}
+h2{font-size:1.32em;border-left:6px solid var(--ac);padding-left:12px;margin:44px 0 18px;line-height:1.4}
+h3{font-size:1.08em;margin:30px 0 10px;color:#0d47a1}
+h4{font-size:.99em;margin:20px 0 8px;color:#37474f}
+.lead{font-size:1.03em;background:#fff;border:1px solid var(--bd);border-left:5px solid var(--ac);
+border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:16px 18px;margin:16px 0}
+.why{background:var(--key2);border:1px solid #ce93d8;border-left:5px solid var(--key);
+border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
+.why b:first-child{color:var(--key)}
+.trap{background:var(--warn2);border:1px solid #ffcc80;border-left:5px solid var(--warn);
+border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
+.trap b:first-child{color:#e65100}
+.tens{background:var(--tension2);border:1px solid #a5d6a7;border-left:5px solid var(--tension);
+border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
+.comp{background:var(--comp2);border:1px solid #ef9a9a;border-left:5px solid var(--comp);
+border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
+.fig{background:#fff;border:1px solid var(--bd);border-radius:11px;padding:16px 14px 10px;margin:20px 0;overflow-x:auto}
+.fig>svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.fig .cap{font-size:.85em;color:var(--mut);text-align:center;margin-top:10px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9em;background:#fff}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eceff1;font-weight:600}
+tbody tr:nth-child(even){background:#fafcfd}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}li{margin:5px 0}
+.pill{display:inline-block;font-size:.76em;padding:2px 8px;border-radius:10px;margin-right:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+details{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:10px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--ac)}
+details p{border-left:3px solid #e0e0e0;padding-left:12px;margin:8px 0;color:#37474f}
+.qlink{color:#1565c0;text-decoration:none;border-bottom:1px dotted #90caf9;font-weight:600}
+.katex-display{margin:14px 0!important;overflow-x:auto;overflow-y:hidden}
+footer{text-align:center;color:var(--mut);font-size:.83em;padding:26px;border-top:1px solid var(--bd)}
+</style>
+<style id="pdfbtn-css">a.pdfbtn{display:inline-block;margin-left:8px;padding:1px 8px;font-size:.8em;font-weight:600;color:#fff!important;background:#e65100;border-radius:4px;text-decoration:none;vertical-align:middle;white-space:nowrap}a.pdfbtn:hover{background:#bf360c}@media print{a.pdfbtn{display:none}}</style>
+</head>
+<body>
+<header>
+<h1>SM-U1-4　土體內應力：重量看 σ，水頭看 u</h1>
+<p class="sub">土壤只認得有效應力。這個單元只練一件事：在任何一種水況、任何一塊荷重下，把 σ′ 算對</p>
+<p class="meta">土壤力學與基礎設計 · 命題大綱第一單元第 4 子項 · 觀念講義（練題前讀）· 主考點 6 題、副考點 11 題（本講義涵蓋 17 題），主考點佔全科 6.0%，命題排名第 7（與 U3-3 並列） · 近 6 考年（2021–2026）出現 3 次</p>
+</header>
+
+<nav>
+<a href="#s0">§0 全景</a>
+<a href="#s1">§1 總應力</a>
+<a href="#s2">§2 孔隙水壓</a>
+<a href="#s3">§3 受壓與湧泉</a>
+<a href="#s4">§4 毛細</a>
+<a href="#s5">§5 水位升降</a>
+<a href="#s6">§6 應力增量</a>
+<a href="#s7">§7 莫爾圓</a>
+<a href="#s8">§8 決策流程</a>
+<a href="#s9">§9 考點對照</a>
+<a href="#s10">§10 陷阱總表</a>
+<a href="#s11">§11 自我檢測</a>
+<a href="#s11b">§11.5 因果鏈</a>
+<a href="#s12">★ 精選 5 題</a>
+<span style="flex:1"></span>
+<a href="unit-SM-U1-4.html" title="單元總覽：考什麼、公式給／背、逐題公式表" style="background:#e3f2fd;color:#1565c0">📊 單元總覽</a>
+<a href="lecture-SM-U1-4.pdf" target="_blank" title="本講義的列印版" style="background:#eceff1;color:#455a64">🖨️ 本頁 PDF</a>
+</nav>
+
+<main>
+<section id="s0">
+<h2>§0　全景：一條式子，水有四種樣子</h2>
+<div class="lead"><b>一句話：</b>土壤只認得有效應力。所有題目都在問同一條式子的左邊：
+$$\sigma'=\sigma-u$$
+\(\sigma\) 是上面壓著多重（由上往下加），\(u\) 是孔隙水頂回來多少（由總水頭反推）。
+<b>核心對立：\(\sigma\) 只看重量，\(u\) 只看水頭</b>——兩邊的算法完全不同，混在一起算就會錯。</div><div class="fig"><!--FIG:g0-->
+<svg viewBox="0 0 800 342" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<defs><marker id="g0r" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c62828"/></marker></defs>
+<text x="102.0" y="34.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">① 靜水</text>
+<rect x="22.0" y="66.0" width="160.0" height="180.0" fill="#f3ece6" stroke="#6d4c41" stroke-width="1"/>
+<line x1="32.0" y1="66.0" x2="32.0" y2="246.0" stroke="#455a64" stroke-width="1.3"/>
+<polyline points="60.0,66.0 144.0,246.0" fill="none" stroke="#607d8b" stroke-width="1.4" stroke-dasharray="5,4"/>
+<polyline points="60.0,66.0 144.0,246.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<text x="60.0" y="59.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">2γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<text x="144.0" y="263.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">8γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<text x="102.0" y="286.0" font-size="11.5" fill="#263238" text-anchor="middle">h 上下相同，沒有流動</text>
+<text x="102.0" y="304.0" font-size="12" fill="#607d8b" text-anchor="middle" font-weight="700">σ′ 為基準</text>
+<text x="298.0" y="34.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">② 下方湧泉</text>
+<rect x="218.0" y="66.0" width="160.0" height="180.0" fill="#f3ece6" stroke="#6d4c41" stroke-width="1"/>
+<line x1="228.0" y1="66.0" x2="228.0" y2="246.0" stroke="#455a64" stroke-width="1.3"/>
+<polyline points="256.0,66.0 340.0,246.0" fill="none" stroke="#607d8b" stroke-width="1.4" stroke-dasharray="5,4"/>
+<polyline points="256.0,66.0 368.0,246.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<text x="256.0" y="59.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">2γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<text x="368.0" y="263.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">10γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<line x1="362.0" y1="200.0" x2="362.0" y2="130.0" stroke="#c62828" stroke-width="2.4" marker-end="url(#g0r)"/>
+<text x="298.0" y="286.0" font-size="11.5" fill="#263238" text-anchor="middle">底部 h 高 2 m → 向上流</text>
+<text x="298.0" y="304.0" font-size="12" fill="#c62828" text-anchor="middle" font-weight="700">σ′ 變小</text>
+<text x="494.0" y="34.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">③ 上方抽降</text>
+<rect x="414.0" y="66.0" width="160.0" height="180.0" fill="#f3ece6" stroke="#6d4c41" stroke-width="1"/>
+<line x1="424.0" y1="66.0" x2="424.0" y2="246.0" stroke="#455a64" stroke-width="1.3"/>
+<polyline points="452.0,66.0 536.0,246.0" fill="none" stroke="#607d8b" stroke-width="1.4" stroke-dasharray="5,4"/>
+<polyline points="424.0,66.0 536.0,246.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<text x="424.0" y="59.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">0</text>
+<text x="536.0" y="263.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">8γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<line x1="558.0" y1="200.0" x2="558.0" y2="130.0" stroke="#c62828" stroke-width="2.4" marker-end="url(#g0r)"/>
+<text x="494.0" y="286.0" font-size="11.5" fill="#263238" text-anchor="middle">頂部 h 低 2 m → 向上流</text>
+<text x="494.0" y="304.0" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="700">u 變小，σ′ 變大</text>
+<text x="690.0" y="34.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">④ 下方抽水</text>
+<rect x="610.0" y="66.0" width="160.0" height="180.0" fill="#f3ece6" stroke="#6d4c41" stroke-width="1"/>
+<line x1="620.0" y1="66.0" x2="620.0" y2="246.0" stroke="#455a64" stroke-width="1.3"/>
+<polyline points="648.0,66.0 732.0,246.0" fill="none" stroke="#607d8b" stroke-width="1.4" stroke-dasharray="5,4"/>
+<polyline points="648.0,66.0 704.0,246.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<text x="648.0" y="59.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">2γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<text x="704.0" y="263.0" font-size="11.5" fill="#1565c0" text-anchor="middle" font-weight="700">6γ<tspan dy="3.2" font-size="8.5">w</tspan></text>
+<line x1="754.0" y1="110.0" x2="754.0" y2="180.0" stroke="#c62828" stroke-width="2.4" marker-end="url(#g0r)"/>
+<text x="690.0" y="286.0" font-size="11.5" fill="#263238" text-anchor="middle">底部 h 低 2 m → 向下流</text>
+<text x="690.0" y="304.0" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="700">u 變小，σ′ 變大</text>
+<text x="400.0" y="330.0" font-size="11.5" fill="#607d8b" text-anchor="middle">藍實線＝實際 u，灰虛線＝靜水 u，紅箭頭＝流向。層頂、層底的 h 決定兩個端點，中間連直線（穩定滲流、均質）</text>
+</svg>
+<div class="cap">圖 0-1　同一層黏土（厚 6 m、頂面在水面下 2 m）的四種水況。攔的錯：看到「水位在 X m」就直接用深度乘 \(\gamma_w\)。只要層頂與層底的總水頭不同，水就在流，\(u\) 就不是靜水壓。</div>
+</div><table>
+<thead><tr><th>考點群</th><th>在問什麼</th><th>主考點題</th></tr></thead>
+<tbody>
+<tr><td>有效應力剖面與水</td><td>各深度的 \(\sigma\)、\(u\)、\(\sigma'\)；水變了以後差多少</td><td><a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a>、<a class="qlink" href="problems-view/SM-2020-1.html" target="_blank">SM-2020-1</a>、<a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a>、<a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a></td></tr>
+<tr><td>外加荷重的應力增量</td><td>地表放一塊載重，深處多了多少</td><td><a class="qlink" href="problems-view/SM-2025-4.html" target="_blank">SM-2025-4</a></td></tr>
+<tr><td>應力轉換</td><td>同一點換一個方向的面，應力是多少</td><td><a class="qlink" href="problems-view/SM-2004-2.html" target="_blank">SM-2004-2</a></td></tr>
+</tbody>
+</table><p>主考點 6 題、佔全科 6.0%（並列第 7）；另有 11 題副考點，因為壓密、強度、擋土牆的題目第一步都在算這裡的 \(\sigma'\)。2020 年起七個考年出了 4 題，正在升溫。</p>
+</section>
+
+<section id="s1">
+<h2>§1　總應力：把上面的土一層一層疊起來</h2>
+<div class="lead">取一根從地表到深度 \(z\) 的土柱，底面積 1 m²。底面承受的就是整根土柱的重量，不分土粒或水：
+$$\sigma_v=\sum\gamma_ih_i+q$$</div><div class="why"><b>為什麼不能用 \(\gamma'\)？</b>\(\gamma'=\gamma_{sat}-\gamma_w\) 已經把水的浮力扣掉了。拿它算「總」應力，後面又減一次 \(u\)，水就被扣了兩次。
+規則很簡單：<b>要列 \(\sigma\)、\(u\)、\(\sigma'\) 三欄時，全程只用 \(\gamma_d\)、\(\gamma_t\)、\(\gamma_{sat}\)</b>。只有靜水、只要 \(\sigma'\) 時，才可以走 \(\gamma'z\) 的捷徑。</div><h3>1.1　考卷不給單位重時：三相圖三條式子</h3><div class="box">$$Se=wG_s,\qquad \gamma_t=\frac{G_s+Se}{1+e}\gamma_w,\qquad \gamma_{sat}=\frac{G_s+e}{1+e}\gamma_w$$
+<b>想法：</b>設土粒體積為 1，孔隙就是 \(e\)，總體積 \(1+e\)；土粒重 \(G_s\gamma_w\)，水重 \(Se\gamma_w\)。缺哪個就用 \(Se=wG_s\) 補。
+<ul>
+<li><a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a>：黏土只給 \(w=30\%\)、\(e=0.8\)，飽和 → \(G_s=0.8/0.3=2.667\)，\(\gamma_{sat}=18.89\)；砂土只給 \(G_s=2.65\)、\(w=18.5\%\) → \(e=0.490\)，\(\gamma_{sat}=20.67\) kN/m³。</li>
+<li><a class="qlink" href="problems-view/SM-2020-1.html" target="_blank">SM-2020-1</a>：黏土只給 \(G_s=2.71\)、\(w=42\%\) → \(e=1.138\)，\(\gamma_{sat}=17.65\) kN/m³。</li>
+<li><a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a>：給 \(S_r=70\%\)，<b>不是飽和</b> → \(e=wG_s/S_r=0.919\)，\(\gamma_t=16.99\)、\(\gamma_{sat}=18.40\) kN/m³。</li>
+</ul></div><div class="trap"><b>陷阱：看到含水量就當飽和。</b>\(e=wG_s\) 只在 \(S=1\) 成立。<a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a> 忘了除以 0.7，\(e\) 會變成 0.643，後面全錯。</div><p>三相圖的完整推導在 <a class="qlink" href="lecture-SM-U1-1.html" target="_blank">U1-1 講義</a>。</p>
+</section>
+
+<section id="s2">
+<h2>§2　孔隙水壓：先問總水頭，再算壓力</h2>
+<div class="lead">總水頭 \(h\) 是「豎管水面的高程」。一點的水壓就是豎管水面到該點的高差乘 \(\gamma_w\)：
+$$h=z+\frac u{\gamma_w}\quad\Longrightarrow\quad u=(h-z)\gamma_w$$
+基準面定在地表、向上為正，地下的 \(z\) 就是負的。</div><table>
+<thead><tr><th>題目怎麼說</th><th>翻譯成總水頭（基準＝地表）</th></tr></thead>
+<tbody>
+<tr><td>地下水位在地表下 1 m</td><td>該含水層各點 \(h=-1\) m</td></tr>
+<tr><td>水壓計水頭高於地表 1 m（<a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a>）</td><td>整層受壓砂層 \(h=+1\) m</td></tr>
+<tr><td>湧泉使水上升到地表以上 1 m（<a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a>）</td><td>黏土底面 \(h=+1\) m</td></tr>
+<tr><td>砂層水頭抽降 5 m（<a class="qlink" href="problems-view/SM-2015-4.html" target="_blank">SM-2015-4</a>）</td><td>黏土頂面 \(h\) 減 5 m，底面不變</td></tr>
+<tr><td>壓力水頭 7 m（<a class="qlink" href="problems-view/SM-2003-3.html" target="_blank">SM-2003-3</a>）</td><td>那一點 \(u=7\gamma_w\)；與地表高低無關</td></tr>
+</tbody>
+</table><div class="why"><b>高透水層裡 \(h\) 處處相同，低透水層裡 \(h\) 線性變化。</b>砂的 \(k\) 比黏土大幾千倍以上，水頭損失幾乎全部落在黏土。所以 <a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a> 的 A、B、C 三點都在砂層裡，三點的 \(h\) 都是 +1 m，不必內插；<a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a> 的 B 點在黏土正中間，就要取上下的平均。</div><div class="trap"><b>陷阱：壓力水頭不等於總水頭。</b>「壓力水頭 7 m」已經是 \(u/\gamma_w\)，直接乘 \(\gamma_w\)；再加上或減掉深度就重複了。</div><div class="tens"><b>檢查法：</b>把基準面往下移 5 m 再算一次，\(u\) 應該一模一樣。不一樣，就是 \(h\) 或 \(z\) 有一個忘了跟著移。</div>
+</section>
+
+<section id="s3">
+<h2>§3　下方水頭比較高：受壓砂層與湧泉</h2>
+<p>這是主考點出現最多次的型：黏土層下面的砂層，水頭高過地表。水想往上跑，把有效應力吃掉一部分。</p><div class="fig"><!--FIG:g1-->
+<svg viewBox="0 0 800 396" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<rect x="20.0" y="76.0" width="230.0" height="27.8" fill="#fff8e1" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="20.0" y="103.8" width="230.0" height="55.6" fill="#fff3d6" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="20.0" y="159.3" width="230.0" height="166.7" fill="#d7ccc8" stroke="#8d6e63" stroke-width="0.8"/>
+<rect x="20.0" y="326.0" width="230.0" height="34.0" fill="#fff3d6" stroke="#bcaaa4" stroke-width="0.8"/>
+<text x="30.0" y="93.9" font-size="11" fill="#263238" text-anchor="start">乾砂 18</text>
+<text x="30.0" y="135.6" font-size="11" fill="#263238" text-anchor="start">飽和砂 20</text>
+<text x="30.0" y="246.7" font-size="11" fill="#263238" text-anchor="start">飽和黏土 19</text>
+<text x="30.0" y="348.0" font-size="11" fill="#263238" text-anchor="start">砂（湧泉壓力）</text>
+<rect x="150.0" y="97.8" width="9.0" height="61.6" fill="#fff" stroke="#546e7a" stroke-width="1"/>
+<rect x="151.0" y="103.8" width="7.0" height="55.6" fill="#4fc3f7" stroke="none" stroke-width="1.5"/>
+<text x="155.0" y="91.8" font-size="11" fill="#1565c0" text-anchor="middle" font-weight="700">h<tspan dy="3.1" font-size="8.1">A</tspan><tspan dy="-3.1"> = −1</tspan></text>
+<rect x="205.0" y="42.2" width="9.0" height="283.8" fill="#fff" stroke="#546e7a" stroke-width="1"/>
+<rect x="206.0" y="48.2" width="7.0" height="277.8" fill="#4fc3f7" stroke="none" stroke-width="1.5"/>
+<text x="210.0" y="36.2" font-size="11" fill="#1565c0" text-anchor="middle" font-weight="700">h<tspan dy="3.1" font-size="8.1">C</tspan><tspan dy="-3.1"> = +1</tspan></text>
+<circle cx="120.0" cy="159.3" r="3.6" fill="#6a1b9a" stroke="none" stroke-width="1"/>
+<text x="110.0" y="154.3" font-size="12" fill="#6a1b9a" text-anchor="middle" font-weight="700">A</text>
+<circle cx="120.0" cy="242.7" r="3.6" fill="#6a1b9a" stroke="none" stroke-width="1"/>
+<text x="110.0" y="237.7" font-size="12" fill="#6a1b9a" text-anchor="middle" font-weight="700">B</text>
+<circle cx="120.0" cy="326.0" r="3.6" fill="#6a1b9a" stroke="none" stroke-width="1"/>
+<text x="110.0" y="321.0" font-size="12" fill="#6a1b9a" text-anchor="middle" font-weight="700">C</text>
+<rect x="290.0" y="76.0" width="150.0" height="27.8" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="290.0" y="103.8" width="150.0" height="55.6" fill="#fffaf0" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="290.0" y="159.3" width="150.0" height="166.7" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="290.0" y1="76.0" x2="290.0" y2="326.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="290.0" y1="76.0" x2="440.0" y2="76.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="290.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="290.0" y1="76.0" x2="290.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="365.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">100</text>
+<line x1="365.0" y1="76.0" x2="365.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="440.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">200</text>
+<line x1="440.0" y1="76.0" x2="440.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="365.0" y="48.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">σ (kPa)</text>
+<polyline points="290.0,76.0 303.5,103.8 333.5,159.3 419.0,326.0" fill="none" stroke="#263238" stroke-width="2.6"/>
+<circle cx="333.5" cy="159.3" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="326.5" y="173.3" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">58</text>
+<circle cx="376.2" cy="242.7" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="369.2" y="256.7" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">115</text>
+<circle cx="419.0" cy="326.0" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="405.0" y="318.0" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">172</text>
+<rect x="460.0" y="76.0" width="150.0" height="27.8" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="460.0" y="103.8" width="150.0" height="55.6" fill="#fffaf0" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="460.0" y="159.3" width="150.0" height="166.7" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="460.0" y1="76.0" x2="460.0" y2="326.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="460.0" y1="76.0" x2="610.0" y2="76.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="460.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="460.0" y1="76.0" x2="460.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="520.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">50</text>
+<line x1="520.0" y1="76.0" x2="520.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="580.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">100</text>
+<line x1="580.0" y1="76.0" x2="580.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="535.0" y="48.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">u (kPa)</text>
+<polyline points="483.5,159.3 554.2,326.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polyline points="460.0,76.0 460.0,103.8 483.5,159.3 577.7,326.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<circle cx="483.5" cy="159.3" r="3.4" fill="#1565c0" stroke="none" stroke-width="1"/>
+<text x="489.5" y="152.3" font-size="11.5" fill="#1565c0" text-anchor="start" font-weight="700">19.62</text>
+<circle cx="530.6" cy="242.7" r="3.4" fill="#1565c0" stroke="none" stroke-width="1"/>
+<text x="536.6" y="235.7" font-size="11.5" fill="#1565c0" text-anchor="start" font-weight="700">58.86</text>
+<circle cx="577.7" cy="326.0" r="3.4" fill="#1565c0" stroke="none" stroke-width="1"/>
+<text x="583.7" y="319.0" font-size="11.5" fill="#1565c0" text-anchor="start" font-weight="700">98.10</text>
+<text x="532.2" y="302.0" font-size="11" fill="#607d8b" text-anchor="end">靜水</text>
+<text x="532.2" y="317.0" font-size="11" fill="#607d8b" text-anchor="end">78.5</text>
+<rect x="630.0" y="76.0" width="150.0" height="27.8" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="630.0" y="103.8" width="150.0" height="55.6" fill="#fffaf0" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="630.0" y="159.3" width="150.0" height="166.7" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="630.0" y1="76.0" x2="630.0" y2="326.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="630.0" y1="76.0" x2="780.0" y2="76.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="630.0" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="630.0" y1="76.0" x2="630.0" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="698.2" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">50</text>
+<line x1="698.2" y1="76.0" x2="698.2" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="766.4" y="68.0" font-size="10.5" fill="#607d8b" text-anchor="middle">100</text>
+<line x1="766.4" y1="76.0" x2="766.4" y2="326.0" stroke="#fff" stroke-width="1"/>
+<text x="705.0" y="48.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">σ′ (kPa)</text>
+<polyline points="682.3,159.3 757.5,326.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polyline points="630.0,76.0 654.5,103.8 682.3,159.3 730.8,326.0" fill="none" stroke="#2e7d32" stroke-width="2.8"/>
+<circle cx="682.3" cy="159.3" r="3.4" fill="#2e7d32" stroke="none" stroke-width="1"/>
+<text x="675.3" y="173.3" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">38.38</text>
+<circle cx="706.6" cy="242.7" r="3.4" fill="#2e7d32" stroke="none" stroke-width="1"/>
+<text x="699.6" y="256.7" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">56.14</text>
+<circle cx="730.8" cy="326.0" r="3.4" fill="#2e7d32" stroke="none" stroke-width="1"/>
+<text x="723.8" y="318.0" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">73.90</text>
+<text x="400.0" y="384.0" font-size="11.5" fill="#c62828" text-anchor="middle">灰虛線＝誤用靜水壓（水位以下深度 × γ<tspan dy="3.2" font-size="8.5">w</tspan><tspan dy="-3.2">）：B 點 u 少算 9.8、C 點少算 19.6 kPa，σ′ 就多算同樣的數</tspan></text>
+</svg>
+<div class="cap">圖 3-1　SM-2021-1 的剖面、水頭與三條分布（按比例）。攔的錯：黏土層內沿用靜水壓。A 點在水位面的靜水區，兩種算法相同；越往下差越多，到 C 點 \(\sigma^{\prime}\) 會被高估 19.6 kPa。</div>
+</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a></b>（乾砂 1 m、飽和砂 2 m、黏土 6 m）
+$$\sigma_A=1(18)+2(20)=58,\quad\sigma_B=58+3(19)=115,\quad\sigma_C=58+6(19)=172\ \text{kPa}$$
+$$h_A=-1,\ h_C=+1\ \Rightarrow\ h_B=0\ \text{m}$$
+$$u_A=(-1+3)\gamma_w=19.62,\quad u_B=(0+6)\gamma_w=58.86,\quad u_C=(1+9)\gamma_w=98.1\ \text{kPa}$$
+$$\sigma_A'=38.38,\quad\sigma_B'=56.14,\quad\sigma_C'=73.90\ \text{kPa}$$
+㈡ \(h_C\gt h_A\)，水<b>向上</b>流；\(i=2/6=1/3\)，\(v=ki=5\times10^{-7}/3=1.67\times10^{-7}\) cm/s。</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a></b>（黏土 3 m、砂 4 m，水位在地表，砂層 \(h=+1\) m）
+$$\sigma=56.67,\ 98.01,\ 139.35;\qquad u=4\gamma_w,\ 6\gamma_w,\ 8\gamma_w=39.24,\ 58.86,\ 78.48$$
+$$\sigma_A'=17.43,\quad\sigma_B'=39.15,\quad\sigma_C'=60.87\ \text{kPa}$$
+<b>換一條路驗算 A 點：</b>黏土層向上滲流 \(i=1/3\)，有效重減掉滲流力，\(\sigma_A'=3(18.89-9.81)-\tfrac13(3)(9.81)=27.24-9.81=17.43\) ✓。</div><div class="why"><b>兩種記帳法，只能選一種。</b>方法一：用總單位重與真實水壓，\(\sigma'=\sigma-u\)。方法二：用 \(\gamma'\) 與滲流力，向上流 \(\sigma'=(\gamma'-i\gamma_w)z\)，向下流 \(\sigma'=(\gamma'+i\gamma_w)z\)。兩者答案一定相同；混著用（真實水壓又扣滲流力）就會重複。</div><h3>3.1　推到極端：\(\sigma'=0\)</h3><div class="box">向上的水頭一直加大，有兩種「歸零」，考法不同：
+<ul>
+<li><b>砂湧（流砂）</b>：砂土內部 \(i=i_{cr}=\gamma'/\gamma_w=(G_s-1)/(1+e)\)，顆粒浮起來。<a class="qlink" href="problems-view/SM-2007-2.html" target="_blank">SM-2007-2</a> 要你和液化對照：流砂是滲流造成、液化是震動造成，共同結果都是 \(\sigma'=0\)。</li>
+<li><b>上舉</b>：不透水層的底面 \(\sigma=u\)，整塊被頂起來。<a class="qlink" href="problems-view/SM-2003-3.html" target="_blank">SM-2003-3</a>：黏土底 \(u=7\gamma_w\)，令剩餘黏土重等於它，可開挖 6.08 m。</li>
+</ul>
+滲流側的完整檢核（規範門檻、流徑）在 <a class="qlink" href="lecture-SM-U1-2.html" target="_blank">U1-2 講義</a>。</div>
+</section>
+
+<section id="s4">
+<h2>§4　毛細區：水壓是負的，有效應力反而變大</h2>
+<div class="lead">水位以上的水被表面張力往上拉，水柱是「掛著」的，所以壓力低於大氣壓：
+$$u=-\gamma_wh_c\ (\text{飽和毛細}),\qquad u\approx-S\gamma_wh_c\ (\text{部分飽和，等效值})$$
+\(\sigma'=\sigma-u\) 減一個負數，等於加。濕沙堆得起城堡，就是這個吸力。</div><div class="fig"><!--FIG:g2-->
+<svg viewBox="0 0 800 384" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<rect x="20.0" y="66.0" width="130.0" height="120.0" fill="#fff3d6" stroke="#8d6e63" stroke-width="0.8"/>
+<rect x="20.0" y="186.0" width="130.0" height="51.4" fill="#cfe8f3" stroke="#8d6e63" stroke-width="0.8"/>
+<rect x="20.0" y="237.4" width="130.0" height="108.6" fill="#d7ccc8" stroke="#8d6e63" stroke-width="0.8"/>
+<text x="85.0" y="130.0" font-size="11.5" fill="#263238" text-anchor="middle">乾砂 γ<tspan dy="3.2" font-size="8.5">d</tspan><tspan dy="-3.2"> 17.33</tspan></text>
+<text x="85.0" y="215.7" font-size="11.5" fill="#263238" text-anchor="middle">毛細 S = 50%</text>
+<text x="85.0" y="295.7" font-size="11.5" fill="#263238" text-anchor="middle">飽和黏土 17.65</text>
+<text x="160.0" y="70.0" font-size="12.5" fill="#6a1b9a" text-anchor="start" font-weight="700">A</text>
+<text x="160.0" y="190.0" font-size="12.5" fill="#6a1b9a" text-anchor="start" font-weight="700">B</text>
+<text x="160.0" y="241.4" font-size="12.5" fill="#6a1b9a" text-anchor="start" font-weight="700">C</text>
+<text x="160.0" y="350.0" font-size="12.5" fill="#6a1b9a" text-anchor="start" font-weight="700">D</text>
+<text x="85.0" y="231.4" font-size="12" fill="#1565c0" text-anchor="middle">▽</text>
+<rect x="200.0" y="66.0" width="170.0" height="120.0" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="200.0" y="186.0" width="170.0" height="51.4" fill="#e1f5fe" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="200.0" y="237.4" width="170.0" height="108.6" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="200.0" y1="66.0" x2="200.0" y2="346.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="200.0" y1="66.0" x2="370.0" y2="66.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="200.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="200.0" y1="66.0" x2="200.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="285.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">50</text>
+<line x1="285.0" y1="66.0" x2="285.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="370.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">100</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="285.0" y="38.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">σ (kPa)</text>
+<polyline points="200.0,66.0 261.9,186.0 290.9,237.4 347.9,346.0" fill="none" stroke="#263238" stroke-width="2.6"/>
+<circle cx="261.9" cy="186.0" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="254.9" y="201.0" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">36.39</text>
+<circle cx="290.9" cy="237.4" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="283.9" y="252.4" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">53.46</text>
+<circle cx="347.9" cy="346.0" r="3.4" fill="#263238" stroke="none" stroke-width="1"/>
+<text x="333.9" y="338.0" font-size="11.5" fill="#263238" text-anchor="end" font-weight="700">87.00</text>
+<rect x="400.0" y="66.0" width="170.0" height="120.0" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="400.0" y="186.0" width="170.0" height="51.4" fill="#e1f5fe" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="400.0" y="237.4" width="170.0" height="108.6" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="448.6" y1="66.0" x2="448.6" y2="346.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="400.0" y1="66.0" x2="570.0" y2="66.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="400.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">−10</text>
+<text x="448.6" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<text x="497.1" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">10</text>
+<text x="545.7" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">20</text>
+<text x="485.0" y="38.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">u (kPa)</text>
+<polyline points="448.6,66.0 448.6,186.0 427.1,186.0 448.6,237.4 539.1,346.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<text x="429.1" y="178.0" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="700">−4.41</text>
+<text x="523.1" y="338.0" font-size="11.5" fill="#1565c0" text-anchor="end" font-weight="700">18.64</text>
+<text x="463.1" y="218.6" font-size="11.5" fill="#c62828" text-anchor="start">吸力</text>
+<rect x="600.0" y="66.0" width="170.0" height="120.0" fill="#fffdf5" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="600.0" y="186.0" width="170.0" height="51.4" fill="#e1f5fe" stroke="#bcaaa4" stroke-width="0.8"/>
+<rect x="600.0" y="237.4" width="170.0" height="108.6" fill="#f3ece6" stroke="#bcaaa4" stroke-width="0.8"/>
+<line x1="600.0" y1="66.0" x2="600.0" y2="346.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="600.0" y1="66.0" x2="770.0" y2="66.0" stroke="#455a64" stroke-width="1.4"/>
+<text x="600.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="600.0" y1="66.0" x2="600.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="685.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">50</text>
+<line x1="685.0" y1="66.0" x2="685.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="770.0" y="58.0" font-size="10.5" fill="#607d8b" text-anchor="middle">100</text>
+<line x1="770.0" y1="66.0" x2="770.0" y2="346.0" stroke="#fff" stroke-width="1"/>
+<text x="685.0" y="38.0" font-size="12.5" fill="#0d47a1" text-anchor="middle" font-weight="700">σ′ (kPa)</text>
+<polyline points="600.0,66.0 661.9,186.0 669.4,186.0 690.9,237.4 716.2,346.0" fill="none" stroke="#2e7d32" stroke-width="2.8"/>
+<text x="654.9" y="182.0" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">36.39</text>
+<text x="677.4" y="202.0" font-size="11.5" fill="#c62828" text-anchor="start" font-weight="700">40.80</text>
+<text x="683.9" y="251.4" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">53.46</text>
+<text x="709.2" y="338.0" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">68.36</text>
+<text x="400.0" y="372.0" font-size="11.5" fill="#607d8b" text-anchor="middle">σ 是連續折線；u 在 B 點（乾砂／毛細交界）跳到負值，σ′ 就在同一點往右跳 4.41 kPa</text>
+</svg>
+<div class="cap">圖 4-1　SM-2020-1 三條分布（按比例）。攔的錯：把毛細區的 \(u\) 寫成 0 或正值，以及 B 點只寫一組應力。B 點在乾砂側 \(u=0\)、在毛細側 \(u=-4.41\)，要寫兩次。</div>
+</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2020-1.html" target="_blank">SM-2020-1</a></b>
+$$\sigma_B=2.1(17.33)=36.39,\quad\sigma_C=36.39+0.9(18.97)=53.46,\quad\sigma_D=53.46+1.9(17.65)=87.00$$
+$$u_B=-0.5(9.81)(0.9)=-4.41,\quad u_C=0,\quad u_D=1.9(9.81)=18.64$$
+$$\sigma_B'=40.80,\quad\sigma_C'=53.46,\quad\sigma_D'=68.36\ \text{kPa}$$</div><div class="trap"><b>陷阱：考卷沒說要不要乘 \(S\)。</b>\(-S\gamma_wh_c\) 是常用的等效近似。乘不乘差一倍（−4.41 與 −8.83 kPa），作答時寫一行「部分飽和，孔隙水壓以 \(S\) 折減」就好。</div>
+</section>
+
+<section id="s5">
+<h2>§5　水位升降：總應力也會跟著變</h2>
+<div class="lead">水位動了，\(\sigma\) 和 \(u\) <b>都會變</b>，要分開算再相減：
+$$\Delta\sigma'=\Delta\sigma-\Delta u$$
+\(\Delta\sigma\) 來自孔隙裡的空氣與水互換（\(\gamma_t\leftrightarrow\gamma_{sat}\)），\(\Delta u\) 來自水頭改變。\(\Delta u\) 通常大得多，所以方向由它決定：水位升，\(\sigma'\) 減；水位降，\(\sigma'\) 增。</div><div class="fig"><!--FIG:g3-->
+<svg viewBox="0 0 800 322" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<text x="400.0" y="24.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">SM-2026-3：2 m 深處，水位由下方升到地表（長條按比例）</text>
+<rect x="70.0" y="93.7" width="58.0" height="156.3" fill="#b0bec5" stroke="#546e7a" stroke-width="1" opacity="0.5"/>
+<rect x="142.0" y="80.7" width="58.0" height="169.3" fill="#b0bec5" stroke="#546e7a" stroke-width="1.4"/>
+<text x="99.0" y="86.7" font-size="12" fill="#263238" text-anchor="middle">33.98</text>
+<text x="171.0" y="73.7" font-size="12" fill="#263238" text-anchor="middle" font-weight="700">36.80</text>
+<text x="99.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">前</text>
+<text x="171.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">後</text>
+<text x="135.0" y="288.0" font-size="13" fill="#263238" text-anchor="middle" font-weight="700">總應力 σ</text>
+<text x="135.0" y="307.0" font-size="11.5" fill="#546e7a" text-anchor="middle">＋2.82：孔隙的空氣換成水，土變重</text>
+<rect x="315.0" y="250.0" width="58.0" height="0.0" fill="#90caf9" stroke="#1565c0" stroke-width="1" opacity="0.5"/>
+<rect x="387.0" y="159.7" width="58.0" height="90.3" fill="#90caf9" stroke="#1565c0" stroke-width="1.4"/>
+<text x="344.0" y="243.0" font-size="12" fill="#263238" text-anchor="middle">0.00</text>
+<text x="416.0" y="152.7" font-size="12" fill="#263238" text-anchor="middle" font-weight="700">19.62</text>
+<text x="344.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">前</text>
+<text x="416.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">後</text>
+<text x="380.0" y="288.0" font-size="13" fill="#263238" text-anchor="middle" font-weight="700">孔隙水壓 u</text>
+<text x="380.0" y="307.0" font-size="11.5" fill="#1565c0" text-anchor="middle">＋19.62：由 0 變成 2 m 水頭</text>
+<rect x="560.0" y="93.7" width="58.0" height="156.3" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1" opacity="0.5"/>
+<rect x="632.0" y="171.0" width="58.0" height="79.0" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="589.0" y="86.7" font-size="12" fill="#263238" text-anchor="middle">33.98</text>
+<text x="661.0" y="164.0" font-size="12" fill="#263238" text-anchor="middle" font-weight="700">17.18</text>
+<text x="589.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">前</text>
+<text x="661.0" y="266.0" font-size="11" fill="#607d8b" text-anchor="middle">後</text>
+<text x="625.0" y="288.0" font-size="13" fill="#263238" text-anchor="middle" font-weight="700">有效應力 σ′</text>
+<text x="625.0" y="307.0" font-size="11.5" fill="#2e7d32" text-anchor="middle">−16.80：少了近一半</text>
+<line x1="40.0" y1="250.0" x2="760.0" y2="250.0" stroke="#455a64" stroke-width="1.3"/>
+</svg>
+<div class="cap">圖 5-1　SM-2026-3 水位上升前後。攔的錯：只扣 19.62 kPa 的水壓，忘了土變重 2.82 kPa。正確是 33.98 → 17.18，只扣水壓會得 14.36。</div>
+</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a></b>　\(z=2\) m，\(\gamma_t=16.99\)、\(\gamma_{sat}=18.40\)
+$$\sigma_{v0}'=16.99(2)-0=33.98\quad\to\quad\sigma_{v1}'=18.40(2)-9.81(2)=17.18\ \text{kPa}$$
+$$\Delta\sigma_v'=-16.80\ \text{kPa}\ (-49\%)$$
+水位剛到地表時，\(\gamma_tz\) 變成 \(\gamma'z\)。要寫的假設：原水位以上的毛細吸力忽略不計；水位上升後該層完全飽和。</div><table>
+<thead><tr><th>題目</th><th>水怎麼動</th><th>\(\Delta\sigma\)</th><th>\(\Delta u\)</th><th>\(\Delta\sigma'\)</th><th>接下來問什麼</th></tr></thead>
+<tbody>
+<tr><td><a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a></td><td>升到地表</td><td>+2.82</td><td>+19.62</td><td>−16.80</td><td>（只問變化）回脹、承載力與抗剪強度下降</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2015-4.html" target="_blank">SM-2015-4</a>（副）</td><td>砂層抽降 5 m</td><td>−10.0</td><td>−24.5</td><td>+14.5</td><td>黏土中點增量 → 壓密 7.08 cm</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2024-3.html" target="_blank">SM-2024-3</a>（副）</td><td>施工降水 16 m</td><td>−49.98</td><td>−156.96</td><td>+106.98</td><td>NC／OC 沉陷</td></tr>
+</tbody>
+</table><div class="why"><b>為什麼抽水會讓地層下陷？</b>水不再幫忙撐，重量全部落到土粒骨架上，\(\sigma'\) 變大，黏土就壓密。<a class="qlink" href="problems-view/SM-2015-4.html" target="_blank">SM-2015-4</a> 的 \(\Delta u\) 是 24.5 而不是 49：只有黏土頂面的水頭降了 5 m、底面沒變，中點只降一半。</div>
+</section>
+
+<section id="s6">
+<h2>§6　外加荷重：深處分到多少</h2>
+<div class="lead">地表放一塊載重，壓力往下、往外散開。彈性解的結果只跟「面積有多大（相對深度）」和「點在哪」有關：
+$$\Delta\sigma_z=q\cdot I(m,n),\qquad m=\frac Bz,\ n=\frac Lz$$
+\(I(m,n)\) 是<b>矩形角點正下方</b>的係數。</div><h3>6.1　不在角上的點：把它切成角</h3><div class="fig"><!--FIG:g4-->
+<svg viewBox="0 0 800 376" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<defs><marker id="g4a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#455a64"/></marker></defs>
+<rect x="132.0" y="60.0" width="92.0" height="92.0" fill="#ffe0b2" stroke="#455a64" stroke-width="1.4"/>
+<text x="178.0" y="104.0" font-size="12.5" fill="#263238" text-anchor="middle" font-weight="700">① 40 × 40</text>
+<text x="178.0" y="122.0" font-size="12" fill="#263238" text-anchor="middle">I = 0.1752</text>
+<rect x="40.0" y="152.0" width="92.0" height="92.0" fill="#c8e6c9" stroke="#455a64" stroke-width="1.4"/>
+<text x="86.0" y="196.0" font-size="12.5" fill="#263238" text-anchor="middle" font-weight="700">② 40 × 40</text>
+<text x="86.0" y="214.0" font-size="12" fill="#263238" text-anchor="middle">I = 0.1752</text>
+<rect x="132.0" y="152.0" width="184.0" height="92.0" fill="#bbdefb" stroke="#455a64" stroke-width="1.4"/>
+<text x="224.0" y="196.0" font-size="12.5" fill="#263238" text-anchor="middle" font-weight="700">③ 80 × 40</text>
+<text x="224.0" y="214.0" font-size="12" fill="#263238" text-anchor="middle">I = 0.1999</text>
+<circle cx="132.0" cy="152.0" r="5.5" fill="#c62828" stroke="none" stroke-width="1"/>
+<text x="123.0" y="143.0" font-size="14" fill="#c62828" text-anchor="end" font-weight="700">A</text>
+<text x="178.0" y="34.0" font-size="13" fill="#0d47a1" text-anchor="middle" font-weight="700">平面：A 是三塊共同的角</text>
+<line x1="40.0" y1="262.0" x2="132.0" y2="262.0" stroke="#607d8b" stroke-width="1.3"/><line x1="40.0" y1="256.0" x2="40.0" y2="268.0" stroke="#607d8b" stroke-width="1.3"/><line x1="132.0" y1="256.0" x2="132.0" y2="268.0" stroke="#607d8b" stroke-width="1.3"/>
+<line x1="132.0" y1="262.0" x2="316.0" y2="262.0" stroke="#607d8b" stroke-width="1.3"/><line x1="132.0" y1="256.0" x2="132.0" y2="268.0" stroke="#607d8b" stroke-width="1.3"/><line x1="316.0" y1="256.0" x2="316.0" y2="268.0" stroke="#607d8b" stroke-width="1.3"/>
+<text x="86.0" y="280.0" font-size="11" fill="#607d8b" text-anchor="middle">40 m</text>
+<text x="224.0" y="280.0" font-size="11" fill="#607d8b" text-anchor="middle">80 m</text>
+<text x="590.0" y="34.0" font-size="13" fill="#0d47a1" text-anchor="middle" font-weight="700">影響圖：1 Unit＝40 m，A 放圓心</text>
+<polygon points="590.0,178.0 590.0,120.0 648.0,120.0 648.0,178.0 706.0,178.0 706.0,236.0 532.0,236.0 532.0,178.0" fill="#ffcc80" stroke="#ef6c00" stroke-width="2" opacity="0.65"/>
+<circle cx="590" cy="178" r="15.6" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="23.2" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="30.1" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="36.9" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="44.5" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="53.2" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="64.4" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="80.5" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<circle cx="590" cy="178" r="110.7" fill="none" stroke="#90a4ae" stroke-width="0.8"/>
+<line x1="590.0" y1="178.0" x2="712.7" y2="178.0" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="706.7" y2="215.9" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="689.3" y2="250.1" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="662.1" y2="277.3" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="627.9" y2="294.7" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="590.0" y2="300.7" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="552.1" y2="294.7" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="517.9" y2="277.3" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="490.7" y2="250.1" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="473.3" y2="215.9" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="467.3" y2="178.0" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="473.3" y2="140.1" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="490.7" y2="105.9" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="517.9" y2="78.7" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="552.1" y2="61.3" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="590.0" y2="55.3" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="627.9" y2="61.3" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="662.1" y2="78.7" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="689.3" y2="105.9" stroke="#b0bec5" stroke-width="0.7"/>
+<line x1="590.0" y1="178.0" x2="706.7" y2="140.1" stroke="#b0bec5" stroke-width="0.7"/>
+<circle cx="590.0" cy="178.0" r="5" fill="#c62828" stroke="none" stroke-width="1"/>
+<line x1="561.0" y1="326.0" x2="619.0" y2="326.0" stroke="#263238" stroke-width="1.3"/><line x1="561.0" y1="320.0" x2="561.0" y2="332.0" stroke="#263238" stroke-width="1.3"/><line x1="619.0" y1="320.0" x2="619.0" y2="332.0" stroke="#263238" stroke-width="1.3"/>
+<text x="630.0" y="330.0" font-size="11.5" fill="#263238" text-anchor="start">1 Unit</text>
+<text x="400.0" y="362.0" font-size="12.5" fill="#263238" text-anchor="middle" font-weight="700">切塊：200 ×（0.1752＋0.1752＋0.1999）＝110.06 kPa　｜　數格：約 110 格 × 0.005 × 200 ≈ 110 kPa</text>
+</svg>
+<div class="cap">圖 6-1　SM-2025-4。左：以 A 為公共角切成三塊。右：同一塊面積按「1 Unit＝40 m」畫在影響圖上，A 在圓心。攔的錯：把 T 形當一塊、拿形心算；或切完的矩形沒有角落在 A 上。兩種方法獨立算出 110 kPa，可以互相驗算。</div>
+</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2025-4.html" target="_blank">SM-2025-4</a></b>　\(z=40\) m，\(q=200\) kPa
+<ul>
+<li>① 40×40 → \(I(1,1)=0.1752\)　② 40×40 → 0.1752　③ 80×40 → \(I(2,1)=0.1999\)</li>
+</ul>
+$$\Delta\sigma_z=200(0.1752+0.1752+0.1999)=200(0.5503)=110.06\ \text{kPa}$$
+<b>影響圖用法：</b>把深度 \(z\) 對成圖上的「1 Unit」，照這個比例重畫荷重平面，求的點放圓心，數蓋到幾格：\(\Delta\sigma_z=0.005\times N\times q\)。每一格貢獻相同，不滿一格就估比例。</div><div class="why"><b>疊加為什麼合法？</b>Boussinesq 假設土是線性彈性，兩塊荷重的效果可以直接相加，也可以相減。所以 L 形、挖空、點在荷重外，都能用「加幾塊、減幾塊」做出來。<br>
+<b>兩個上限：</b>單一角點 \(I\le0.25\)（無限大面積的四分之一）；全部加起來 \(\le1\)。超過就是查錯表。</div><h3>6.2　2:1 法與彈性解差在哪</h3><div class="fig"><!--FIG:g5-->
+<svg viewBox="0 0 800 366" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<rect x="90.0" y="60.0" width="420.0" height="290.0" fill="#fbfaf7" stroke="#cfd8dc" stroke-width="1"/>
+<line x1="90.0" y1="60.0" x2="90.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="90.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">0</text>
+<line x1="195.0" y1="60.0" x2="195.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="195.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">0.25</text>
+<line x1="300.0" y1="60.0" x2="300.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="300.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">0.5</text>
+<line x1="405.0" y1="60.0" x2="405.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="405.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">0.75</text>
+<line x1="510.0" y1="60.0" x2="510.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="510.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">1</text>
+<line x1="90.0" y1="60.0" x2="510.0" y2="60.0" stroke="#eceff1" stroke-width="1"/>
+<text x="82.0" y="64.0" font-size="11" fill="#607d8b" text-anchor="end">0B</text>
+<line x1="90.0" y1="156.7" x2="510.0" y2="156.7" stroke="#eceff1" stroke-width="1"/>
+<text x="82.0" y="160.7" font-size="11" fill="#607d8b" text-anchor="end">1B</text>
+<line x1="90.0" y1="253.3" x2="510.0" y2="253.3" stroke="#eceff1" stroke-width="1"/>
+<text x="82.0" y="257.3" font-size="11" fill="#607d8b" text-anchor="end">2B</text>
+<line x1="90.0" y1="350.0" x2="510.0" y2="350.0" stroke="#eceff1" stroke-width="1"/>
+<text x="82.0" y="354.0" font-size="11" fill="#607d8b" text-anchor="end">3B</text>
+<text x="300.0" y="32.0" font-size="13.5" fill="#0d47a1" text-anchor="middle" font-weight="700">方形均布荷重下的 Δσ<tspan dy="3.8" font-size="10.0">z</tspan><tspan dy="-3.8"> / q</tspan></text>
+<text x="50.0" y="52.0" font-size="11" fill="#607d8b" text-anchor="middle">深度</text>
+<polyline points="510.0,60.0 510.0,61.6 509.9,63.2 509.7,64.8 509.3,66.4 508.6,68.1 507.6,69.7 506.3,71.3 504.5,72.9 502.4,74.5 499.8,76.1 496.8,77.7 493.4,79.3 489.5,80.9 485.2,82.6 480.5,84.2 475.5,85.8 470.1,87.4 464.5,89.0 458.5,90.6 452.3,92.2 445.9,93.8 439.4,95.4 432.7,97.1 425.9,98.7 419.0,100.3 412.1,101.9 405.1,103.5 398.2,105.1 391.3,106.7 384.4,108.3 377.5,109.9 370.8,111.6 364.1,113.2 357.5,114.8 351.1,116.4 344.7,118.0 338.5,119.6 332.4,121.2 326.4,122.8 320.5,124.4 314.8,126.1 309.2,127.7 303.8,129.3 298.5,130.9 293.3,132.5 288.3,134.1 283.4,135.7 278.7,137.3 274.1,138.9 269.6,140.6 265.2,142.2 261.0,143.8 256.8,145.4 252.8,147.0 249.0,148.6 245.2,150.2 241.5,151.8 238.0,153.4 234.5,155.1 231.2,156.7 227.9,158.3 224.8,159.9 221.7,161.5 218.7,163.1 215.8,164.7 213.0,166.3 210.3,167.9 207.7,169.6 205.1,171.2 202.6,172.8 200.2,174.4 197.9,176.0 195.6,177.6 193.4,179.2 191.2,180.8 189.1,182.4 187.1,184.1 185.1,185.7 183.2,187.3 181.3,188.9 179.5,190.5 177.7,192.1 176.0,193.7 174.3,195.3 172.7,196.9 171.1,198.6 169.5,200.2 168.0,201.8 166.6,203.4 165.2,205.0 163.8,206.6 162.4,208.2 161.1,209.8 159.8,211.4 158.6,213.1 157.3,214.7 156.1,216.3 155.0,217.9 153.9,219.5 152.7,221.1 151.7,222.7 150.6,224.3 149.6,225.9 148.6,227.6 147.6,229.2 146.7,230.8 145.7,232.4 144.8,234.0 143.9,235.6 143.1,237.2 142.2,238.8 141.4,240.4 140.6,242.1 139.8,243.7 139.0,245.3 138.3,246.9 137.5,248.5 136.8,250.1 136.1,251.7 135.4,253.3 134.7,254.9 134.1,256.6 133.4,258.2 132.8,259.8 132.1,261.4 131.5,263.0 130.9,264.6 130.4,266.2 129.8,267.8 129.2,269.4 128.7,271.1 128.1,272.7 127.6,274.3 127.1,275.9 126.6,277.5 126.1,279.1 125.6,280.7 125.1,282.3 124.7,283.9 124.2,285.6 123.8,287.2 123.3,288.8 122.9,290.4 122.5,292.0 122.0,293.6 121.6,295.2 121.2,296.8 120.8,298.4 120.5,300.1 120.1,301.7 119.7,303.3 119.3,304.9 119.0,306.5 118.6,308.1 118.3,309.7 117.9,311.3 117.6,312.9 117.3,314.6 117.0,316.2 116.6,317.8 116.3,319.4 116.0,321.0 115.7,322.6 115.4,324.2 115.1,325.8 114.8,327.4 114.6,329.1 114.3,330.7 114.0,332.3 113.7,333.9 113.5,335.5 113.2,337.1 113.0,338.7 112.7,340.3 112.5,341.9 112.2,343.6 112.0,345.2 111.8,346.8 111.5,348.4 111.3,350.0" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<polyline points="195.0,60.0 195.0,61.6 195.0,63.2 195.0,64.8 195.0,66.4 195.0,68.1 194.9,69.7 194.9,71.3 194.8,72.9 194.7,74.5 194.6,76.1 194.5,77.7 194.4,79.3 194.2,80.9 194.1,82.6 193.9,84.2 193.6,85.8 193.4,87.4 193.1,89.0 192.8,90.6 192.5,92.2 192.1,93.8 191.7,95.4 191.3,97.1 190.8,98.7 190.4,100.3 189.9,101.9 189.4,103.5 188.8,105.1 188.2,106.7 187.6,108.3 187.0,109.9 186.4,111.6 185.7,113.2 185.0,114.8 184.3,116.4 183.6,118.0 182.9,119.6 182.1,121.2 181.4,122.8 180.6,124.4 179.8,126.1 179.0,127.7 178.2,129.3 177.3,130.9 176.5,132.5 175.7,134.1 174.8,135.7 174.0,137.3 173.1,138.9 172.3,140.6 171.4,142.2 170.5,143.8 169.7,145.4 168.8,147.0 167.9,148.6 167.0,150.2 166.2,151.8 165.3,153.4 164.5,155.1 163.6,156.7 162.7,158.3 161.9,159.9 161.0,161.5 160.2,163.1 159.4,164.7 158.5,166.3 157.7,167.9 156.9,169.6 156.1,171.2 155.3,172.8 154.5,174.4 153.7,176.0 152.9,177.6 152.1,179.2 151.3,180.8 150.6,182.4 149.8,184.1 149.1,185.7 148.4,187.3 147.6,188.9 146.9,190.5 146.2,192.1 145.5,193.7 144.8,195.3 144.1,196.9 143.5,198.6 142.8,200.2 142.1,201.8 141.5,203.4 140.8,205.0 140.2,206.6 139.6,208.2 139.0,209.8 138.4,211.4 137.8,213.1 137.2,214.7 136.6,216.3 136.0,217.9 135.4,219.5 134.9,221.1 134.3,222.7 133.8,224.3 133.3,225.9 132.7,227.6 132.2,229.2 131.7,230.8 131.2,232.4 130.7,234.0 130.2,235.6 129.7,237.2 129.3,238.8 128.8,240.4 128.3,242.1 127.9,243.7 127.4,245.3 127.0,246.9 126.6,248.5 126.1,250.1 125.7,251.7 125.3,253.3 124.9,254.9 124.5,256.6 124.1,258.2 123.7,259.8 123.3,261.4 122.9,263.0 122.6,264.6 122.2,266.2 121.8,267.8 121.5,269.4 121.1,271.1 120.8,272.7 120.4,274.3 120.1,275.9 119.7,277.5 119.4,279.1 119.1,280.7 118.8,282.3 118.5,283.9 118.2,285.6 117.9,287.2 117.6,288.8 117.3,290.4 117.0,292.0 116.7,293.6 116.4,295.2 116.1,296.8 115.8,298.4 115.6,300.1 115.3,301.7 115.0,303.3 114.8,304.9 114.5,306.5 114.3,308.1 114.0,309.7 113.8,311.3 113.5,312.9 113.3,314.6 113.1,316.2 112.8,317.8 112.6,319.4 112.4,321.0 112.1,322.6 111.9,324.2 111.7,325.8 111.5,327.4 111.3,329.1 111.1,330.7 110.9,332.3 110.7,333.9 110.5,335.5 110.3,337.1 110.1,338.7 109.9,340.3 109.7,341.9 109.5,343.6 109.3,345.2 109.1,346.8 109.0,348.4 108.8,350.0" fill="none" stroke="#1565c0" stroke-width="2.8"/>
+<polyline points="510.0,60.0 496.3,61.6 483.3,63.2 471.0,64.8 459.1,66.4 447.9,68.1 437.1,69.7 426.8,71.3 417.0,72.9 407.6,74.5 398.6,76.1 389.9,77.7 381.7,79.3 373.7,80.9 366.1,82.6 358.8,84.2 351.8,85.8 345.0,87.4 338.5,89.0 332.3,90.6 326.2,92.2 320.5,93.8 314.9,95.4 309.5,97.1 304.3,98.7 299.3,100.3 294.4,101.9 289.8,103.5 285.2,105.1 280.9,106.7 276.7,108.3 272.6,109.9 268.6,111.6 264.8,113.2 261.1,114.8 257.5,116.4 254.1,118.0 250.7,119.6 247.4,121.2 244.3,122.8 241.2,124.4 238.2,126.1 235.3,127.7 232.5,129.3 229.8,130.9 227.1,132.5 224.6,134.1 222.1,135.7 219.6,137.3 217.3,138.9 215.0,140.6 212.7,142.2 210.5,143.8 208.4,145.4 206.3,147.0 204.3,148.6 202.4,150.2 200.5,151.8 198.6,153.4 196.8,155.1 195.0,156.7 193.3,158.3 191.6,159.9 189.9,161.5 188.3,163.1 186.8,164.7 185.2,166.3 183.7,167.9 182.3,169.6 180.9,171.2 179.5,172.8 178.1,174.4 176.8,176.0 175.5,177.6 174.2,179.2 173.0,180.8 171.7,182.4 170.6,184.1 169.4,185.7 168.3,187.3 167.1,188.9 166.1,190.5 165.0,192.1 163.9,193.7 162.9,195.3 161.9,196.9 160.9,198.6 160.0,200.2 159.0,201.8 158.1,203.4 157.2,205.0 156.3,206.6 155.4,208.2 154.6,209.8 153.8,211.4 152.9,213.1 152.1,214.7 151.3,216.3 150.6,217.9 149.8,219.5 149.1,221.1 148.3,222.7 147.6,224.3 146.9,225.9 146.2,227.6 145.5,229.2 144.9,230.8 144.2,232.4 143.6,234.0 142.9,235.6 142.3,237.2 141.7,238.8 141.1,240.4 140.5,242.1 139.9,243.7 139.4,245.3 138.8,246.9 138.3,248.5 137.7,250.1 137.2,251.7 136.7,253.3 136.2,254.9 135.6,256.6 135.1,258.2 134.7,259.8 134.2,261.4 133.7,263.0 133.2,264.6 132.8,266.2 132.3,267.8 131.9,269.4 131.4,271.1 131.0,272.7 130.6,274.3 130.2,275.9 129.8,277.5 129.4,279.1 129.0,280.7 128.6,282.3 128.2,283.9 127.8,285.6 127.4,287.2 127.1,288.8 126.7,290.4 126.3,292.0 126.0,293.6 125.6,295.2 125.3,296.8 124.9,298.4 124.6,300.1 124.3,301.7 124.0,303.3 123.6,304.9 123.3,306.5 123.0,308.1 122.7,309.7 122.4,311.3 122.1,312.9 121.8,314.6 121.5,316.2 121.2,317.8 121.0,319.4 120.7,321.0 120.4,322.6 120.1,324.2 119.9,325.8 119.6,327.4 119.3,329.1 119.1,330.7 118.8,332.3 118.6,333.9 118.3,335.5 118.1,337.1 117.9,338.7 117.6,340.3 117.4,341.9 117.1,343.6 116.9,345.2 116.7,346.8 116.5,348.4 116.2,350.0" fill="none" stroke="#ef6c00" stroke-width="2.4" stroke-dasharray="7,4"/>
+<circle cx="231.2" cy="156.7" r="4" fill="#c62828" stroke="none" stroke-width="1"/>
+<circle cx="163.6" cy="156.7" r="4" fill="#1565c0" stroke="none" stroke-width="1"/>
+<circle cx="195.0" cy="156.7" r="4" fill="#ef6c00" stroke="none" stroke-width="1"/>
+<line x1="536.0" y1="92.0" x2="562.0" y2="92.0" stroke="#c62828" stroke-width="3"/>
+<text x="570.0" y="96.0" font-size="12.5" fill="#c62828" text-anchor="start" font-weight="700">中心點（切成四塊角隅）</text>
+<text x="570.0" y="116.0" font-size="12" fill="#263238" text-anchor="start">z = B：0.336</text>
+<text x="570.0" y="134.0" font-size="11.5" fill="#607d8b" text-anchor="start">4 × I(0.5, 0.5)</text>
+<line x1="536.0" y1="180.0" x2="562.0" y2="180.0" stroke="#ef6c00" stroke-width="3" stroke-dasharray="7,4"/>
+<text x="570.0" y="184.0" font-size="12.5" fill="#ef6c00" text-anchor="start" font-weight="700">2:1 法（該深度的平均）</text>
+<text x="570.0" y="204.0" font-size="12" fill="#263238" text-anchor="start">z = B：0.250</text>
+<text x="570.0" y="222.0" font-size="11.5" fill="#607d8b" text-anchor="start">1/(1+1)²</text>
+<line x1="536.0" y1="268.0" x2="562.0" y2="268.0" stroke="#1565c0" stroke-width="3"/>
+<text x="570.0" y="272.0" font-size="12.5" fill="#1565c0" text-anchor="start" font-weight="700">角點（一塊角隅）</text>
+<text x="570.0" y="292.0" font-size="12" fill="#263238" text-anchor="start">z = B：0.175</text>
+<text x="570.0" y="310.0" font-size="11.5" fill="#607d8b" text-anchor="start">地表處為 0.25</text>
+</svg>
+<div class="cap">圖 6-2　方形均布荷重下，中心、角點與 2:1 法的 \(\Delta\sigma_z/q\)。攔的錯：把 2:1 法的答案當成中心點的應力。在 \(z=B\) 處，2:1 給 0.25，中心其實是 0.336。</div>
+</div><div class="box">$$\text{2:1 法：}\ \Delta\sigma_z=\frac{Q}{(B+z)(L+z)}\qquad z\ \text{從基礎底面起算}$$
+<a class="qlink" href="problems-view/SM-2011-3.html" target="_blank">SM-2011-3</a>（副）用它沿 3 m 黏土取平均，得 55.56 kPa；<a class="qlink" href="problems-view/SM-2003-2.html" target="_blank">SM-2003-2</a>（副）考卷指名可用 2:1。兩題都只給名稱、沒印式子。</div><div class="trap"><b>陷阱：大面積填土不擴散。</b><a class="qlink" href="problems-view/SM-2016-1.html" target="_blank">SM-2016-1</a>（副）6 m 覆土 \(\gamma H=96\) kPa，荷重寬度遠大於土層深度，每一點都是 96 kPa。拿去套 2:1 法就錯了。</div>
+</section>
+
+<section id="s7">
+<h2>§7　應力轉換：同一點、不同方向的面</h2>
+<div class="lead">一點的應力狀態只有一個，但切不同方向的面，會看到不同的 \((\sigma,\tau)\)。所有方向的 \((\sigma,\tau)\) 剛好落在一個圓上：
+$$C=\frac{\sigma_1+\sigma_3}2,\qquad R=\frac{\sigma_1-\sigma_3}2,\qquad\text{面轉 }\theta\Leftrightarrow\text{圓上轉 }2\theta$$</div><div class="fig"><!--FIG:g6-->
+<svg viewBox="0 0 800 384" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<defs><marker id="g6a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1565c0"/></marker><marker id="g6b" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2e7d32"/></marker><marker id="g6r" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c62828"/></marker></defs>
+<polygon points="40.0,250.0 217.6,185.3 270.0,250.0" fill="#f3ece6" stroke="#6d4c41" stroke-width="1.8"/>
+<text x="150.0" y="34.0" font-size="13" fill="#0d47a1" text-anchor="middle" font-weight="700">土壤單元（角度按比例）</text>
+<line x1="111.0" y1="168.8" x2="127.5" y2="213.9" stroke="#1565c0" stroke-width="2" marker-end="url(#g6a)"/>
+<text x="107.0" y="160.8" font-size="13" fill="#1565c0" text-anchor="middle" font-weight="700">2</text>
+<line x1="87.8" y1="222.0" x2="117.9" y2="211.0" stroke="#1565c0" stroke-width="2" marker-end="url(#g6a)"/>
+<text x="80.8" y="211.7" font-size="12" fill="#1565c0" text-anchor="end">τ 2</text>
+<line x1="287.3" y1="182.4" x2="246.9" y2="215.2" stroke="#2e7d32" stroke-width="2" marker-end="url(#g6b)"/>
+<text x="291.3" y="176.4" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="700">5</text>
+<line x1="277.8" y1="245.0" x2="259.8" y2="223.0" stroke="#2e7d32" stroke-width="2" marker-end="url(#g6b)"/>
+<text x="281.8" y="239.7" font-size="12" fill="#2e7d32" text-anchor="start">τ 3</text>
+<text x="92.0" y="245.0" font-size="11" fill="#607d8b" text-anchor="middle">20°</text>
+<text x="243.0" y="242.0" font-size="11" fill="#607d8b" text-anchor="middle">51°</text>
+<text x="155.0" y="270.0" font-size="12" fill="#263238" text-anchor="middle">水平面（待求 σ<tspan dy="3.4" font-size="8.9">h</tspan><tspan dy="-3.4">、τ</tspan><tspan dy="3.4" font-size="8.9">h</tspan><tspan dy="-3.4">）</tspan></text>
+<line x1="324.0" y1="190.0" x2="744.0" y2="190.0" stroke="#455a64" stroke-width="1.4"/>
+<line x1="330.0" y1="24.4" x2="330.0" y2="355.6" stroke="#455a64" stroke-width="1.4"/>
+<text x="748.0" y="194.0" font-size="13" fill="#263238" text-anchor="start">σ</text>
+<text x="334.0" y="26.4" font-size="13" fill="#263238" text-anchor="start">τ</text>
+<circle cx="529.3" cy="190.0" r="141.4" fill="#f3e5f5" fill-opacity="0.5" stroke="#6a1b9a" stroke-width="2.2"/>
+<line x1="422.0" y1="282.0" x2="670.7" y2="191.5" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="6,4"/>
+<line x1="560.0" y1="52.0" x2="670.7" y2="191.5" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="6,4"/>
+<line x1="670.7" y1="190.0" x2="529.3" y2="48.6" stroke="#ef6c00" stroke-width="1.8" stroke-dasharray="6,4"/>
+<circle cx="529.3" cy="190.0" r="3.5" fill="#6a1b9a" stroke="none" stroke-width="1"/>
+<text x="529.3" y="208.0" font-size="11.5" fill="#6a1b9a" text-anchor="middle">C 4.333</text>
+<circle cx="422.0" cy="282.0" r="5" fill="#1565c0" stroke="none" stroke-width="1"/>
+<text x="414.0" y="298.0" font-size="12" fill="#1565c0" text-anchor="end" font-weight="700">左斜面 (2, −2)</text>
+<circle cx="560.0" cy="52.0" r="5" fill="#2e7d32" stroke="none" stroke-width="1"/>
+<text x="568.0" y="44.0" font-size="12" fill="#2e7d32" text-anchor="start" font-weight="700">右斜面 (5, 3)</text>
+<circle cx="388.0" cy="190.0" r="5" fill="#c62828" stroke="none" stroke-width="1"/>
+<text x="382.0" y="180.0" font-size="12" fill="#c62828" text-anchor="end" font-weight="700">σ<tspan dy="3.4" font-size="8.9">3</tspan><tspan dy="-3.4"> 1.26</tspan></text>
+<circle cx="670.7" cy="190.0" r="6" fill="#c62828" stroke="none" stroke-width="1"/>
+<text x="678.7" y="180.0" font-size="12" fill="#c62828" text-anchor="start" font-weight="700">σ<tspan dy="3.4" font-size="8.9">1</tspan><tspan dy="-3.4"> 7.41</tspan></text>
+<text x="678.7" y="210.0" font-size="12" fill="#c62828" text-anchor="start" font-weight="700">極點 P</text>
+<circle cx="529.3" cy="48.6" r="4.5" fill="#ef6c00" stroke="none" stroke-width="1"/>
+<text x="521.3" y="40.6" font-size="12" fill="#ef6c00" text-anchor="end" font-weight="700">τ<tspan dy="3.4" font-size="8.9">max</tspan><tspan dy="-3.4"> 3.07</tspan></text>
+<text x="532.4" y="268.1" font-size="11.5" fill="#1565c0" text-anchor="start">平行左斜面 20°</text>
+<text x="649.7" y="100.3" font-size="11.5" fill="#2e7d32" text-anchor="start">平行右斜面 51°</text>
+<text x="400.0" y="372.0" font-size="11.5" fill="#263238" text-anchor="middle">過 (2, −2) 畫 20° 線、過 (5, 3) 畫 51° 線，兩線交在圓上同一點 P；從 P 畫水平線碰到 (1.26, 0) → 水平面就是最小主應力面</text>
+</svg>
+<div class="cap">圖 7-1　SM-2004-2 的土壤單元與莫爾圓（按比例）。攔的錯：兩個斜面的剪應力取同號（圓心、半徑全錯），以及把兩面當成互相垂直、直接取平均當圓心。</div>
+</div><div class="box"><b>手算：<a class="qlink" href="problems-view/SM-2004-2.html" target="_blank">SM-2004-2</a></b>　兩斜面不垂直，圓心要用「到圓心等距」求
+$$(2-C)^2+(-2)^2=(5-C)^2+3^2\ \Rightarrow\ C=4.333,\quad R=3.073$$
+$$\sigma_1=C+R=7.41,\qquad\sigma_3=C-R=1.26\ \text{kPa}$$
+㈠ 從左斜面（20°）順時針轉 20° 到水平面 → 圓上順時針轉 40°，由 −139.4° 到 −179.4°，幾乎就是最左端：\(\sigma_h=1.26\) kPa、\(\tau_h=0\)。<br>
+㈢ 水平面是主應力面，\(\tau_{max}\)、\(\tau_{min}\) 面與它夾 45°（依本解符號約定，\(\tau_{max}\) 在 −45°、\(\tau_{min}\) 在 +45°）。</div><div class="why"><b>極點法為什麼成立？</b>圓周角等於圓心角的一半：圓上轉 \(2\theta\)，從圓周上的 P 看過去就只轉 \(\theta\)，剛好等於實際面的轉角。所以從 P 往某個方向畫線，碰到圓的那一點就是<b>平行那個方向的面</b>的應力。找 P 的方法：過任一已知點，畫一條平行於它所在面的線，交圓於 P。圖上兩條線交在同一點，就是最好的驗算。</div><div class="trap"><b>陷阱：土壤力學以壓為正。</b>剪應力的正負號有兩種約定，換約定時 \(\tau_{max}\) 與 \(\tau_{min}\) 面的方向會互換。答案前先寫一行約定，兩種都對。</div><p>這套幾何在 <a class="qlink" href="lecture-SM-U1-5.html" target="_blank">U1-5 強度與變形</a> 每次都會用到：破壞面與大主應力面夾 \(45^\circ+\phi/2\)，就是同一張圖加上破壞包絡線。</p>
+</section>
+
+<section id="s8">
+<h2>§8　解題決策流程</h2>
+<div class="fig"><!--FIG:g7-->
+<svg viewBox="0 0 800 482" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<defs><marker id="g7k" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#455a64"/></marker></defs>
+<rect x="190.0" y="13.0" width="420.0" height="38.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4" rx="8"/><text x="400.0" y="36.0" font-size="12.5" fill="#263238" text-anchor="middle">① 問的是「剖面上的應力」、「增量」還是「某方向的面」？</text>
+<line x1="400.0" y1="51.0" x2="400.0" y2="74.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<polygon points="400.0,75.0 510.0,108.0 400.0,141.0 290.0,108.0" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.4"/><text x="400.0" y="112.0" font-size="12" fill="#263238" text-anchor="middle">題目類型？</text>
+<line x1="290.0" y1="108.0" x2="232.0" y2="108.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<text x="262.0" y="98.0" font-size="11.5" fill="#607d8b" text-anchor="middle">剖面</text>
+<rect x="30.0" y="85.0" width="200.0" height="46.0" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4" rx="8"/><text x="130.0" y="103.0" font-size="12.5" fill="#263238" text-anchor="middle">單位重有給嗎？</text><text x="130.0" y="121.0" font-size="12.5" fill="#263238" text-anchor="middle">沒給 → 三相圖推 γ<tspan dy="3.5" font-size="9.2">t</tspan><tspan dy="-3.5">、γ</tspan><tspan dy="3.5" font-size="9.2">sat</tspan></text>
+<line x1="510.0" y1="108.0" x2="568.0" y2="108.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<text x="538.0" y="98.0" font-size="11.5" fill="#607d8b" text-anchor="middle">斜面</text>
+<rect x="570.0" y="85.0" width="200.0" height="46.0" fill="#ede7f6" stroke="#6a1b9a" stroke-width="1.4" rx="8"/><text x="670.0" y="103.0" font-size="12.5" fill="#263238" text-anchor="middle">莫爾圓：兩點定圓心</text><text x="670.0" y="121.0" font-size="12.5" fill="#263238" text-anchor="middle">（到圓心等距）</text>
+<line x1="670.0" y1="131.0" x2="670.0" y2="170.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<rect x="570.0" y="171.0" width="200.0" height="50.0" fill="#ede7f6" stroke="#6a1b9a" stroke-width="1.4" rx="8"/><text x="670.0" y="191.0" font-size="12.5" fill="#263238" text-anchor="middle">轉 2θ 或極點法</text><text x="670.0" y="209.0" font-size="12.5" fill="#263238" text-anchor="middle">先宣告正負號</text>
+<line x1="400.0" y1="141.0" x2="400.0" y2="172.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<text x="408.0" y="162.0" font-size="11.5" fill="#607d8b" text-anchor="start">外加荷重</text>
+<polygon points="400.0,175.0 505.0,208.0 400.0,241.0 295.0,208.0" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.4"/><text x="400.0" y="203.0" font-size="12" fill="#263238" text-anchor="middle">面積多大？</text><text x="400.0" y="221.0" font-size="12" fill="#263238" text-anchor="middle">點在哪？</text>
+<line x1="130.0" y1="131.0" x2="130.0" y2="172.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<polygon points="130.0,173.0 240.0,208.0 130.0,243.0 20.0,208.0" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.4"/><text x="130.0" y="203.0" font-size="12" fill="#263238" text-anchor="middle">上下邊界</text><text x="130.0" y="221.0" font-size="12" fill="#263238" text-anchor="middle">h 相同？</text>
+<line x1="80.0" y1="233.0" x2="80.0" y2="280.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<text x="74.0" y="262.0" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="700">是</text>
+<rect x="15.0" y="281.0" width="130.0" height="46.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4" rx="8"/><text x="80.0" y="299.0" font-size="12.5" fill="#263238" text-anchor="middle">靜水</text><text x="80.0" y="317.0" font-size="12.5" fill="#263238" text-anchor="middle">u = γ<tspan dy="3.5" font-size="9.2">w</tspan><tspan dy="-3.5"> × 水下深</tspan></text>
+<line x1="185.0" y1="232.0" x2="220.0" y2="280.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<text x="214.0" y="256.0" font-size="11.5" fill="#c62828" text-anchor="start" font-weight="700">否</text>
+<rect x="155.0" y="281.0" width="146.0" height="46.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4" rx="8"/><text x="228.0" y="299.0" font-size="12.5" fill="#263238" text-anchor="middle">h 線性內插</text><text x="228.0" y="317.0" font-size="12.5" fill="#263238" text-anchor="middle">u = (h − z)γ<tspan dy="3.5" font-size="9.2">w</tspan></text>
+<line x1="400.0" y1="241.0" x2="400.0" y2="280.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<rect x="312.0" y="281.0" width="176.0" height="62.0" fill="#fff8e1" stroke="#ef6c00" stroke-width="1.4" rx="8"/><text x="400.0" y="298.0" font-size="12.5" fill="#263238" text-anchor="middle">有限矩形：切塊疊加</text><text x="400.0" y="316.0" font-size="12.5" fill="#263238" text-anchor="middle">大面積：q 直接加</text><text x="400.0" y="334.0" font-size="12.5" fill="#263238" text-anchor="middle">指定 2:1 才用 2:1</text>
+<polyline points="80.0,327.0 80.0,384.0" fill="none" stroke="#455a64" stroke-width="1.6"/>
+<polyline points="228.0,327.0 228.0,384.0" fill="none" stroke="#455a64" stroke-width="1.6"/>
+<polyline points="80.0,384.0 228.0,384.0" fill="none" stroke="#455a64" stroke-width="1.6"/>
+<line x1="228.0" y1="384.0" x2="268.0" y2="384.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<line x1="400.0" y1="343.0" x2="400.0" y2="364.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<rect x="270.0" y="365.0" width="260.0" height="38.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4" rx="8"/><text x="400.0" y="388.0" font-size="12.5" fill="#263238" text-anchor="middle">σ = Σγh＋Δσ，σ′ = σ − u</text>
+<polyline points="670.0,221.0 670.0,384.0" fill="none" stroke="#455a64" stroke-width="1.6"/>
+<line x1="400.0" y1="403.0" x2="400.0" y2="428.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+<rect x="120.0" y="429.0" width="560.0" height="42.0" fill="#ede7f6" stroke="#6a1b9a" stroke-width="1.4" rx="8"/><text x="400.0" y="454.0" font-size="12.5" fill="#263238" text-anchor="middle">檢查：σ′ 往下遞增？　交界面兩側都寫？　I ≤ 0.25？　γ<tspan dy="3.5" font-size="9.2">w</tspan><tspan dy="-3.5"> 與假設寫了？</tspan></text>
+<polyline points="670.0,384.0 670.0,410.0" fill="none" stroke="#455a64" stroke-width="1.6"/>
+<line x1="670.0" y1="410.0" x2="640.0" y2="427.0" stroke="#455a64" stroke-width="1.6" marker-end="url(#g7k)"/>
+</svg>
+<div class="cap">圖 8-1　看到題目先分三路。攔的錯：還沒確認上下邊界水頭是否相同，就先寫靜水壓。</div>
+</div><div class="tens"><b>答題格式：</b>剖面題一律列表，每點一列、四欄 \(\sigma\)、\(h\)、\(u\)、\(\sigma'\)。閱卷者看得到步驟，自己也不會漏掉交界面。</div>
+</section>
+
+<section id="s9">
+<h2>§9　歷屆題 × 觀念對照表</h2>
+<p>P 有效應力剖面　G 三相推單位重　H 非靜水的水頭　C 毛細　W 水位升降　I 應力增量　M 莫爾圓　Z σ′＝0</p>
+<table>
+<thead><tr><th>題號</th><th>主／副</th><th>P</th><th>G</th><th>H</th><th>C</th><th>W</th><th>I</th><th>M</th><th>Z</th><th>答案（現行題解）</th></tr></thead>
+<tbody>
+<tr><td><a class="qlink" href="problems-view/SM-2004-2.html" target="_blank">SM-2004-2</a></td><td>主</td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td></td><td>7.41／1.26；\(\tau_h=0\)；±45°</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a></td><td>主</td><td>●</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td>\(\sigma'\)＝17.43／39.15／60.87</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2020-1.html" target="_blank">SM-2020-1</a></td><td>主</td><td>●</td><td>●</td><td></td><td>●</td><td></td><td></td><td></td><td></td><td>\(\sigma'_B=40.80\)、\(\sigma'_D=68.36\)</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a></td><td>主</td><td>●</td><td></td><td>●</td><td></td><td></td><td></td><td></td><td></td><td>38.38／56.14／73.90；向上 1.67×10⁻⁷ cm/s</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2025-4.html" target="_blank">SM-2025-4</a></td><td>主</td><td></td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td>110.06 kPa</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a></td><td>主</td><td>●</td><td>●</td><td></td><td></td><td>●</td><td></td><td></td><td></td><td>33.98 → 17.18（−16.80）</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2003-2.html" target="_blank">SM-2003-2</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td>2:1 法增量 → 沉陷</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2003-3.html" target="_blank">SM-2003-3</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td>開挖 6.08 m</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2007-2.html" target="_blank">SM-2007-2</a></td><td>副</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td>說明題</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2008-2.html" target="_blank">SM-2008-2</a></td><td>副</td><td>●</td><td>●</td><td></td><td></td><td></td><td>●</td><td></td><td></td><td>\(\sigma'_{v0}=66.90\)、\(\sigma'_{h0}=33.45\)</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2010-1.html" target="_blank">SM-2010-1</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>\(\sigma'_{v0}=111.9\)</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2010-2.html" target="_blank">SM-2010-2</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>分層土壓力</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2011-3.html" target="_blank">SM-2011-3</a></td><td>副</td><td>●</td><td>●</td><td></td><td></td><td></td><td>●</td><td></td><td></td><td>平均增量 55.56</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2012-1.html" target="_blank">SM-2012-1</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>有效覆土壓 83.47 → 深度</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2015-4.html" target="_blank">SM-2015-4</a></td><td>副</td><td>●</td><td></td><td>●</td><td></td><td>●</td><td></td><td></td><td></td><td>127.9 → 142.4</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2016-1.html" target="_blank">SM-2016-1</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td>覆土 96 kPa</td></tr>
+<tr><td><a class="qlink" href="problems-view/SM-2024-3.html" target="_blank">SM-2024-3</a></td><td>副</td><td>●</td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td><td>+106.98</td></tr>
+<tr><th>次數</th><th></th><th>14</th><th>5</th><th>3</th><th>1</th><th>3</th><th>5</th><th>1</th><th>2</th><th></th></tr>
+</tbody>
+</table><p>應力單位 kPa。17 題中有 14 題用到 P：先把有效應力剖面練到不會錯，投資報酬率最高。</p>
+</section>
+
+<section id="s10">
+<h2>§10　陷阱總表（考前十分鐘掃這一頁）</h2>
+<table>
+<thead><tr><th>#</th><th>觸發信號</th><th>錯誤思維</th><th>正確認知</th><th>出自</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>考卷沒給單位重</td><td>直接假設 18</td><td>用 \(G_s\)、\(w\)、\(e\)、\(S\) 推；三者知二</td><td>2009-3、2026-3</td></tr>
+<tr><td>2</td><td>給了 \(w\) 與 \(S_r\)</td><td>\(e=wG_s\)</td><td>\(e=wG_s/S_r\)；只有飽和才省略 \(S\)</td><td>2026-3</td></tr>
+<tr><td>3</td><td>要算 \(\sigma\)</td><td>水位下用 \(\gamma'\)</td><td>總應力一律用 \(\gamma_{sat}\)</td><td>2021-1</td></tr>
+<tr><td>4</td><td>砂層水頭高於地表</td><td>\(u=\gamma_w\times\) 水位下深度</td><td>\(u=(h-z)\gamma_w\)，\(h\) 用砂層的</td><td>2009-3</td></tr>
+<tr><td>5</td><td>三點都在高透水砂層</td><td>在砂層內也做線性內插</td><td>砂層 \(h\) 處處相同；內插只發生在黏土</td><td>2009-3</td></tr>
+<tr><td>6</td><td>黏土上下水頭不同</td><td>中點沿用靜水壓</td><td>中點 \(h\) 取上下平均</td><td>2021-1、2015-4</td></tr>
+<tr><td>7</td><td>「壓力水頭 7 m」</td><td>當成高出地表 7 m</td><td>就是 \(u=7\gamma_w\)</td><td>2003-3</td></tr>
+<tr><td>8</td><td>毛細區</td><td>\(u=0\)</td><td>\(u\lt0\)，\(\sigma'\gt\sigma\)</td><td>2020-1</td></tr>
+<tr><td>9</td><td>毛細區與乾砂交界</td><td>只寫一組應力</td><td>\(u\) 跳躍，上下兩側各寫一次</td><td>2020-1</td></tr>
+<tr><td>10</td><td>水位上升</td><td>只扣 \(\Delta u\)</td><td>\(\gamma_t\) 也變成 \(\gamma_{sat}\)，\(\sigma\) 會增加</td><td>2026-3</td></tr>
+<tr><td>11</td><td>水位下降</td><td>水位以上仍用 \(\gamma_{sat}\)</td><td>依題意改用乾或濕單位重</td><td>2024-3、2015-4</td></tr>
+<tr><td>12</td><td>問滲流「速率」</td><td>乘上面積</td><td>\(v=ki\)；流量才乘面積</td><td>2021-1</td></tr>
+<tr><td>13</td><td>荷重平面不是矩形</td><td>用形心、等面積矩形</td><td>以所求點為角切塊</td><td>2025-4</td></tr>
+<tr><td>14</td><td>查 \(I(m,n)\)</td><td>把 \(m\)、\(n\) 當成 \(z/B\)</td><td>\(m=B/z\)、\(n=L/z\)</td><td>2025-4</td></tr>
+<tr><td>15</td><td>2:1 法</td><td>\(z\) 從地表起算</td><td>從基礎底面起算</td><td>2011-3</td></tr>
+<tr><td>16</td><td>大面積填土</td><td>用 2:1 法擴散</td><td>各深度都是 \(\gamma H\)</td><td>2016-1</td></tr>
+<tr><td>17</td><td>給兩個斜面應力</td><td>取平均當圓心</td><td>兩面垂直才可以；否則用等距式</td><td>2004-2</td></tr>
+<tr><td>18</td><td>兩斜面剪應力方向</td><td>同號</td><td>先定約定，本題一正一負</td><td>2004-2</td></tr>
+<tr><td>19</td><td>面轉 20°</td><td>圓上也轉 20°</td><td>圓上轉 40°</td><td>2004-2</td></tr>
+<tr><td>20</td><td>\(K_0\) 乘應力</td><td>\(K_0\sigma\)</td><td>\(K_0\) 只乘 \(\sigma'\)，再加 \(u\)</td><td>2008-2</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s11">
+<h2>§11　自我檢測：能回答才算讀懂</h2>
+<details><summary>1. 為什麼土的強度與沉陷只看 \(\sigma'\)？</summary><p>水不能抵抗剪力，也幾乎不可壓縮；能擠緊、能磨擦的只有土粒接觸力，\(\sigma'\) 就是它的平均值。</p></details>
+<details><summary>2. 地表是水面時，\(\sigma'=\gamma'z\) 怎麼來的？</summary><p>\(\sigma=\gamma_{sat}z\)、\(u=\gamma_wz\)，相減得 \((\gamma_{sat}-\gamma_w)z\)。只在靜水成立。</p></details>
+<details><summary>3. 湖水加深 5 m，湖底土的 \(\sigma'\) 變多少？</summary><p>不變。\(\sigma\) 與 \(u\) 同樣增加 \(5\gamma_w\)。這和「水位在土裡上升」不同，後者 \(\sigma\) 增加得比 \(u\) 少。</p></details>
+<details><summary>4. 2009-3 的 A、B、C 為什麼不用內插？</summary><p>三點都在受壓砂層，砂的 \(k\) 大、水頭損失可忽略，總水頭都等於水壓計讀到的 +1 m。</p></details>
+<details><summary>5. 2021-1 的 B 點為什麼可以取平均？</summary><p>均質黏土、穩定滲流，\(i\) 為常數，總水頭沿深度是直線；B 在正中間。</p></details>
+<details><summary>6. 向上滲流時 \(\sigma'\) 為什麼變小？</summary><p>滲流力向上，抵掉一部分土的有效重；用水壓的說法，就是 \(u\) 比靜水大。</p></details>
+<details><summary>7. 濕砂站得住、乾砂和浸水的砂站不住，為什麼？</summary><p>濕砂的毛細水是負壓，產生額外的 \(\sigma'\)；乾了沒有水、泡水後吸力歸零。</p></details>
+<details><summary>8. 2026-3 只扣水壓會錯多少？</summary><p>會得到 14.36 kPa，少了土變重的 2.82 kPa；正確是 17.18 kPa。</p></details>
+<details><summary>9. 角點係數為什麼不會超過 0.25？</summary><p>無限大均布荷重下每一點都是 \(q\)；把它以該點切成四個象限，每個象限的角點係數就是 1/4。</p></details>
+<details><summary>10. 要求矩形中心下方的應力，怎麼用角點公式？</summary><p>切成四個相同小矩形，中心是它們的公共角：\(4qI(\frac{B}{2z},\frac{L}{2z})\)。</p></details>
+<details><summary>11. 給兩個不垂直的面，莫爾圓的條件夠嗎？</summary><p>夠。未知數是 \(C\) 和 \(R\)，兩點各給一個方程式；夾角可以拿來驗算。</p></details>
+<details><summary>12. 主應力面上為什麼沒有剪應力？</summary><p>主應力點在圓與 \(\sigma\) 軸的交點，\(\tau=0\) 就是它的定義。</p></details>
+</section>
+
+<section id="s11b">
+<h2>§11.5　因果鏈重列</h2>
+<ol>
+<li><b>剖面</b>：三相參數 → 單位重 → \(\sigma\) 往下累加 → 邊界 \(h\) → \(u=(h-z)\gamma_w\) → \(\sigma'\)。</li>
+<li><b>湧泉</b>：下方 \(h\) 較高 → 向上流 → \(u\) 比靜水大 → \(\sigma'\) 變小 → 極端時歸零（砂湧、上舉）。</li>
+<li><b>毛細</b>：水柱被掛著 → \(u\lt0\) → \(\sigma'\gt\sigma\) → 交界面跳躍。</li>
+<li><b>水位升降</b>：\(\gamma_t\leftrightarrow\gamma_{sat}\) 改 \(\sigma\)、水頭改 \(u\) → 相減 → 沉陷或回脹。</li>
+<li><b>荷重</b>：以所求點切角 → \(m,n\) → 查 \(I\) → 疊加 → 影響圖驗算。</li>
+<li><b>莫爾圓</b>：兩點等距定圓心 → 半徑 → 主應力 → \(2\theta\) 或極點找方向。</li>
+</ol>
+</section>
+
+<section id="s12">
+<h2>★ §12　精選 5 題</h2>
+<p>依考點覆蓋率挑選，再以判斷定案。五題涵蓋 P、G、H、C、W、I、M 七個考點群。</p><table>
+<thead><tr><th>#</th><th>題號</th><th>為什麼選它</th><th>先讀</th><th>做完要能回答</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a class="qlink" href="problems-view/SM-2021-1.html" target="_blank">SM-2021-1</a>（110 年）<a class="pdfbtn" href="practice/SM-2021-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></td><td><b>主軸題</b>：剖面、水頭內插、滲流方向與速率一次練完，三個觀念鏈在一起。</td><td>§2、§3</td><td>B 點用靜水壓會錯多少？為什麼 A 點不受影響？</td></tr>
+<tr><td>2</td><td><a class="qlink" href="problems-view/SM-2026-3.html" target="_blank">SM-2026-3</a>（115 年）</td><td>最新考年；<b>需要自己建立前置資料</b>（三相推單位重），還要寫假設。</td><td>§1.1、§5</td><td>總應力為什麼會增加 2.82 kPa？</td></tr>
+<tr><td>3</td><td><a class="qlink" href="problems-view/SM-2020-1.html" target="_blank">SM-2020-1</a>（109 年）</td><td>唯一的毛細題，附繪圖要求；交界面跳躍只有這題練得到。</td><td>§4</td><td>B 點為什麼要寫兩組應力？</td></tr>
+<tr><td>4</td><td><a class="qlink" href="problems-view/SM-2025-4.html" target="_blank">SM-2025-4</a>（114 年）</td><td>切塊疊加＋影響圖驗算，兩種獨立方法互相對答案。</td><td>§6</td><td>若挖掉左下那塊，A 點剩多少？</td></tr>
+<tr><td>5</td><td><a class="qlink" href="problems-view/SM-2004-2.html" target="_blank">SM-2004-2</a>（93 年）</td><td>莫爾圓最完整的一題：不垂直的兩面、極點、符號約定，練好直接用在 U1-5。</td><td>§7</td><td>為什麼不能直接取 (2＋5)/2 當圓心？</td></tr>
+</tbody>
+</table><h3>考點群涵蓋度（誠實版）</h3>
+<ul>
+<li>沒練到：\(\sigma'=0\) 的檢核（砂湧、上舉），放在 U1-2 與 U2-3 講義練。</li>
+<li>沒練到：2:1 法接沉陷計算，見 <a class="qlink" href="problems-view/SM-2011-3.html" target="_blank">SM-2011-3</a> 與 <a class="qlink" href="lecture-SM-U1-3.html" target="_blank">U1-3 講義</a>。</li>
+<li>點荷重、線荷重與條形荷重的 Boussinesq 式 25 個考年沒有單獨考過，本講義不展開。</li>
+</ul>
+<h3>候補題（依序加）</h3>
+<ol>
+<li><a class="qlink" href="problems-view/SM-2009-3.html" target="_blank">SM-2009-3</a>：受壓砂層，和 2021-1 同型但單位重要自己推。時間夠就做。</li>
+<li><a class="qlink" href="problems-view/SM-2024-3.html" target="_blank">SM-2024-3</a> ㈠：施工降水，練「水位下降時總應力也會變」。</li>
+<li><a class="qlink" href="problems-view/SM-2015-4.html" target="_blank">SM-2015-4</a>：抽降＋滲流＋沉陷，跨三個單元。</li>
+</ol>
+<h3>練這五題的正確方法</h3>
+<ol>
+<li><b>先寫每個邊界的 \(h\)，再動計算機。</b></li>
+<li><b>每題都畫三條分布圖</b>，就算題目沒要求。</li>
+<li><b>用第二種方法驗算</b>：剖面題用 \(\gamma'\pm i\gamma_w\)，應力增量用影響圖，莫爾圓用極點。</li>
+<li>做完回 §10 圈陷阱，應圈掉 14 條以上。</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+exam-wiki-SM · unit-lecture 產出 · 資料來源：raw/solutions/（解題內容唯一正本）＋ raw/json/question_index.json<br>
+2026-12-22 新建：17 題（主 6、副 11）；全部圖解由 scripts/lecture-figs/U1-4/gen_figs.py 依 calcs.py 數值繪製（與題解 assert 對帳；影響圖格數與 2:1 比較為講義試算）
+</footer>
+</body>
+</html>
