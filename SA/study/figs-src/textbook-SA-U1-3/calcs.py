@@ -539,6 +539,27 @@ IL20_C = il20(4.0)                                # 18/17
 assert abs(IL20_MAX - 19 / 17) < 1e-12 and abs(IL20_C - 18 / 17) < 1e-12
 assert max(_rb20) <= IL20_MAX + 1e-9
 
+# 5.6 SA-2026-2：兩跨連續梁 A–B–C（12＋16 m），M_B 影響線（下緣受拉為正）
+A26, B26 = 12.0, 16.0
+M26 = 3 / (A26 + B26)                             # 端彎矩對 m＝3EI/(a+b)（EI＝1），使相對轉角＝1 rad
+TH26_A, TH26_C = A26 / (A26 + B26), B26 / (A26 + B26)   # 3/7、4/7
+
+
+def il26(x):
+    if x <= A26: return -x * (A26 ** 2 - x ** 2) / (2 * A26 * (A26 + B26))
+    u = A26 + B26 - x
+    return -u * (B26 ** 2 - u ** 2) / (2 * B26 * (A26 + B26))
+
+
+_f26 = beam_frame(28, [(0, 'pin'), (12, 'roller'), (28, 'roller')])
+_x26 = np.arange(0, 28 + 1e-9, 0.5)
+_mb26 = beam_il(_f26, _x26, lambda rx, x, u: rx[0.0][1] * A26 - (A26 - x if x < A26 else 0.0))
+assert np.allclose(_mb26, [il26(x) for x in _x26], atol=1e-9)
+X26_AB, X26_BC = A26 / 3 ** 0.5, A26 + B26 - B26 / 3 ** 0.5     # 極值位置（自 A 量起）
+IL26_AB, IL26_BC = il26(X26_AB), il26(X26_BC)
+assert abs(IL26_AB + 0.990) < 5e-4 and abs(IL26_BC + 1.760) < 5e-4
+assert abs((A26 - X26_AB) - 5.07) < 5e-3 and abs((X26_BC - A26) - 6.76) < 5e-3
+
 # ─────────────────────────────────────────────
 # 第 6 章：互易定理
 # ─────────────────────────────────────────────

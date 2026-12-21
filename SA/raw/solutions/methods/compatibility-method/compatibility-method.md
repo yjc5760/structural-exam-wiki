@@ -7,7 +7,7 @@
 - 諧合條件（單一多餘力）：$\delta_{i0} + \delta_{ii} R_i = 0$
 - 多多餘力（矩陣形式）：$[\delta]\{R\} = -\{\Delta_0\}$
 - 柔度係數：$\delta_{ij} = \displaystyle\int \frac{m_i \cdot m_j}{EI}dx$（單位力法計算）
-- 特殊效應項：溫度 $\Delta T = \alpha \Delta T \cdot L$；製造誤差直接以長度差 $\delta$ 代入諧合方程
+- 特殊效應項：溫度伸長量 $\Delta_T = \alpha \, \Delta T \cdot L$（$\Delta T$ 為溫差）；製造誤差直接以長度差 $\delta$ 代入諧合方程
 
 ## 步驟摘要
 

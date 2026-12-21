@@ -2294,3 +2294,28 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 ## [2026-12-20] VIEW-HEADER | SA-2022-1、SA-2022-4 題目頁頁首同步索引
 
 - `python scripts/render_problem_view.py --fix-header SA-2022-1 SA-2022-4`：頁首 `<h1>`、meta2、單元／講義按鈕改為索引主分類（SA-2022-1：U2-1 → U1-2；SA-2022-4：U2-4 → U3-2）。改分類時頁首沒跟著重產；解析正本與內文不變，diff 只有頁首這三處。
+
+## [2026-12-21] AUDIT-FIX | SA 科唯讀稽核報告修正（第 1–9 項）
+
+- **方法論**：`matrix-displacement-method.md` 核心公式元素內力 $\{f\}=[k]\{d\}-\{f_F\}$ 改為 $+\{f_F\}$（與步驟 4 固端力定義及 U2-4 閃卡一致），求解式補 $\{\Delta\}=[K]^{-1}(\{P\}-\{F_F\})$；`compatibility-method.md` 溫度項左側改記伸長量 $\Delta_T$，不與溫差 $\Delta T$ 同符號。
+- **SA-2005-4 題目頁**：`render_problem_view.py --fix-header SA-2005-4`，頁首改為索引主分類 SA-U2-2（U2-2 無教材，按鈕拿掉並比照其他 U2-2 題目頁補「目前尚無教材」說明）。
+- **SA-2026-4 解析文字**（數值與最終矩陣不變）：§4.2「整張圖逆時針轉 90°」改為順時針；§4.5 $f_1$ 物理意義改為「約束需提供 $30-60=-30$（逆時針），放開取負號＝順時針 $+30$」。已重渲染 problems-view。
+- **儀表板 `index.html`**：「指令清單」改為連根目錄 `../CLAUDE-CODE.md`（原 `data-md` 指向已不存在的 `SA/CLAUDE-CODE.md`）；`localStorage` 鍵 `rcwiki-progress` → `sawiki-progress`，首次載入自動把舊鍵中 `SA-` 題號的進度搬過來；單元教材補 U3-2，並加教科書／閃卡連結；頁首加「從這裡開始」入口（`start.html`，樣式比照 SS）。
+- **過時統計**：`lecture-SA-U3-2.html` 標頭改「近 6 年（2021–2026）出題 3 題｜全科 100 題（2002–2026）」、正文「2024–2026 沒有」；`lecture-SA-U2-1.html`「2020–2026 連續七年沒出」；5 份 `unit-SA-*.json` 的 `MXR["2004"]`「24 年」→「25 年」，`build_unit_page.py --subject SA --all` 重產。講義 PDF 未重出（只差這幾句）。
+- **索引**：20 題（2009、2010、2011、2013、2026）補 `hasHandwritten: false`（全科無 `-hand-*` 檔）。`designMethod` 仍待使用者定歸類規則。
+- **文件**：`SUBJECT.md`（§1 收錄範圍、§3／§10 題數、起點頁與死連結兩列改為已解決、CHANGELOG）、`README.md`、`檔案架構索引表.md`、`知識庫使用說明書.md` 同步 2002–2026／100 題；`wiki/queries/index.md` 補列 11-04 之後的稽核紀錄。
+- 未處理（當時）：6 份教科書尚未收錄 115 年（已於同日下一筆處理）；`practice/*.pdf` 與 `start.html` 的 Google Fonts 不影響功能，維持原狀；`__pycache__`、`解題過程影片/` 已被 `.gitignore` 排除。
+
+## [2026-12-21] AUDIT-FIX-2 | 稽核後續四項（使用者逐項同意）
+
+- **designMethod 細分**（使用者選「細分」）：`question_index.json` 100 題補 `designMethod`＝考卷指定的解法（傾角變位法 16、矩陣位移法 14、最小功法 7、彎矩分配法 2、諧合變位法 1、Müller-Breslau 原理 2、共軛梁法 1、近似分析 1、不限 56）與 `analysisMethod`＝照抄解析標頭 `**分析法：**`（比照 SD 雙欄；`audit_classification.py` 0 問題）。判定規則寫進 `SUBJECT.md` §3。
+- **教科書補 115 年**（原始檔 `study/figs-src/textbook-SA-*/chN.html`，`build.py all` 重建）：U1-3 新增 §5.6「兩跨連續梁的 M_B：2026-2」（新圖 fig5_8 由 calcs.py 閉合解繪製，並與 beam_il 有限元素逐點比對）、陷阱 #8–9、Q5、精選 5 題以 2026-2 取代 2020-3（改列加練）；U2-3 新增 §6.6「SA-2026-3：兩根梁當側撐」（引用題解圖 2）、陷阱 #7–8、Q5、第一候補加 2026-3；U2-4 新增 §5.6「SA-2026-4：只考 [K] 與 {f}」（引用題解圖 2）、陷阱 #7–8、加練加 2026-4；U1-2 第 7 章補 2026-1（U2-2 主）懸臂公式用例。六份的「24 年／24 份（2002–2025）」改 25 年／25 份（2002–2026），空窗年數、近 6 考年同步。KaTeX 全數可解析。
+- **PDF 重出**（雲端容器 Playwright＋Chrome 158、Noto Sans CJK TC，與既有 PDF 同法）：`lecture-SA-U2-1／U3-2.pdf`、`unit-SA-U1-2／U1-3／U2-1／U2-3／U2-4.pdf`、`textbook-SA-*.pdf` 6 份，KaTeX 錯誤 0。
+- **指令清單按鈕**：RC、SM、SS、SD 的 `index.html` 比照 SA 改連根目錄 `../CLAUDE-CODE.md`。
+
+## [2026-12-21] AUDIT-FIX-3 | 複檢後補兩處同步缺口
+
+- **`scripts/subject_profiles.json`**：`subjects.SA` 依 `SUBJECT.md` §3 同步（根目錄 CLAUDE.md 規則 10）：`methodAxis`「分析法」→「考卷指定的解法」，`methods` 改為 9 個新值（傾角變位法、矩陣位移法、最小功法、彎矩分配法、諧合變位法、Müller-Breslau 原理、共軛梁法、近似分析、不限），`methodNotes` 改寫。
+- **`SA/dashboard-data.js`**：`python scripts/refresh_dashboard.py SA` 重產，100 筆第 4 欄填入 `designMethod`；`SUBJECT.md` §10 儀表板列改為已完成（拿掉「不要對 SA 執行 refresh_dashboard.py」舊警語）。
+- **換行**：`RC/index.html` 本次改按鈕時被轉成 LF，已還原為 CRLF（diff 回到 1 行）。其他改過的檔案換行與 HEAD 相同。
+- SM/index.html 的 `rcwiki-progress` 鍵維持不動：題號帶科目前綴，與 RC 共用不會互相覆蓋（原碼有註解說明），改鍵留待整理 SM 時再議。

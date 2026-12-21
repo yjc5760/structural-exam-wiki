@@ -16,7 +16,7 @@
 | 科目全名 | 結構學 |
 | 題號格式 | `SA-YYYY-N`（YYYY 為西元年，例 `SA-2015-1`） |
 | 考卷檔名 | `raw/exams/SA-YYYY_結構學.pdf` |
-| 收錄範圍 | 2002–2025（民國 91–114 年），96 題；題目正本全部已確認（`problemStatus` confirmed），`verificationStatus` verified 5 題、unverified 91 題（2026-11-09 搬入時） |
+| 收錄範圍 | 2002–2026（民國 91–115 年），25 份考卷、100 題；題目正本全部已確認（`problemStatus` confirmed），`verificationStatus` verified 5 題、unverified 95 題（2026-12-21；11-09 搬入時為 96 題） |
 | 架構範本 | 依 `SS/`（鋼結構設計）的架構建立骨架（2026-10-29）；內容由獨立 repo `exam-wiki-SA` 搬入（2026-11-09） |
 
 ---
@@ -41,26 +41,29 @@
 
 ---
 
-## 3. `designMethod` 欄位（本科分類軸：分析法）
+## 3. `designMethod` 欄位（本科分類軸：考卷指定的解法）
 
-| 允許值 |
-|--------|
-| `靜定分析` |
-| `力法` |
-| `位移法` |
-| `矩陣法` |
-| `彎矩分配法` |
-| `影響線` |
-| `概念題` |
-| `混合` |
+2026-12-21 起，`question_index.json` 每題有兩個欄位（比照 SD 的雙欄做法）：
 
-> 力法＝諧合變位法／最小功法；位移法＝傾角變位法；矩陣法＝勁度法／柔度法矩陣形式
->
-> 單元總覽（`unit-overview`）的設計法標註與儀表板篩選選項，在本科一律用上表的分類軸與順序。
->
-> ⚠️ **現況（2026-11-09 搬入時）**：SA 的 `question_index.json` **沒有 `designMethod` 欄位**（原 repo 從未建立）。
-> 分析法寫在解析 `.md` 標頭的 `**分析法：**` 行（96 份全有；2026-11-14 補齊 SA-2008-1～4、SA-2019-3、2019-4）（自由填寫具體方法名，如「傾角變位法」「諧合變位法」「最小功法」「矩陣法」「彎矩分配法」「靜定分析」「影響線」「混合」），
-> `render_problem_view.py` 會把它同步到題目瀏覽頁頁首。要不要依上表補 `designMethod` 欄位見 §10 待辦。
+| 欄位 | 內容 |
+|------|------|
+| `designMethod` | **考卷指定的解法**（固定值，見下表）；考卷沒指定＝`不限` |
+| `analysisMethod` | 題解實際用的方法，照抄解析 `.md` 標頭 `**分析法：**`（`audit_classification.py` 有 `analysisMethod` 時拿它對標頭） |
+
+| `designMethod` 允許值 | 題數 | 判定依據 |
+|--------|---:|------|
+| `傾角變位法` | 16 | 考卷寫「以傾角變位法／slope-deflection」 |
+| `矩陣位移法` | 14 | 考卷寫直接勁度法、勁度法、矩陣位移法、結構勁度矩陣法，或要求寫出結構勁度矩陣 [K]（含 2025-1「提示：請先寫出結構之勁度矩陣」） |
+| `最小功法` | 7 | 考卷寫最小功法；2013-2「卡氏定理」求贅餘反力也歸此 |
+| `彎矩分配法` | 2 | 考卷寫彎矩分配法 |
+| `諧合變位法` | 1 | 考卷寫諧合變位法 |
+| `Müller-Breslau 原理` | 2 | 考卷指定以 Müller-Breslau（穆勒法）繪影響線 |
+| `共軛梁法` | 1 | 2015-2 指定以共軛梁法求影響線值 |
+| `近似分析` | 1 | 2019-2 指定反曲點在中點的近似分析 |
+| `不限` | 56 | 考卷沒指定方法（含 2018-4 明寫「分析方法不限制」、定性題） |
+
+> 前五種對應 `raw/solutions/methods/` 的五份方法論。歸類規則 2026-12-21 經使用者同意（「細分」）。
+> 舊的分類軸（靜定分析／力法／位移法／矩陣法／彎矩分配法／影響線／概念題／混合）不再使用。新年度考題入索引時，`exam-solve` 一併依考卷原文填 `designMethod`、照抄標頭填 `analysisMethod`。
 
 ---
 
@@ -208,6 +211,8 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 | 2026-10-29 | **索引分類更正（續）**：SA-2009-3 由 SA-U1-1 改歸 SA-U2-3、SA-2011-1 移除副分類 SA-U2-3；同步 wiki、頻率熱圖、U2-3 給背分界與命題分析頁；`lecture-SA-U1-3`／`U2-3` 觀念講義改版（題數、對照表、權重） | 2009-3 考卷明文指定傾角變位法；2011-1 是柔度法桁架題、與傾角變位法無關；講義仍寫 13／9 題舊數字，詳見 wiki/log.md |
 | 2026-12-03 | **6 份單元總覽同步 115 年考卷**：`study/data/unit-SA-*.json`、`unit-SA-*.html`／`.pdf` 重產；新增 SA-2026-1～4 的主副考點列與逐題公式用途（U1-3 主 13、U2-3 主 25、U2-4 主 14）；考年 25、近 6 考年 2021–2026、對切與命題風險同步 | unit-overview；115 年新題入索引後單元頁 `--check` 不過 |
 
+| 2026-12-21 | **SA 科稽核修正**：`matrix-displacement-method` 元素內力式改為 $\{f\}=[k]\{d\}+\{f_F\}$（求解式補 $-\{F_F\}$）；`compatibility-method` 溫度伸長量改記 $\Delta_T$；SA-2005-4 題目頁頁首依索引改為 SA-U2-2；`index.html` 指令清單改連根目錄 `CLAUDE-CODE.md`、進度鍵改 `sawiki-progress`（自動搬移舊鍵中 SA- 題號）、單元教材補 U3-2 與教科書／閃卡連結、補「從這裡開始」入口；SA-2026-4 §4.2、§4.5 兩處文字筆誤（數值不變）；講義與 5 份單元總覽的 24 年／96 題舊統計改 25 年／100 題；索引 20 題補 `hasHandwritten: false` | 唯讀稽核報告第 1–9 項 |
+| 2026-12-21 | **稽核後續**：索引補 `designMethod`（考卷指定解法，細分 9 值）與 `analysisMethod`（§3）；6 份教科書補 115 年（U1-3 §5.6、U2-3 §6.6、U2-4 §5.6 新例題，統計改 25 年）並重出 PDF；講義、單元總覽 PDF 重出 | 使用者同意稽核報告後續四項 |
 ---
 
 ## 10. 本科與根目錄規則的差異
@@ -219,9 +224,9 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 |------|--------|----|
 | 規則 1 例外範圍 | 題目資料夾只准改 `.md`、`-problem.md`、`gen_*.py`、`figs/`，勘誤四條件；methods 三條件（含同步 study） | 原 repo（10-23 起）整個 `raw/solutions/SA-YYYY-N/` 可改、methods 只要兩條件。**以根目錄較嚴的版本為準**，不另立 SA 例外 |
 | 解析標頭 | `CLAUDE-SPEC.md`／`exam-solve` 的通用格式 | SA 解析標頭用 `**分析法：**`（不是設計法）；題目瀏覽頁頁首 `meta2` 會同步此欄（`render_problem_view.py` 已支援） |
-| `designMethod` | 索引欄位，允許值見 §3 | **待辦**：SA 索引沒有此欄；要補的話依 §3 允許值把 96 題的 `**分析法：**` 歸類（需使用者確認歸類規則，例如「諧合變位法」「最小功法」都歸「力法」） |
-| 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **待辦**：暫用原 repo 的 `index.html`／`dashboard-data.js`（`SA_*`，11-01 已移除互動圖、viz／pdf 欄）；改回共用樣板（需先有 `designMethod`）前不要對 SA 執行 `refresh_dashboard.py`。根目錄 `index.html` 已改為讀 `window[code+'_QUESTIONS']`，五科入口讀得到 SA 題數 |
+| `designMethod` | 索引欄位，允許值見 §3 | **已補**（2026-12-21）：記考卷指定的解法，另加 `analysisMethod` 存題解實際方法 |
+| 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **已完成**：`SA/dashboard-data.js` 自 2026-12-20（`fbb1c0f`）起由 `python scripts/refresh_dashboard.py SA` 產生（`KB_*` 7 欄格式，`SA/index.html` 已相容）；2026-12-21 補 `designMethod` 後重跑，`scripts/subject_profiles.json` 的 SA 分類軸同步改為「考卷指定的解法」。之後題目或分類有變，直接重跑即可 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SA` 維持上線；新站上線後在舊站加轉址 |
-| 起點頁 | `start.html`（exam-start-page） | 尚未建立；單元總覽與頻率熱圖的「← 從這裡開始」返回列在沒有 `start.html` 時自動拿掉 |
+| 起點頁 | `start.html`（exam-start-page） | 已建立（2026-11-15，11-20 依使用者清單更新）；`index.html` 頂部有「從這裡開始」入口（2026-12-21 補） |
 | 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/gen_lecture_SA-*_figs.py`（講義附圖產生器）、`scripts/fixes/`（歷次一次性修正）留在 SA |
-| 搬入前即有的死連結 | — | 3 份講義的投影片 PDF 按鈕（`lecture-SA-U1-2／U2-1／U2-4`）指向不存在的檔案；problems-view 內「題目正本」連結指向 `<id>-problem.md` 相對路徑（SS 亦同：render 腳本只改寫圖片 src、未改寫 href）；`raw/solutions/SA-2025-1/figs/SA-2025-1-figures-preview.html` 圖路徑多一層 `figs/` |
+| 搬入前即有的死連結 | — | **已解決**（2026-12-21 複查）：3 份講義的投影片 PDF 按鈕已指向存在的 `lecture-SA-*.pdf`；problems-view 的「題目正本」連結改指 `../../raw/solutions/<id>/<id>-problem.md`；`SA-2025-1-figures-preview.html` 圖路徑已更正 |

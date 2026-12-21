@@ -244,5 +244,32 @@ def fig5_7():
     return svg(W, H, o, 'SA-2020-3 R_b 影響線')
 
 
+def fig5_8():
+    """SA-2026-2：兩跨連續梁 M_B 影響線（Müller-Breslau，B 插鉸、相對轉角 1 rad）。"""
+    W, H = 900, 430
+    ax = Ax(70, 27)
+    o = ''
+    yb = 56
+    o += L(ax(0), yb, ax(28), yb, INK, 5)
+    o += pin(ax(0), yb + 3) + roller(ax(12), yb + 3) + roller(ax(28), yb + 3)
+    for x, nm in ((0, 'A'), (12, 'B'), (28, 'C')):
+        o += T(ax(x), yb - 16, nm, 16, INK, 'middle', 'bold')
+    o += T(ax(6), yb - 16, '12 m', 14, MUT, 'middle') + T(ax(20), yb - 16, '16 m', 14, MUT, 'middle')
+    base, sy = 150, 120
+    pts = dense(K.il26, 0, 28, breaks=(12,))
+    vals = [(K.X26_AB, K.IL26_AB, '−0.990（距 B 5.07 m）', 's'),
+            (K.X26_BC, K.IL26_BC, '−1.760（距 B 6.76 m）', 's')]
+    o += il(ax, base, sy, pts, ticks=(0, 12, 28), vals=vals, name='')
+    o += T(ax(0.4), base - 14, 'IL *M*_{*B*}', 16, INK, 'start', 'bold')
+    # B 處兩條切線：相對轉角 1 rad（AB 側 3/7、BC 側 4/7）
+    d = 1.3
+    o += L(ax(12 - d), base - sy * (-K.TH26_A * d), ax(12), base, KEY, 1.8, '6 4')
+    o += L(ax(12), base, ax(12 + d), base - sy * (-K.TH26_C * d), KEY, 1.8, '6 4')
+    o += T(ax(12), base - 14, '尖角：相對轉角 1 rad', 15, KEY, 'middle', 'bold')
+    o += T(ax(12) - 44, base + 40, '3/7', 14, KEY, 'end', 'bold') + T(ax(12) + 46, base + 40, '4/7', 14, KEY, 'start', 'bold')
+    o += T(ax(14), H - 22, '縱距單位 kN·m／kN；全線為負（任何位置的向下載重都讓 B 出現負彎矩）', 14, MUT, 'middle')
+    return svg(W, H, o, 'SA-2026-2 M_B 影響線')
+
+
 ALL = {'fig5_1': fig5_1, 'fig5_2': fig5_2, 'fig5_3': fig5_3, 'fig5_4': fig5_4, 'fig5_5': fig5_5,
-       'fig5_6': fig5_6, 'fig5_7': fig5_7}
+       'fig5_6': fig5_6, 'fig5_7': fig5_7, 'fig5_8': fig5_8}
