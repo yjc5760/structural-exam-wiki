@@ -127,8 +127,9 @@ def ex2023_3():
     d['Qs'] = sum(d['Qseg'])
     ph3 = d['phis'][2]
     d['Nq'] = math.exp(math.pi * t(ph3)) * math.tan(r(45 + ph3 / 2)) ** 2
-    d['Qp'] = d['s10'] * d['Nq'] * d['Ap']
-    d['Qp45'] = d['s10'] * 45 * d['Ap']
+    d['Nqs'] = 62   # 規範 112 年版表-解 5.3-3，打入式、φ=36°（2026-12-23 勘誤）
+    d['Qp'] = d['s10'] * d['Nqs'] * d['Ap']
+    d['Qp_shallow'] = d['s10'] * d['Nq'] * d['Ap']
     d['Qs_K15'] = d['Qs'] * 1.5
     return d
 

@@ -90,18 +90,18 @@ def fig1_problem():
 FIGURES = [(fig1_problem, "§1（題目正本 §4）", "柱 X／Y 讀反、X 向梁當成置中")]
 
 # ══════════════════════════════════════════════════════════
-# 解題圖解（2026-11-14 補繪；數值取自 RC-2003-3.md §4 Step 1–6，已驗證：盲解一致）
+# 解題圖解（2026-11-14 補繪；2026-12-22 依 112 年版 §15.4.2.4、表 18.5.4.3 更新；數值取自 RC-2003-3.md §4）
 # ══════════════════════════════════════════════════════════
 import math
 FC = 280.0
-GAMMA = 3.9                    # Step 5 一雙對面受圍束（現行規範表 18.5.4.3）
+GAMMA = 5.3                    # Step 5 柱連續、X 向梁連續、Y 向梁兩側圍束（112 年版表 18.5.4.3）
 PHI_J = 0.85
 VU = 77.55                     # Step 3 V_u（tf）
 
 
-def bj_eff(b, h_col, width_col, x_near):
-    """有效接頭寬：min(b+h, b+2x) ≤ 柱寬；x＝梁緣至柱側面較小距離"""
-    return min(b + h_col, b + 2 * x_near, width_col)
+def bj_sides(h_col, x1, x2):
+    """§15.4.2.4：梁腹兩側各可外擴 min(h/4, 該側梁面至柱邊距離)"""
+    return min(h_col / 4, x1), min(h_col / 4, x2)
 
 
 def fig2_joint_width():
@@ -113,19 +113,19 @@ def fig2_joint_width():
     for title, yb_hi in cases:
         yb_lo = yb_hi - BW_X if title.startswith("對照") else COL_Y - BW_X
         yb_hi = yb_lo + BW_X
-        x_near = min(yb_lo, COL_Y - yb_hi)
-        bj = bj_eff(BW_X, COL_X, COL_Y, x_near)
+        ext_lo, ext_hi = bj_sides(COL_X, yb_lo, COL_Y - yb_hi)
+        bj = BW_X + ext_lo + ext_hi
         aj = bj * COL_X
         vn = GAMMA * math.sqrt(FC) * aj / 1000
         phivn = PHI_J * vn
         cv = Canvas(W, H, sx=s, ox=W / 2 - COL_X * s / 2, oy=118)
         ok = phivn >= VU
-        cv.panel(title, f"x＝{x_near:.0f} cm → b_j＝min(b+h, b+2x)＝{bj:.0f} cm")
+        cv.panel(title, f"b_j＝24＋{ext_hi:.0f}＋{ext_lo:.0f}＝{bj:.0f} cm（每側最多 h/4＝{COL_X / 4:.0f}）")
         for x0, x1 in ((-16.0, 0.0), (COL_X, COL_X + 16.0)):
             cv.polygon([(x0, yb_lo), (x1, yb_lo), (x1, yb_hi), (x0, yb_hi)], "#EDF1F6", C["member"], 1.8)
         cv.polygon([(0, 0), (COL_X, 0), (COL_X, COL_Y), (0, COL_Y)], "#F4F6F9", C["member"], 2.6)
         yc = (yb_lo + yb_hi) / 2
-        ja, jb = max(0.0, yc - bj / 2), min(COL_Y, yc + bj / 2)
+        ja, jb = yb_lo - ext_lo, yb_hi + ext_hi
         cv.polygon([(0, ja), (COL_X, ja), (COL_X, jb), (0, jb)], C["fill_m"], C["bmd"], 2.0)
         cv.line((-16, yc), (COL_X + 16, yc), C["muted"], 1.0, dash="6 4")
         cv.text((COL_X / 2, (ja + jb) / 2), f"A_j＝{aj:.0f} cm^{{2}}", 14, C["bmd"], weight="700", dy=-14)
@@ -140,12 +140,12 @@ def fig2_joint_width():
     path = os.path.join(OUT, f"{TAG}-fig-2-joint-width.svg")
     compose(panels, title=f"{TAG} 圖 2　X 向接頭有效寬：偏心梁 vs 置中梁",
             sub="平面（X 向右、Y 向上）；綠色為 X 向剪力的有效接頭面積（有效寬 × 柱 X 向深 40 cm）；紅箭頭為梁筋拉力方向",
-            note="梁軸線離柱側面越近，有效寬越窄——偏心時不能拿柱寬 50 cm 當有效寬",
+            note="貼齊柱面那側擴不出去：偏心時不能拿柱寬 50 cm 當有效寬，也不是只剩梁寬 24 cm",
             path=path)
     return path
 
 
-FIGURES.append((fig2_joint_width, "§4 Step 4", "偏心梁仍取 b_j＝柱寬 50 cm（高估 A_j 一倍、結論由不符合變符合）"))
+FIGURES.append((fig2_joint_width, "§4 Step 4", "偏心梁仍取 b_j＝柱寬 50 cm，或只取梁寬 24 cm"))
 
 
 if __name__ == "__main__":

@@ -118,6 +118,9 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
 │   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡
+│   ├── build_textbook.py       ← 教科書組裝（各 textbook-XX-Un-m/build.py 是薄殼，呼叫本檔）
+│   ├── add_material_links.py   ← 講義補教科書／閃卡連結與手機樣式（依 start-links.json）
+│   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF、無損壓縮（需在有 playwright、pymupdf 的環境跑）
 │   ├── audit_classification.py ← 主副分類稽核
 │   ├── build_kb_index.py       ← 五科知識索引（kb/）＋題目瀏覽頁信任標章
 │   └── templates/dashboard-index.html ← 五科共用儀表板樣板

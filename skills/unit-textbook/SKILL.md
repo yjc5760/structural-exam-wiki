@@ -103,6 +103,7 @@ python3 <skill>/scripts/new_unit.py XX-Un-m                 # 單冊
 python3 <skill>/scripts/new_unit.py XX-Un-m --volumes a,b   # 分冊（key 用英文）
 ```
 產生 `study/figs-src/textbook-XX-Un-m/`：`lib.py`、`plot.py`、`build.py`、`render_check.py`、`textbook.json`、`calcs.py`、`ch0.html`、`figs_ch0.py`。
+`build.py` 只是薄殼：版面、CSS、手機排版、導覽列都在根目錄 `scripts/build_textbook.py`（五科共用），要改版面改那一份；PDF 與閃卡連結依檔案是否存在自動加。
 然後編輯 `textbook.json`（`meta`、各冊 `title`／`h1`／`sub`／`theme`／`chapters`）。
 
 章號**跨冊連續**（上冊 0～6、下冊 7～12），交互參照時看章號就知道在哪一冊。
@@ -134,12 +135,15 @@ lead（讀完能寫出什麼）→ 公式標籤表 → 各小節（種子框、�
 cd study/figs-src/textbook-XX-Un-m
 python3 calcs.py                      # 印出所有數值，與內文逐一對照
 python3 build.py all                  # 輸出到 study/
-python3 render_check.py ../../textbook-XX-Un-m.html /tmp/chk --pdf ../../textbook-XX-Un-m.pdf
+python3 render_check.py ../../textbook-XX-Un-m.html /tmp/chk
+cd -                                  # 回 repo 根目錄
+python3 scripts/print_pdf.py XX/study/textbook-XX-Un-m.html   # 出 PDF（五科共用，含無損壓縮）
+python3 XX/study/figs-src/textbook-XX-Un-m/build.py all        # 第一次出 PDF 後再組一次，導覽列才有 PDF 按鈕
 ```
-`render_check.py` 回報：KaTeX 錯誤數（須 0）、逐張圖截圖、SVG 文字超出畫布／互相重疊（須 0）、輸出 A4 PDF（自我測驗答案展開）。
+`render_check.py` 回報：KaTeX 錯誤數（須 0）、逐張圖截圖、SVG 文字超出畫布／互相重疊（須 0）。
 **自動檢查抓不到「文字壓到曲線」**，所以每張 `fig_NN.png` 仍要目視。完整清單見 `references/checklist.md`。
 
-PDF 需要 Python Playwright＋Chromium（Cowork 雲端環境內建）。使用者電腦沒有時：把 `study/assets/katex/`、HTML 與工作資料夾 stage 到雲端渲染，再把 PDF commit 回 `study/`。
+PDF 用 `print_pdf.py`（不用 `render_check.py --pdf`：它吃系統的 CFF 中文字型，檔案大好幾倍）；需要 Playwright、pymupdf、pikepdf、fonttools，在雲端環境跑。使用者電腦沒有時：把 `study/assets/katex/`、HTML 與工作資料夾 stage 到雲端渲染，再把 PDF commit 回 `study/`。
 
 ## Step 7　交付
 

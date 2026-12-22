@@ -4,9 +4,9 @@
 RC-2005-3 角柱梁柱接頭剪力強度檢核 — 解題圖解產生腳本
 
 三條鐵則：
-  1. 常數區只放 RC-2005-3.md §1 給定的原始資料（外加 §5②／§6 的規範 γ 表與 §5⑥ 的
+  1. 常數區只放 RC-2005-3.md §1 給定的原始資料（外加 §5②⑦ 的規範 γ 表與 §5⑥ 的
      彎鉤公式係數）；A_s、T、a、M_pr、V_col、V_jh、b_j、A_j、φV_n、利用率、屋頂層折減、
-     以及「用 f_y」與「舊版 2M/H」的對照值全部現算，檔尾對 §4／§6 公佈值 assert。
+     以及「用 f_y」與「舊版 2M/H」的對照值全部現算，檔尾對 §4／§5 公佈值 assert。
   2. 改 §1 任一數字重跑，三張圖跟著變（力偶臂、反曲點、長條比例、γ 對應的 φV_n）。
   3. FIGURES 表寫明每張圖攔什麼錯。
 
@@ -32,13 +32,13 @@ D = 70.0                   # cm 梁有效深度
 N_BAR, A_BAR = 6, 5.07     # 6-#8，#8 ＝ D25，A_b = 5.07 cm^2
 DB = 2.54                  # cm D25 標稱直徑（§5⑥ 錨定長度用）
 FC, FY = 280.0, 4200.0     # kgf/cm^2
-ALPHA_O = 1.25             # 耐震超強係數（土木 401-112 §15.6.2／ACI 318-19 §18.8.2.1）
-PHI = 0.85                 # 接頭剪力強度折減（§21.2.1(e)）
-K_HOOK = 17.2              # §5⑥ 90° 彎鉤 l_dh = f_y·d_b/(17.2√f'c)（kgf 制）
+ALPHA_O = 1.25             # 耐震超強係數（112 年版 §18.5.2.1）
+PHI = 0.85                 # 接頭剪力強度折減（112 年版 §21.2.4.4）
+K_HOOK = 0.06              # §5⑥ 90° 彎鉤 l_dh = 0.06f_y·d_b/√f'c（112 年版式 18.5.5.1，kgf 制）
 
-# §5② 土木 401 之 γ（kgf/cm^2 制）與 SI 制 √f'c 係數；§6 另列屋頂層（柱未延伸）一組
-GAMMA = {"four": 5.3, "three": 3.9, "other": 3.2, "roof_other": 2.2}
-GAMMA_SI = {"four": 1.7, "three": 1.2, "other": 1.0, "roof_other": 0.7}
+# 112 年版表 18.5.4.3 之 γ（kgf/cm^2 制）與 SI 制 √f'c 係數；roof_other ＝屋頂層角柱（柱未延伸）
+GAMMA = {"four": 5.3, "three": 3.9, "other": 3.2, "roof_other": 2.1}
+GAMMA_SI = {"four": 1.7, "three": 1.2, "other": 1.0, "roof_other": 0.66}
 
 TF = 1e-3                  # kgf → tf
 TFM = 1e-5                 # kgf·cm → tf·m
@@ -64,7 +64,7 @@ def phi_vn(g):
 
 
 PHI_VN = phi_vn(GAMMA["other"])          # 中間樓層角柱接頭（本題主線）
-PHI_VN_ROOF = phi_vn(GAMMA["roof_other"])   # §6 屋頂層角柱接頭（318-19 新增）
+PHI_VN_ROOF = phi_vn(GAMMA["roof_other"])   # §5⑦ 屋頂層角柱接頭
 UTIL = V_JH / PHI_VN
 UTIL_ROOF = V_JH / PHI_VN_ROOF
 UTIL_T = T_FORCE / PHI_VN                # 保守下限（忽略 V_col）
@@ -81,7 +81,7 @@ UTIL_FY = V_JH_FY / PHI_VN
 V_COL_WRONG = 2 * MN_FY / H
 
 # §5⑥ 梁頂筋 90° 彎鉤錨定長度與柱深可用長度
-L_DH = FY * DB / (K_HOOK * SQFC)
+L_DH = K_HOOK * FY * DB / SQFC
 L_AVAIL = 55.0             # §5⑥「柱深 60 cm 扣保護層後可用約 55 cm」
 
 # ── 純繪圖用參數（不進入任何計算；改動只影響外觀）────────────
@@ -308,14 +308,14 @@ PW2, PH2 = 440, 460
 XY2 = HC / 2 + EXT_DRAW + 8          # 平面視窗半寬
 
 CASES = [
-    dict(no="①", title="四面受梁圍束（內接頭）", sub="四個方向都有梁",
+    dict(no="①", title="四面有梁（內接頭）", sub="梁連續、橫向梁成對",
          faces="NSEW", key="four", tag=""),
-    dict(no="②", title="三面或一雙對面受圍束", sub="三個方向有梁",
+    dict(no="②", title="三面有梁（邊柱接頭）", sub="梁連續與橫向成對，只成立一項",
          faces="NEW", key="three", tag=""),
-    dict(no="③", title="其他（含角柱，本題）", sub="兩個正交方向各一根梁",
+    dict(no="③", title="角柱接頭（本題）", sub="兩個正交方向各一根梁",
          faces="NE", key="other", tag="★ 本題採用"),
-    dict(no="④", title="屋頂層之「其他」", sub="柱未延伸至接頭上方",
-         faces="NE", key="roof_other", tag="ACI 318-19 新增"),
+    dict(no="④", title="屋頂層角柱接頭", sub="柱未延伸至接頭上方",
+         faces="NE", key="roof_other", tag="柱不連續 → 再降一級"),
 ]
 
 FACE_SEG = {"E": ((XCR, -BW / 2), (XCR, BW / 2)),
@@ -384,10 +384,10 @@ def fig2_panel(case):
         cv.text_px(cv.X(-XY2 + 8), cv.Y(-HC / 2 - EXT_DRAW / 2),
                    "此平面內僅 1 根梁", 11.5, C["accent"], "start", weight="700")
         cv.text_px(cv.X(-XY2 + 8), cv.Y(-HC / 2 - EXT_DRAW / 2) + 17,
-                   "→ 不滿足三面／一雙對面", 11, C["accent"], "start")
+                   "→ 梁不連續、橫向不成對", 11, C["accent"], "start")
 
     cv.math_px(PW2 / 2, PH2 - 104, M(f"γ = {g:g}"), 25, col, weight="700")
-    cv.text_px(PW2 / 2, PH2 - 78, f"SI 制：{gsi:.1f}√f'_{{c}}（MPa）", 12.5,
+    cv.text_px(PW2 / 2, PH2 - 78, f"SI 制：{gsi:g}√f'_{{c}}（MPa）", 12.5,
                C["muted"])
     cv.text_px(PW2 / 2, PH2 - 54,
                f"φV_{{n}} = {phi_vn(g)*TF:.1f} tf", 14, col, weight="700")
@@ -401,10 +401,10 @@ def fig2_panel(case):
 def fig2():
     return compose(
         [fig2_panel(c) for c in CASES], cols=2,
-        title="圖 2　接頭圍束分類與 γ 值：角柱為什麼落入「其他」類",
-        sub="俯視平面圖｜藍粗實線＝該面受梁圍束　紅虛線＝該面未受圍束｜"
-            "圍束判準：梁寬 ≥ 3/4 柱寬且梁深 ≥ 最深梁的 3/4",
-        note=f"γ 為 kgf/cm² 制（土木 401），括號內為 SI 制 √f'c 係數；"
+        title="圖 2　接頭 γ 值（112 年版表 18.5.4.3）：角柱為什麼只有 3.2",
+        sub="俯視平面圖｜藍粗實線＝該面有梁　紅虛線＝該面沒有梁｜"
+            "橫向圍束判準：兩側都有梁、梁寬 ≥ 3/4 柱面寬（§15.2.8）",
+        note=f"γ 為 kgf/cm² 制，下方小字為 SI 制 √f'c 係數；"
              f"接頭強度與 γ 成正比（同一 Aj = {AJ:,.0f} cm²，"
              f"每 1.0 之 γ ＝ {PHI_UNIT*TF:.1f} tf）")
 
@@ -442,9 +442,9 @@ FIGURES = [
      "V_col 寫成 2M_pr/H（忘記接頭梁彎矩由上下兩根柱分擔）；"
      "V_jh 寫成 T + V_col（V_col 其實是減項）"),
     ("2-gamma", fig2,
-     "角柱接頭誤歸為三面（3.9）或四面（5.3）——角柱在任一分析平面內只遮住一面"),
+     "角柱接頭誤歸為三面（3.9）或四面（5.3）——角柱的梁不連續、橫向也不成對"),
     ("3-check", fig3,
-     "只算中間樓層就宣告通過（318-19 屋頂層 γ=2.2 會不通過）；"
+     "只算中間樓層就宣告通過（屋頂層角柱 γ=2.1 會不通過）；"
      "忽略 V_col 時餘裕其實只剩 3%"),
 ]
 
@@ -463,17 +463,17 @@ def main():
         ("A_j cm2",        AJ,                 3600.0,  0.01),
         ("φV_n tf",        PHI_VN * TF,        163.85,  0.01),
         ("利用率",          UTIL,               0.803,   0.001),
-        ("φV_n 屋頂 tf",    PHI_VN_ROOF * TF,   112.65,  0.01),
-        ("利用率 屋頂",      UTIL_ROOF,          1.168,   0.001),
+        ("φV_n 屋頂 tf",    PHI_VN_ROOF * TF,   107.53,  0.01),
+        ("利用率 屋頂",      UTIL_ROOF,          1.223,   0.001),
         ("T (f_y) kgf",    T_FY,               127764,  1.0),
         ("a (f_y) cm",     A_FY,               8.946,   0.002),
         ("M_n (f_y) tf-m", MN_FY * TFM,        83.72,   0.01),
         ("V_col (f_y) tf", V_COL_FY * TF,      22.94,   0.01),
         ("V_jh (f_y) tf",  V_JH_FY * TF,       104.83,  0.01),
         ("利用率 (f_y)",    UTIL_FY,            0.640,   0.001),
-        ("l_dh cm",        L_DH,               37.1,    0.05),
+        ("l_dh cm",        L_DH,               38.25,   0.01),
     ]
-    print(f"── 與 {TAG}.md §4／§6 對帳 ──")
+    print(f"── 與 {TAG}.md §4／§5 對帳 ──")
     for name, got, want, tol in checks:
         ok = abs(got - want) <= tol
         print(f"  {'OK ' if ok else 'X  '} {name:<16} 算得 {got:>13.6g}   .md {want:>10}")

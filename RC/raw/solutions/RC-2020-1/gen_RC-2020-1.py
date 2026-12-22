@@ -9,7 +9,8 @@ FIGURES
   fig-1-problem  題目附圖重繪  攔：70 讀成翼板底到梁底（h = 80、d = 74）；400 讀成淨距
 解題圖解（2026-11-13 補，RC-U1-1 批 2 階段 E）
   fig-1-flange    有效翼板寬三條上限  攔：be 用梁中心距 400
-  fig-2-tsection  T 形梁三聯圖        攔：a > hf 仍用矩形公式
+  fig-2-tsection  T 形梁三聯圖（be = 175，a < hf）  攔：沒驗算 a ≤ hf
+  fig-3-exam-width  考卷舊式 be = 125 對照  攔：a > hf 仍用矩形公式
 """
 import sys, os
 sys.path.insert(0, os.environ.get("STRUCTDRAW_DIR", os.path.join(
@@ -219,20 +220,28 @@ def section3(bf, hf, bw, hdraw, h_known, c, a, eps_cu, eps_y, layers, forces,
 from recipes import bar_compare
 FC, FY, ES, ECU, MU, PHI, SPAN = 210.0, 4200.0, 2.04e6, 0.003, 130e5, 0.9, 500.0
 D = H - COV
-BE_LIST = [("跨度 / 4", "500 / 4", SPAN / 4),
+# 112 年版表 6.3.2.1：每側懸出 ≤ ℓn/8、8hf、淨距/2（ℓn 取 500）
+BE_LIST = [("腹寬 + 2 × ℓn/8", "50 + 2×62.5", BW + 2 * SPAN / 8),
            ("腹寬 + 2 × 8hf", "50 + 2×80", BW + 2 * 8 * HF),
            ("腹寬 + 淨距", "50 + (400 − 50)", BW + (S - BW))]
 BE = min(v for _, _, v in BE_LIST)
-CF = 0.85 * FC * (BE - BW) * HF
+KR = FY / (0.85 * FC * BE)                       # a = KR·As（應力塊在翼板內）
+AS = (D - (D * D - 2 * KR * MU / PHI / FY) ** 0.5) / KR
+A_ = KR * AS
+C_ = A_ / 0.85
+ET = ECU * (D - C_) / C_
+# ── 對照：考卷印的舊式 be = L/4 = 125 → a > hf，T 形分解（§5 第 1 點）──
+BE_X = min(SPAN / 4, BW + 2 * 8 * HF, S)
+CF = 0.85 * FC * (BE_X - BW) * HF
 MNF = CF * (D - HF / 2)
 MNW = MU / PHI - MNF
 KW = FY / (0.85 * FC * BW)                       # a = KW·Asw
 ASW = (D - (D * D - 2 * KW * MNW / FY) ** 0.5) / KW    # Asw·fy·(d − KW·Asw/2) = Mnw 的小根
-A_ = KW * ASW
-C_ = A_ / 0.85
-AS = CF / FY + ASW
-ET = ECU * (D - C_) / C_
-CW = 0.85 * FC * BW * A_
+A_X = KW * ASW
+C_X = A_X / 0.85
+AS_X = CF / FY + ASW
+ET_X = ECU * (D - C_X) / C_X
+CW = 0.85 * FC * BW * A_X
 
 
 def fig1_flange():
@@ -240,8 +249,8 @@ def fig1_flange():
     cases = [(n, d + ("　→ 控制" if v == BE else ""), v, f"{v:g} cm",
               C["bmd"] if v == BE else C["member2"]) for n, d, v in BE_LIST]
     bar_compare(cases, title=f"{TAG}　有效翼板寬 be：三條上限取最小",
-                sub="題文明列三條規定；400 是梁中心距，淨距 = 400 − 50 = 350",
-                note=f"be = {BE:g} cm 由跨度控制；誤用 400（梁距）或 210 都會讓翼板多算壓力、As 偏小",
+                sub="112 年版表 6.3.2.1，每側懸出三條取小；400 是梁中心距，淨距 = 400 − 50 = 350",
+                note=f"be = {BE:g} cm 由跨度項控制；考卷印的舊式（全寬 ≤ L/4）得 125 cm，見 §5",
                 path=path)
     return path
 
@@ -250,21 +259,38 @@ def fig2_section():
     path = os.path.join(OUT, f"{TAG}-fig-2-tsection.svg")
     section3(BE, HF, BW, H, True, C_, A_, ECU, FY / ES,
              layers=[dict(z=D, n=1, kind="T", eps=ET)],
-             forces=[dict(z=HF / 2, F=CF, kind="C", name="C_{f}"),
-                     dict(z=A_ / 2, F=CW, kind="C", name="C_{w}"),
+             forces=[dict(z=A_ / 2, F=AS * FY, kind="C", name="C_{c}"),
                      dict(z=D, F=AS * FY, kind="T", name="T")],
+             sec_sub="be = 175、hf = 10、bw = 50、h = 70",
+             width_labels=("175", "50"),
+             depth_dims=[(0, HF, "10", "R", 26), (0, D, f"d={D:g}", "L", 44, -BW / 2)],
+             title=f"{TAG}　T 形梁：a = {A_:.2f} cm < hf = 10，應力塊在翼板內",
+             sub=f"寬 be = {BE:g} 的矩形公式成立；As = {AS:.2f} cm²",
+             note=f"先驗 a ≤ hf 再用矩形公式；εt = {ET:.5f} ≥ 0.005 → φ = 0.9",
+             path=path)
+    return path
+
+
+def fig3_exam_width():
+    path = os.path.join(OUT, f"{TAG}-fig-3-exam-width.svg")
+    section3(BE_X, HF, BW, H, True, C_X, A_X, ECU, FY / ES,
+             layers=[dict(z=D, n=1, kind="T", eps=ET_X)],
+             forces=[dict(z=HF / 2, F=CF, kind="C", name="C_{f}"),
+                     dict(z=A_X / 2, F=CW, kind="C", name="C_{w}"),
+                     dict(z=D, F=AS_X * FY, kind="T", name="T")],
              sec_sub="be = 125、hf = 10、bw = 50、h = 70",
              width_labels=("125", "50"),
              depth_dims=[(0, HF, "10", "R", 26), (0, D, f"d={D:g}", "L", 44, -BW / 2)],
-             title=f"{TAG}　T 形梁：a = {A_:.2f} cm > hf = 10，應力塊伸入腹板",
-             sub=f"翼板懸出 Cf → Asf = {CF/FY:.2f}；腹板 Cw → Asw = {ASW:.2f}；As = {AS:.2f} cm²",
-             note=f"矩形試算 a = 11.07 > hf 已否定矩形假設；εt = {ET:.5f} ≥ 0.005 → φ = 0.9",
+             title=f"{TAG}　對照（考卷舊式 be = 125）：a = {A_X:.2f} cm > hf = 10，應力塊伸入腹板",
+             sub=f"翼板懸出 Cf → Asf = {CF/FY:.2f}；腹板 Cw → Asw = {ASW:.2f}；As = {AS_X:.2f} cm²",
+             note=f"矩形試算 a = 11.07 > hf 已否定矩形假設；εt = {ET_X:.5f} ≥ 0.005 → φ = 0.9",
              path=path)
     return path
 
 
 FIGURES += [(fig1_flange, "§4 Step 1", "be 用梁中心距 400 或只檢核 8hf"),
-            (fig2_section, "§4 Step 4–5", "a > hf 仍用矩形公式；翼板懸出與腹板分不清")]
+            (fig2_section, "§4 Step 3–5", "沒驗算 a ≤ hf 就用矩形公式"),
+            (fig3_exam_width, "§5 第 1 點", "a > hf 仍用矩形公式；翼板懸出與腹板分不清")]
 
 
 if __name__ == "__main__":
@@ -273,7 +299,9 @@ if __name__ == "__main__":
         print(f"{os.path.basename(fn()):<32} {sec:<18} 攔：{catches}")
     assert H - COV == 64.0 and S - BW == 350.0
     print("assert OK")
-    assert BE == 125.0 and abs(CF - 133875) < 1 and abs(CF / FY - 31.88) < 0.005
-    assert abs(ASW - 27.04) < 0.01 and abs(AS - 58.92) < 0.01 and abs(A_ - 12.72) < 0.01
-    assert abs(C_ - 14.97) < 0.01 and abs(ET - 0.00983) < 2e-5
+    assert BE == 175.0 and abs(AS - 57.17) < 0.01 and abs(A_ - 7.69) < 0.01
+    assert abs(C_ - 9.04) < 0.01 and abs(ET - 0.01823) < 2e-5
+    assert BE_X == 125.0 and abs(CF - 133875) < 1 and abs(CF / FY - 31.88) < 0.005
+    assert abs(ASW - 27.04) < 0.01 and abs(AS_X - 58.92) < 0.01 and abs(A_X - 12.72) < 0.01
+    assert abs(C_X - 14.97) < 0.01 and abs(ET_X - 0.00983) < 2e-5
     print("assert（解題圖解）OK")

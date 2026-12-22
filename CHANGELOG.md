@@ -197,3 +197,24 @@
 - 依使用者指示，五科引用的《建築物耐震設計規範及解說》改以 113.3.1 修正版為現行版；`SD/SUBJECT.md`、`RC/SUBJECT.md`、`SM/SUBJECT.md` §7、`scripts/subject_profiles.json`、`CLAUDE-SPEC.md`（`TW-SEIS@113`）同步。
 - 五科的數值答案都沒有改變；SD 有 20 題解析更新（其中 SD-2024-3、SD-2020-4 說明有誤已勘誤），講義、教科書、閃卡同步並重出 6 份 PDF。RC、SS、SM、SA 沒有受影響的題目，解析未動。細目見 `SD/wiki/queries/log.md` CODE-UPDATE。
 - 新增 `SD/raw/codes/`（規範公報與來源）。`kb/` 重產。未 commit。
+
+## 2026-12-23 SM 新增現行基礎規範原文
+- 新增 `SM/raw/codes/`（建築物基礎構造設計規範 112 年版全文 PDF 與 `SOURCES.md`）；`SM/SUBJECT.md` §7、`SM/檔案架構索引表.md`、`scripts/subject_profiles.json` 指向原文。題解未改，核對結果見 `SM/wiki/queries/log.md` CODES。未 commit。
+- 同日續：依規範原文勘誤 SM-2023-3 ㈡（1407.6 → 2313.0 kN，使用者核定），U2-2 教材同步，`kb/` 重產；細目見 `SM/wiki/queries/log.md` FIX-SM-2023-3。未 commit。
+
+## 2026-12-23 RC 稽核報告與 study 檢視報告修正
+- 新增 `RC/raw/codes/`（建築物混凝土結構設計規範 112 年版全文含 113 年勘誤、勘誤表、`SOURCES.md`）；`RC/SUBJECT.md` §7、`scripts/subject_profiles.json` 指向原文。
+- 依原文勘誤 RC 題解與方法論：RC-2003-3 結論 不符合 → 符合、RC-2020-1 $A_s$ 58.92 → 57.17 cm²、RC-2007-1 有效翼寬、RC-2026-3 接頭強度；其餘勘誤答案不變。7 冊教科書同步 115 年並改用 `scripts/build_textbook.py`，21 份 PDF 重出；細目見 `RC/wiki/queries/log.md` AUDIT-FIX。
+- `kb/` 重產；`verificationStatus` 未動。共用腳本未改。未 commit。
+
+## 2026-12-23 五科共用教材腳本與 PDF 瘦身（SS/study 檢視報告）
+- 新增 `scripts/build_textbook.py`（教科書共用組裝器，各科 `build.py` 改薄殼）、`scripts/print_pdf.py`（講義／單元總覽／教科書列印，改用 TrueType 中文字型）、`scripts/compress_pdf.py`（無損壓縮＋逐頁驗證）、`scripts/add_material_links.py`（講義補教科書／閃卡連結與手機樣式）。
+- `scripts/render_problem_view.py`：返回按鈕依來源頁決定（`--fix-follow`、`--fix-empty-nav`）；`scripts/build_unit_page.py` 與樣板加教科書／閃卡連結、列印時頁首檔名可讀；`scripts/build_kb_index.py` 的 `SAFE_EDIT` 補認「答案不變」的寫法，誤標的「盲解後有修改」恢復。
+- `scripts/prune_deploy.py`：部署時另排除 `study/practice` 沒有頁面連到的 HTML（PDF 保留），repo 不動。試算部署包約 474 MB（可排除 280 MB）。
+- PDF 肥大主因是列印時用 CFF 格式的 Noto Sans CJK，Chrome 會拆成大量 Type 3 小字型；改用 TrueType 後五科 study 的 PDF 約 349 → 209 MB。
+- SS 內容修正見 `SS/wiki/queries/log.md` STUDY-REVIEW；其他科的套用見各科 log。
+- `skills/unit-textbook`、`unit-lecture`、`unit-overview` 改用上述共用腳本並重新打包 `.skill`。`kb/` 重產；`verificationStatus` 未動。未 commit。
+
+## 2026-12-23 SD、SM study 檢視報告修正
+- 新增 `unit-SM-U1-2` 單元總覽；兩科講義、教科書補起點頁、教科書、閃卡連結與手機版面；51 份教材 PDF 重出（108.7 → 47.9 MB），79 份練習卷 PDF 壓縮（47.0 → 35.8 MiB）。細目見 `SM/wiki/queries/log.md`、`SD/wiki/queries/log.md` STUDY-FIX。
+- `kb/` 重產；`verificationStatus` 未動。未 commit。

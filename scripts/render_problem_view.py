@@ -12,6 +12,11 @@
   - [[ID]] 轉為藍色徽章；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
   - 頁面不存在時，以同目錄任一既有頁為版型，頁首（題號、年份、主副分類、單元／講義按鈕）依索引重設
   - 加 --fix-header：既有頁也依索引重設頁首（python scripts/render_problem_view.py --fix-header SA-2026-1 …）
+  - 加 --fix-follow XX（科目代碼，不接題號）：該科全部頁面的「跟隨來源單元」腳本改認 textbook-／flashcards- 頁
+    （從教科書、閃卡點進題目時，頁首按鈕也指向來源單元；只改該段腳本，可重複執行；2026-12-23 起）
+    RC、SM 另把按鈕目標改成「來源單元真的有該頁才改」；新增單元總覽或講義後要再跑一次
+  - 加 --fix-empty-nav XX：只補該科空的頁首按鈕列，不重渲染內文（2026-12-23 起）
+  - 頁首按鈕列（SA .hbtns、RC .navbtns）沒有任何單元頁可連時，改放「從這裡開始」與「儀表板」兩顆（2026-12-23 起）
   - 頁首的信任標章（<!--trust-->…<!--/trust-->）不在 <main> 內，重渲染會保留；狀態更新請跑 scripts/build_kb_index.py
 需要：pip install markdown
 """
@@ -156,6 +161,8 @@ def sync_header(t, qid, rows, names, method=None):
         print(f"  ・{qid}：study/{a.group(1)} 不存在，頁首拿掉這顆按鈕")
         return ""
     h = re.sub(r'<a\b[^>]*href="\.\./((?:unit|lecture)-[^"]+\.html)"[^>]*>.*?</a>\n?', _drop, h, flags=re.S)
+    if (ROOT / "start.html").exists():
+        h = fill_empty_nav(h)
     if 'class="back' in hm.group(0) and 'class="back' not in h:
         # SM 頁首按鈕全被拿掉時，比照既有頁改放「回題庫瀏覽」
         h = h.replace("</header>", '<a class="back quick" href="../../index.html">&#128218; 回題庫瀏覽</a></header>', 1)
@@ -163,7 +170,87 @@ def sync_header(t, qid, rows, names, method=None):
     return t[:hm.start()] + h + t[hm.end():]
 
 
+EMPTY_NAV = re.compile(r'(<(div|span|p)\b[^>]*class="(hbtns|navbtns)"[^>]*>)\s*(</\2>)')
+
+
+def fill_empty_nav(h):
+    """頁首按鈕列是空的（所屬子項沒有教材；SA .hbtns、RC .navbtns）→ 放起點頁與儀表板，避免頁首無路可走"""
+    def _btn(m):
+        a, b = ("b-study", "b-lect") if m.group(3) == "hbtns" else ("quick", "lect")
+        return (f'{m.group(1)}<a class="{a}" href="../../start.html">🧭 從這裡開始</a>'
+                f'<a class="{b}" href="../../index.html">🗂️ 儀表板</a>{m.group(4)}')
+    return EMPTY_NAV.sub(_btn, h, count=1)
+
+
+def fix_empty_nav(subj):
+    """只補空的頁首按鈕列，不重渲染內文；換行不變，可重複執行"""
+    if not (REPO / subj / "start.html").exists():
+        sys.exit(f"{subj}/start.html 不存在")
+    n = 0
+    for p in sorted((REPO / subj / "study/problems-view").glob("*.html")):
+        t = p.read_bytes().decode("utf-8")
+        new = fill_empty_nav(t)
+        if new != t:
+            p.write_bytes(new.encode("utf-8"))
+            n += 1
+    print(f"{subj}：補上返回按鈕 {n} 頁")
+
+
+# RC、SM 舊腳本：不管來源單元有沒有該頁就改連結（SM 還指向已停用的 study-），RC 只改連結不改字
+OLD_BODY = re.compile(
+    r"""[ \t]*var q\s?=\s?document\.querySelector\('(?:header )?a\.quick'\).*?(?=\r?\n[ \t]*\}\s?catch)""", re.S)
+NEW_BODY = "/*units*/"
+
+
+def fix_targets(subj, t, names):
+    """RC／SM 的來源追蹤改成：只在來源單元真的有總覽／講義時才改按鈕，連結與文字一起改"""
+    if subj not in ("RC", "SM"):
+        return t
+    study = REPO / subj / "study"
+    have = lambda k: {p.stem[len(k) + 1:]: names.get(p.stem[len(k) + 1:], "")  # noqa: E731
+                      for p in sorted(study.glob(f"{k}-{subj}-U*.html"))}
+    dump = lambda o: json.dumps(o, ensure_ascii=False)  # noqa: E731
+    eol = "\r\n" if "\r\n" in t else "\n"
+    body = eol.join((
+        f"  {NEW_BODY}var units={dump(list(have('unit')))}, lects={dump(have('lecture'))}, sh=u.slice(3);",
+        "  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');",
+        "  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='\U0001F4CA '+sh+' 單元總覽'; }",
+        "  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='\U0001F4DA '+sh+' '+lects[u]+' 講義'; }"))
+    done = re.compile(r"[ \t]*" + re.escape(NEW_BODY) + r".*?(?=\r?\n[ \t]*\}\s?catch)", re.S)
+    return (done if NEW_BODY in t else OLD_BODY).sub(lambda m: body, t, count=1)
+
+
+FOLLOW = re.compile(rb"\(\?:(?:unit\|)?study\|lecture\|formula-given\)-\(([A-Z]{2}-U\\d\+?-\\d\+?)\)\\\.html")
+
+
+def fix_follow(subj):
+    """來源追蹤比對式補上 textbook-／flashcards-（分冊頁名帶 -flexure 之類的尾碼）；以位元組處理，換行不變"""
+    global ROOT
+    ROOT = REPO / subj
+    names = _load_meta()[1]
+    n = miss = 0
+    for p in sorted((REPO / subj / "study/problems-view").glob("*.html")):
+        b = p.read_bytes()
+        new = FOLLOW.sub(lambda m: b"(?:unit|study|lecture|formula-given|textbook|flashcards)-(" + m.group(1) + rb")(?:-[a-z]+)?\.html", b)
+        new = fix_targets(subj, new.decode("utf-8"), names).encode("utf-8")
+        if new != b:
+            p.write_bytes(new)
+            n += 1
+        elif b"textbook|flashcards" not in b:
+            miss += 1
+            print(f"  ⚠️ {p.name}：找不到來源追蹤腳本")
+    print(f"{subj}：更新 {n} 頁" + (f"，{miss} 頁沒有來源追蹤腳本" if miss else ""))
+
+
 def main(ids):
+    if "--fix-empty-nav" in ids:
+        for s in [i for i in ids if not i.startswith("--")] or sys.exit("--fix-empty-nav 後面要接科目代碼，例：--fix-empty-nav RC"):
+            fix_empty_nav(s)
+        return
+    if "--fix-follow" in ids:
+        for s in [i for i in ids if not i.startswith("--")] or sys.exit("--fix-follow 後面要接科目代碼，例：--fix-follow SS"):
+            fix_follow(s)
+        return
     fix = "--fix-header" in ids
     ids = [i for i in ids if not i.startswith("--")]
     if len({q.split("-")[0] for q in ids}) > 1:

@@ -181,14 +181,15 @@ def p2003_3():
     P['T2'] = 1.25 * P['Abot'] * P['fy'] / 1000
     P['Vcol'] = 1.25 * (P['Mn_neg'] + P['Mn_pos']) / (P['H'] / 100)
     P['Vu'] = P['T1'] + P['T2'] - P['Vcol']
-    x = P['bw'] / 2
-    P['bj'] = min(P['bw'] + P['h'], 2 * x, P['bcol'])
+    # 112 年版 §15.4.2.4：兩側各加 min(h/4, x)；X 向梁貼齊柱面 → x1 = 0、x2 = 26
+    P['bj'] = min(P['bcol'], P['bw'] + min(P['h'] / 4, 0) + min(P['h'] / 4, P['bcol'] - P['bw']))
     P['Aj'] = P['bj'] * P['h']
-    P['Vn'] = 3.9 * sq(P['fc']) * P['Aj'] / 1000
+    P['Vn'] = 5.3 * sq(P['fc']) * P['Aj'] / 1000
     P['phiVn'] = PHI_J * P['Vn']
     P['ratio'] = P['Vu'] / P['phiVn']
-    P['bj_center'] = min(P['bw'] + P['h'], P['bcol'])
-    P['phiVn_center'] = PHI_J * 3.9 * sq(P['fc']) * P['bj_center'] * P['h'] / 1000
+    # Y 向梁不能算橫向圍束（§15.2.8(c) 不符）時 γ = 3.9
+    P['phiVn_39'] = PHI_J * 3.9 * sq(P['fc']) * P['Aj'] / 1000
+    P['ratio_39'] = P['Vu'] / P['phiVn_39']
     return P
 
 
@@ -295,7 +296,7 @@ def p2010_2():
 
 def hook2012():
     P = dict(fc=280.0, fy=4200.0, db=2.54, hc=60.0, cover=4.0)
-    P['ldh_raw'] = P['fy'] * P['db'] / (17.2 * sq(P['fc']))
+    P['ldh_raw'] = 0.06 * P['fy'] * P['db'] / sq(P['fc'])      # 式(18.5.5.1)
     P['ldh'] = max(P['ldh_raw'], 8 * P['db'], 15.0)
     P['avail'] = P['hc'] - P['cover']
     P['ld_straight_bond'] = P['fy'] * P['db'] / (4 * 0.875 * 2.5 * sq(P['fc']))

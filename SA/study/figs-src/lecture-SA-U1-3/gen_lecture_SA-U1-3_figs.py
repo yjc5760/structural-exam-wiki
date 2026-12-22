@@ -7,8 +7,8 @@
 HTML 內以 <!--FIG:id--> ... 標記圖位，本腳本只替換標記後的 <svg>…</svg>，
 圖說（.cap）與正文不動。可重複執行；不依賴 numpy。
 
-用法：python scripts/gen_lecture_SA-U1-3_figs.py [study/lecture-SA-U1-3.html]
-      python scripts/gen_lecture_SA-U1-3_figs.py --preview out.html   （只輸出圖，供檢查）
+用法：python study/figs-src/lecture-SA-U1-3/gen_lecture_SA-U1-3_figs.py [study/lecture-SA-U1-3.html]
+      python study/figs-src/lecture-SA-U1-3/gen_lecture_SA-U1-3_figs.py --preview out.html   （只輸出圖，供檢查）
 """
 # ======================= svglib.py =======================
 """Tiny SVG drawing helpers for structural-analysis lecture figures.
@@ -1283,7 +1283,7 @@ if __name__ == '__main__':
         print('preview', out)
         sys.exit()
     p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
-                     pathlib.Path(__file__).resolve().parent.parent / 'study' / 'lecture-SA-U1-3.html')
+                     pathlib.Path(__file__).resolve().parents[2] / 'lecture-SA-U1-3.html')
     html, n = inject(p.read_text(encoding='utf-8'))
     p.write_text(html, encoding='utf-8')
     print(f'{p}: {n} figures regenerated')

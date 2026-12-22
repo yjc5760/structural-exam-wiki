@@ -31,6 +31,14 @@ nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var
 nav a{text-decoration:none;color:var(--ac);font-size:.86rem;padding:4px 12px;border-radius:15px;background:var(--ac2)}
 nav a:hover{background:var(--ac);color:#fff}
 nav a.vol{background:#fff3e0;color:#e65100}
+nav a.pdf{background:#eceff1;color:#455a64}
+nav a.fc{background:#f3e5f5;color:#6a1b9a}
+nav .katex{font-size:1em}
+#start-backlink{font-size:14px;line-height:1.6;padding:8px 16px;background:#2f4a5e}
+#start-backlink a{color:#fff;text-decoration:none}
+#totop{position:fixed;right:18px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;background:#37474f;color:#fff;
+  text-align:center;line-height:44px;font-size:1.1rem;text-decoration:none;opacity:.8;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+[id^=ch]{scroll-margin-top:64px}
 main{max-width:940px;margin:0 auto;padding:26px 20px 90px}
 section{margin-bottom:60px}
 h2{font-size:1.45rem;border-left:8px solid var(--ac);padding:4px 0 4px 14px;margin:56px 0 20px;line-height:1.45;background:#fff;border-radius:0 8px 8px 0}
@@ -63,7 +71,7 @@ b.g{color:var(--tension)} b.b{color:var(--ac)} b.r{color:var(--comp)}
 .tg{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 9px;border-radius:10px;vertical-align:2px;color:#fff}
 .tg.must{background:#c62828} .tg.half{background:#ef6c00} .tg.give{background:#2e7d32}
 .sd{display:inline-block;font-weight:700;color:#fff;border-radius:8px;padding:0 9px}
-.sd.t{background:var(--tension)} .sd.w{background:var(--warn)} .sd.c{background:var(--comp)} .sd.k{background:var(--key)}
+.sd.t{background:var(--tension)} .sd.w{background:var(--warn)} .sd.c{background:var(--comp)} .sd.k{background:var(--key)} .sd.b{background:var(--ac)}
 .fig{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 14px 12px;margin:24px 0;overflow-x:auto}
 .fig>svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .fig svg text{font-family:"Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif}
@@ -86,7 +94,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
 @media print{
   html{font-size:12pt}
   body{background:#fff}
-  nav{display:none}
+  nav,#start-backlink,#totop{display:none}
   header{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 22px}
   main{max-width:none;padding:0 4mm}
   h2{break-before:page;break-after:avoid;margin-top:0}
@@ -98,22 +106,41 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
   .fig,.why,.trap,.check,.tg,.sd,.kw,.st,.seed{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:14mm 13mm 16mm}
 }
+/* 手機與窄視窗：章節列改單列左右滑、表格自己捲動；限 screen，不影響列印 */
+@media screen and (max-width:760px){
+  html{font-size:16px}
+  body{line-height:1.8}
+  header{padding:22px 16px 18px}
+  header h1{font-size:1.35rem}
+  nav{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;-webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto;white-space:nowrap}
+  main{padding:14px 12px 80px}
+  h2{font-size:1.25rem;margin-top:36px}
+  table{display:block;overflow-x:auto}
+  th,td{min-width:5.5em;padding:7px 8px}
+  .lead,.box,.why,.trap,.check,.derive,.rebuild,details{padding-left:13px;padding-right:13px}
+  .fig{padding:12px 8px 10px}
+  .fig>svg{min-width:560px}
+  main p{overflow-x:auto;overflow-y:hidden;padding:1px 0}
+  .katex{position:relative}  /* KaTeX 的隱藏朗讀文字是絕對定位，沒有這行會把整頁撐寬 */
+}
 </style>
 </head>
-<body>
+<body id="top">
+<div id="start-backlink"><a href="../start.html">← 從這裡開始（RC 學習路徑）</a></div>
 <header class="c">
 <h1>RC-U2-1 剪力強度分析與設計　教科書講義</h1>
 <p class="sub">剪力破壞其實是「被拉裂」。從一個莫爾圓、一條 45° 裂縫、一把用 V<sub>c</sub> 當刻度的尺，把 V<sub>c</sub>、軸力修正、V<sub>s</sub>、s<sub>max</sub>、V<sub>s</sub> 上限、A<sub>v,min</sub>、臨界斷面、扭力門檻、摩擦剪力一條一條推出來，考場上忘了也能在草稿紙上重建。</p>
-<div class="meta">科目三 鋼筋混凝土設計與預力混凝土設計｜命題大綱 第二單元（一）｜教科書講義（第一性原理＋向量圖解）｜強度設計法 USD｜建築物混凝土結構設計規範 112 年版（土木 401-112）｜單位 kgf、cm、tf｜2026-11-22</div>
+<div class="meta">科目三 鋼筋混凝土設計與預力混凝土設計｜命題大綱 第二單元（一）｜教科書講義（第一性原理＋向量圖解）｜強度設計法 USD｜建築物混凝土結構設計規範 112 年版（土木 401-112）｜單位 kgf、cm、tf｜2026-12-23</div>
 </header>
-<nav><a href="#ch0">0 讀法</a><a href="#ch1">1 剪力破壞是拉裂</a><a href="#ch2">2 軸力怎麼改</a><a href="#ch3">3 桁架類比與箍筋四件套</a><a href="#ch4">4 臨界斷面</a><a href="#ch5">5 耐震剪力鏈（精簡版）</a><a href="#ch6">6 剪力＋扭力</a><a href="#ch7">7 介面剪力與 D 區</a><a href="#ch8">8 總整理</a><a href="unit-RC-U2-1.html">📊 單元總覽</a><a href="lecture-RC-U2-1.html">📘 觀念講義</a><a href="textbook-RC-U1-1.html">📗 U1-1 教科書</a></nav>
+<nav><a href="#ch0">0 讀法</a><a href="#ch1">1 剪力破壞是拉裂</a><a href="#ch2">2 軸力怎麼改 \(V_c\)</a><a href="#ch3">3 桁架類比與箍筋四件套</a><a href="#ch4">4 臨界斷面</a><a href="#ch5">5 耐震剪力鏈（精簡版）</a><a href="#ch6">6 剪力＋扭力</a><a href="#ch7">7 介面剪力與 D 區</a><a href="#ch8">8 總整理</a><a href="unit-RC-U2-1.html">📊 單元總覽</a><a href="lecture-RC-U2-1.html">📘 觀念講義</a><a href="textbook-RC-U1-1.html">📗 U1-1 教科書</a><a class="fc" href="flashcards-RC-U2-1.html">🃏 閃卡</a><a class="pdf" href="textbook-RC-U2-1.pdf" target="_blank">🖨️ 本頁 PDF</a></nav>
 <main>
 <section id="ch0">
 <h2 class="k">第 0 章　讀法：7 顆種子，長出整個剪力單元</h2>
 
 <div class="lead">
 <b>這一章只做一件事：告訴你哪幾個東西要記，其他都可以推。</b><br>
-剪力單元的公式表有 24 條，而且考卷最不肯印的正是設計端：<b>\(V_s\)、\(s_{\max}\)、\(V_s\) 上限、\(A_{v,\min}\) 這「箍筋四件套」24 年一次都沒印過</b>，連 \(V_c=0.53\sqrt{f'_c}b_wd\) 也只印過三次。
+剪力單元的公式表有 24 條，而且考卷最不肯印的正是設計端：<b>\(V_s\)、\(s_{\max}\)、\(V_s\) 上限、\(A_{v,\min}\) 這「箍筋四件套」25 年一次都沒印過</b>，連 \(V_c=0.53\sqrt{f'_c}b_wd\) 也只印過三次。
 硬背 24 條，考場一緊張就會把 1.06 和 2.12、\(d/2\) 和 \(d/4\) 混在一起。
 但這 24 條其實是從 <b>7 個很簡單的物理事實</b>長出來的。把這 7 顆「種子」記牢，再練熟從種子長出公式的那幾步，腦袋一片空白時也能在草稿紙上推回來。
 </div>
@@ -169,7 +196,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
 <tr><td>② 白話</td><td>紫框 <span class="kw">為什麼</span>：這條公式在防哪一種破壞</td></tr>
 <tr><td>③ 推導</td><td>白框，藍色編號 <span class="st">①</span><span class="st">②</span><span class="st">③</span>，一步只做一件事</td></tr>
 <tr><td>④ 極限檢查</td><td>綠框：代 0、代 ∞、代特殊值，看結果合不合理（也能抓出背錯的公式）</td></tr>
-<tr><td>⑤ 給背標籤</td><td><span class="tg must">必背</span> 考卷幾乎不印；<span class="tg half">別賭</span> 偶爾印但不可靠；<span class="tg give">會給</span> 通常會印。依據是單元總覽 <a href="unit-RC-U2-1.html">unit-RC-U2-1</a> 的 24 年逐年核對</td></tr>
+<tr><td>⑤ 給背標籤</td><td><span class="tg must">必背</span> 考卷幾乎不印；<span class="tg half">別賭</span> 偶爾印但不可靠；<span class="tg give">會給</span> 通常會印。依據是單元總覽 <a href="unit-RC-U2-1.html">unit-RC-U2-1</a> 的 25 年逐年核對</td></tr>
 <tr><td>⑥ 重建卡</td><td>紫色虛線框 🧩：畫什麼 → 從哪顆種子 → 兩三步 → 一個檢查</td></tr>
 </table>
 <p>橘框是 <b>陷阱</b>（附考題編號），每章最後有 🙈 <b>蓋住重推</b>：先自己想，再點開答案。</p>
@@ -178,7 +205,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
 <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="剪力設計五格" style="max-width:900px">
 <text x="450" y="26" font-size="16" fill="#263238" text-anchor="middle" font-weight="bold">每一題剪力設計都是這五格</text><rect x="15" y="72" width="160" height="96" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.8"/><text x="95" y="104.25" font-size="15" fill="#263238" text-anchor="middle">① 取 <tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">u</tspan><tspan dy="-4.2">​</tspan></text><text x="95" y="125.25" font-size="15" fill="#263238" text-anchor="middle">臨界斷面</text><text x="95" y="146.25" font-size="15" fill="#263238" text-anchor="middle">或 <tspan font-style="italic" font-family="'Times New Roman',Times,serif">M</tspan><tspan dy="4.2" font-size="10.8">pr</tspan><tspan dy="-4.2">​</tspan></text><rect x="190" y="72" width="160" height="96" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.8"/><text x="270" y="104.25" font-size="15" fill="#263238" text-anchor="middle">② 混凝土</text><text x="270" y="125.25" font-size="15" fill="#263238" text-anchor="middle"><tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">c</tspan><tspan dy="-4.2">​</tspan></text><text x="270" y="146.25" font-size="15" fill="#263238" text-anchor="middle">（可能 = 0）</text><rect x="365" y="72" width="160" height="96" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/><text x="445" y="114.75" font-size="15" fill="#263238" text-anchor="middle">③ 剩下的</text><text x="445" y="135.75" font-size="15" fill="#263238" text-anchor="middle"><tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">s</tspan><tspan dy="-4.2">​</tspan> = <tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">u</tspan><tspan dy="-4.2">​</tspan>/φ − <tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">c</tspan><tspan dy="-4.2">​</tspan></text><rect x="540" y="72" width="160" height="96" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/><text x="620" y="114.75" font-size="15" fill="#263238" text-anchor="middle">④ 間距</text><text x="620" y="135.75" font-size="15" fill="#263238" text-anchor="middle"><tspan font-style="italic" font-family="'Times New Roman',Times,serif">s</tspan> = <tspan font-style="italic" font-family="'Times New Roman',Times,serif">A</tspan><tspan dy="4.2" font-size="10.8">v</tspan><tspan dy="-4.2">​</tspan><tspan font-style="italic" font-family="'Times New Roman',Times,serif">f</tspan><tspan dy="4.2" font-size="10.8">yt</tspan><tspan dy="-4.2">​</tspan><tspan font-style="italic" font-family="'Times New Roman',Times,serif">d</tspan>/<tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">s</tspan><tspan dy="-4.2">​</tspan></text><rect x="720" y="72" width="160" height="96" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.8"/><text x="800" y="104.25" font-size="15" fill="#263238" text-anchor="middle">⑤ 三條檢查</text><text x="800" y="125.25" font-size="15" fill="#263238" text-anchor="middle"><tspan font-style="italic" font-family="'Times New Roman',Times,serif">s</tspan><tspan dy="4.2" font-size="10.8">max</tspan><tspan dy="-4.2">​</tspan>、<tspan font-style="italic" font-family="'Times New Roman',Times,serif">V</tspan><tspan dy="4.2" font-size="10.8">s</tspan><tspan dy="-4.2">​</tspan> 上限</text><text x="800" y="146.25" font-size="15" fill="#263238" text-anchor="middle"><tspan font-style="italic" font-family="'Times New Roman',Times,serif">A</tspan><tspan dy="4.2" font-size="10.8">v,min</tspan><tspan dy="-4.2">​</tspan></text><line x1="175" y1="120" x2="185.5" y2="120" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/><path d="M190,120 L181.84,123.8 L185.05,120 L181.84,116.2 Z" fill="#263238" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="350" y1="120" x2="360.5" y2="120" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/><path d="M365,120 L356.84,123.8 L360.05,120 L356.84,116.2 Z" fill="#263238" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="525" y1="120" x2="535.5" y2="120" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/><path d="M540,120 L531.84,123.8 L535.05,120 L531.84,116.2 Z" fill="#263238" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="120" x2="715.5" y2="120" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/><path d="M720,120 L711.84,123.8 L715.05,120 L711.84,116.2 Z" fill="#263238" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><text x="95" y="200" font-size="15" fill="#ef6c00" text-anchor="middle" font-weight="bold">第 4、5 章</text><text x="270" y="200" font-size="15" fill="#c62828" text-anchor="middle" font-weight="bold">第 1、2 章</text><text x="532" y="200" font-size="15" fill="#2e7d32" text-anchor="middle" font-weight="bold">第 3 章</text><text x="800" y="200" font-size="15" fill="#6a1b9a" text-anchor="middle" font-weight="bold">第 3 章</text><text x="450" y="250" font-size="15" fill="#607d8b" text-anchor="middle">扭力（第 6 章）只是在 ③④ 多了一份 <tspan font-style="italic" font-family="'Times New Roman',Times,serif">A</tspan><tspan dy="4.2" font-size="10.8">t</tspan><tspan dy="-4.2">​</tspan>/<tspan font-style="italic" font-family="'Times New Roman',Times,serif">s</tspan>，還要多一條 ⑤ 的合成上限。</text>
 </svg>
-<div class="cap">圖 0-2｜本單元的統一節奏。不論題目長什麼樣，剪力設計都是這五格：<b>先決定在哪裡取 \(V_u\)</b>（臨界斷面或 \(M_{pr}\)），再算混凝土出多少（\(V_c\)），剩下的交給箍筋（\(V_s\)→\(s\)），最後用三條規定檢查。7 題主考點每題都多綁一個判斷，但都插在這五格的某一格裡。</div>
+<div class="cap">圖 0-2｜本單元的統一節奏。不論題目長什麼樣，剪力設計都是這五格：<b>先決定在哪裡取 \(V_u\)</b>（臨界斷面或 \(M_{pr}\)），再算混凝土出多少（\(V_c\)），剩下的交給箍筋（\(V_s\)→\(s\)），最後用三條規定檢查。6 題主考點每題都多綁一個判斷，但都插在這五格的某一格裡。</div>
 </div>
 
 <h3>0.5　全書地圖</h3>
@@ -225,7 +252,7 @@ $$V_c=0.53\sqrt{f'_c}\,b_wd\quad(\text{kgf/cm}^2)\qquad=\ \tfrac16\sqrt{f'_c}\,b
 <tr><td>\(V_c\) 簡化式 \(0.53\sqrt{f'_c}\,b_wd\)（無軸力、\(A_v\ge A_{v,\min}\)）</td><td><span class="tg must">必背</span></td><td>1.3</td></tr>
 <tr><td>單位換算：0.53（kgf/cm²）＝ \(\tfrac16\)（MPa）＝ 2（psi）</td><td>—</td><td>1.4</td></tr>
 </table>
-<p class="note">證據：24 年裡只在 103、106、109 年印過；95、99、105、110、112 年要用它卻沒印（單元總覽「給／背分界」）。110 年第一題要設計剪力筋，<b>連 \(V_c\) 都沒給</b>。</p>
+<p class="note">證據：25 年裡只在 103、106、109 年印過；95、99、105、110、112 年要用它卻沒印（單元總覽「給／背分界」）。110 年第一題要設計剪力筋，<b>連 \(V_c\) 都沒給</b>。</p>
 </div>
 
 <h3 class="c">1.1　種子 V1：剪應力就是 45° 方向的拉應力</h3>
@@ -343,7 +370,7 @@ $$V_c=\max\left\{\left[0.53\sqrt{f'_c}+\frac{N_u}{6A_g}\right],\ \left[2.1\rho_w
 <tr><td>第二式 \(2.1\rho_w^{1/3}\sqrt{f'_c}\)（取大）、上限 \(1.33\sqrt{f'_c}b_wd\)</td><td><span class="tg half">別賭</span></td><td>2.3</td></tr>
 <tr><td>舊版等效彎矩 \(M_m=M_u-N_u(4h-d)/8\)（現行已刪除）</td><td><span class="tg half">別賭</span></td><td>2.4</td></tr>
 </table>
-<p class="note">證據：含軸壓的 \(V_c\) 在 101、103 年印過（RC-2012-3、RC-2014-3）；<b>99 年考三種軸力卻一條都沒給</b>（<a href="problems-view/RC-2010-3.html">RC-2010-3</a>，題目還寫明「以簡化式計算」）。軸拉的式子 24 年從沒印過。</p>
+<p class="note">證據：含軸壓的 \(V_c\) 在 101、103 年印過（RC-2012-3、RC-2014-3）；<b>99 年考三種軸力卻一條都沒給</b>（<a href="problems-view/RC-2010-3.html">RC-2010-3</a>，題目還寫明「以簡化式計算」）。軸拉的式子 25 年從沒印過。</p>
 </div>
 
 <h3 class="c">2.1　軸壓把莫爾圓往左推</h3>
@@ -459,7 +486,7 @@ Case 1 無軸力 15.96 tf；Case 2 軸壓 \((8.87+1.98)\times1800=19.53\) tf；C
 <b>讀完這一章，你應該能在空白紙上寫出：</b>
 $$V_s=\frac{A_vf_{yt}d}{s},\qquad \phi(V_c+V_s)\ge V_u\ (\phi=0.75),\qquad s_{\max}=\begin{cases}\min(d/2,\ 60)& V_s\le1.06\sqrt{f'_c}b_wd\\ \min(d/4,\ 30)& V_s>1.06\sqrt{f'_c}b_wd\end{cases}$$
 $$V_s\le2.12\sqrt{f'_c}\,b_wd,\qquad A_{v,\min}=\max\left(0.2\sqrt{f'_c},\ 3.5\right)\frac{b_ws}{f_{yt}}$$
-這就是考卷 <b>24 年從沒印過</b>的「箍筋四件套」。要用的種子只有兩顆：<span class="kw">V3 桁架類比</span> 和 <span class="kw">V4 用 \(V_c\) 當尺</span>。
+這就是考卷 <b>25 年從沒印過</b>的「箍筋四件套」。要用的種子只有兩顆：<span class="kw">V3 桁架類比</span> 和 <span class="kw">V4 用 \(V_c\) 當尺</span>。
 </div>
 
 <div class="box">
@@ -617,7 +644,7 @@ $$V_u\ \text{取自支承面外 }d\text{ 處}\quad\Longleftarrow\quad\text{三�
 <tr><th>公式</th><th style="width:14%">標籤</th><th style="width:10%">本章</th></tr>
 <tr><td>臨界斷面取距支承面 \(d\)（含三個例外）</td><td><span class="tg must">必背</span></td><td>4.1、4.2</td></tr>
 </table>
-<p class="note">證據：「臨界斷面」是本單元出現最多的標籤（主考點 3 題）。<a href="problems-view/RC-2020-2.html">RC-2020-2</a> 第一小問就是「可否按距支承面 \(d\) 處設計？請說明原因」——整題在考這條規定，考卷當然不印。懸臂（RC-2006-1、RC-2023-3）、T 形（RC-2021-1）、倒 T（RC-2020-2），載體年年換，動作都一樣。</p>
+<p class="note">證據：「臨界斷面」是本單元出現最多的標籤。<a href="problems-view/RC-2020-2.html">RC-2020-2</a> 第一小問就是「可否按距支承面 \(d\) 處設計？請說明原因」——整題在考這條規定，考卷當然不印。懸臂（RC-2006-1、RC-2023-3）、T 形（RC-2021-1）、倒 T（RC-2020-2），載體年年換，動作都一樣。</p>
 </div>
 
 <h3 class="k">4.1　種子 V5：距支承 \(d\) 以內的載重，直接壓進支承</h3>
@@ -824,7 +851,7 @@ $$\frac{A_t}{s}=\frac{T_u}{2\phi A_of_{yt}\cot\theta},\qquad \sqrt{\left(\frac{V
 <tr><td>扭力可忽略門檻 \(T_u\lt\phi\,0.265\sqrt{f'_c}A_{cp}^2/p_{cp}\)</td><td><span class="tg must">必背</span></td><td>6.3</td></tr>
 <tr><td>剪力＋扭力聯合斷面尺寸檢核</td><td><span class="tg must">必背</span></td><td>6.5</td></tr>
 </table>
-<p class="note">證據：RC-2011-4、RC-2018-1 從 U2-2 那側出題，<a href="problems-view/RC-2023-3.html">RC-2023-3</a> 反過來從 U2-1 這側考「扭力可否忽略」；三題都要先算 \(A_{cp}\)、\(p_{cp}\)，聯合檢核式與門檻 24 年都沒印。</p>
+<p class="note">證據：RC-2011-4、RC-2018-1、<a href="problems-view/RC-2023-3.html">RC-2023-3</a> 都歸在 U2-2（扭力），其中 RC-2023-3 問「扭力可否忽略」；三題都要先算 \(A_{cp}\)、\(p_{cp}\)，聯合檢核式與門檻 25 年都沒印。</p>
 </div>
 
 <h3 class="c">6.1　種子 V7：扭力是繞斷面一圈的剪流</h3>
@@ -1111,7 +1138,7 @@ $$V_{cw}=\left(0.93\sqrt{f'_c}+0.3f_{pc}\right)b_wd_p+V_p,\qquad V_c=\min\{V_{ci
 <tr><td>節點 \(0.85\beta_nf'_c\)：CCC 1.0／CCT 0.8／CTT 0.6</td><td>錨越多拉桿越弱</td><td><span class="tg must">必背</span></td><td>7</td></tr>
 <tr><td>\(V_{cw}=(0.93\sqrt{f'_c}+0.3f_{pc})b_wd_p+V_p\)；\(V_c=\min(V_{ci},V_{cw})\)</td><td>V2（無撓曲裂縫 → 0.93）＋V1（預壓左移）</td><td><span class="tg must">必背</span></td><td>7（U4-4）</td></tr>
 </table>
-<p class="note">標籤依 <a href="unit-RC-U2-1.html">單元總覽</a> 的 24 年逐年核對：本單元只有剪力牆單層門檻一條「會給」；<b>箍筋四件套 24 年零次印出</b>。</p>
+<p class="note">標籤依 <a href="unit-RC-U2-1.html">單元總覽</a> 的 25 年逐年核對：本單元只有剪力牆單層門檻一條「會給」；<b>箍筋四件套 25 年零次印出</b>。</p>
 
 <h3>8.4　精選 5 題（依單元總覽的風險表與「若只剩三天」挑選）</h3>
 <table>
@@ -1141,6 +1168,7 @@ $$V_{cw}=\left(0.93\sqrt{f'_c}+0.3f_{pc}\right)b_wd_p+V_p,\qquad V_c=\min\{V_{ci
 </section>
 
 </main>
-<footer>RC-U2-1 教科書講義（RC-U2-1 剪力強度分析與設計　教科書講義）｜由 study/figs-src/textbook-RC-U2-1/build.py 組裝；圖全部由 figs_ch*.py 依 calcs.py 數值以程式繪製｜2026-11-22</footer>
+<a id="totop" href="#top" title="回到頂部" aria-label="回到頂部">↑</a>
+<footer>RC-U2-1 教科書講義（RC-U2-1 剪力強度分析與設計　教科書講義）｜由 scripts/build_textbook.py 從 study/figs-src/textbook-RC-U2-1/ 組裝；圖全部由 figs_ch*.py 依 calcs.py 數值以程式繪製｜2026-12-23</footer>
 </body>
 </html>

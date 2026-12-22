@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -200,7 +200,7 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 </tbody>
 </table>
 <p><strong>本解記號：</strong> 壓為正、拉為負（kgf/cm²）；$P_e = 210$ tf；$A_1, I_1, S_1$ 為梁單獨斷面；$\bar y$ 為合成斷面形心距梁底；$S_{c,top}$、$S_{c,bot}$ 為合成斷面對<strong>梁頂</strong>、梁底的斷面模數（梁材料）；$n = \sqrt{f'_{c2}/f'_{c1}}$ 為版對梁的模數比。</p>
-<p><strong>自行假設（考卷未給）：</strong> 混凝土單位重 $\gamma_c = 2400$ kgf/m³；$E_c \propto \sqrt{f'_c}$；有效翼寬取 $\min(L/4,\ b_w+16h_f,\ \text{梁距})$。</p>
+<p><strong>自行假設（考卷未給）：</strong> 混凝土單位重 $\gamma_c = 2400$ kgf/m³；$E_c \propto \sqrt{f'_c}$；有效翼寬依 112 年版表 6.3.2.1（§6.3.2.3 准許預力 T 形梁採用），每側懸出取 $\min(8h_f,\ s_w/2,\ \ell_n/8)$；支承寬未給，$\ell_n$ 取 20 m。</p>
 <hr />
 <h2>2. 考題核心精神與出題者意圖 (Core Concepts &amp; Examiner's Intent)</h2>
 <p><strong>兩階段施工順序：</strong></p>
@@ -274,7 +274,7 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 <p><code>疊加 Stage1（預力+DL）和 Stage2（LL）應力，得梁頂梁底最終應力</code></p>
 <h3>本題關鍵公式鏈</h3>
 <p>$$\text{Stage 1: } f = \frac{P_e}{A_1} \pm \frac{P_e \cdot e}{S_1} \mp \frac{M_{S1}}{S_1}$$</p>
-<p>$$b_e = \min\!\left(\tfrac{L}{4},\ b_w+16h_f,\ s\right), \quad n = \sqrt{\frac{f'_{c2}}{f'_{c1}}}, \quad b' = b_e \times n, \quad \bar{y} = \frac{\sum A_i y_i}{\sum A_i}$$</p>
+<p>$$b_e = b_w+2\min\!\left(8h_f,\ \tfrac{s_w}{2},\ \tfrac{\ell_n}{8}\right), \quad n = \sqrt{\frac{f'_{c2}}{f'_{c1}}}, \quad b' = b_e \times n, \quad \bar{y} = \frac{\sum A_i y_i}{\sum A_i}$$</p>
 <p>$$\text{Stage 2: } \Delta f = \pm \frac{M_{LL} \cdot y}{I_c}$$</p>
 <h3>L2 關鍵數值</h3>
 <table>
@@ -343,6 +343,38 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 </tr>
 </tbody>
 </table>
+<h3>L3：深層知識（不懂就卡住）</h3>
+<table>
+<thead>
+<tr>
+<th>知識點</th>
+<th>說明</th>
+<th>卡關?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>疊加的是應力，不是彎矩</td>
+<td>兩階段的斷面性質不同（梁單獨、組合斷面），同一點的應力可以相加，彎矩不能先相加再除以同一個 $S$</td>
+<td></td>
+</tr>
+<tr>
+<td>載重由誰承受看施工順序</td>
+<td>版未硬化前只是載重；硬化後才是斷面的一部分。若施工時有支撐，版重會改由組合斷面承受，答案就不同</td>
+<td></td>
+</tr>
+<tr>
+<td>轉換寬度取 $n=E_{c2}/E_{c1}$</td>
+<td>應變相容時應力比等於彈性模數比；$E_c\propto\sqrt{f'_c}$，所以 $n=\sqrt{f'_{c2}/f'_{c1}}$，只縮寬度、不縮厚度</td>
+<td></td>
+</tr>
+<tr>
+<td>同一條介面有兩個應力</td>
+<td>梁頂與版底高度相同、應變增量相同，但版的應力要再乘 $n$，而且版沒有第一階段的應力</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>4. 步驟化詳細計算過程 (Step-by-Step Detailed Calculation)</h2>
 <h3>Step 1：非組合梁斷面性質</h3>
@@ -367,8 +399,8 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 <p>$$f_{bot}^{S1} = +251.56 - 146.25 = \boxed{+105.31 \text{ kgf/cm}^2 \text{ （壓）}}$$</p>
 <hr />
 <h3>Step 3：組合轉換斷面</h3>
-<p>有效翼寬：</p>
-<p>$$b_e = \min\left(\frac{L}{4},\ b_w + 16h_f,\ s\right) = \min(500,\ 30+16\times15=270,\ 100) = \boxed{100 \text{ cm}}$$</p>
+<p>有效翼寬（表 6.3.2.1；腹板淨間距 $s_w=100-30=70$ cm）：</p>
+<p>$$b_e = b_w + 2\min\left(8h_f,\ \frac{s_w}{2},\ \frac{\ell_n}{8}\right) = 30 + 2\min(120,\ 35,\ 250) = \boxed{100 \text{ cm}}$$</p>
 <p>$$n = \sqrt{\frac{f'_{c2}}{f'_{c1}}} = \sqrt{\frac{280}{350}} = \sqrt{0.800} = 0.8944$$</p>
 <p>轉換版寬：$b' = 100 \times 0.8944 = 89.44$ cm</p>
 <p>各子斷面（梁底起量）：</p>
@@ -552,7 +584,7 @@ $$S_{c,top} = \frac{I_c}{y_{beam,top}} = \frac{3{,}246{,}813}{22.97} = 141{,}363
 <h3>幾何與假設的精度說明</h3>
 <ul>
 <li>$\gamma_c = 2400$ kgf/m³ 為原卷<strong>未給</strong>之假設。若改用 2,300 kgf/m³，$M_{S1}/S_1$ 由 146.25 降為 140.16 → 梁頂 $+98.96$、梁底 $+23.58$ kgf/cm²，結論（全斷面受壓）不變。作答時務必把假設寫出來。</li>
-<li>版的有效寬度：$\min(L/4=500,\ b_w+16h_f=270,\ \text{梁距}=100) = 100$ cm，即梁距控制。</li>
+<li>版的有效寬度：每側 $\min(8h_f=120,\ s_w/2=35,\ \ell_n/8=250)=35$ cm，由鄰梁淨距控制，$b_e=100$ cm（等於梁距；舊式 $\min(L/4,\ b_w+16h_f,\ \text{梁距})$ 結果相同）。</li>
 <li>$n = E_{c2}/E_{c1}$，以 $E_c = 15000\sqrt{f'_c}$（現行規範常重混凝土式）代入得 $\sqrt{280/350}$。</li>
 </ul>
 <h3>規範版本說明</h3>
@@ -560,7 +592,9 @@ $$S_{c,top} = \frac{I_c}{y_{beam,top}} = \frac{3{,}246{,}813}{22.97} = 141{,}363
 <hr />
 <p><em>圖解補繪：2026-08-31（向量圖 3 張，腳本 <code>figs/gen_RC-2006-4.py</code>，可重跑；腳本檔尾對 §4／§5 公佈值做 assert）</em></p>
 <p><em>修正日期：2026-11-14（解析勘誤：梁距由 200 cm 改為 100 cm（題目正本判讀 #2，考卷圖四兩段 100 cm 皆為相鄰梁中心距）；版重 720→360 kgf/m、$w_{LL}$ 2.0→1.0 tf/m、翼寬 200→100 cm；梁頂 +161.6→+105.1、梁底 −106.3（拉）→+17.5（壓），Class C 結論撤銷改為 U 類；舊 §6 規範對照併入 §5，改依現行台灣規範（建築物混凝土結構設計規範 112 年版）；驗證：verify_RC-2006-4.py 重算 12 值 MISMATCHES: 0，條帶積分第二路徑梁底差 0.000；圖 1–3 依新數值重跑）</em></p>
-<p><em>修正日期：2026-11-14（§1 改為指向題目正本，重繪題目附圖 figs/RC-2006-4-fig-1-problem.svg）</em></p></main>
+<p><em>修正日期：2026-11-14（§1 改為指向題目正本，重繪題目附圖 figs/RC-2006-4-fig-1-problem.svg）</em></p>
+<p><em>修正日期：2026-12-22（非答案勘誤：有效翼寬改依 112 年版表 6.3.2.1（每側 $8h_f$、$s_w/2$、$\ell_n/8$ 取小），仍為 100 cm，答案不變）</em></p>
+<p><em>修正日期：2026-12-23（非答案勘誤：§3.5 補 L3 深層知識；答案不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2006-4/RC-2006-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>
@@ -568,13 +602,13 @@ $$S_{c,top} = \frac{I_c}{y_{beam,top}} = \frac{3{,}246{,}813}{22.97} = 141{,}363
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

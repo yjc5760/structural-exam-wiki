@@ -45,7 +45,7 @@
 ├── index.html                ← 五科入口
 ├── syllabus_taxonomy.json    ← 命題大綱分類正本
 ├── 命題大綱.pdf
-├── scripts/                  ← 五科共用腳本：scaffold、儀表板、題目瀏覽頁、單元總覽、頻率熱圖、起點頁、xcheck…
+├── scripts/                  ← 五科共用腳本：scaffold、儀表板、題目瀏覽頁、單元總覽、頻率熱圖、起點頁、教科書組裝、PDF 列印與壓縮、xcheck…
 ├── skills/                   ← 配套 Cowork Skills（五科通用；解題 exam-solve、勘誤 exam-errata 等）
 └── SS/ RC/ SA/ SD/ SM/       ← 各科：SUBJECT.md、index.html、start.html、raw/、study/、wiki/queries/、archive/
 ```

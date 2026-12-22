@@ -35,7 +35,7 @@ LN = 900.0                             # 淨跨距 cm（= 9 m）
 WU = 20.0                              # 因數化重力均布載重 kgf/cm（= 2 tf/m）
 CC = 4.0                               # 淨保護層 cm（§5 爭議3 之排筋檢核用）
 PHI = 0.75                             # 剪力強度折減係數
-OVER = 1.25                            # 可能彎矩強度之鋼筋超強係數 §18.6.5.1
+OVER = 1.25                            # 可能彎矩強度之鋼筋超強係數 §18.3.5.1
 N_LEG_D = 4                            # 密箍區箍筋腳數（外箍 2 腳 + 2 支繫筋）
 N_LEG_G = 2                            # 一般區箍筋腳數（外箍）
 S_DENSE, S_GEN, S_FIRST = 15.0, 20.0, 5.0   # 採用間距與第一支箍距柱面 cm
@@ -63,7 +63,7 @@ VS_REQ = V_E / PHI                              # 密箍區 V_c = 0，全由箍�
 AV_D = N_LEG_D * AB_D13                         # 密箍區 A_v（4 腳）
 AV_G = N_LEG_G * AB_D13                         # 一般區 A_v（2 腳）
 S_REQ = AV_D * FYT * D / VS_REQ                 # 強度需求間距
-S_O = min(D / 4, 6 * DB_D32, 15.0)              # 耐震間距限制 §18.6.4.4
+S_O = min(D / 4, 6 * DB_D32, 15.0)              # 耐震間距限制 §18.3.4.4
 L_HINGE = 2 * HH                                # 密箍區長度（自柱面起）
 VS_MAX = 2.12 * SQFC * BW * D                   # §22.5.1.2 斷面上限
 AVMIN_S = max(3.5 * BW / FYT, 0.2 * SQFC * BW / FYT)
@@ -468,8 +468,8 @@ def fig4():
                f"{S_O:g} cm，與強度需求 {S_REQ:.2f} cm 取小 → 採 {S_DENSE:g} cm",
                13, C["text"])
     cv.text_px(W / 2, 472,
-               f"耐震「梁」第一支箍距柱面 ≤ {S_FIRST:g} cm（§18.6.4.4）；"
-               f"s_o/2 = {S_O / 2:g} cm 是「柱」的規定（§18.7.5.3），不可混用",
+               f"耐震「梁」第一支箍距柱面 ≤ {S_FIRST:g} cm（§18.3.4.4）；"
+               f"s/2 = {S_O / 2:g} cm 是「柱」的規定（§10.7.6.2），不可混用",
                13, C["accent"], weight="700")
     cv.text_px(W / 2, 500,
                f"一般區需求 V_s = {VS_GEN * TF:.2f} tf → s ≤ {S_GEN_REQ:.2f} cm，"
@@ -573,7 +573,7 @@ FIGURES = [
     ("3-envelope", fig3,
      "把跨中當成「重力剪力 9 tf」而取 s = 30 cm；忘記 V_e 沿全梁都存在"),
     ("4-detailing", fig4,
-     f"密箍區長度寫 2d = {2 * D:g} 而非 2h = {L_HINGE:g}；第一支箍寫 s_o/2 = 7.5 而非梁的 5 cm"),
+     f"密箍區長度寫 2d = {2 * D:g} 而非 2h = {L_HINGE:g}；第一支箍寫 s/2 = 7.5 而非梁的 5 cm"),
 ]
 
 

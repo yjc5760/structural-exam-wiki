@@ -54,10 +54,10 @@ def fs(z): return 1.0 * sdes(z) * tan(radians(PHI[lay(z)]))
 P = pi * D
 QSEG = [round(P * 5 * tan(radians(PHI[0])) * 45, 1), round(P * 5 * tan(radians(PHI[1])) * 140, 1),
         round(P * 5 * tan(radians(PHI[1])) * 190, 1), round(P * 10 * tan(radians(PHI[2])) * 190, 1)]
-NQ = exp(pi * tan(radians(PHI[2]))) * tan(radians(45 + PHI[2] / 2)) ** 2
+NQ = {34: 42, 35: 50, 36: 62, 37: 77, 38: 96}[round(PHI[2])]   # 規範 112 年版表-解 5.3-3，打入式大位移基樁（2026-12-23 勘誤）
 QP_C = SC * NQ * pi * D ** 2 / 4
-# 正本 §4 以四位有效的 tan 值與 Nq = 37.73 手算，圖上標註照正本數字；程式值只做核對（差 < 0.1%）
-QSEG_MD, QS_MD, NQ_MD, QP_MD = [209.0, 673.8, 914.4, 2168.3], 3965.5, 37.73, 1407.6
+# 正本 §4 以四位有效的 tan 值手算，圖上標註照正本數字；程式值只做核對（差 < 0.1%）
+QSEG_MD, QS_MD, NQ_MD, QP_MD = [209.0, 673.8, 914.4, 2168.3], 3965.5, 62, 2313.0
 assert abs(SC - 190) < 1e-9 and all(abs(a - b) / b < 1e-3 for a, b in zip(QSEG, QSEG_MD))
 assert abs(sum(QSEG) - QS_MD) / QS_MD < 1e-3 and abs(QP_C - QP_MD) / QP_MD < 1e-3 and abs(NQ - NQ_MD) < 0.05
 QSEG, NQ, QP = QSEG_MD, NQ_MD, QP_MD
@@ -99,11 +99,11 @@ def pan_f():
     for z, s in ((5, "%.2f" % fs(4.999)), (ZC, "%.2f" % fs(ZC)), (15, "%.2f" % fs(15))):
         tag_px(cv, m.x(fs(z if z != 5 else 4.999)) + 8, m.y(z) - (10 if z == 5 else 0), s, 11.5, C["bmd"], anchor="start")
     cv.line(m.p(0, L), m.p(160, L), C["member"], 1.6, dash="6 4")
-    tag_px(cv, m.x(80), m.y(L) + 18, "樁底 25 m：Qp = 190 × %.2f × Ap = %.1f kN" % (NQ, QP), 11.5, C["load"])
+    tag_px(cv, m.x(80), m.y(L) + 18, "樁底 25 m：Qp = 190 × %d × Ap = %.1f kN" % (NQ, QP), 11.5, C["load"])
     return cv
 
 compose([pan_sig(), pan_f()],
         title="圖 1　三層無凝聚性土：臨界深度與水位都在 10 m",
-        sub="Qs = %s = %.1f kN（數值隨 K、δ、Nq 假設變動，見 §5）" % (" + ".join("%.1f" % q for q in QSEG), QS_MD),
+        sub="Qs = %s = %.1f kN、Qp = 2313.0 kN（Nq* 查規範表；Qs 隨 K、δ 假設變動，見 §5）" % (" + ".join("%.1f" % q for q in QSEG), QS_MD),
         note="攔錯用：10 m 以下 σ'v 固定 190 kPa（不再加 γ'z）；ML 層 5–10 m 遞增、10–15 m 定值，不可整層用一個平均。",
         path=os.path.join(OUT, "SM-2023-3-fig-1-critical-depth.svg"))

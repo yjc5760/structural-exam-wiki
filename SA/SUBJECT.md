@@ -213,6 +213,7 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 
 | 2026-12-21 | **SA 科稽核修正**：`matrix-displacement-method` 元素內力式改為 $\{f\}=[k]\{d\}+\{f_F\}$（求解式補 $-\{F_F\}$）；`compatibility-method` 溫度伸長量改記 $\Delta_T$；SA-2005-4 題目頁頁首依索引改為 SA-U2-2；`index.html` 指令清單改連根目錄 `CLAUDE-CODE.md`、進度鍵改 `sawiki-progress`（自動搬移舊鍵中 SA- 題號）、單元教材補 U3-2 與教科書／閃卡連結、補「從這裡開始」入口；SA-2026-4 §4.2、§4.5 兩處文字筆誤（數值不變）；講義與 5 份單元總覽的 24 年／96 題舊統計改 25 年／100 題；索引 20 題補 `hasHandwritten: false` | 唯讀稽核報告第 1–9 項 |
 | 2026-12-21 | **稽核後續**：索引補 `designMethod`（考卷指定解法，細分 9 值）與 `analysisMethod`（§3）；6 份教科書補 115 年（U1-3 §5.6、U2-3 §6.6、U2-4 §5.6 新例題，統計改 25 年）並重出 PDF；講義、單元總覽 PDF 重出 | 使用者同意稽核報告後續四項 |
+| 2026-12-23 | **study/ 唯讀稽核報告修正**：新增 SA-U2-2 單元總覽（主 12＋副 7 題，19 條公式卡）並露出於 `start.html`、`index.html`；100 頁題目頁來源追蹤改認教科書與閃卡、15 頁空按鈕補連結；6 份教科書改用共用 `scripts/build_textbook.py`（行動端版面、回到頂端、PDF 與閃卡入口）；講義與單元總覽加教科書、閃卡入口；講義、教科書、單元總覽 PDF 以共用 `scripts/print_pdf.py` 重印、練習卷 PDF 無損壓縮；5 支講義附圖腳本移到 `study/figs-src/lecture-SA-*/` | 使用者提供的稽核報告；細目見 `wiki/queries/log.md` AUDIT-FIX-4 |
 ---
 
 ## 10. 本科與根目錄規則的差異
@@ -228,5 +229,5 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **已完成**：`SA/dashboard-data.js` 自 2026-12-20（`fbb1c0f`）起由 `python scripts/refresh_dashboard.py SA` 產生（`KB_*` 7 欄格式，`SA/index.html` 已相容）；2026-12-21 補 `designMethod` 後重跑，`scripts/subject_profiles.json` 的 SA 分類軸同步改為「考卷指定的解法」。之後題目或分類有變，直接重跑即可 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SA` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 已建立（2026-11-15，11-20 依使用者清單更新）；`index.html` 頂部有「從這裡開始」入口（2026-12-21 補） |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/gen_lecture_SA-*_figs.py`（講義附圖產生器）、`scripts/fixes/`（歷次一次性修正）留在 SA |
+| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/fixes/`（歷次一次性修正）留在 SA；講義附圖產生器 `gen_lecture_SA-*_figs.py` 於 2026-12-23 移到 `study/figs-src/lecture-SA-*/`（與 SS 相同），`lecture-SA-U2-3` 的附圖沒有產生腳本 |
 | 搬入前即有的死連結 | — | **已解決**（2026-12-21 複查）：3 份講義的投影片 PDF 按鈕已指向存在的 `lecture-SA-*.pdf`；problems-view 的「題目正本」連結改指 `../../raw/solutions/<id>/<id>-problem.md`；`SA-2025-1-figures-preview.html` 圖路徑已更正 |

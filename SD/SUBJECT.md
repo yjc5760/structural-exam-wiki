@@ -331,6 +331,7 @@ CQC 組合：X_total = √[ΣΣρᵢⱼ·Xᵢ·Xⱼ]
 | 2026-11-24 | **導入單元總覽（unit-overview）**：新增 `study/data/unit-SD-{U1-1,U1-2,U1-3,U2-2,U2-3,U3-1,U3-2}.json`，以根目錄 `scripts/build_unit_page.py` 產生 7 頁 `study/unit-SD-*.html`＋A4 PDF（`giveCol:false`、`showDesignMethod:true`）；公式卡 107 條、逐題公式用途 196 筆（主 99＋副 97）依題目正本 §2 與題解逐份核對。下游：problems-view 99 頁頁首改為「單元總覽＋講義」兩鈕（刪給／背分界鈕、referrer 腳本改認 unit-）；5 份 lecture 導覽列與頁尾改指 unit-；`frequency-SD.html` 重產；README 教材表更新。舊 `study-`／`formula-given-` 已在 archive/，不做轉址頁 | 舊兩頁只涵蓋 5 子項、年份層級未逐題核對；SD 改用五科共用的單元總覽 |
 | 2026-11-25 | **建置教科書等級專題教材（unit-textbook）全系列**：完成 7 個單元教科書源碼（`SD/study/figs-src/textbook-SD-U1-1` 至 `U3-2`，含圖表生成腳本與計算驗證），編譯產出 7 份整合 HTML 與 A4 印刷級 PDF（`study/textbook-SD-*.html` / `*.pdf`）；圖表全部向量抽取與數值驗證，對齊五科教科書規格 | SD 完成單元總覽、觀念講義與教科書三級教材架構完備化 |
 | 2026-12-22 | §7 耐震規範改為 113 年 3 月 1 日修正版，新增 `raw/codes/`；20 題解析與下游教材同步 | 使用者指示以最新規範解題 |
+| 2026-12-23 | **`study/` 檢視報告修正**：7 份講義、7 本教科書補起點頁、教科書、閃卡連結與手機版面；教科書改用 `scripts/build_textbook.py`；21 份教材 PDF 重出（`lecture-SD-U3-2.pdf` 6.0 → 2.2 MB）、35 份練習卷 PDF 無損壓縮 | 使用者提供的 study 檢視報告 |
 
 ### 獨立 repo 時期的變更紀錄（2026-10-29～11-11，原 exam-wiki-SD/CLAUDE.md CHANGELOG，原樣保留）
 

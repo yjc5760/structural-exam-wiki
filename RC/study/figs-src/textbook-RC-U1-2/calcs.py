@@ -313,6 +313,16 @@ def so(hx):
     return max(10.0, min(15.0, 10 + (35 - hx) / 3))
 
 
+def rc2026_2():
+    """RC-2026-2：Pu=φPn,max 時的設計彎矩（遠側筋受壓未降伏、在應力塊外）"""
+    As = 4 * 5.07; P0 = 238 * (2000 - 2 * As) + 4200 * 2 * As; Pn = 0.80 * P0
+    A, B, C = 238 * 40 * 0.85, As * 3962 + As * 6120 - Pn, -As * 6120 * 43.5
+    c = (-B + (B * B - 4 * A * C) ** 0.5) / (2 * A); a = 0.85 * c
+    Mn = 238 * 40 * a * (25 - a / 2) + As * 3962 * 18.5 - As * 6120 * (c - 43.5) / c * 18.5
+    assert a < 43.5 and abs(0.65 * Mn / 1e5 - 16.62) < 0.01 and abs(0.65 * Pn / 1e3 - 331.08) < 0.01
+    return dict(P0=P0 / 1e3, phiPnmax=0.65 * Pn / 1e3, c=c, a=a, Mn=Mn / 1e5, phiMn=0.65 * Mn / 1e5)
+
+
 if __name__ == '__main__':
     R = demo(); D = R['D']
     print('== 示範柱 RC-2024-3：40×40，3-2-3 #8，fc 280 fy 4200')
@@ -345,3 +355,4 @@ if __name__ == '__main__':
     print("== RC-2006-2", rc2006_2())
     print("== RC-2016-3", rc2016_3())
     print("== RC-2013-2", rc2013_2(), 'so(hx=21)=', so(21.0))
+    print('== RC-2026-2', {k: round(v, 3) for k, v in rc2026_2().items()})

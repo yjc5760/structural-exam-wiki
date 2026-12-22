@@ -50,6 +50,24 @@ def load_index():
     return d["questions"] if isinstance(d, dict) else d
 
 
+def material_links(unit, subj):
+    """起點頁資料 start-links.json 裡本單元的教科書與閃卡 → (導覽列, 按鈕列) HTML；檔案存在才連（2026-12-23 起）"""
+    p = os.path.join(ROOT, "study", "data", "start-links.json")
+    if not os.path.exists(p):
+        return "", ""
+    u = next((x for x in json.load(open(p, encoding="utf-8")).get("units", []) if x.get("id") == unit), {})
+    nav, btn = "", ""
+    for key, name, cls, icon in (("textbook", "教科書", "b-tb", "📗"), ("flashcards", "閃卡", "b-fc", "🃏")):
+        for label, href in u.get(key) or []:
+            f = os.path.basename(href)
+            if not os.path.exists(os.path.join(ROOT, "study", f)):
+                continue
+            t = html.escape(name if label.strip() in ("", name) else f"{name}：{label}")
+            nav += f'<a class="ext" href="{f}">{t} ▶</a>\n  '
+            btn += f'<a class="{cls}" href="{f}">{t} {icon}</a>\n  '
+    return nav, btn
+
+
 def build(unit, check=False):
     dpath = os.path.join(ROOT, "study/data", f"unit-{unit}.json")
     D = json.load(open(dpath, encoding="utf-8"))
@@ -123,6 +141,7 @@ def build(unit, check=False):
         "VER_NOTE": f"本單元已驗證 {nver} 題。" if nver else "本單元目前沒有 verificationStatus＝verified 的題目。",
         "MXHEAD": "".join(f"<th>{html.escape(c)}</th>" for c in D["mxCols"]),
     }
+    rep["TB_NAV"], rep["TB_BTN"] = material_links(unit, subj)
     js = {k: D[k] for k in ("Q", "F", "clusters", "MXR", "mxCols")}
     js.update(base=D.get("base", []), baseShort=D.get("baseShort", "基本式"), mxNote=D.get("mxNote", ""),
               refAreaYears=D.get("refAreaYears", 0), NY=len(years), giveCol=D.get("giveCol", True))

@@ -2319,3 +2319,25 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 - **`SA/dashboard-data.js`**：`python scripts/refresh_dashboard.py SA` 重產，100 筆第 4 欄填入 `designMethod`；`SUBJECT.md` §10 儀表板列改為已完成（拿掉「不要對 SA 執行 refresh_dashboard.py」舊警語）。
 - **換行**：`RC/index.html` 本次改按鈕時被轉成 LF，已還原為 CRLF（diff 回到 1 行）。其他改過的檔案換行與 HEAD 相同。
 - SM/index.html 的 `rcwiki-progress` 鍵維持不動：題號帶科目前綴，與 RC 共用不會互相覆蓋（原碼有註解說明），改鍵留待整理 SM 時再議。
+
+## [2026-12-23] AUDIT-FIX-4 | study/ 唯讀稽核報告修正（P0–P2）
+
+- **SA-U2-2 單元總覽（新）**：`study/data/unit-SA-U2-2.json` → `study/unit-SA-U2-2.html`／`.pdf`。主考點 12 題、副考點 7 題，19 條公式卡（必背 18、通常會給 1）；逐題公式用途依 19 份解析正本實際寫出的算式。`start-links.json`／`.txt`、`start.html`、`index.html`（`OVERVIEW_ONLY`）、`frequency-SA.html` 同步。觀念講義、教科書、閃卡尚未製作，待使用者決定。
+- **題目頁**：`render_problem_view.py --fix-follow SA`，100 頁來源追蹤改認 `textbook-`／`flashcards-`；`scripts/fixes/2026-12-23_u2-2_header_follow.py` 補單元名稱表（U2-2、U3-2），12 頁 U2-2 題目頁首連到單元總覽；SA-2003-1、2006-3（U2-5）、2017-4（U3-1）以 `--fix-header` 放起點頁與儀表板按鈕。解析內文未變（重渲染比對 100 頁相同）。
+- **教科書**：6 份 `figs-src/textbook-SA-*/build.py` 改為薄殼，共用 `scripts/build_textbook.py`；正文與改版前逐行比對相同，只有 U2-1 圖 2-4 例外：標籤 $\delta_C$、$\theta_C$ 因 f-string 誤代入函式物件而印成 `<function C at 0x…>`，改 `figs_ch2.py` 修正（HTML 與 PDF 同步）。`textbook.json` 移除重複的起點頁連結。
+- **講義／單元總覽**：`add_material_links.py SA` 補教科書、閃卡與起點頁返回列；`build_unit_page.py --all --subject SA` 重產。
+- **信任標章**：SA-2014-3、2015-3、2019-3、2020-2、2023-3、2024-3 的 11-08 補圖頁尾沒有註明答案不變，被標為「盲解後有修改」。重跑 6 支 `gen_SA-*.py`，勁度法重解的 assert 全數通過、圖上文字與現有圖相同，頁尾補註「解題內容與答案不變」（SA-2014-3 另補 11-07 一筆），題目頁重渲染。算式與答案未動，`verificationStatus` 未動。
+- **PDF**：講義 6、教科書 6、單元總覽 7 份以 `scripts/print_pdf.py` 重印（肥大主因是中文字型被拆成 Type 3），講義 25.3 → 11.1 MB、教科書 23.2 → 15.5 MB、單元總覽 9.0 → 4.0 MB（含新增 1 份）；頁數與文字和舊檔相符（U2-3 教科書 109 → 108 頁）。過寬算式自動縮小，不再被右緣裁掉。練習卷 30 份以 `compress_pdf.py` 無損壓縮。
+- **講義附圖腳本**：5 支 `gen_lecture_SA-*_figs.py` 移到 `study/figs-src/lecture-SA-*/`，重跑結果與現行講義相同（U1-2 差一個座標 0.03 px；U3-2 腳本內一句圖說舊字已同步為講義現行文字）。`lecture-SA-U2-3` 的附圖沒有產生腳本，維持原狀。
+- **start-links.txt**：補 SA-U3-2 名稱。U2-3、U1-2 的教科書影片 1～5 在 YouTube 上的標題與說明都沒有章名，未猜測，待使用者提供。
+- 檢查：站內連結 1,793 個、`build_flashcards --check`、`audit_classification.py SA SA` 無異常；桌機 1280／手機 390 px 無橫向溢出、KaTeX 錯誤 0。
+
+## [2026-12-23] AUDIT-FIX-5 | U2-3、U1-2 教科書影片 1～5 補上主題
+
+- `start-links.txt`／`.json`、`start.html`：10 支影片標題補主題與章次（AUDIT-FIX-4 原列「待使用者提供」）。兩單元分集相同：第 1～5 集依序為第 0～2、3～4、5～6、7～8、9～10 章。
+- 來源：影片製作當時的對話紀錄（2026-11-16、11-17）寫明 U2-3 第 1～3 集與 U1-2 第 1、3～5 集的章次，且片長與 YouTube 相符（差 1 秒內）；U2-3 第 4、5 集與 U1-2 第 2 集以 YouTube 字幕開頭的旁白確認。
+- SA-U2-2 觀念講義、教科書、閃卡：使用者 2026-12-23 決定先不做，維持只有單元總覽。
+
+## [2026-12-23] UPDATE | 儀表板加上五科知識索引入口
+
+- `index.html`「知識庫導覽」加上 `../kb/` 五個入口（全站搜尋、陷阱字典、L3 深層知識、概念與跨科、可信度），做法與 RC 相同。

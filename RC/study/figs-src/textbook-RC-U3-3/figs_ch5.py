@@ -52,15 +52,17 @@ def fig5_2():
     bx = x0 + xoff * s
     o += R(bx, y0 + bc * s, bw * s, 60, STEEL3, INK, 1.4)
     o += T(bx + bw * s / 2, y0 + bc * s + 36, '梁 *b*_{w}', 15, INK, 'middle', 'bold')
-    o += R(bx - 8, y0, bw * s + 16, bc * s, KEY, KEY, 1.4, op=0.18)
-    o += hdim(x0, bx, y0 - 14, '*x*', MUT, -1, 15)
+    e1, e2 = min(bc / 4, xoff), min(bc / 4, bc - bw - xoff)
+    o += R(bx - e1 * s, y0, (bw + e1 + e2) * s, bc * s, KEY, KEY, 1.4, op=0.18)
+    o += hdim(x0, bx, y0 - 14, '*x*_{1}', MUT, -1, 15)
+    o += hdim(bx + bw * s, x0 + bc * s, y0 - 14, '*x*_{2}', MUT, -1, 15)
     o += vdim(x0 + bc * s + 14, y0, y0 + bc * s, '*h*', MUT, 1, 15)
-    o += T(x0 + bc * s / 2 + 30, y0 + bc * s + 96, '*b*_{j} = min(*b*_{w} + *h*, *b*_{w} + 2*x*, *b*_{c})', 15, KEY, 'middle', 'bold')
+    o += T(x0 + bc * s / 2 + 30, y0 + bc * s + 96, '*b*_{j} = *b*_{w} + min(*h*/4, *x*_{1}) + min(*h*/4, *x*_{2})', 15, KEY, 'middle', 'bold')
     o += A(x0 + bc * s / 2, y0 - 46, x0 + bc * s / 2, y0 - 22, MUT, 1.6, 8)
     o += T(x0 + bc * s / 2, y0 - 52, '剪力方向 ↓', 14, MUT, 'middle')
     # 使用率條
     rows = [('RC-2012-4', F12['util'], TEN), ('RC-2005-3', P05['util'], TEN), ('RC-2018-2', P18['ratio'], COMP),
-            ('RC-2003-3 偏心', P03['ratio'], COMP), ('RC-2003-3 置中', P03['Vu'] / P03['phiVn_center'], TEN)]
+            ('2003-3 γ=5.3', P03['ratio'], TEN), ('2003-3 γ=3.9', P03['ratio_39'], COMP)]
     gx, gy, k = 520, 80, 140
     for i, (lab, v, col) in enumerate(rows):
         y = gy + i * 56

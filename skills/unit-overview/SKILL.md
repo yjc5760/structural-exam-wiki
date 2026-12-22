@@ -49,7 +49,7 @@ study/unit-XX-Un-m.html        ← 產出，勿手改
    - 發現題解方法與分類不符（例：考卷明文指定傾角變位法卻掛在最小功法），**不要自己改索引**，記在 footer 與 log 的待複核，回報使用者。
    - 更正舊證據時，`meta` 敘述裡的題號也要一起改，並在 `footer` 列出「相對於舊版的證據更正」。
 5. **產生與檢查**：`python scripts/build_unit_page.py XX-Un-m`。用 Playwright 開 1280 與 390 寬各看一次：console 無錯、`.katex-error` 為 0、`document.documentElement.scrollWidth` 不超過視窗寬、逐年表合計合理。
-6. **PDF**：Playwright 先把 `#mxBox` 設為 open，`emulateMedia('print')`，`page.pdf({format:'A4', printBackground:true, scale:0.85})`，存成 `study/unit-XX-Un-m.pdf`。
+6. **PDF**：`python3 scripts/print_pdf.py XX/study/unit-XX-Un-m.html`（五科共用；自動展開 `#mxBox`、A4、scale 0.85、縮小過長算式、改用 TrueType 中文字型並無損壓縮）。需要的套件只有雲端容器有，HTML 帶過去印完再存回 `study/`。
 7. **下游同步**（新建單元或改檔名時）：`scripts/build_frequency.py` 重跑（教材欄偵測 unit-／lecture-／記憶片）；`study/problems-view/*.html` 的按鈕列指向 `../unit-XX-Un-m.html`；`lecture-XX-Un-m.html` 導覽列。不產生舊的 `study-`／`formula-given-` 檔，也不做轉址頁。
 8. **記錄**：該科 `wiki/queries/log.md` 追加（append only）；`XX/SUBJECT.md` §9 CHANGELOG 加一列。使用者自己 commit：寫完檔就停，列出動到的路徑。
 

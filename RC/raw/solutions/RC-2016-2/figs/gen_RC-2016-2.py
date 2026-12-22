@@ -118,7 +118,7 @@ def _spacing_canvas():
     x0, wmax, vmax = 300, 560, 40.0
     sc = lambda v: wmax * v / vmax
     y = 40
-    cv.text_px(40, y, "現行 18.6.4.4（主線）", 14, color=C["deform"], anchor="start", weight="700")
+    cv.text_px(40, y, "現行 18.3.4.4（主線）", 14, color=C["deform"], anchor="start", weight="700")
     y += 22
     for lab, v in NEW6:
         ctrl = abs(v - SMAX6) < 1e-9

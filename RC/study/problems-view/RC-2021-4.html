@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -202,7 +202,7 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 </tr>
 <tr>
 <td>梁距（#3）</td>
-<td>中心距 250 cm → 淨距 220 cm（有效翼寬第三項用淨距的一半）</td>
+<td>中心距 250 cm → 淨距 220 cm（有效翼寬用淨距的一半 $s_w/2=110$ cm）</td>
 <td>淨距取 250</td>
 </tr>
 <tr>
@@ -253,8 +253,8 @@ Step 5：解最大 wL
 <tbody>
 <tr>
 <td>⚠1</td>
-<td><strong>有效翼板寬</strong>需取三條件最小值，且 L/4 是<strong>總</strong>翼板寬</td>
-<td>分別計算三者後取 min</td>
+<td><strong>有效翼板寬</strong>每側懸出取 $8h_f$、$s_w/2$、$\ell_n/8$ 三者最小值，再兩側相加加上 $b_w$</td>
+<td>三項都是「單側」長度，算完再乘 2</td>
 </tr>
 <tr>
 <td>⚠2</td>
@@ -281,7 +281,7 @@ Step 5：解最大 wL
 <h3>最終目標</h3>
 <p><code>求滿足容許壓應力（$0.6f'_c$）與容許拉應力（$1.6\sqrt{f'_c}$）的最大均布活載重 $w_L$</code></p>
 <h3>本題關鍵公式（依計算順序）</h3>
-<p>$$\text{Step 1：有效翼板寬} \quad \boxed{b_f} = \min\!\left(\frac{L}{4},\; b_w + 2\times8h_f,\; b_w + \text{淨距}\right)$$</p>
+<p>$$\text{Step 1：有效翼板寬} \quad \boxed{b_f} =  b_w + 2\min\!\left(8h_f,\; \frac{s_w}{2},\; \frac{\ell_n}{8}\right)$$</p>
 <p>$$\text{Step 2：組合斷面} \quad \boxed{A},\;\boxed{\bar{y}_b},\;\boxed{I} \text{ 由 T 型斷面公式計算}$$</p>
 <p>$$\text{Step 3：偏心量} \quad \boxed{e} = \boxed{\bar{y}_b} - 10 \text{ cm（鋼腱距組合截面底部）}$$</p>
 <p>$$\text{Step 4：底纖維應力} \quad f_{\text{bot}} = \frac{F_e}{A} + \frac{F_e\cdot\boxed{e}\cdot\boxed{\bar{y}_b}}{\boxed{I}} - \frac{(M_D + M_L)\cdot\boxed{\bar{y}_b}}{\boxed{I}} \ge -1.6\sqrt{f'_c}$$</p>
@@ -363,23 +363,23 @@ Step 5：解最大 wL
 </thead>
 <tbody>
 <tr>
-<td>① $L/4$</td>
-<td>$1200/4 = 300$ cm（總寬限制）</td>
+<td>① $8h_f$</td>
+<td>$8\times12 = 96$ cm <strong>← 控制</strong></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td>② $b_w + 2\times8h_f$</td>
-<td>$30 + 2\times96 = 222$ cm</td>
+<td>② $s_w/2$</td>
+<td>$(250-30)/2 = 110$ cm</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td>③ $b_w + \text{淨距}$</td>
-<td>$30 + (250-30) = 250$ cm</td>
+<td>③ $\ell_n/8$</td>
+<td>$1200/8 = 150$ cm</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
 <td>$b_f$</td>
-<td>$\min(300, 222, 250) = 222$ cm</td>
+<td>$30+2\times96 = 222$ cm</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -471,7 +471,7 @@ Step 5：解最大 wL
 </tr>
 <tr>
 <td>有效翼板寬三條件</td>
-<td>① L/4（跨度效應）② bw + 2×8hf（翼板剛度效應）③ bw + 淨距（鄰梁限制）；取最小值代表最嚴格的有效壓縮寬度</td>
+<td>每側懸出 ① $8h_f$（翼板剛度效應）② $s_w/2$（鄰梁限制）③ $\ell_n/8$（跨度、剪力遲滯效應）；取最小值代表最嚴格的有效壓縮寬度（112 年版表 6.3.2.1）</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -484,34 +484,34 @@ Step 5：解最大 wL
 <hr />
 <h2>4. 步驟化詳細計算過程 (Step-by-Step Detailed Calculation)</h2>
 <h3>Step 1：有效翼板寬 $b_f$</h3>
-<p>$$\text{淨距（每側）} = \frac{250-30}{2} = 110 \text{ cm}$$</p>
+<p>依 112 年版表 6.3.2.1（§6.3.2.3 准許預力 T 形梁採用），腹板<strong>每側</strong>可計入的懸出寬度（支承寬未給，$\ell_n$ 取 12 m）：</p>
 <table>
 <thead>
 <tr>
-<th>條件</th>
+<th>每側懸出上限</th>
 <th>計算</th>
 <th>結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>① $L/4$（總翼板寬限）</td>
-<td>$1200/4 = 300$ cm</td>
-<td>300 cm</td>
+<td>① $8h_f$</td>
+<td>$8\times12$</td>
+<td><strong>96 cm ← 控制</strong></td>
 </tr>
 <tr>
-<td>② $b_w + 2\times8h_f$</td>
-<td>$30 + 2\times8\times12 = 30 + 192$</td>
-<td>222 cm</td>
+<td>② $s_w/2$</td>
+<td>$(250-30)/2$</td>
+<td>110 cm</td>
 </tr>
 <tr>
-<td>③ $b_w + 2\times\min(8h_f,\text{淨距/2})$</td>
-<td>同上（$8h_f = 96 &lt; 110$，故取 96）</td>
-<td>222 cm</td>
+<td>③ $\ell_n/8$</td>
+<td>$1200/8$</td>
+<td>150 cm</td>
 </tr>
 </tbody>
 </table>
-<p>$$\boxed{b_f = \min(300,\;222,\;250) = \mathbf{222 \text{ cm}}}$$</p>
+<p>$$\boxed{b_f = 30 + 2\times96 = \mathbf{222 \text{ cm}}}$$</p>
 <hr />
 <h3>Step 2：組合 T 型斷面性質</h3>
 <p><strong>全高：</strong> $h_{\text{total}} = 50 + 12 = 62$ cm</p>
@@ -685,12 +685,15 @@ $$f_{\text{top}} = -9.7 + \frac{1{,}800{,}000 w_L\times17.17}{1{,}266{,}748} = -
 <p>另：施預力時（$F_i=300$ tf、只有靜載重）讀法①梁底壓應力約 340 kgf/cm²，也超過 $0.60f'_{ci}$（即使 $f'_{ci}=f'_c$ 也只有 210）；題目沒有要求檢核傳遞階段。</p>
 <p><img alt="RC-2021-4 梁中點梁底與梁頂應力隨活載重 w_L 變化：梁底由 207.4 直線下降，w_L=3.73 達考卷拉應力 29.93、3.84 達 U 類上限 37.42；w_L=0 時梁底 207.4 已高於持續載重限值 0.45f'c=157.5；梁頂到 9.00 才達 0.6f'c" src="../../raw/solutions/RC-2021-4/figs/RC-2021-4-fig-3-wl.svg" /></p>
 <p><em>圖 1　五條限值各管什麼。控制 $w_L$ 的是梁底拉應力，但活載重施加前梁底就已超過持續載重限值 $0.45f'_c$——這張圖攔的是只看考卷給的 $0.6f'_c$ 而漏了現行規範的持續載重檢核。</em></p>
+<h3>爭議點 5：考卷提示的有效翼寬與現行規範</h3>
+<p>考卷提示用舊式：全寬 $\le L/4=300$ cm、每側 $\le 8h_f=96$ cm、每側 $\le$ 淨距/2 $=110$ cm，得 222 cm。112 年版表 6.3.2.1 把「全寬 $\le L/4$」換成「每側 $\le \ell_n/8$」（兩側合計就是 $\ell_n/4$，<strong>再加上 $b_w$</strong>），得 150 cm。本題兩版都由 $8h_f$ 控制，$b_f$ 同為 222 cm，答案不變；跨度短、由跨度項控制時（例 RC-2020-1）才會不同。</p>
 <h3>進階：預力上拱（camber）的物理意義</h3>
 <p>等效預力向上力 $w_p = 8F_e e / L^2 = 8\times210\times0.3483/144 = 4.06$ tf/m，相當於均布向上力，抵消大部分靜載重（1.6 tf/m），這正是預力設計的核心精髓。</p>
 <p><em>修正日期：2026-11-14（§1 改為指向題目正本，重繪題目附圖 figs/RC-2021-4-fig-1-problem.svg、figs/RC-2021-4-fig-2-problem.svg；施工階段讀法改為明示）</em></p>
 <p><em>修正日期：2026-11-14（解析勘誤（數值不變）：補 §5 爭議點 4——考卷容許值 $1.6\sqrt{f'_c}$、$0.6f'_c$ 在現行建築物混凝土結構設計規範（2023）允許範圍內照用（U 類上限對照 3.84 tf/m）；補現行規範持續載重 $0.45f'_c$ 檢核：有效預力＋靜載重梁底 207.4 &gt; 157.5 kgf/cm² 超限，及傳遞階段梁底約 340 kgf/cm² 的提醒；§1 本解記號同步；verify 腳本重算 MISMATCHES: 0）</em></p>
 <p><em>修正日期：2026-11-14（解析勘誤（數值不變）：落實檢查建議——§4 Step 5「207.4 &lt; 210 ✓」加註為考卷容許值檢核，並指向 §5 爭議點 4 的現行規範持續載重 $0.45f'_c$ 超限）</em></p>
-<p><em>圖解補繪：2026-11-14（向量圖 1 張 <code>figs/RC-2021-4-fig-3-wl.svg</code>，腳本 <code>gen_RC-2021-4.py</code>，可重跑；腳本檔尾對 §4／§5 公佈值做 assert）</em></p></main>
+<p><em>圖解補繪：2026-11-14（向量圖 1 張 <code>figs/RC-2021-4-fig-3-wl.svg</code>，腳本 <code>gen_RC-2021-4.py</code>，可重跑；腳本檔尾對 §4／§5 公佈值做 assert）</em></p>
+<p><em>修正日期：2026-12-22（非答案勘誤：有效翼寬主線改依現行台灣規範（建築物混凝土結構設計規範 112 年版）表 6.3.2.1，考卷提示的舊式移 §5 爭議點 5；兩者同為 222 cm，答案 3.73 tf/m 不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2021-4/RC-2021-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>
@@ -698,13 +701,13 @@ $$f_{\text{top}} = -9.7 + \frac{1{,}800{,}000 w_L\times17.17}{1{,}266{,}748} = -
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

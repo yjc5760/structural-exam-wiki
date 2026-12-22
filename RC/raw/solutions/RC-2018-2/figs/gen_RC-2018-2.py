@@ -157,7 +157,7 @@ def panel_r_fbd():
     cv.text((0, -16), "（水平剪力面，取上半部平衡）", 12, color=C["muted"])
     cv.text_px(200, 400, f"A_{{j}}＝50×50；角柱係數 3.2√f'c（φ＝0.85）", 12.5, color=C["text"])
     cv.text_px(200, 424, f"φV_{{n}}＝{PHIVN8/1e3:.1f} tf", 13, color=C["deform"], weight="700")
-    cv.text_px(200, 452, "梁筋拉力不乘 φ，且以 1.25f_{y} 計（18.8.2.1）", 12, color=C["muted"])
+    cv.text_px(200, 452, "梁筋拉力不乘 φ，且以 1.25f_{y} 計（§18.5.2.1）", 12, color=C["muted"])
     return cv
 
 

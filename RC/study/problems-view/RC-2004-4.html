@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -264,6 +264,13 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 <li>與 $34 + 12(M_1/M_2)\le40$ 比較，決定是否放大</li>
 <li>細長方向：$\beta_{dns}$、$EI$、$P_c$、$C_m$、$\delta_{ns}$、$M_{2,\min}$、$M_c$</li>
 </ol>
+<p><strong>關鍵陷阱（4 個）：</strong></p>
+<ul>
+<li>⚠ <strong>曲率判斷</strong>：端彎矩一順一逆是單曲率（弓形），現行慣例 $M_1/M_2$ 取負；取成正值會把限值由 23.41 放寬到約 40，漏掉細長效應</li>
+<li>⚠ <strong>迴轉半徑方向</strong>：繞 X 軸彎曲時深度是 Y 向 50 cm，$r_x=0.3\times50=15$ cm；兩軸對調會把需要放大的方向判反</li>
+<li>⚠ <strong>無支撐長度要扣梁深</strong>：$\ell_u=600-70=530$ cm，不是樓層高 600 cm</li>
+<li>⚠ <strong>$\beta_{dns}$ 用軸力比</strong>：現行規範是持續軸力的比 $1.2P_D/P_u=0.6$，不是彎矩比；放大後還要與 $M_{2,\min}$ 比較取大</li>
+</ul>
 <hr />
 <h2>3.5 變數層次分析 (Variable Hierarchy Analysis)</h2>
 <h3>最終目標</h3>
@@ -588,20 +595,21 @@ $$34 + 12(-0.692) = 25.69 \;\ge\; 25.24 \quad\Rightarrow\quad \text{Y 向可忽�
 <p>單曲率（弓形）柱在 $P$ 作用下中段側向變位與一階彎矩同向疊加，二階效應最大；$M_1/M_2\to-1$（等端彎矩單曲率）時限值降到 22、$C_m\to1.0$。本題 X 向 $M_1/M_2$＝－0.882，接近等彎矩，故 $C_m$＝0.953、放大 43%。</p>
 <p><em>修正日期：2026-11-15（§1 改為指向題目正本，插入重繪附圖 figs/RC-2004-4-fig-1-problem.svg；舊 §1 重述改寫為常見誤讀與本解記號；本行非答案勘誤）</em></p>
 <p><em>修正日期：2026-11-15（改依現行台灣規範（建築物混凝土結構設計規範 2023／耐震規範 111）；依題目正本更正讀法：柱 X 向 70／Y 向 50、單曲率、$\ell_u$＝530 cm；載重組合 1.4D＋1.7L → 1.2D＋1.6L、$\beta_{dns}$ 改軸力比、細長限值與 $C_m$ 改現行式；$P_u$ 450 → <strong>400 tf</strong>、$M_{ux}$ 26.5 → <strong>38.8 tf·m</strong>（X 向細長放大 $\delta_{ns}$＝1.426）、$M_{uy}$ 34.4 → <strong>31.2 tf·m</strong>；§5 列柱頂斷面不放大（24.0／31.2）與 $\ell_u$＝600 對照；驗證：<code>.work/u33b2c/check_errata_U3_3_B2.py</code> 重算 MISMATCHES: 0）</em></p>
-<p><em>圖解補繪：2026-11-15（向量圖 <code>figs/RC-2004-4-fig-2-moments.svg</code>，腳本 <code>figs/gen_RC-2004-4.py</code>，可重跑；數值由常數現算並於檔尾 assert 對 §4；DIAG-RC-U3-3-B2）</em></p></main>
+<p><em>圖解補繪：2026-11-15（向量圖 <code>figs/RC-2004-4-fig-2-moments.svg</code>，腳本 <code>figs/gen_RC-2004-4.py</code>，可重跑；數值由常數現算並於檔尾 assert 對 §4；DIAG-RC-U3-3-B2）</em></p>
+<p><em>修正日期：2026-12-23（非答案勘誤：§3 補關鍵陷阱；答案不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2004-4/RC-2004-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>
 /* 跟隨來源單元：由 unit-/lecture-（及舊 study-/formula-given-）RC-Un-m.html 進入時，
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -581,7 +581,7 @@ Step 6：最終設計：取最嚴格間距（本題 6db 控制），驗證 Ash �
 </tr>
 <tr>
 <td><strong>Vc = 0 的耐震條件</strong></td>
-<td>ACI 318 特殊框架：當 (a) 地震剪力 ≥ 1/2 設計剪力，且 (b) $N_u \leq 0.05 f'_c A_g$ 時，取 $V_c = 0$（保守，確保柱剪力完全由箍筋承擔）</td>
+<td>§18.4.6.2.1：當 (a) 地震剪力 ≥ 1/2 設計剪力，且 (b) $P_u &lt; A_gf'_c/20$ 時，取 $V_c = 0$（保守，確保柱剪力完全由箍筋承擔）</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -645,7 +645,7 @@ Step 6：最終設計：取最嚴格間距（本題 6db 控制），驗證 Ash �
 <p>（48 cm 面上 4 根主筋，3 個間格，且 4-leg 設計含橫向 cross-tie，各主筋均受支撐。）</p>
 <p><strong>公式間距：</strong></p>
 <p>$$s_0 = 10 + \frac{35 - h_x}{3} = 10 + \frac{35 - 16}{3} = 10 + 6.3 = 16.3\ \text{cm}$$</p>
-<p>取上限 15 cm（ACI 318 規定 $s_0 \leq 150\ \text{mm}$）：$s_0 = 15\ \text{cm}$</p>
+<p>取上限 15 cm（§18.4.5.3(e)：$s_o$ 不大於 15 cm）：$s_0 = 15\ \text{cm}$</p>
 <p><strong>綜合間距上限：</strong></p>
 <p>$$s_{\max,\text{geom}} = \min\!\left(\frac{b}{4},\ 6d_b,\ s_0\right) = \min\!\left(\frac{60}{4},\ 6\times2.22,\ 15\right) = \min(15,\ 13.3,\ 15)$$</p>
 <p>$$\boxed{s_{\max,\text{geom}} = 13.3\ \text{cm}}$$</p>
@@ -828,96 +828,74 @@ Step 6：最終設計：取最嚴格間距（本題 6db 控制），驗證 Ash �
 <strong>作答時可加一句</strong>「若把 48 cm 直接當 $b_c$，圍束式控制得 $s=9$ cm，偏保守」，顯示知道兩者差異。</p>
 <p><strong>⑤ 密箍區以外的間距（原文未提）</strong></p>
 <p>$$s_{\text{outside}} \le \min(6d_b,\ 15\ \text{cm}) = \min(6\times2.22,\ 15) = \boxed{13.3\ \text{cm}} \Rightarrow \text{取 } 13\ \text{cm}$$</p>
-<p>（土木 401-112 §15.4.4／ACI 318-19 §18.7.5.5。注意 $6d_b$ 與 150 mm <strong>兩個都要查</strong>。）</p>
-<h2>6. 依最新規範對照（土木 401-112／ACI 318-19）</h2>
-<p>原卷（101 年）未指定版本，當時為 <strong>土木 401-100</strong>（ACI 318-05 世代）。<br />
-現行為 <strong>土木 401-112</strong>（2023 年 8 月，ACI 318-19 世代）。</p>
+<p>（§18.4.5.5。注意 $6d_b$ 與 15 cm <strong>兩個都要查</strong>。）</p>
+<p><strong>⑥ 現行規範對照（建築物混凝土結構設計規範 112 年版）</strong></p>
+<p>主線依 112 年版第十八章；考卷當年（土木 401-100）的答案相同。112 年版第十八章的節號和 ACI 318-19 不同（柱為 §18.4，ACI 為 §18.7）。</p>
 <table>
 <thead>
 <tr>
 <th>項目</th>
-<th>401-100（原卷世代）</th>
-<th>401-112／ACI 318-19</th>
-<th>影響</th>
+<th>112 年版</th>
+<th>本題</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>柱設計剪力 $V_e$</td>
-<td>由梁 $M_{pr}$ 反推（接頭分擔）</td>
-<td>同（§18.7.6.1.1）；並明訂 $V_e$ 不必超過由<strong>接頭強度</strong>推得之值</td>
-<td><strong>不變</strong>（25.17 tf）</td>
+<td>§18.4.6.1：由接頭處最大可能彎矩 $M_{pr}$ 求得，不必超過由梁 $M_{pr}$ 計得者</td>
+<td>25.17 tf</td>
 </tr>
 <tr>
 <td>$A_{sh}$</td>
-<td>兩式取大</td>
-<td><strong>三式</strong>取大（Table 18.7.5.4），新增 $0.2k_fk_n\dfrac{P_u}{f_{yt}A_{ch}}$</td>
-<td>觸發門檻 $0.3A_gf'_c = \mathbf{302\ tf}$；本題 $N_u = 50$ tf ⇒ <strong>不觸發</strong></td>
-</tr>
-<tr>
-<td>$b_c,\ A_{ch}$ 定義</td>
-<td>量至橫向鋼筋外緣</td>
-<td>同</td>
-<td>見 §5④ 之敏感度留檔</td>
+<td>表 18.4.5.4 三式：(a)(b) 取大；$P_u&gt;0.3A_gf'_c$ 或 $f'_c&gt;700$ 時再加 (c) $0.2k_fk_n\dfrac{P_u}{f_{yt}A_{ch}}$</td>
+<td>門檻 302 tf，$N_u = 50$ tf → 不觸發 (c)</td>
 </tr>
 <tr>
 <td>密箍區間距</td>
-<td>$\min(b/4,\ 6d_b,\ s_0)$</td>
-<td>同；$6d_b$ 明訂為「<strong>最小</strong>縱筋」直徑，Grade 550 改 $5d_b$</td>
-<td>本題 Grade 420 ⇒ 不變（13.3 cm）</td>
+<td>§18.4.5.3：$\min(b/4,\ 6d_b,\ s_o)$；$f_y\ge 5{,}000$、$5{,}600$ 的主筋分別降為 $5.5d_b$、$5d_b$</td>
+<td>SD420 → 13.3 cm</td>
 </tr>
 <tr>
-<td>$s_0$</td>
-<td>$10+\dfrac{35-h_x}{3}$，$10\sim15$ cm</td>
-<td>同（§18.7.5.3(c)）</td>
-<td>不變（15 cm）</td>
+<td>$s_o$</td>
+<td>§18.4.5.3(e)：$10+\dfrac{35-h_x}{3}$，介於 10～15 cm</td>
+<td>15 cm</td>
 </tr>
 <tr>
-<td>$l_o$</td>
-<td>$\max(l_n/6,\ b_{\max},\ 45\ \text{cm})$</td>
-<td>同（§18.7.5.1）</td>
-<td>不變（60 cm）</td>
+<td>$\ell_o$</td>
+<td>§18.4.5.1：$\max(\ell_u/6,\ \text{柱深},\ 45\ \text{cm})$</td>
+<td>60 cm</td>
 </tr>
 <tr>
-<td>$l_o$ 以外間距</td>
-<td>$\min(6d_b,\ 15\ \text{cm})$</td>
-<td>同（§18.7.5.5）</td>
-<td><strong>原文未提，已補</strong>（13 cm）</td>
+<td>$\ell_o$ 以外間距</td>
+<td>§18.4.5.5：$\min(6d_b,\ 15\ \text{cm})$</td>
+<td>13 cm</td>
 </tr>
 <tr>
 <td>$V_c = 0$ 條件</td>
-<td>(a) 地震剪力 $\ge$ 需求之半、(b) $P_u &lt; A_gf'_c/20$</td>
-<td>同（§18.7.6.2.1）</td>
-<td>$50 &lt; 50.4$ tf ✓ <strong>踩線通過</strong></td>
+<td>§18.4.6.2.1：(a) 地震剪力 ≥ 需求之半，且 (b) $P_u &lt; A_gf'_c/20$</td>
+<td>$50 &lt; 50.4$ tf ✓ 踩線通過</td>
 </tr>
 <tr>
-<td>含軸壓之 $V_c$（若不取 0）</td>
-<td>$0.53\!\left(1+\dfrac{N_u}{140A_g}\right)\!\sqrt{f'_c}b_wd$（原卷印出）</td>
-<td><strong>已廢除</strong>；改為 $\left[0.53\lambda\sqrt{f'_c} + \dfrac{N_u}{6A_g}\right]b_wd$</td>
-<td>318-19 式：$\left[8.868 + \dfrac{50{,}000}{6\times3600}\right]\!\times3240 = 36.2$ tf（舊式 31.6 tf）</td>
+<td>含軸壓的 $V_c$（若不取 0）</td>
+<td>表 22.5.5.1：$\left[0.53\lambda\sqrt{f'_c} + \dfrac{N_u}{6A_g}\right]b_wd$；考卷印的 $0.53\left(1+\dfrac{N_u}{140A_g}\right)\sqrt{f'_c}b_wd$ 已停用</td>
+<td>36.2 tf（舊式 31.6 tf）</td>
 </tr>
 <tr>
 <td>強柱弱梁</td>
-<td>$\Sigma M_{nc} \ge \frac65 \Sigma M_{nb}$</td>
-<td>同（§18.7.3.2）</td>
-<td>本題未問，但是「梁端塑鉸」假設的前提</td>
+<td>§18.4.3.2：$\Sigma M_{nc} \ge \frac65 \Sigma M_{nb}$</td>
+<td>本題未問，是「梁端塑鉸」假設的前提</td>
 </tr>
 </tbody>
 </table>
-<p><strong>兩個值得記住的結論：</strong></p>
 <ol>
-<li>
-<p>本題 $N_u = 50$ tf 與門檻 $A_gf'_c/20 = 50.4$ tf 只差 0.8%，是典型的「踩線題」。<br />
-   若軸力再大一點就不能取 $V_c = 0$，剪力需求會鬆一些——但<strong>間距上限仍控制，答案照樣是 13 cm</strong>。</p>
-</li>
-<li>
-<p>318-19 把含軸壓的 $V_c$ 由「乘法修正」改成「加法項 $N_u/(6A_g)$」，本題兩式差 15%，<br />
-   但因為取 $V_c = 0$ 而完全用不到。同庫 <code>RC-2014-3</code> 才是這條改動真正改變答案的題目。</p>
-</li>
+<li>$N_u = 50$ tf 與門檻 50.4 tf 只差 0.8%。軸力再大一點就不能取 $V_c = 0$，剪力需求會鬆一些，但<strong>間距上限仍控制，答案照樣是 13 cm</strong>。</li>
+<li>含軸壓的 $V_c$ 由「乘法修正」改成「加法項」，本題兩式差 15%，因取 $V_c = 0$ 而用不到；<code>RC-2014-3</code> 才是這條改動改變答案的題目。</li>
 </ol>
+<hr />
 <p><em>圖解補繪：2026-09-07（向量圖 3 張，腳本 <code>figs/gen_RC-2012-3.py</code>，可重跑；腳本檔尾對 §4 公佈值做 assert）</em></p>
 <p><em>修正日期：2026-11-14（§1 改為指向題目正本；重繪題目附圖 figs/RC-2012-3-fig-1-problem.svg）</em></p>
-<p><em>修正日期：2026-11-14（解析勘誤（b_c 量測基準，使用者確認）：附圖 48 cm 為主筋中心距，b_c 改依規範量至箍筋外緣 52.76 cm、A_ch 2783.6 cm²；圍束控制間距 9.41 → 16.0 cm（A_sh2），最終塑鉸區箍筋 4-leg #4 @ 9 → @ 13 cm（6d_b 控制），φVs 96.0 → 66.5 tf；§5④ 取法 A／B 主從互換，圖 2、圖 3 重產；驗證：verify_RC-2012-3.py 重算 20 值 MISMATCHES: 0，gen_RC-2012-3.py 檔尾 36 項 assert 全過）</em></p></main>
+<p><em>修正日期：2026-11-14（解析勘誤（b_c 量測基準，使用者確認）：附圖 48 cm 為主筋中心距，b_c 改依規範量至箍筋外緣 52.76 cm、A_ch 2783.6 cm²；圍束控制間距 9.41 → 16.0 cm（A_sh2），最終塑鉸區箍筋 4-leg #4 @ 9 → @ 13 cm（6d_b 控制），φVs 96.0 → 66.5 tf；§5④ 取法 A／B 主從互換，圖 2、圖 3 重產；驗證：verify_RC-2012-3.py 重算 20 值 MISMATCHES: 0，gen_RC-2012-3.py 檔尾 36 項 assert 全過）</em></p>
+<p><em>修正日期：2026-12-22（非答案勘誤：刪除舊 §6，現行規範（建築物混凝土結構設計規範 112 年版）對照併入 §5 第 ⑥ 點；ACI 條號改為 112 年版 §18.4.x；答案不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2012-3/RC-2012-3.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>
@@ -925,13 +903,13 @@ Step 6：最終設計：取最嚴格間距（本題 6db 控制），驗證 Ash �
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

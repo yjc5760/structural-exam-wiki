@@ -27,7 +27,7 @@ def fig3_2():
     W, H = 900, 400
     # (a) Nq 曲線
     pl = Plot(80, 60, 340, 270, 25, 40, 0, 70)
-    o = T(250, 30, '(a) *N*_{q} 隨 φ 急速變大', 16, INK, 'middle', 'bold')
+    o = T(250, 30, '(a) *N*_{q}（曲線＝淺基礎式）隨 φ 急速變大', 16, INK, 'middle', 'bold')
     o += pl.axes([25, 30, 35, 40], [0, 20, 40, 60], 'φ', '*N*_{q}')
     nq = lambda ph: math.exp(math.pi * math.tan(math.radians(ph))) * math.tan(math.radians(45 + ph / 2)) ** 2
     o += pl.curve(nq, 25, 40, AC, 3)
@@ -35,6 +35,8 @@ def fig3_2():
     o += T(pl.X(36) - 8, pl.Y(nq(36)) - 12, f'36° → {nq(36):.2f}', 14, KEY, 'end', 'bold')
     o += pl.dot(30, nq(30), AC, 5)
     o += T(pl.X(30) + 10, pl.Y(nq(30)) + 24, f'30° → {nq(30):.1f}', 14, AC, 'start')
+    o += pl.dot(36, 62, COMP, 6)
+    o += T(pl.X(36) - 10, pl.Y(62) + 5, '規範表（打入式）36° → 62', 14, COMP, 'end', 'bold')
     # (b) bar
     x0 = 560
     o += T(720, 30, '(b) 2024-4 樁底：取小的那個', 16, INK, 'middle', 'bold')

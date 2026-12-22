@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -684,13 +684,13 @@ Step 7：檢核 M2,min，計算設計彎矩 Mc = δns × M2
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

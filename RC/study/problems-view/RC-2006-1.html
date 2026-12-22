@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
 header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
-header h1{margin:0;font-size:1.15em}
+header h1{margin:0;font-size:1.15em;color:#fff}
 header .navbtns{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 header .navbtns a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);
   padding:4px 12px;border-radius:14px;text-decoration:none}
@@ -292,8 +292,40 @@ footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top
 <p>$$\text{Step 5}: V_s = \frac{V_u}{\phi} - V_c,\quad s_{max} = \frac{A_v f_y d}{V_s}$$</p>
 <h3>L1：題目直接給定</h3>
 <p>$b$＝30、$d$＝45、$d'$＝8 cm；$A_s$＝40、$A'_s$＝24 cm²；$f'_c$＝280、$f_y$＝4200、$E_s$＝2.04×10⁶ kgf/cm²；$L$＝4.5 m；$A_v$＝1.42 cm²</p>
-<h3>L2：$c$、$f'_s$、$M_n$、$\varepsilon_t$、$\phi$</h3>
-<h3>L3：$w_u$、$V_u$、$V_c$、$V_s$、$s$</h3>
+<h3>L2：需知識點推導（依序）</h3>
+<p>$c$、$f'_s$、$M_n$、$\varepsilon_t$、$\phi$ → $w_u$、$V_u$、$V_c$、$V_s$、$s$</p>
+<h3>L3：深層知識（不懂就卡住）</h3>
+<table>
+<thead>
+<tr>
+<th>知識點</th>
+<th>說明</th>
+<th>卡關?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>壓力筋要先假設再驗算</td>
+<td>$\varepsilon'_s$ 由 $c$ 決定，$c$ 又由壓力筋應力決定；先設降伏求 $c$，不成立才列二次方程，不能直接代 $f_y$</td>
+<td></td>
+</tr>
+<tr>
+<td>剪力設計用撓曲強度反推</td>
+<td>題目沒給載重；梁最多只能承受 $\phi M_n$ 對應的 $w_u$，所以設計剪力由 $w_u=2\phi M_n/L^2$ 而來</td>
+<td></td>
+</tr>
+<tr>
+<td>為什麼可取距支承面 $d$</td>
+<td>支承端有斜壓桿直接把 $d$ 以內的載重傳進支承，箍筋不必承擔；只有支承反力為壓力、載重在頂面、區間內無集中載重時成立</td>
+<td></td>
+</tr>
+<tr>
+<td>$V_s$ 決定間距上限</td>
+<td>$V_s&gt;1.06\sqrt{f'_c}\,b_wd$ 時斜裂縫較陡、較密，間距上限減半為 $d/4$，以保證每條裂縫至少有箍筋跨過</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>4. 步驟化詳細計算過程 (Step-by-Step Detailed Calculation)</h2>
 <h3>Step 1：試驗壓力鋼筋是否降伏</h3>
@@ -379,7 +411,8 @@ $$s_{max} = \min(14.6,\ 22.5) = \boxed{14.6 \text{ cm}}\quad（\text{實務取 \
 <p>若把 45 cm 當 $h$、取 $d$＝37：$\varepsilon_t$＝0.00381 落在過渡區（現行 $\phi$＝0.80），且 $M_n$、$V_c$ 全部偏小；舊解照題目印的 0.9、固定端面取 $V_u$ 得 $s$＝13.2 cm。此讀法與考卷圖一 45 cm 尺寸線端點不符（見題目正本判讀清單 #1）。</p>
 <p><em>修正日期：2026-11-15（§1 改為指向題目正本，插入重繪附圖 figs/RC-2006-1-fig-1-problem.svg；舊 §1 重述改寫為常見誤讀與本解記號；本行非答案勘誤）</em></p>
 <p><em>修正日期：2026-11-15（解析勘誤：45 cm 改讀為有效深度 d＝45（原讀 h＝45、d＝37）；臨界斷面改取距固定端支承面 d（使用者定案）；改依現行台灣規範（建築物混凝土結構設計規範 2023 年版）檢核 εt 與 φ；s 13.2 cm → 14.6 cm；驗證：盲解比對 + 勘誤腳本重算 MISMATCHES: 0）</em></p>
-<p><em>修正日期：2026-11-15（圖解補繪（非勘誤）：新增 figs/RC-2006-1-fig-2-shear.svg，腳本 figs/gen_RC-2006-1.py，可重跑；答案不變）</em></p></main>
+<p><em>修正日期：2026-11-15（圖解補繪（非勘誤）：新增 figs/RC-2006-1-fig-2-shear.svg，腳本 figs/gen_RC-2006-1.py，可重跑；答案不變）</em></p>
+<p><em>修正日期：2026-12-23（非答案勘誤：§3.5 原把中間量標成 L3，改併入 L2，並補上 L3 深層知識；答案不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2006-1/RC-2006-1.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>
@@ -387,13 +420,13 @@ $$s_{max} = \min(14.6,\ 22.5) = \boxed{14.6 \text{ cm}}\quad（\text{實務取 \
    把頁首兩顆按鈕改指向來源單元。無 JS 或無 referrer 時，靜態 href 保底。 */
 (function(){
   try{
-    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given)-(RC-U\d+-\d+)\.html/);
+    var m = (document.referrer||"").match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(RC-U\d+-\d+)(?:-[a-z]+)?\.html/);
     if(!m) return;
     var u = m[1];
-    var q = document.querySelector('header a.quick');
-    var l = document.querySelector('header a.lect');
-    if(q) q.setAttribute('href','../unit-'+u+'.html');
-    if(l) l.setAttribute('href','../lecture-'+u+'.html');
+  /*units*/var units=["RC-U1-1", "RC-U1-2", "RC-U2-1", "RC-U3-2", "RC-U3-3", "RC-U4-1", "RC-U4-2"], lects={"RC-U1-1": "RC 梁彎矩強度分析與設計", "RC-U1-2": "RC 柱強度分析與設計", "RC-U2-1": "RC 剪力強度分析與設計", "RC-U3-2": "樓版與基腳設計", "RC-U3-3": "韌性要求與耐震設計", "RC-U4-1": "預力梁斷面應力分析", "RC-U4-2": "預力量與偏心量設計"}, sh=u.slice(3);
+  var q=document.querySelector('header a.quick'), l=document.querySelector('header a.lect');
+  if(q && units.indexOf(u)>=0){ q.href='../unit-'+u+'.html'; q.textContent='📊 '+sh+' 單元總覽'; }
+  if(l && u in lects){ l.href='../lecture-'+u+'.html'; l.textContent='📚 '+sh+' '+lects[u]+' 講義'; }
   }catch(e){}
 })();
 </script>

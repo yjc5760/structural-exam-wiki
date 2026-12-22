@@ -9,7 +9,7 @@ SA-2018-1（8 層牆–構架示意模型）、SA-2019-2（中點反曲點近似
 SA-2020-4（2 自由度勁度矩陣）、SA-2021-4（剛心法與 3 自由度勁度矩陣兩路徑）、
 SA-2023-4（EBF 剛性三角形運動學）。任何一個對不上就停止、不寫檔。
 
-用法：python scripts/gen_lecture_SA-U3-2_figs.py [study/lecture-SA-U3-2.html]
+用法：python study/figs-src/lecture-SA-U3-2/gen_lecture_SA-U3-2_figs.py [study/lecture-SA-U3-2.html]
 """
 # ======================= svglib.py (same as gen_lecture_SA-U1-2_figs.py) =======================
 """Tiny SVG drawing helpers for structural-analysis lecture figures.
@@ -1027,7 +1027,7 @@ def fig_5_2():
     for i, v in enumerate(r['Mpost']):
         S.halo(W.X(4 * i) + 34, W.Y(4.8), f"{v:.0f}", 11.5, MOM, 'start', bold=True)
     S.text(W.X(8), 26, '近似法（中點放鉸）彎矩圖，kN-m；B、C、D 各 100 kN ↓', 13.5, INK, bold=True)
-    S.text(W.X(8), W.Y(0) + 46, '每根桿都是過中點的反對稱直線；CH 因左右剪力相同而為 0', 12, MUT)
+    S.text(W.X(8), W.Y(0) + 46, '每根桿都是過中點的反對稱直線；CH 因左右上弦軸力相同（剪力差 0）而為 0', 12, MUT)
     return S.render()
 
 
@@ -1186,7 +1186,7 @@ def inject(html):
 if __name__ == '__main__':
     import sys, pathlib
     p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
-                     pathlib.Path(__file__).resolve().parent.parent / 'study' / 'lecture-SA-U3-2.html')
+                     pathlib.Path(__file__).resolve().parents[2] / 'lecture-SA-U3-2.html')
     html, n = inject(p.read_text(encoding='utf-8'))
     p.write_text(html, encoding='utf-8')
     print(f'{p}: {n} figures regenerated')

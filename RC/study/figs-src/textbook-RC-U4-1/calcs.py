@@ -242,6 +242,16 @@ def mu_delta_dummy():
     return None
 
 
+def rc2026_4():
+    """RC-2026-4：後拉握裹低鬆弛矩形梁 Mcr 與 Mn"""
+    S = 50 * 100 ** 2 / 6; Pe = 140e3; fr = 2.0 * 350 ** 0.5
+    Mcr = S * (fr + Pe / 5000 + Pe * 30 / S)
+    fps = 19000 * (1 - 0.28 / 0.80 * 14 / (50 * 80) * 19000 / 350)
+    a = 14 * fps / (0.85 * 350 * 50); Mn = 14 * fps * (80 - a / 2); c = a / 0.80
+    assert abs(Mcr / 1e5 - 96.51) < 0.01 and abs(Mn / 1e5 - 177.92) < 0.01 and 0.9 * Mn > 1.2 * Mcr
+    return dict(Mcr=Mcr / 1e5, frS=fr * S / 1e5, fps=fps, a=a, et=0.003 * (80 - c) / c, Mn=Mn / 1e5, phiMn=0.9 * Mn / 1e5)
+
+
 if __name__ == '__main__':
     D = demo()
     print('== 示範梁 RC-2014-4')
@@ -266,3 +276,4 @@ if __name__ == '__main__':
     R = rc2024_4(); print('== 2024-4', {k: round(v, 4) for k, v in R.items() if isinstance(v, float)})
     for x in (0, 3, 6, 9, 12):
         print('   x', x, 'e', round(R['e'](x), 2), 'M2', round(R['M2'](x), 2), 'eC', round(R['eC'](x), 2))
+    print('== 2026-4', {k: round(v, 4) for k, v in rc2026_4().items()})

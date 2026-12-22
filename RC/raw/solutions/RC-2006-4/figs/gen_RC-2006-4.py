@@ -87,7 +87,7 @@ E_S1_BOT = R2(PS_BOT - M_BEAM / S1)
 E_TOP = round(E_S1_TOP + (M_SLAB + M_LL) / SC_TOP, 1)
 E_BOT = round(E_S1_BOT - (M_SLAB + M_LL) / SC_BOT, 1)
 
-# ── 容許值（土木 401-110／112 §18.4；ACI 318-19 §24.5） ──
+# ── 容許值（112 年版 §24.5.4.1） ──
 ALW_D  = 0.45 * FC1                        # 預力＋持續載重（壓）
 ALW_L  = 0.60 * FC1                        # 預力＋全部載重（壓）
 CLS_U  = 2.0 * math.sqrt(FC1)              # Class U 拉應力上限
@@ -259,7 +259,7 @@ cv = Canvas(W3, H3, sx=1, bg="#FFFFFF")
 cv.text_px(W3 / 2, 34, f"{TAG}　五項檢核的利用率（各列以自己的容許值為 100%）",
            17.5, C["text"], weight="700")
 cv.text_px(W3 / 2, 60,
-           "土木401-110/112 §18.4；ACI 318-19 §24.5（kgf/cm² 制）", 13, C["muted"])
+           "建築物混凝土結構設計規範 112 年版 §24.5.4.1（kgf/cm² 制）", 13, C["muted"])
 X0, BAR_W, FULL = 470, 380, 3.2
 xl = X0 + BAR_W / FULL
 for i, (name, desc, val, lim, col) in enumerate(CHECKS):

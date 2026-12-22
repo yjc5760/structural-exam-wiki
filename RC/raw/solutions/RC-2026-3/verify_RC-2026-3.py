@@ -3,7 +3,7 @@
 """
 verify_RC-2026-3.py — RC-2026-3 解析數值驗算（可重跑）
 
-建立：2026-11-29（對應解析 RC-2026-3.md 初版，解析日期 2026-11-29）
+建立：2026-11-29（對應解析 RC-2026-3.md 初版）；2026-12-22 依 112 年版 §15.4.2.4、§18.5.3.2、表 18.5.4.3 更新
 用法（知識庫根目錄）：python RC/raw/solutions/RC-2026-3/verify_RC-2026-3.py
 
 做法：由題目正本給定量重算解析的每個數值；接頭剪力另以「接頭上半部水平力平衡」與「柱彎矩平衡」
@@ -44,6 +44,11 @@ chk("縱筋中心距面", eb, "6.88"); chk("縱筋中心距", sp, "15.25"); chk(
 chk("hx", hx, "30.50"); chk("so", so, "11.50"); chk("6db", 6 * DB32, "19.32", in_md=False)
 chk("0.3Agf'c", 0.3 * Ag * FC / 1000, "680.4", 1)
 
+# §18.5.3.2：N-S 梁連續且 70 ≥ 67.5 → 平行 N-S 的量減半；肢數改由 hx ≤ 35 控制
+chk("減半 Ash", Ash / 2, "2.46"); chk("減半肢數比", Ash / 2 / AB13, "1.94"); chk("2肢", 2 * AB13, "2.534", 3)
+chk("1 支繫筋 hx", 3 * sp, "45.74"); chk("0 支繫筋 hx", 5 * sp, "76.24")
+assert 3 * sp > 35 >= hx, "N-S 向應由 hx 控制為 4 肢"
+
 # ── ㈡ 接頭剪力 ──
 As = 5 * AB32; T = 1.25 * FY * As; Mpr = T * 0.9 * D
 Vns = 2 * Mpr / LC; Vew = Mpr / LC
@@ -59,19 +64,27 @@ chk("②NS 柱彎矩和", Vns * LC / 1e5, f"{2 * Mpr / 1e5:.4f}", 4, in_md=False
 chk("②EW 柱彎矩和", Vew * LC / 1e5, f"{Mpr / 1e5:.4f}", 4, in_md=False)
 
 sq = math.sqrt(FC)
-bj_ns = min(BW + HC, 2 * (NS_OFF + BW / 2), HC); bj_ew = min(BW + HC, 2 * (E_SOUTH + BW / 2), HC)
-pv_ns = 0.85 * 4.0 * sq * bj_ns * HC; pv_ew = 0.85 * 4.0 * sq * bj_ew * HC
+
+
+def bj(off):
+    """§15.4.2.4：梁腹兩側各加 min(h/4, 該側梁面至柱邊距離)；off＝一側距離"""
+    return min(BW + min(HC / 4, off) + min(HC / 4, HC - BW - off), HC)
+
+
+bj_ns = bj(NS_OFF); bj_ew = bj(E_SOUTH)
+pv_ns = 0.85 * 3.9 * sq * bj_ns * HC; pv_ew = 0.85 * 3.9 * sq * bj_ew * HC
 chk("0.75 柱寬", 0.75 * HC, "67.5", 1); chk("√f'c", sq, "16.733", 3)
-chk("bj NS", bj_ns, "90", 0); chk("bj EW", bj_ew, "70", 0)
-chk("φVn NS kgf", pv_ns, "460,832", 0); chk("φVn NS", pv_ns / 1000, "460.83")
-chk("φVn EW kgf", pv_ew, "358,425", 0); chk("φVn EW", pv_ew / 1000, "358.43")
-chk("比 NS", Vj_ns / pv_ns, "0.726", 3); chk("比 EW", Vj_ew / pv_ew, "0.467", 3)
-chk("73%", 100 * Vj_ns / pv_ns, "73", 0); chk("47%", 100 * Vj_ew / pv_ew, "47", 0)
+chk("bj NS", bj_ns, "90", 0); chk("bj EW", bj_ew, "90", 0)
+chk("φVn NS kgf", pv_ns, "449,312", 0); chk("φVn NS", pv_ns / 1000, "449.31")
+chk("φVn EW", pv_ew / 1000, "449.31")
+chk("比 NS", Vj_ns / pv_ns, "0.745", 3); chk("比 EW", Vj_ew / pv_ew, "0.372", 3)
+chk("74%", 100 * Vj_ns / pv_ns, "74", 0); chk("37%", 100 * Vj_ew / pv_ew, "37", 0)
 
 # ── §5 對照 ──
-chk("§5.2 bj=90", 0.85 * 4.0 * sq * 90 * HC / 1000, "460.83"); chk("§5.2 3.2", 0.85 * 3.2 * sq * bj_ew * HC / 1000, "286.74")
-chk("§5.2 5.3", 0.85 * 5.3 * sq * 90 * HC / 1000, "610.60"); chk("高估 29%", 100 * (90 / 70 - 1), "29", 0)
-chk("20db", 20 * DB32, "64.4", 1); chk("ldh", FY * DB32 / (17.2 * sq), "46.99"); chk("8db", 8 * DB32, "25.76")
+chk("§5.2 4.0", 0.85 * 4.0 * sq * 90 * HC / 1000, "460.83"); chk("§5.2 3.2", 0.85 * 3.2 * sq * bj_ew * HC / 1000, "368.67")
+chk("§5.2 ACI bj=70", 0.85 * 3.9 * sq * min(BW + HC, 2 * BW / 2) * HC / 1000, "349.46")
+chk("低估 22%", 100 * (1 - 70 / 90), "22", 0)
+chk("20db", 20 * DB32, "64.4", 1); chk("ldh", 0.06 * FY * DB32 / sq, "48.49"); chk("8db", 8 * DB32, "25.76")
 
 for r in rows:
     print(f"{r[0]:<14} {r[1]:>16.6f}  {r[2]:>12}  {r[3]} {r[4]}")

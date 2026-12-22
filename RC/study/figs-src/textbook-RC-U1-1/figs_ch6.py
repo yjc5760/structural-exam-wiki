@@ -39,9 +39,9 @@ def fig6_1():
     o += T(40, base - 36, '真實的翼板壓應力', 14, COMP, 'start', 'bold') + T(40, base - 14, '（示意曲線）', 14, COMP, 'start')
     # 三條件
     yb = 340
-    rows = [(f"① 跨度/4 = 800/4 = {TB['be1']:.0f}", '跨度短 → 力來不及攤開', TB['be1']),
-            (f"② *b*_{{w}} + 16*h*_{{f}} = 40 + 192 = {TB['be2']:.0f}", '翼板薄 → 傳不遠', TB['be2']),
-            (f"③ 梁中心距 = {TB['be3']:.0f}", '不能和鄰梁搶同一塊版', TB['be3'])]
+    rows = [(f"① *b*_{{w}} + 2×*ℓ*_{{n}}/8 = 40 + 200 = {TB['be1']:.0f}", '跨度短 → 力來不及攤開', TB['be1']),
+            (f"② *b*_{{w}} + 2×8*h*_{{f}} = 40 + 192 = {TB['be2']:.0f}", '翼板薄 → 傳不遠', TB['be2']),
+            (f"③ *b*_{{w}} + 2×*s*_{{w}}/2 = 40 + 360 = {TB['be3']:.0f}", '不能和鄰梁搶同一塊版', TB['be3'])]
     for i, (a, b_, v) in enumerate(rows):
         y = yb + i * 40
         col = KEY if v == TB['be'] else MUT
@@ -67,12 +67,12 @@ def fig6_2():
     W, H = 900, 420
     o = T(450, 24, '分岔只問一件事：應力塊深度 *a* 有沒有超過翼板厚 *h*_{f}', 16, INK, 'middle', 'bold')
     sc = 1.05
-    o = tsec(o, 225, 80, 1.8, 200, 40, 12, 60, TB['a'], '', WARN)
+    o = tsec(o, 225, 80, 1.8, TB['be'], 40, 12, 60, TB['a'], '', WARN)
     o += T(225, 80 + 60 * 1.8 + 30, f"示範 T 梁：*a* = {TB['a']:.2f} ≤ *h*_{{f}} = 12", 15, TEN, 'middle', 'bold')
     o += T(225, 80 + 60 * 1.8 + 54, '→ 就是寬 *b*_{e} 的矩形梁', 15, TEN, 'middle', 'bold')
     sc2 = 2.2
     o = tsec(o, 680, 80, sc2, 125, 50, 10, 70, R0['aw'], '', WARN)
-    o += T(680, 80 + 70 * sc2 + 30, f"RC-2020-1：*a* = {R0['aw']:.2f} > *h*_{{f}} = 10", 15, COMP, 'middle', 'bold')
+    o += T(680, 80 + 70 * sc2 + 30, f"RC-2020-1（考卷舊式 *b*_{{e}} = 125）：*a* = {R0['aw']:.2f} > *h*_{{f}} = 10", 15, COMP, 'middle', 'bold')
     o += T(680, 80 + 70 * sc2 + 54, '→ 拆成翼板懸出＋腹板', 15, COMP, 'middle', 'bold')
     o += L(450, 60, 450, 380, GRID, 2)
     return svg(W, H, o, 'a 與 hf')
@@ -80,7 +80,7 @@ def fig6_2():
 
 def fig6_3():
     W, H = 900, 330
-    o = T(450, 24, 'RC-2020-1：*a* > *h*_{f} 時把壓力拆成兩塊（依比例，*b*_{e} = 125、*b*_{w} = 50）', 16, INK, 'middle', 'bold')
+    o = T(450, 24, 'RC-2020-1（考卷舊式）：*a* > *h*_{f} 時把壓力拆成兩塊（依比例，*b*_{e} = 125、*b*_{w} = 50）', 16, INK, 'middle', 'bold')
     sc = 2.4
     x0, y0 = 240, 80
     be, bw, hf, d = 125, 50, 10, 64
@@ -118,15 +118,15 @@ def fig6_4():
     sc = 1.3
     # 跨中
     x1, y0 = 230, 90
-    o += section(x1, y0, sc, 40, 60, 200, 12)
-    o += R(x1 - 100 * sc, y0, 200 * sc, TB['a'] * sc, WARN, None, 0, 0, op=0.7)
+    o += section(x1, y0, sc, 40, 60, TB['be'], 12)
+    o += R(x1 - TB['be'] / 2 * sc, y0, TB['be'] * sc, TB['a'] * sc, WARN, None, 0, 0, op=0.7)
     o += bars(x1, y0 + 53 * sc, sc, 40, 6, 2.54, TEN, cover=5)
     o += T(x1, y0 - 14, '跨中（下拉上壓）', 15, INK, 'middle', 'bold')
-    o += T(x1, y0 + 60 * sc + 34, f"壓力區在翼板：*b*_{{e}} = 200、*a* = {TB['a']:.2f}", 15, TEN, 'middle', 'bold')
+    o += T(x1, y0 + 60 * sc + 34, f"壓力區在翼板：*b*_{{e}} = {TB['be']:.0f}、*a* = {TB['a']:.2f}", 15, TEN, 'middle', 'bold')
     o += T(x1, y0 + 60 * sc + 58, f"*M*_{{n}} = {TB['Mn']/1e5:.2f} tf·m", 15, TEN, 'middle', 'bold')
     # 支承
     x2 = 670
-    o += section(x2, y0, sc, 40, 60, 200, 12)
+    o += section(x2, y0, sc, 40, 60, TB['be'], 12)
     o += R(x2 - 20 * sc, y0 + (60 - TB['a_neg']) * sc, 40 * sc, TB['a_neg'] * sc, WARN, None, 0, 0, op=0.7)
     o += bars(x2, y0 + 7 * sc, sc, 40, 6, 2.54, TEN, cover=5)
     o += T(x2, y0 - 14, '支承（上拉下壓）', 15, INK, 'middle', 'bold')

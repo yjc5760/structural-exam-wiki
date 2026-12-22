@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>exam-wiki-RC 知識庫儀表板 — 鋼筋混凝土設計與預力</title>
+<title>RC 知識庫儀表板 — 鋼筋混凝土設計與預力</title>
 <style>
   :root{
     --bg:#f5f6f8; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
@@ -75,6 +75,10 @@
   .navcard p a:hover{text-decoration:underline}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   body.reading{overflow:hidden}
+  .start-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--accent);color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:14px;text-decoration:none}
+  .start-cta b{font-size:1rem}
+  .start-cta span{font-size:.88rem;opacity:.9}
+  .start-cta:hover{filter:brightness(1.08)}
   @media (max-width:640px){
     .wrap{padding:12px}
     .chartrow{flex-wrap:wrap}
@@ -140,8 +144,13 @@
 <div class="wrap">
   <header>
     <h1>📚 鋼筋混凝土設計與預力 — 考古題知識庫</h1>
-    <span class="sub">結構工程技師高考第三科｜exam-wiki-RC</span>
+    <span class="sub">專技高考結構工程技師｜RC｜<a href="../index.html">← 回五科總覽</a></span>
   </header>
+
+  <a class="start-cta" href="start.html">
+    <b>第一次來？先看「從這裡開始」→</b>
+    <span>六步學習路徑、各單元教材與週進度表</span>
+  </a>
 
   <div class="stats" id="stats"></div>
 
@@ -193,6 +202,14 @@
         <button class="navcard" data-md="README.md" data-t="README"><b>🚀 README</b><p>知識庫冷啟動導覽與工作流程</p></button>
         <a class="navcard" href="../CLAUDE-CODE.md" target="_blank"><b>⌨️ 指令清單</b><p>可對 Cowork 下的指令與用途（根目錄 CLAUDE-CODE.md，唯一正本；五科共用，另開新分頁）</p></a>
       </div>
+      <h3 class="navsec">🗂️ 五科知識索引（新分頁開啟）</h3>
+      <div class="navgrid">
+        <a class="navcard" href="../kb/search.html" target="_blank"><b>🔎 五科全站搜尋</b><p>跨五科搜尋題目、陷阱與知識點</p></a>
+        <a class="navcard" href="../kb/traps.html" target="_blank"><b>⚠️ 陷阱字典</b><p>全庫題解的陷阱彙整</p></a>
+        <a class="navcard" href="../kb/l3.html" target="_blank"><b>🧠 L3 深層知識</b><p>不懂就卡住的知識點索引</p></a>
+        <a class="navcard" href="../kb/concepts.html" target="_blank"><b>🏷️ 概念與跨科</b><p>概念標籤與跨科脈絡</p></a>
+        <a class="navcard" href="../kb/trust.html" target="_blank"><b>🛡️ 可信度</b><p>每題盲解、勘誤與複核狀態</p></a>
+      </div>
       <h3 class="navsec">📘 單元教材（新分頁開啟）</h3>
       <div class="navgrid" id="unitList"></div>
     </div>
@@ -219,7 +236,7 @@
   </section>
 
 
-  <footer>exam-wiki-RC 儀表板｜資料來源：raw/json/question_index.json（dashboard-data.js 快照）｜索引更新後請對 Cowork 說「更新儀表板資料」</footer>
+  <footer>結構技師考試知識庫｜RC 儀表板｜資料來源：raw/json/question_index.json（dashboard-data.js 快照）｜索引更新後請對 Cowork 說「更新儀表板資料」</footer>
 </div>
 
 <!-- 解析閱讀器 -->
@@ -403,11 +420,13 @@
 
   // ---- 單元教材（單元總覽／觀念講義）----
   function renderUnits(){
-    // 已產生 study/unit-RC-*.html 與 lecture-RC-*.html 的子項（新增單元教材時一併更新）
-    const UNIT_PAGES=['U1-1','U1-2','U2-1','U3-3','U4-1'];
-    document.getElementById('unitList').innerHTML=UNIT_PAGES.filter(t=>TOPICS[t]).map(t=>`<div class="navcard" style="cursor:default">
+    // 已產生的單元教材（study/ 下實際存在的檔案；新增教材時一併更新）。沒列到的子項尚無教材
+    const ALL=['unit','lecture','textbook','flashcards'];
+    const UNIT_PAGES={'U1-1':ALL,'U1-2':ALL,'U2-1':ALL,'U3-2':ALL,'U3-3':ALL,'U4-1':ALL,'U4-2':ALL};
+    const LBL={unit:'單元總覽',lecture:'觀念講義',textbook:'教科書',flashcards:'閃卡'};
+    document.getElementById('unitList').innerHTML=Object.keys(UNIT_PAGES).filter(t=>TOPICS[t]).map(t=>`<div class="navcard" style="cursor:default">
       <b><span class="unitchip" style="background:${ucol(unitOf(t))}"></span>RC-${t}｜${tname(t)}</b>
-      <p><a href="study/unit-RC-${t}.html" target="_blank">單元總覽</a>｜<a href="study/lecture-RC-${t}.html" target="_blank">觀念講義</a></p></div>`).join('');
+      <p>${UNIT_PAGES[t].map(k=>`<a href="study/${k}-RC-${t}.html" target="_blank">${LBL[k]}</a>`).join('｜')}</p></div>`).join('');
   }
 
   renderStats();render();renderCharts();renderExams();renderUnits();
@@ -605,7 +624,7 @@
     await waitKatex(4000);
     mathHint.style.display=(window.katex)?'none':'inline-block';
     const today=new Date().toISOString().slice(0,10);
-    rBody.innerHTML=`<div id="printHeader">${esc(title||relPath)}<div class="src">exam-wiki-RC 知識庫 ｜ ${esc(relPath)} ｜ 匯出日期 ${today}</div></div><div class="md">${mdToHtml(text)}</div>`;
+    rBody.innerHTML=`<div id="printHeader">${esc(title||relPath)}<div class="src">RC 知識庫 ｜ ${esc(relPath)} ｜ 匯出日期 ${today}</div></div><div class="md">${mdToHtml(text)}</div>`;
     rBody.scrollTop=0;
     // 解析圖片（相對於 .md 所在資料夾）
     const baseDir=relPath.split('/').slice(0,-1).join('/');

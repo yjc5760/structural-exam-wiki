@@ -41,7 +41,7 @@ D_TIE = 1.27        # cm  D13 箍筋直徑（§3.5 L1／§4 Step 3）
 AB_TIE = 1.27       # cm^2 一支 D13 斷面積（§3.5 L1）
 AB_D10 = 0.71       # cm^2 一支 D10 斷面積（§5① 的對照規格）
 
-# 規範常數（土木 401-100／401-112 §15.4／ACI 318-19 §18.7.5）
+# 規範常數（112 年版 §18.4.5）
 SO_LO, SO_HI = 10.0, 15.0     # s_o 的下、上限（cm）
 HX_LIMIT = 35.0               # h_x 上限（cm）
 S_OUT_CAP = 15.0              # l_o 以外之絕對間距上限（cm，＝150 mm）
@@ -345,7 +345,7 @@ def fig4():
         cv.line((x, -JD * 0.7), (x, LU_DEMO + JD * 0.7), C["member"], 2.0)
 
     # 箍筋落點：全部由 s 現算
-    first = S / 2.0                              # 首支箍筋距接頭面：柱為 s_o/2（§18.7.5.3）
+    first = S / 2.0                              # 首支箍筋距接頭面：柱為 s/2（§10.7.6.2）
     bot = ticks(first, LO, S) + [LO]
     top = [LU_DEMO - LO] + ticks(LU_DEMO - first, LU_DEMO - LO, -S)
     mid = ticks(LO + S_OUTSIDE, LU_DEMO - LO, S_OUTSIDE)
@@ -377,7 +377,7 @@ def fig4():
     cv.text_px(TX, cv.Y(-JD / 2), "接頭面（梁／基礎）", 12, C["muted"], "start")
     cv.text_px(TX, cv.Y(LU_DEMO + JD / 2), "接頭面（梁）", 12, C["muted"], "start")
     cv.text_px(TX, cv.Y(first) + 4,
-               f"首支箍筋距接頭面 \u2264 s/2 = {first:g} cm（柱 \u00a7 18.7.5.3）", 11.5,
+               f"首支箍筋距接頭面 \u2264 s/2 = {first:g} cm（柱 \u00a7 10.7.6.2）", 11.5,
                C["muted"], "start")
 
     # 右欄①：l_o 三條件

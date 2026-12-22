@@ -9,7 +9,7 @@
 每張圖都以 assert 對照 raw/solutions/ 各題解析的數值（SA-2010-4、2011-4、2012-4、2018-2、
 2022-4、2025-1、2025-4），任何一個對不上就停止、不寫檔。
 
-用法：python scripts/gen_lecture_SA-U2-4_figs.py [study/lecture-SA-U2-4.html]
+用法：python study/figs-src/lecture-SA-U2-4/gen_lecture_SA-U2-4_figs.py [study/lecture-SA-U2-4.html]
 """
 
 # ======================= svglib.py (same as gen_lecture_SA-U1-2_figs.py) =======================
@@ -1618,7 +1618,7 @@ def inject(html):
 if __name__ == '__main__':
     import sys, pathlib
     p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
-                     pathlib.Path(__file__).resolve().parent.parent / 'study' / 'lecture-SA-U2-4.html')
+                     pathlib.Path(__file__).resolve().parents[2] / 'lecture-SA-U2-4.html')
     html, n = inject(p.read_text(encoding='utf-8'))
     p.write_text(html, encoding='utf-8')
     print(f'{p}: {n} figures regenerated')

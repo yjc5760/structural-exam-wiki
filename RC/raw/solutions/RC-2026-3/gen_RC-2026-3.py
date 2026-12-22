@@ -8,8 +8,8 @@ RC-2026-3 梁柱接頭平面 — 題目附圖重繪腳本
 FIGURES
   fig-1-problem  題目附圖重繪  攔：當成四面有梁的內柱、E-W 向當成兩側有梁、忽略東梁偏心
 解題圖解（2026-11-29）
-  fig-2-ties     接頭橫向鋼筋配置  攔：三面有梁就減半、只用 3 肢、hx 超過 35 cm
-  fig-3-joint    兩向接頭剪力自由體＋需求/強度比較  攔：E-W 用 T+C、東梁 bj 取 90、套內柱係數
+  fig-2-ties     接頭橫向鋼筋配置  攔：N-S 減半後只留外箍（hx 超過 35 cm）、E-W 只用 3 肢
+  fig-3-joint    兩向接頭剪力自由體＋需求/強度比較  攔：E-W 用 T+C、東梁 bj 照 ACI 取 70、套內柱係數
 """
 import sys, os
 sys.path.insert(0, os.environ.get("STRUCTDRAW_DIR", os.path.join(
@@ -106,10 +106,17 @@ MPR = T * 0.9 * 82.0
 LC = 340.0
 VCOL_NS, VCOL_EW = 2 * MPR / LC, MPR / LC
 VJ_NS, VJ_EW = 2 * T - VCOL_NS, T - VCOL_EW
-BJ_NS = min(BW + HC, 2 * (NS_OFF + BW / 2), HC)
-BJ_EW = min(BW + HC, 2 * (E_SOUTH + BW / 2), HC)
-PV_NS = 0.85 * 4.0 * math.sqrt(FC) * BJ_NS * HC
-PV_EW = 0.85 * 4.0 * math.sqrt(FC) * BJ_EW * HC
+GAMMA = 3.9            # 112 年版表 18.5.4.3（N-S：梁連續無圍束；E-W：梁不連續有圍束）
+
+
+def bj_eff(off):
+    """§15.4.2.4：梁腹兩側各加 min(h/4, 該側梁面至柱邊距離)"""
+    return min(BW + min(HC / 4, off) + min(HC / 4, HC - BW - off), HC)
+
+
+BJ_NS, BJ_EW = bj_eff(NS_OFF), bj_eff(E_SOUTH)
+PV_NS = 0.85 * GAMMA * math.sqrt(FC) * BJ_NS * HC
+PV_EW = 0.85 * GAMMA * math.sqrt(FC) * BJ_EW * HC
 
 
 def fig2_ties():
@@ -135,10 +142,10 @@ def fig2_ties():
     cv.dim((HC, pos[0]), (HC, pos[1]), f"{SP:.2f}", off=24, label_off=26)
     cv.dim((0, pos[3]), (0, pos[5]), f"hx = {HX:.2f}", off=-30, label_off=-46)
     cv.text_px(cv.X(HC / 2), cv.Y(0) + 86, f"實心＝被支撐縱筋（第 1、3、4、6 支）；空心＝未支撐，淨距 {SP - DB32:.2f} cm（不超過 15）", 12.5, C["muted"])
-    cv.text_px(cv.X(HC / 2), cv.Y(0) + 108, f"每方向 Ash = {NLEG} × 1.267 = {NLEG * AB13:.2f} cm²，需求 {ASH:.2f}；藍＝外箍、橙＝繫筋", 12.5, C["accent"], weight="700")
+    cv.text_px(cv.X(HC / 2), cv.Y(0) + 108, f"每方向 Ash = {NLEG} × 1.267 = {NLEG * AB13:.2f} cm²；需求 E-W {ASH:.2f}、N-S 減半 {ASH / 2:.2f}；藍＝外箍、橙＝繫筋", 12.5, C["accent"], weight="700")
     path = os.path.join(OUT, f"{TAG}-fig-2-ties.svg")
     compose([cv], title=f"{TAG} 圖 2　接頭橫向鋼筋配置",
-            sub="西面無梁 → 不可依 18.8.3.2 減半；Ash = 0.09 f'c/fyt · s · bc 控制",
+            sub="§18.5.3.2：平行 E-W 不可減半，由 Ash 控制；平行 N-S 可減半，但少一支繫筋 hx 就超過 35 cm",
             note=f"hx = {HX:.2f} ≤ 35 cm；so = {10 + (35 - HX) / 3:.2f} cm ≥ s = 10 cm",
             path=path)
     return path
@@ -171,7 +178,7 @@ def fig3_joint():
     _fbd(a, "NS", (T, T), VCOL_NS, VJ_NS, True)
     b = Canvas(PW, PH); b.panel("E-W 向（只有東梁）", "Vj = T − Vcol")
     _fbd(b, "EW", (T, 0), VCOL_EW, VJ_EW, False)
-    c = Canvas(PW, PH); c.panel("需求／強度（tf）", "係數 4.0、φ = 0.85")
+    c = Canvas(PW, PH); c.panel("需求／強度（tf）", f"係數 {GAMMA}、φ = 0.85")
     peak = max(PV_NS, PV_EW)
     for i, (nm, vj, pv, bj) in enumerate((("N-S", VJ_NS, PV_NS, BJ_NS), ("E-W", VJ_EW, PV_EW, BJ_EW))):
         y = 120 + i * 120
@@ -184,13 +191,13 @@ def fig3_joint():
     path = os.path.join(OUT, f"{TAG}-fig-3-joint.svg")
     compose([a, b, c], title=f"{TAG} 圖 3　接頭剪力：自由體與需求／強度",
             sub=f"T = 1.25 fy As = {T/1000:.2f} tf；Mpr = T(0.9d) = {MPR/1e5:.2f} tf·m；ℓc = 340 cm",
-            note="E-W 向只有一支梁：Vj 只有 T 一項；東梁偏心使 bj 由 90 降為 70",
+            note="E-W 向只有一支梁：Vj 只有 T 一項；東梁偏心，bj = 70 + 0 + 20 = 90（§15.4.2.4 兩側分開加）",
             path=path)
     return path
 
 
-FIGURES += [(fig2_ties, "§4 ㈠ Step 5", "三面有梁就減半、只用 3 肢、hx 超限"),
-            (fig3_joint, "§4 ㈡ Step 10", "E-W 用 T+C、東梁 bj 取 90、套內柱係數")]
+FIGURES += [(fig2_ties, "§4 ㈠ Step 5", "N-S 減半後只留外箍、E-W 只用 3 肢"),
+            (fig3_joint, "§4 ㈡ Step 10", "E-W 用 T+C、東梁 bj 照 ACI 取 70、套內柱係數")]
 
 
 if __name__ == "__main__":

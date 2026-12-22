@@ -249,7 +249,8 @@ def tbeam_demo():
     """示範梁變成樓版系統中的內梁：bw=40、h=60、d=53、hf=12、跨度 L=800、梁中心距 400。As = 6-D25。"""
     bw, d, hf, L, s = 40.0, 53.0, 12.0, 800.0, 400.0
     fc, fy = 280.0, 4200.0
-    be1, be2, be3 = L / 4, bw + 16 * hf, s
+    # 112 年版表 6.3.2.1：每側懸出 ≤ ln/8、8hf、sw/2（支承寬未計，ln 取 L）
+    be1, be2, be3 = bw + 2 * L / 8, bw + 2 * 8 * hf, bw + (s - bw)
     be = min(be1, be2, be3)
     As = 6 * AB['D25']
     a = As * fy / (0.85 * fc * be)
@@ -268,10 +269,15 @@ def tbeam_demo():
 
 
 def rc2020_1():
-    """RC-2020-1：be 三條件、Mu=130 tf·m 求 As（a > hf）。"""
+    """RC-2020-1：Mu=130 tf·m 求 As。主線依 112 年版 be=175（a < hf，*_n 各值）；
+    考卷印的舊式 be=125（a > hf）用來示範翼腹分解。"""
     bw, d, hf, L, s = 50.0, 64.0, 10.0, 500.0, 400.0
     fc, fy, Mu = 210.0, 4200.0, 130e5
-    be = min(L / 4, bw + 16 * hf, bw + (s - bw))
+    be_n = bw + 2 * min(8 * hf, (s - bw) / 2, L / 8)          # 112 年版表 6.3.2.1
+    kn = fy / (0.85 * fc * be_n)
+    As_n = (d - math.sqrt(d * d - 2 * kn * Mu / 0.9 / fy)) / kn
+    a_n = kn * As_n; et_n = ECU * (d - a_n / 0.85) / (a_n / 0.85)
+    be = min(L / 4, bw + 16 * hf, bw + (s - bw))              # 考卷印的舊式
     # 矩形試算
     k = fy / (0.85 * fc * be)
     A2 = 0.9 * fy * k / 2; B2 = -0.9 * fy * d; C2 = Mu
@@ -287,7 +293,7 @@ def rc2020_1():
     aw = kw * Asw
     c = aw / 0.85
     et = ECU * (d - c) / c
-    return dict(be=be, As_r=As_r, a_r=a_r, Cf=Cf, Asf=Asf, Mnf=Mnf, Asw=Asw, aw=aw, c=c, et=et, As=Asf + Asw)
+    return dict(be_n=be_n, As_n=As_n, a_n=a_n, et_n=et_n, be=be, As_r=As_r, a_r=a_r, Cf=Cf, Asf=Asf, Mnf=Mnf, Asw=Asw, aw=aw, c=c, et=et, As=Asf + Asw)
 
 
 def rc2024_1():
@@ -414,6 +420,18 @@ def phi_line():
     return [(e, phi_of(e)) for e in [0.002, 0.003, 0.004, 0.005]]
 
 
+def rc2026_1():
+    """RC-2026-1 中空梁：令 εt=0.005 反推最少壓力筋"""
+    fc, fy = 280, 4200; dt, d2, dp = 52.5, 45.0, 7.5
+    c = 0.003 / 0.008 * dt; a = 0.85 * c
+    T1, T2 = 6 * 8.14 * fy, 2 * 8.14 * fy
+    Cf = 0.85 * fc * 60 * 15; Cw = 0.85 * fc * 30 * (a - 15)
+    fsp = 6120 * (c - dp) / c; As = (T1 + T2 - Cf - Cw) / (fsp - 0.85 * fc)
+    Mn = T1 * dt + T2 * d2 - Cf * 7.5 - Cw * (15 + a) / 2 - As * (fsp - 0.85 * fc) * dp
+    assert abs(As - 13.21) < 0.01 and abs(0.9 * Mn / 1e5 - 105.22) < 0.01
+    return dict(c=c, a=a, fsp=fsp, Cc=(Cf + Cw) / 1e3, T=(T1 + T2) / 1e3, As_min=As, phiMn=0.9 * Mn / 1e5)
+
+
 if __name__ == '__main__':
     def show(name, dct):
         print(f'== {name}')
@@ -444,3 +462,4 @@ if __name__ == '__main__':
     for fy in (2800, 4200, 5600, 6900):
         ety = eps_ty(fy); lim = ety + 0.003
         print(f'fy={fy}: εy={fy/ES:.5f} εty={ety:.5f} 界限={lim:.5f} cmax/d={0.003/(0.003+lim):.4f} cb/d={6120/(6120+fy):.4f} c/d′門檻={1/(1-fy/ES/0.003) if fy/ES<0.003 else float("inf"):.3f}')
+    show('RC-2026-1', rc2026_1())

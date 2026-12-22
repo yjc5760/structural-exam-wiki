@@ -31,6 +31,14 @@ nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var
 nav a{text-decoration:none;color:var(--ac);font-size:.86rem;padding:4px 12px;border-radius:15px;background:var(--ac2)}
 nav a:hover{background:var(--ac);color:#fff}
 nav a.vol{background:#fff3e0;color:#e65100}
+nav a.pdf{background:#eceff1;color:#455a64}
+nav a.fc{background:#f3e5f5;color:#6a1b9a}
+nav .katex{font-size:1em}
+#start-backlink{font-size:14px;line-height:1.6;padding:8px 16px;background:#2f4a5e}
+#start-backlink a{color:#fff;text-decoration:none}
+#totop{position:fixed;right:18px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;background:#37474f;color:#fff;
+  text-align:center;line-height:44px;font-size:1.1rem;text-decoration:none;opacity:.8;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+[id^=ch]{scroll-margin-top:64px}
 main{max-width:940px;margin:0 auto;padding:26px 20px 90px}
 section{margin-bottom:60px}
 h2{font-size:1.45rem;border-left:8px solid var(--ac);padding:4px 0 4px 14px;margin:56px 0 20px;line-height:1.45;background:#fff;border-radius:0 8px 8px 0}
@@ -63,7 +71,7 @@ b.g{color:var(--tension)} b.b{color:var(--ac)} b.r{color:var(--comp)}
 .tg{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 9px;border-radius:10px;vertical-align:2px;color:#fff}
 .tg.must{background:#c62828} .tg.half{background:#ef6c00} .tg.give{background:#2e7d32}
 .sd{display:inline-block;font-weight:700;color:#fff;border-radius:8px;padding:0 9px}
-.sd.t{background:var(--tension)} .sd.w{background:var(--warn)} .sd.c{background:var(--comp)} .sd.k{background:var(--key)}
+.sd.t{background:var(--tension)} .sd.w{background:var(--warn)} .sd.c{background:var(--comp)} .sd.k{background:var(--key)} .sd.b{background:var(--ac)}
 .fig{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 14px 12px;margin:24px 0;overflow-x:auto}
 .fig>svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .fig svg text{font-family:"Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif}
@@ -86,7 +94,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
 @media print{
   html{font-size:12pt}
   body{background:#fff}
-  nav{display:none}
+  nav,#start-backlink,#totop{display:none}
   header{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 22px}
   main{max-width:none;padding:0 4mm}
   h2{break-before:page;break-after:avoid;margin-top:0}
@@ -98,22 +106,41 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:28px;border-t
   .fig,.why,.trap,.check,.tg,.sd,.kw,.st,.seed{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:14mm 13mm 16mm}
 }
+/* 手機與窄視窗：章節列改單列左右滑、表格自己捲動；限 screen，不影響列印 */
+@media screen and (max-width:760px){
+  html{font-size:16px}
+  body{line-height:1.8}
+  header{padding:22px 16px 18px}
+  header h1{font-size:1.35rem}
+  nav{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;-webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto;white-space:nowrap}
+  main{padding:14px 12px 80px}
+  h2{font-size:1.25rem;margin-top:36px}
+  table{display:block;overflow-x:auto}
+  th,td{min-width:5.5em;padding:7px 8px}
+  .lead,.box,.why,.trap,.check,.derive,.rebuild,details{padding-left:13px;padding-right:13px}
+  .fig{padding:12px 8px 10px}
+  .fig>svg{min-width:560px}
+  main p{overflow-x:auto;overflow-y:hidden;padding:1px 0}
+  .katex{position:relative}  /* KaTeX 的隱藏朗讀文字是絕對定位，沒有這行會把整頁撐寬 */
+}
 </style>
 </head>
-<body>
+<body id="top">
+<div id="start-backlink"><a href="../start.html">← 從這裡開始（RC 學習路徑）</a></div>
 <header class="c">
 <h1>RC-U1-2 柱強度分析與設計　教科書講義</h1>
 <p class="sub">不背 P-M 公式，背「一個 c 決定一切」：從平面保持平面、鋼筋會降伏、對形心取矩這幾顆種子，把應變相容四件套、互制圖單點求解、平衡點、0.80 截頂、φ 分區、螺旋圍束、曲率韌性、細長柱放大一條一條推出來，考場上忘了也能在草稿紙上重建。</p>
-<div class="meta">科目三 鋼筋混凝土設計與預力混凝土設計｜命題大綱 第一單元（二）｜教科書講義（第一性原理＋向量圖解）｜強度設計法 USD｜建築物混凝土結構設計規範 112 年版（土木 401-112）｜單位 kgf、cm、tf、tf·m｜2026-11-22</div>
+<div class="meta">科目三 鋼筋混凝土設計與預力混凝土設計｜命題大綱 第一單元（二）｜教科書講義（第一性原理＋向量圖解）｜強度設計法 USD｜建築物混凝土結構設計規範 112 年版（土木 401-112）｜單位 kgf、cm、tf、tf·m｜2026-12-23</div>
 </header>
-<nav><a href="#ch0">0 讀法</a><a href="#ch1">1 一個 c 決定一切</a><a href="#ch2">2 互制圖上解一個點</a><a href="#ch3">3 特徵點與整條曲線</a><a href="#ch4">4 φ 分區</a><a href="#ch5">5 圍束</a><a href="#ch6">6 柱曲率韌性 μφ</a><a href="#ch7">7 細長柱彎矩放大（精簡版）</a><a href="#ch8">8 耐震圍束箍筋 Ash 與 so（精簡版）</a><a href="#ch9">9 總整理</a><a href="unit-RC-U1-2.html">📊 單元總覽</a><a href="lecture-RC-U1-2.html">📘 觀念講義</a><a href="textbook-RC-U1-1.html">📗 U1-1 梁教科書</a></nav>
+<nav><a href="#ch0">0 讀法</a><a href="#ch1">1 一個 c 決定一切</a><a href="#ch2">2 互制圖上解一個點</a><a href="#ch3">3 特徵點與整條曲線</a><a href="#ch4">4 φ 分區</a><a href="#ch5">5 圍束</a><a href="#ch6">6 柱曲率韌性 μφ</a><a href="#ch7">7 細長柱彎矩放大（精簡版）</a><a href="#ch8">8 耐震圍束箍筋 Ash 與 so（精簡版）</a><a href="#ch9">9 總整理</a><a href="unit-RC-U1-2.html">📊 單元總覽</a><a href="lecture-RC-U1-2.html">📘 觀念講義</a><a href="textbook-RC-U1-1.html">📗 U1-1 梁教科書</a><a class="fc" href="flashcards-RC-U1-2.html">🃏 閃卡</a><a class="pdf" href="textbook-RC-U1-2.pdf" target="_blank">🖨️ 本頁 PDF</a></nav>
 <main>
 <section id="ch0">
 <h2 class="k">第 0 章　讀法：6 顆種子，長出整個柱強度單元</h2>
 
 <div class="lead">
 <b>這一章只做一件事：讓你知道「哪幾個東西要記，其他都可以推」。</b><br>
-RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M 互制的應變相容與力平衡——24 年考卷零次印出</b>。
+RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M 互制的應變相容與力平衡——25 年考卷零次印出</b>。
 91、94、97、100、104 年這五年，柱題的考卷上一條柱公式都沒有。硬背 27 條，考場一緊張就混在一起；
 但這 27 條其實都從 <b>6 個很簡單的物理事實</b>長出來，而且前 3 顆就是梁那一本（<a href="textbook-RC-U1-1.html">RC-U1-1 教科書</a>）用過的種子。
 </div>
@@ -171,7 +198,7 @@ RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M �
 <tr><td>② 白話</td><td>紫框 <span class="kw">為什麼</span>：這條公式在防哪一種破壞</td></tr>
 <tr><td>③ 推導</td><td>白框，藍色編號 <span class="st">①</span><span class="st">②</span><span class="st">③</span>，一步只做一件事</td></tr>
 <tr><td>④ 極限檢查</td><td>綠框：代 0、代 ∞、代特殊值，看結果合不合理</td></tr>
-<tr><td>⑤ 給背標籤</td><td><span class="tg must">必背</span> 考卷幾乎不印；<span class="tg half">別賭</span> 偶爾印但不可靠；<span class="tg give">會給</span> 通常會印（本單元只有 \(A_{sh}\) 與塑鉸長度 \(L_p\)）。依據是單元總覽 <a href="unit-RC-U1-2.html">unit-RC-U1-2</a> 的 24 年逐年核對</td></tr>
+<tr><td>⑤ 給背標籤</td><td><span class="tg must">必背</span> 考卷幾乎不印；<span class="tg half">別賭</span> 偶爾印但不可靠；<span class="tg give">會給</span> 通常會印（本單元只有 \(A_{sh}\) 與塑鉸長度 \(L_p\)）。依據是單元總覽 <a href="unit-RC-U1-2.html">unit-RC-U1-2</a> 的 25 年逐年核對</td></tr>
 <tr><td>⑥ 重建卡</td><td>紫色虛線框 🧩：畫什麼 → 從哪顆種子 → 兩三步 → 一個檢查</td></tr>
 </table>
 <p>橘框是 <b>陷阱</b>（附考題編號），每章最後有 🙈 <b>蓋住重推</b>：先自己想，再點開答案。</p>
@@ -187,8 +214,8 @@ RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M �
 <table class="chmap">
 <tr><th style="width:7%">章</th><th style="width:30%">主題</th><th>用到的種子</th><th style="width:30%">代表考題</th></tr>
 <tr><td>1</td><td>一個 \(c\) 決定一切：引擎四件套</td><td>S1、S2、S3</td><td>RC-2024-3（示範柱本身）</td></tr>
-<tr><td>2</td><td>互制圖上解一個點（四種入口）</td><td>S1、S2、S3</td><td>RC-2021-2、2008-2、2019-2、2002-2</td></tr>
-<tr><td>3</td><td>特徵點與整條曲線：\(P_0\)、截頂、平衡點、純彎</td><td>S1、S2、S3</td><td>RC-2011-1、2015-1</td></tr>
+<tr><td>2</td><td>互制圖上解一個點（四種入口）</td><td>S1、S2、S3</td><td>RC-2021-2、2008-2、2019-2、2002-2、2026-2</td></tr>
+<tr><td>3</td><td>特徵點與整條曲線：\(P_0\)、截頂、平衡點、純彎</td><td>S1、S2、S3</td><td>RC-2011-1、2015-1、2026-2（截頂）</td></tr>
 <tr><td>4</td><td>φ 分區：設計曲線與兩個峰值</td><td>S4</td><td>RC-2015-1、2011-3</td></tr>
 <tr><td>5</td><td>圍束：螺旋柱、加大柱、新舊介面</td><td>S5、S3</td><td>RC-2010-1、2017-1、2017-2</td></tr>
 <tr><td>6</td><td>柱曲率韌性 \(\mu_\phi\)</td><td>S1、S2</td><td>RC-2011-3、2005-1、2022-4</td></tr>
@@ -202,7 +229,7 @@ RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M �
 <div class="box">
 <b>示範柱</b>　40×40 cm 方柱，8-#8（\(A_b=5.07\) cm²，\(A_{st}=40.56\) cm²，\(\rho_g=0.0254\)）排成 <b>3-2-3 三排</b>，距壓力面 8／20／32 cm（量到鋼筋中心）；
 \(f'_c=280\)、\(f_y=4200\) kgf/cm²（SD420），\(E_s=2.04\times10^6\) kgf/cm²，矩形箍筋。<br>
-這就是 <a href="problems-view/RC-2024-3.html">RC-2024-3</a> 的斷面（113 年，本單元最近一題）。它會一路陪你：第 1 章用它練引擎、第 2 章在它的互制圖上解四種點、第 3 章把整條曲線畫出來、第 4 章疊上 φ 找設計峰值。
+這就是 <a href="problems-view/RC-2024-3.html">RC-2024-3</a> 的斷面（113 年）。它會一路陪你：第 1 章用它練引擎、第 2 章在它的互制圖上解四種點、第 3 章把整條曲線畫出來、第 4 章疊上 φ 找設計峰值。
 「三排、中排在形心」正好是單元總覽列為<b>高風險</b>的配筋方式（2002、2005、2008、2011、2021、2024 年都這樣排）。
 </div>
 
@@ -220,7 +247,7 @@ RC-U1-2 的單元總覽列了 27 條公式，而本單元的核心——<b>P-M �
 <b>讀完這一章，你應該能在空白紙上，對任何一根柱、任何一個 \(c\)，寫出：</b>
 $$\varepsilon_{si}=0.003\,\frac{c-d_i}{c},\quad f_{si}=E_s\varepsilon_{si}\ (|f_{si}|\le f_y),\quad P_n=0.85f'_cab+\sum F_i,\quad M_n=0.85f'_cab\Big(\frac h2-\frac a2\Big)+\sum F_i\Big(\frac h2-d_i\Big)$$
 要記的只有 <span class="kw">S1 直線繞 0.003 轉</span>、<span class="kw">S2 鋼筋先斜後平＋長方形應力塊</span>、<span class="kw">S3 加起來、對形心取矩</span>。
-這四條是<b>本單元 24 年零次印出</b>、卻有 8 題主考點全靠它的「四件套」。
+這四條是<b>本單元 25 年零次印出</b>、卻有 8 題主考點全靠它的「四件套」。
 </div>
 
 <div class="box">
@@ -235,7 +262,7 @@ $$\varepsilon_{si}=0.003\,\frac{c-d_i}{c},\quad f_{si}=E_s\varepsilon_{si}\ (|f_
 <tr><td>彎矩平衡（對斷面形心）\(M_n\)</td><td><span class="tg must">必背</span></td><td>1.3</td></tr>
 <tr><td>偏心距 \(e=M_n/P_n\)</td><td><span class="tg must">必背</span></td><td>1.4</td></tr>
 </table>
-<p class="note">證據：P-M 四件套 24 年零次印出；β₁ 只有 103、106 年印在共用區（單元總覽 F 表）。113 年第三題（<a href="problems-view/RC-2024-3.html">RC-2024-3</a>）只給 \(\varepsilon_u=0.003\) 與鋼筋面積，其餘全靠自己。</p>
+<p class="note">證據：P-M 四件套 25 年零次印出；β₁ 只有 103、106 年印在共用區（單元總覽 F 表）。113 年第三題（<a href="problems-view/RC-2024-3.html">RC-2024-3</a>）只給 \(\varepsilon_u=0.003\) 與鋼筋面積，其餘全靠自己。</p>
 </div>
 
 <h3>1.1　種子 S1：應變是一條繞著頂緣轉動的直線</h3>
@@ -369,7 +396,7 @@ $$P_n=\sum(\text{所有力，壓為正})\qquad M_n=\sum(\text{力})\times\Big(\f
 
 <div class="lead">
 <b>讀完這一章，你應該能看一眼題目就說出「這是哪一種入口」，並用第 1 章的引擎解出那一點的 \((P_n,M_n)\)。</b><br>
-單元總覽的風險表把這件事列為<b>最高風險</b>：後段 6 題有 3 題（2019-2、2021-2、2024-3）屬此型，而且 <b>2008-2 與 2024-3 是同一個條件隔 16 年重出</b>。
+單元總覽的風險表把這件事列為<b>最高風險</b>：後段 6 題有 4 題（2019-2、2021-2、2024-3、2026-2）屬此型，而且 <b>2008-2 與 2024-3 是同一個條件隔 16 年重出</b>。
 本章沒有新種子——只是第 1 章的引擎，加上「題目多給的那一個條件」。
 </div>
 
@@ -558,6 +585,8 @@ $$P_{n,\max}=0.80P_0\ (\text{矩形箍筋柱}),\qquad P_{n,\max}=0.85P_0\ (\text
 <p><span class="st">①</span> 示範柱：\(P_{n,\max}=0.80\times541.50=433.20\) tf；\(\phi P_{n,\max}=0.65\times433.20=\boxed{281.58\ \text{tf}}\)</p>
 <p><span class="st">②</span> 截頂線與曲線交在 \(c=40.53\) cm、\(M_n=14.42\) tf·m（\(e=3.33\) cm，約 \(0.08h\)——和舊的「最小偏心 \(0.1h\)」同一個量級）。</p>
 </div>
+<div class="box"><b>考題｜RC-2026-2（115 年）：問的就是這個交點</b>　40×50 cm 箍筋柱、兩面各 4-D25（\(d'=6.5\)、\(d=43.5\) cm），\(f'_c=280\)、\(f_y=4200\)。求軸力為 \(\phi P_{n,\max}\) 時的最大設計彎矩。<br>
+① \(P_0=636.70\) tf → \(P_{n,\max}=0.80P_0=509.36\) → \(\boxed{\phi P_{n,\max}=331.08\ \text{tf}}\)。② 「給軸力」就是入口③（2.3 節）：\(c>d\)，<b>遠側鋼筋也受壓但沒降伏</b>：\(8092c+80{,}349+124{,}114\,\dfrac{c-43.5}{c}=509{,}359\) → \(c=50.81\) cm。③ \(a=43.19<d\)，遠側鋼筋在塊外，不扣混凝土 ✔。④ 對形心取矩（遠側筋的力矩要<b>減</b>）：\(M_n=25.56\) → \(\boxed{\phi M_n=16.62\ \text{tf·m}}\)（\(e=5.02\) cm，約 \(0.1h\)）。</div>
 <div class="trap"><b>陷阱：0.80 乘在 \(\phi P_0\) 上，不是取代 φ</b>　\(\phi P_{n,\max}=0.80\times0.65\times P_0\)。只寫 \(0.80P_0\) 是標稱值，題目問設計值要再乘 φ（RC-2010-1：\(0.85\times0.75\times1697=1082\) tf）。</div>
 
 <h3>3.3　\(\rho_g\)：0.01～0.08　<span class="tg must">必背</span></h3>
@@ -1241,13 +1270,13 @@ $$\text{軸力 }P\ \times\ \text{側向撓度 }\delta\ =\ \text{多出來的彎�
 <tr><td>\(A_{sh}\) 兩式（0.3、0.09）</td><td>S5 方形版</td><td><span class="tg give">會給</span></td><td>8</td></tr>
 <tr><td>\(s_o=10+(35-h_x)/3\)，10～15 cm</td><td>規範值</td><td><span class="tg must">必背</span></td><td>8</td></tr>
 </table>
-<p class="note">標籤依 <a href="unit-RC-U1-2.html">單元總覽</a> 的 24 年逐年核對。</p>
+<p class="note">標籤依 <a href="unit-RC-U1-2.html">單元總覽</a> 的 25 年逐年核對。</p>
 
 <h3>9.4　精選 5 題（依單元總覽的風險表挑選）</h3>
 <table>
 <tr><th style="width:15%">題號</th><th>為什麼選它</th><th style="width:18%">先讀</th></tr>
-<tr><td><a href="problems-view/RC-2024-3.html">RC-2024-3</a></td><td><b>高風險</b>：拉力筋應變為零＋三排配筋＋中排未降伏、在塊內要扣——最近一題，也是 2008-2 的重出版。</td><td>1.5、2.2</td></tr>
-<tr><td><a href="problems-view/RC-2019-2.html">RC-2019-2</a></td><td><b>高風險</b>：給 \(P_u\) 解二次式，拉力筋未降伏要寫成 \(6120(d-c)/c\)。</td><td>2.3</td></tr>
+<tr><td><a href="problems-view/RC-2024-3.html">RC-2024-3</a></td><td><b>高風險</b>：拉力筋應變為零＋三排配筋＋中排未降伏、在塊內要扣——2008-2 的重出版。</td><td>1.5、2.2</td></tr>
+<tr><td><a href="problems-view/RC-2019-2.html">RC-2019-2</a></td><td><b>高風險</b>：給 \(P_u\) 解二次式，拉力筋未降伏要寫成 \(6120(d-c)/c\)；115 年的 <a href="problems-view/RC-2026-2.html">RC-2026-2</a> 是同一型（\(P_u=\phi P_{n,\max}\)）。</td><td>2.3、3.2</td></tr>
 <tr><td><a href="problems-view/RC-2015-1.html">RC-2015-1</a></td><td><b>中高風險</b>：平衡點＋設計峰值在 0.005（104.1 vs 89.0），壓力筋在兩點狀態不同。</td><td>3.4、4.3</td></tr>
 <tr><td><a href="problems-view/RC-2011-3.html">RC-2011-3</a></td><td><b>中高風險</b>：\(P_b\)、過渡區 φ、γ 換算使用軸力、兩條中性軸的 μφ，一題走完第 3～6 章。</td><td>4.4、6.3</td></tr>
 <tr><td><a href="problems-view/RC-2010-1.html">RC-2010-1</a></td><td><b>中風險</b>：螺旋柱圍束整套（\(\rho_s\)、\(f_L\)、\(f'_{cc}\)、自訂螺距），40 分。</td><td>5.1～5.4</td></tr>
@@ -1272,6 +1301,7 @@ $$\text{軸力 }P\ \times\ \text{側向撓度 }\delta\ =\ \text{多出來的彎�
 </section>
 
 </main>
-<footer>RC-U1-2 教科書講義（RC-U1-2 柱強度分析與設計　教科書講義）｜由 study/figs-src/textbook-RC-U1-2/build.py 組裝；圖全部由 figs_ch*.py 依 calcs.py 數值以程式繪製｜2026-11-22</footer>
+<a id="totop" href="#top" title="回到頂部" aria-label="回到頂部">↑</a>
+<footer>RC-U1-2 教科書講義（RC-U1-2 柱強度分析與設計　教科書講義）｜由 scripts/build_textbook.py 從 study/figs-src/textbook-RC-U1-2/ 組裝；圖全部由 figs_ch*.py 依 calcs.py 數值以程式繪製｜2026-12-23</footer>
 </body>
 </html>

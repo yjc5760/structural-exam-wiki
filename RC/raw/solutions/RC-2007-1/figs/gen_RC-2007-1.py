@@ -49,7 +49,10 @@ INNER = BW - 2 * (COVER + D_STIR)                # 可用橫向淨寬
 
 # ── Step 1～3：Mu → 有效翼板寬 → a、As ────────────────────
 MU    = 1.2 * MD + 1.6 * ML                      # tf·m
-CANDS = [("L/4", L / 4), ("b_w + 16h_f", BW + 16 * HF), ("梁間距", L)]
+# 112 年版表 6.3.2.1：每側懸出 ≤ 8h_f、s_w/2、ℓn/8（ℓn 取 L；s_w ＝腹板淨間距）
+LN, SW = L, L - BW
+CANDS = [("b_w + 2 × ℓn/8", BW + 2 * LN / 8), ("b_w + 2 × 8h_f", BW + 2 * 8 * HF),
+         ("b_w + 2 × s_w/2", BW + SW)]
 BEFF  = min(v for _, v in CANDS)
 MN_REQ = MU * 1e5 / PHI
 # 0.85f'c·b·a(d − a/2) = Mn_req → 解 a（取小根）
@@ -93,14 +96,14 @@ ET_ACT = EPS_CU * (D_ACT - C_ACT) / C_ACT
 cases = []
 for name, v in CANDS:
     col = C["bmd"] if abs(v - BEFF) < 1e-9 else C["muted"]
-    tag = "　← 三者取最小，本項控制" if abs(v - BEFF) < 1e-9 else ""
-    cases.append((name, {"L/4": f"L = {L:.0f} cm",
-                         "b_w + 16h_f": f"b_w = {BW:.0f}，h_f = {HF:.0f} cm",
-                         "梁間距": "與跨距同為 6 m"}[name] + tag,
+    tag = " ← 控制" if abs(v - BEFF) < 1e-9 else ""
+    cases.append((name, {"b_w + 2 × ℓn/8": f"ℓn = {LN:.0f} cm",
+                         "b_w + 2 × 8h_f": f"b_w = {BW:.0f}，h_f = {HF:.0f} cm",
+                         "b_w + 2 × s_w/2": f"腹板淨間距 {SW:.0f} cm"}[name] + tag,
                   v, f"{v:.0f} cm", col))
 bar_compare(cases,
             title=f"{TAG}　T 形梁有效翼板寬：三條件取「最小」，不是取最大",
-            sub=f"b_e = min(L/4, b_w+16h_f, 梁間距) = {BEFF:.0f} cm",
+            sub=f"b_e = b_w + 2·min(8h_f, s_w/2, ℓn/8) = {BEFF:.0f} cm（112 年版表 6.3.2.1）",
             note=(f"取錯成 {max(v for _,v in CANDS):.0f} cm 會讓 a 從 {A_REQ:.2f} cm "
                   f"掉到 {0.85*FC*A_REQ*BEFF/(0.85*FC*L):.2f} cm，整題的翼板判斷全部失真"),
             path=f"{OUT}/{TAG}-fig-1-flange-width.svg")
@@ -169,18 +172,18 @@ L_, R_, T_, B_ = 100, 178, 96, 128
 pw, ph = W3 - L_ - R_, H3 - T_ - B_
 asp = ph / pw
 G0, G1 = 2.2, 5.0                                 # 層間淨距範圍 (cm)
-Y0, Y1 = 69.2, 71.8                               # φMn 範圍 (tf·m)
+Y0, Y1 = 69.7, 72.3                               # φMn 範圍 (tf·m)
 cv = Canvas(W3, H3, sx=pw, ox=L_, oy=B_)
 
 
 def P(g, y): return ((g - G0) / (G1 - G0), (y - Y0) / (Y1 - Y0) * asp)
 
 
-cv.panel("φM_n 對「層間淨距」假設有多敏感？", "本題餘裕只有 0.9%")
+cv.panel("φM_n 對「層間淨距」假設有多敏感？", f"本題餘裕只有 {PMN / MU - 1:.1%}")
 
 # 不足區底色
 cv.polygon([P(G0, Y0), P(G1, Y0), P(G1, MU), P(G0, MU)], "rgba(192,57,43,0.10)")
-for y in (69.5, 70.0, 70.5, 71.0, 71.5):
+for y in (70.0, 70.5, 71.0, 71.5, 72.0):
     cv.line(P(G0, y), P(G1, y), C["border"], 1.0)
     cv.math_px(cv.X(P(G0, y)[0]) - 10, cv.Y(P(G0, y)[1]), f"{y:.1f}", 12.5, C["muted"], "end")
 for g in (2.5, 3.0, 3.5, 4.0, 4.5, 5.0):
@@ -230,10 +233,10 @@ cv.save(f"{OUT}/{TAG}-fig-3-sensitivity.svg")
 # 對 .md §4／§5 公佈值 assert
 # ══════════════════════════════════════════════════════════
 assert abs(MU - 70.4) < 1e-9,               MU
-assert abs(BEFF - 150.0) < 1e-9,            BEFF
-assert abs(A_REQ - 4.27) < 0.01,            A_REQ
-assert abs(AS_REQ - 36.3) < 0.05,           AS_REQ
-assert abs(ET_REQ - 0.0290) < 5e-4,         ET_REQ
+assert abs(BEFF - 180.0) < 1e-9,            BEFF
+assert abs(A_REQ - 3.53) < 0.01,            A_REQ
+assert abs(AS_REQ - 36.0) < 0.05,           AS_REQ
+assert abs(ET_REQ - 0.0357) < 5e-4,         ET_REQ
 assert N_BAR == 6,                          N_BAR
 assert abs(AS_PRO - 38.81) < 0.01,          AS_PRO
 assert abs(DB - 2.87) < 0.005,              DB
@@ -243,10 +246,10 @@ assert abs(YS[0] - 6.44) < 0.01,            YS[0]
 assert abs(YS[1] - 12.18) < 0.01,           YS[1]
 assert abs(YBAR - 9.31) < 0.01,             YBAR
 assert abs(D_ACT - 50.69) < 0.02,           D_ACT
-assert abs(A_ACT - 4.566) < 0.005,          A_ACT
-assert abs(PMN - 71.03) < 0.03,             PMN
-assert abs(ET_ACT - 0.0253) < 5e-4,         ET_ACT
-for g, want in ((2.5, 71.30), (DB, 71.03), (3.5, 70.57), (4.0, 70.20)):
+assert abs(A_ACT - 3.805) < 0.005,          A_ACT
+assert abs(PMN - 71.59) < 0.03,             PMN
+assert abs(ET_ACT - 0.0310) < 5e-4,         ET_ACT
+for g, want in ((2.5, 71.86), (DB, 71.59), (3.5, 71.12), (4.0, 70.76), (4.5, 70.39)):
     got = phiMn(AS_PRO, d_actual(ROWS, g)[0])[0]
     assert abs(got - want) < 0.03, (g, got, want)
 print(f"{TAG}: 3 圖 OK　Mu={MU} b_e={BEFF:.0f} a={A_REQ:.2f} As={AS_REQ:.1f} n={N_BAR} "

@@ -6,7 +6,7 @@
 HTML 內以 <!--FIG:id--> ... <!--/FIG:id--> 標記圖位，本腳本只替換標記之間的 <svg>…</svg>，
 圖說（.cap）與正文不動。可重複執行。
 
-用法：python scripts/gen_lecture_SA-U1-2_figs.py [study/lecture-SA-U1-2.html]
+用法：python study/figs-src/lecture-SA-U1-2/gen_lecture_SA-U1-2_figs.py [study/lecture-SA-U1-2.html]
 """
 
 # ======================= svglib.py =======================
@@ -1167,7 +1167,7 @@ def inject(html):
 if __name__ == '__main__':
     import sys, pathlib
     p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
-                     pathlib.Path(__file__).resolve().parent.parent / 'study' / 'lecture-SA-U1-2.html')
+                     pathlib.Path(__file__).resolve().parents[2] / 'lecture-SA-U1-2.html')
     html, n = inject(p.read_text(encoding='utf-8'))
     p.write_text(html, encoding='utf-8')
     print(f'{p}: {n} figures regenerated')
