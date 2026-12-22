@@ -85,6 +85,15 @@ TMD = {}
 for mu in (0.01, 0.02, 0.05):
     TMD[mu] = dict(f=1 / (1 + mu), xi=math.sqrt(3 * mu / (8 * (1 + mu) ** 3)))
 
+# SD-2026-1：基底激振，絕對位移對地動的淨落後角
+def phase_abs(r, xi):
+    return phase(r, xi) - math.atan(2 * xi * r)
+
+
+Q2026_1 = {xi: math.degrees(phase_abs(1.0, xi)) for xi in (0.05, 0.10, 0.20, 0.50, 1.0)}
+for _r, _x in ((0.5, 0.1), (1.0, 0.2), (2.0, 0.05), (1.7, 0.5)):   # 驗算 tanφ 閉合式
+    assert abs(math.tan(phase_abs(_r, _x)) - 2 * _x * _r ** 3 / (1 - _r ** 2 + (2 * _x * _r) ** 2)) < 1e-9
+
 # ---------------- 第 4 章：脈衝 ----------------
 # 半正弦脈衝（SD-2021-2 ㈡）：p0 = 1e5 N、td = 0.1 s
 PUL = dict(p0=1.0e5, td=0.1)

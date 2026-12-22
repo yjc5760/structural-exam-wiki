@@ -20,3 +20,14 @@
 - 稽核紀錄與變更紀錄：`wiki/queries/`（含 `log.md`）
 
 **注意**：搬移後目錄多了一層，頁內的相對連結與圖片路徑可能失效。
+
+---
+
+## 其他封存（2026-12-22 補記）
+
+| 目錄 | 內容 |
+|---|---|
+| study/ | 舊命題分析、給／背分界頁（2026-11-24 改為單元總覽後封存） |
+| methods-RC/ | 原 `raw/solutions/methods/` 的 8 份 RC 方法論，建庫時由 RC 複製的殘留，SD 沒有引用；RC 正本在 `RC/raw/solutions/methods/` |
+| scripts/refresh-dashboard.ps1 | 停用的舊儀表板資料腳本，改用根目錄 `scripts/refresh_dashboard.py SD` |
+| exam-wiki-SD-root/ | 搬入前原 repo 的規則檔 |

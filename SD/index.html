@@ -83,6 +83,10 @@
     #readerBody{padding:14px 14px 30px}
     #reader{inset:0;transform:none;width:100vw;height:100vh;border-radius:0}
   }
+  .start-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--accent);color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:14px;text-decoration:none}
+  .start-cta b{font-size:1rem}
+  .start-cta span{font-size:.88rem;opacity:.9}
+  .start-cta:hover{filter:brightness(1.08)}
   footer{margin-top:20px;color:var(--muted);font-size:.78rem;text-align:center}
 
   /* ---- 解析閱讀器（modal） ---- */
@@ -143,6 +147,11 @@
     <span class="sub">結構工程技師高考第六科｜exam-wiki-SD</span>
   </header>
 
+  <a class="start-cta" href="start.html">
+    <b>第一次來？先看「從這裡開始」→</b>
+    <span>六步學習路徑、各單元教材與週進度表</span>
+  </a>
+
   <div class="stats" id="stats"></div>
 
   <nav class="tabs">
@@ -155,11 +164,11 @@
   <!-- 題庫瀏覽 -->
   <section class="panel on" id="p-browse">
     <div class="toolbar">
-      <input type="search" id="q" placeholder="搜尋題號、考點、標籤…（如：P-M互制、T形梁、摩擦損失）">
+      <input type="search" id="q" placeholder="搜尋題號、考點、標籤…（如：Rayleigh 阻尼、反應譜、隔震、單擺）">
       <select id="fYear"><option value="">全部年份</option></select>
       <select id="fUnit"><option value="">全部單元</option></select>
       <select id="fTopic"><option value="">全部考點</option></select>
-      <select id="fMethod"><option value="">全部設計法</option></select>
+      <select id="fMethod"><option value="">全部題型</option></select>
       <select id="fProg"><option value="">全部進度</option>
         <option value="0">⬜ 未練習</option><option value="1">✅ 已練習</option><option value="2">🔁 需複習</option></select>
       <select id="sort"><option value="desc">新→舊</option><option value="asc">舊→新</option></select>
@@ -188,7 +197,7 @@
         <button class="navcard" data-md="wiki/queries/index.md" data-t="稽核與分析報告"><b>🔍 稽核與分析報告</b><p>分類稽核、預測、缺口報告等（wiki/queries）</p></button>
         <button class="navcard" data-md="wiki/queries/log.md" data-t="變更紀錄"><b>📝 變更紀錄</b><p>每次修改改了什麼、為什麼、怎麼驗證</p></button>
         <a class="navcard" href="study/frequency-SD.html" target="_blank"><b>🔥 全科出題頻率熱圖</b><p>子項 × 考年熱圖、升溫／冷凍考點、讀書順序建議</p></a>
-        <button class="navcard" data-md="wiki/queries/題庫缺口報告-2026-06-07.md" data-t="題庫缺口報告"><b>🕳️ 題庫缺口報告</b><p>尚未覆蓋的考點與待補項目</p></button>
+        <button class="navcard" data-md="wiki/queries/題庫缺口報告-2026-06-07.md" data-t="題庫缺口報告"><b>🕳️ 題庫缺口報告</b><p>2026-06-07 的缺口追蹤（當時缺口已補齊）</p></button>
         <button class="navcard" data-md="README.md" data-t="README"><b>🚀 README</b><p>知識庫冷啟動導覽與工作流程</p></button>
         <a class="navcard" href="../CLAUDE-CODE.md" target="_blank"><b>⌨️ 指令清單</b><p>可對 Cowork 下的指令與用途（根目錄 CLAUDE-CODE.md，唯一正本；五科共用，另開新分頁）</p></a>
       </div>
@@ -234,7 +243,7 @@
   <div id="readerBody"></div>
 </div>
 
-<script src="dashboard-data.js"></script>
+<script src="dashboard-data.js" charset="utf-8"></script>
 <script>/* 相容 scripts/refresh_dashboard.py 產生的 KB_* 變數；舊版 SD_* 檔仍可讀 */if(window.KB_QUESTIONS){window.SD_QUESTIONS=window.KB_QUESTIONS;window.SD_TOPICS=window.KB_TOPICS;window.SD_UNITS=window.KB_UNITS;}</script>
 <script>
 (function(){
@@ -248,18 +257,8 @@
   const tname=t=>TOPICS[t]||t;
   const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const unitOf=t=>t.split('-')[0];
-  const categorizeMethod = m => {
-    if (!m) return '';
-    if (m.includes('概念題')) return '概念題';
-    if (m.includes('SDOF') || m.includes('單自由度')) return 'SDOF 動力分析';
-    if (m.includes('MDOF') || m.includes('多自由度')) return 'MDOF 動力分析';
-    if (m.includes('反應譜')) return '反應譜分析';
-    if (m.includes('Rayleigh') || m.includes('Ritz') || m.includes('廣義座標')) return 'Rayleigh-Ritz 法';
-    if (m.includes('隔震') || m.includes('消能') || m.includes('減震')) return '隔減震分析';
-    if (m.includes('等效靜力')) return '等效靜力法';
-    if (m.includes('設計') || m.includes('規範')) return '規範實務設計';
-    return '其他';
-  };
+  // 題型＝索引 designMethod 四值（動力分析／規範計算／概念題／混合），直接使用，不再由文字推測
+  const categorizeMethod = m => m||'';
   const PKEY='sdwiki-progress';
   let prog={}; try{prog=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
   const saveProg=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prog))}catch(e){}};
@@ -271,7 +270,7 @@
     document.getElementById('stats').innerHTML=`
       <div class="stat"><div class="n">${Q.length}</div><div class="l">已收錄題目（目前全部待驗算 ⚠️）</div></div>
       <div class="stat"><div class="n">${Math.min(...years)}–${Math.max(...years)}</div><div class="l">收錄年份（共 ${years.length} 年）</div></div>
-      <div class="stat"><div class="n">${Q.filter(q=>categorizeMethod(q.method)==='概念題').length} / ${Q.filter(q=>categorizeMethod(q.method)!=='概念題').length}</div><div class="l">概念題 / 計算題 題數</div></div>
+      <div class="stat"><div class="n">${Q.filter(q=>categorizeMethod(q.method)==='概念題').length} / ${Q.filter(q=>categorizeMethod(q.method)!=='概念題').length}</div><div class="l">概念題 / 其他題型 題數</div></div>
       <div class="stat"><div class="n">${done} / ${Q.length}</div><div class="l">已練習${rev?`（另有 ${rev} 題需複習）`:''}
         <div class="progressbar"><div class="done" style="width:${done/Q.length*100}%"></div><div class="review" style="width:${rev/Q.length*100}%"></div></div></div></div>`;
   }
@@ -413,13 +412,13 @@
         <b>📄 ${y} 年考卷</b><p>民國 ${y-1911} 年｜已收錄 ${n} 題解析</p></a>`;}).join('');
   }
 
-  // ---- 單元教材（命題分析／觀念講義）----
+  // ---- 單元教材（單元總覽／觀念講義／教科書／閃卡）----
   function renderUnits(){
-    // 已產生 study/study-SD-*.html 與 lecture-SD-*.html 的子項（新增單元教材時一併更新）
-    const UNIT_PAGES=['U1-1','U1-2','U1-3','U2-2','U3-2'];
+    // 已產生 study/unit-、lecture-、textbook-、flashcards-SD-*.html 的子項（新增單元教材時一併更新；U2-1 只有副分類，無教材頁）
+    const UNIT_PAGES=['U1-1','U1-2','U1-3','U2-2','U2-3','U3-1','U3-2'];
     document.getElementById('unitList').innerHTML=UNIT_PAGES.filter(t=>TOPICS[t]).map(t=>`<div class="navcard" style="cursor:default">
       <b><span class="unitchip" style="background:${ucol(unitOf(t))}"></span>SD-${t}｜${tname(t)}</b>
-      <p><a href="study/study-SD-${t}.html" target="_blank">命題分析</a>｜<a href="study/lecture-SD-${t}.html" target="_blank">觀念講義</a></p></div>`).join('');
+      <p><a href="study/unit-SD-${t}.html" target="_blank">單元總覽</a>｜<a href="study/lecture-SD-${t}.html" target="_blank">觀念講義</a>｜<a href="study/textbook-SD-${t}.html" target="_blank">教科書</a>｜<a href="study/flashcards-SD-${t}.html" target="_blank">閃卡</a></p></div>`).join('');
   }
 
   renderStats();render();renderCharts();renderExams();renderUnits();

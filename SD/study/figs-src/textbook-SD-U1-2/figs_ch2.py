@@ -76,4 +76,31 @@ def fig2_3():
     return svg(W, H, o, '剛性桿兩自由度')
 
 
-ALL = {'fig2_1': fig2_1, 'fig2_2': fig2_2, 'fig2_3': fig2_3}
+def fig2_4():
+    W, H = 900, 370
+    o = T(290, 28, '方塊＋單擺（2026-4）', 16, INK, 'middle', 'bold')
+    yg, wx = 150, 50
+    bx, bw, bh = 240, 130, 70
+    o += hatch_ground(wx, yg, 400, INK)
+    o += L(wx, yg, wx, yg - bh - 25, INK, 3)
+    cy = yg - 10 - bh / 2
+    o += spring(wx, cy, bx, cy) + T((wx + bx) / 2, cy - 18, '2*k*', 16, INK, 'middle')
+    o += R(bx, yg - 10 - bh, bw, bh, AC2, AC, 2, 5) + C(bx + 28, yg - 5, 5, '#fff', INK, 1.5) + C(bx + bw - 28, yg - 5, 5, '#fff', INK, 1.5)
+    px = bx + bw / 2
+    o += T(bx + 24, cy + 6, '*M*', 18, AC, 'middle', 'bold')
+    o += A(bx + bw + 12, cy, bx + bw + 62, cy, KEY, 2.4, 10) + T(bx + bw + 68, cy + 5, '*x*', 16, KEY, 'start', 'bold')
+    th, Lp = math.radians(28), 190
+    mx, my = px + Lp * math.sin(th), cy + Lp * math.cos(th)
+    o += L(px, cy, px, cy + Lp + 15, MUT, 1.3, '5 4')
+    o += L(px, cy, mx, my, STEEL, 4) + C(px, cy, 5, '#fff', INK, 1.8)
+    o += C(mx, my, 15, COMP2, COMP, 2.2) + T(mx, my + 6, '*m*', 15, COMP, 'middle', 'bold')
+    o += T(px + 20, cy + 104, 'θ', 16, KEY, 'start', italic=True)
+    o += T((px + mx) / 2 + 24, (cy + my) / 2 + 16, '*L*', 16, MUT, 'start')
+    o += A(mx + 18, my, mx + 98, my, KEY, 2.4, 10) + T(mx + 104, my + 5, '*ẋ*', 16, KEY, 'start', 'bold')
+    vx, vy = 80 * math.cos(th), -80 * math.sin(th)
+    o += A(mx + 14, my - 10, mx + 14 + vx, my - 10 + vy, TEN, 2.4, 10) + T(mx + 20 + vx, my - 14 + vy, '*Lω*', 16, TEN, 'start', 'bold')
+    o += box(600, 60, 285, 260, '動能的交叉項 → 質量耦合', ['*v*² = *ẋ*² + 2*Lẋω* cos θ + *L*²*ω*²', '小變位後的係數', '*M*_{11} = *M* + *m*', '*M*_{12} = *M*_{21} = *mL*', '*M*_{22} = *mL*²', '*K*_{11} = 2*k*', '*K*_{22} = *mgL*（正勁度）', '*K*_{12} = 0：只有慣性耦合'], KEY2, KEY, 15, 14.5)
+    return svg(W, H, o, '方塊與單擺')
+
+
+ALL = {'fig2_1': fig2_1, 'fig2_2': fig2_2, 'fig2_3': fig2_3, 'fig2_4': fig2_4}

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """第 3 章：解耦示意、2016-1 模態疊加歷時。"""
 from sdfig import *  # noqa
-from calcs import Q2016, EX
+from calcs import Q2016, EX, u2026
 import math
 
 
@@ -41,4 +41,17 @@ def fig3_2():
     return svg(W, H, o, '2016-1 模態疊加')
 
 
-ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2}
+def fig3_3():
+    W, H = 900, 430
+    o = ''
+    for k, (y0, name, c, st) in enumerate(((40, '*u*_{1}', AC, -0.5), (240, '*u*_{2}', COMP, 0.0))):
+        pl = Plot(90, y0, 560, 140, 0, 30, -1.3, 1.3)
+        o += pl.axes([0, 5, 10, 15, 20, 25, 30], [-1, 0, 1], 'Ω*t*' if k else '', name + ' (*F*/*k*)', size=14)
+        o += pl.curve(lambda t, st=st: st * math.sin(t), 0, 30, MUT, 1.8, dash='6 4', n=600)
+        o += pl.curve(lambda t, k=k: u2026(t)[k], 0, 30, c, 2.8, n=900)
+    o += box(695, 40, 195, 160, '自由端 2*m*', ['穩態 −0.5 sin Ω*t*', '＋兩個自由振動項', '虛線＝只取穩態', '差很多'], AC2, AC, 15, 14.5)
+    o += box(695, 240, 195, 160, '受力的 3*m*', ['穩態＝0（反共振）', '只剩自由振動項', '2*m* 的彈簧力', '抵銷了外力'], COMP2, COMP, 15, 14.5)
+    return svg(W, H, o, '2026-2 完整解')
+
+
+ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2, 'fig3_3': fig3_3}

@@ -76,6 +76,26 @@ EX3 = dict(lam=lam3, phi=PHI3 / PHI3[2, :])      # 頂層正規化為 1 方便�
 EX3['poly_roots'] = sorted(np.roots([1, -6, 9, -2]).real)    # λ = ω²·(m/k)·?：檢查特性式
 # 特性式：det(K − λM)，λ = ω²m/k；展開為 −0.5λ³ + 3λ² − 4.5λ + 1 = 0 → λ³ − 6λ² + 9λ − 2 = 0
 
+# ---------------- 2026-2：無阻尼 2DOF、3m 受 F sinΩt、由靜止起始（m = k = F = 1）----------------
+_M26 = np.diag([2.0, 3.0]); _K26 = np.array([[2.0, -2.0], [-2.0, 4.0]])
+_l26, _ph26 = eig(_K26, _M26)
+Q2026_2 = dict(lam=_l26, a1=(-0.5, 3 * math.sqrt(3) / 10, math.sqrt(2) / 10), a2=(0.0, math.sqrt(3) / 5, -math.sqrt(2) / 10))
+assert np.allclose(_l26, [1 / 3, 2]) and np.allclose(_ph26[1, :], [2 / 3, -1])
+
+
+def u2026(t):
+    """2026-2 完整解 (u1, u2)，單位 F/k，t 以 1/Ω 計。"""
+    s = np.array([math.sin(t), math.sin(t / math.sqrt(3)), math.sin(math.sqrt(2) * t)])
+    return float(np.dot(Q2026_2['a1'], s)), float(np.dot(Q2026_2['a2'], s))
+
+
+# 驗算：代回 M ü + K u = p，並檢查初始條件
+_w = np.array([1.0, 1 / math.sqrt(3), math.sqrt(2)]); _A = np.array([Q2026_2['a1'], Q2026_2['a2']])
+for _t in (0.7, 3.1, 11.0):
+    _s = np.sin(_w * _t)
+    assert np.allclose(_M26 @ (_A @ (-_w ** 2 * _s)) + _K26 @ (_A @ _s), [0, math.sin(_t)])
+assert np.allclose(_A @ _w, 0)
+
 # ---------------- 2016-1：頂層三角脈衝的模態疊加 ----------------
 # M = diag(2m, m)、K = [[3k,−k],[−k,k]]，m = 2000 kg、k = 1e5 N/m；φ1 = {1,2}、φ2 = {1,−1}
 Q2016 = dict(m=2000.0, k=1e5)

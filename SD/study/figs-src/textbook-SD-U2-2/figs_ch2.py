@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """第 2 章：工址設計譜四段。"""
 from sdfig import *  # noqa
-from calcs import SaD, SITE
+from calcs import SaD, SITE, B10
 import math
 
 
@@ -28,4 +28,22 @@ def fig2_1():
     return svg(W, H, o, '工址設計譜')
 
 
-ALL = {'fig2_1': fig2_1}
+def fig2_2():
+    W, H = 900, 360
+    T0, T1 = SITE['T0'], B10['T0']
+    pl = Plot(90, 40, 560, 260, 0, 1.6, 0, 0.95)
+    o = pl.axes([0, 0.5, 1.0, 1.5], [0, 0.2, 0.4, 0.6, 0.8], '*T* (s)', '*S*_{a}', yfmt=lambda v: f'{v:.1f}')
+    o += pl.curve(SaD, 0, 1.6, AC, 3, n=500)
+    o += pl.curve(lambda t: SaD(t, B10['SDS'], B10['SD1']), 0.2 * T1, 1.6, COMP, 3, dash='8 5', n=500)
+    o += pl.vline(T0, 0, SITE['SDS'], AC, 1.3) + pl.vline(T1, 0, B10['SDS'], COMP, 1.3)
+    o += pl.dot(T0, SITE['SDS'], AC, 6) + pl.dot(T1, B10['SDS'], COMP, 6)
+    o += T(pl.X(0.36), pl.Y(0.84), '5%：平台 *S*_{DS}', 15, AC, 'middle', 'bold')
+    o += T(pl.X(0.36), pl.Y(0.52), '10%：*S*_{DS}/*B*_{S}', 15, COMP, 'middle', 'bold')
+    o += T(pl.X(0.92), pl.Y(0.56), '*S*_{D1}/*T*', 15, AC, 'start', 'bold')
+    o += T(pl.X(T0) - 6, pl.Y(0.06), '*T*_{0}^{D}', 14, AC, 'end', 'bold')
+    o += T(pl.X(T1) + 6, pl.Y(0.06), '*T*_{0}', 14, COMP, 'start', 'bold')
+    o += box(670, 50, 220, 230, '交點為什麼右移', [f'*B*_{{S}} = {B10["BS"]}、*B*_{{1}} = {B10["B1"]}', '平台折得多', '1/*T* 段折得少', f'*T*_{{0}}^{{D}} = {T0:.3f} s', f'*T*_{{0}} = {T1:.3f} s', f'比值 *B*_{{S}}/*B*_{{1}} = {B10["ratio"]:.3f}'], KEY2, KEY, 15, 15)
+    return svg(W, H, o, '阻尼修正後的 T0')
+
+
+ALL = {'fig2_1': fig2_1, 'fig2_2': fig2_2}

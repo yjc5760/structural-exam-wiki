@@ -13,8 +13,9 @@ from structdraw import Canvas, C, compose
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs")
 
-# ── 規範關係（建築物耐震設計規範及解說，111 年版）──────────────────
-RATIO_D_OVER_SMALL = 3.0      # 一般工址：4.2 = 1.4 × 3
+# ── 規範關係（建築物耐震設計規範及解說，113 年 3 月 1 日修正版）──────────────────
+VSTAR_DIV = 4.2 / 1.4          # 一般工址：V*/V = Fu ÷ (4.2/1.4) = Fu/3（不是譜值比）
+SMALL_DEMAND = 0.25           # 解說 2.10：30 年地震譜加速度約為 475 年的 1/4 左右
 RHO_LO, RHO_HI     = 1.2, 1.5 # S_aM/S_aD 示意值（實際依工址查表 2-1，非規範固定值）
 R_MAIN, R_ALT      = 4.8, 2.4
 
@@ -32,7 +33,7 @@ def fu_mid(R):
 
 
 def vstar_over_v(R, seg="long"):
-    return (fu_long(R) if seg == "long" else fu_mid(R)) / RATIO_D_OVER_SMALL
+    return (fu_long(R) if seg == "long" else fu_mid(R)) / VSTAR_DIV
 
 
 def vm_over_v(R, rho):
@@ -60,7 +61,7 @@ def fig1():
     vm_lo, vm_hi = vm_over_v(R_MAIN, RHO_LO), vm_over_v(R_MAIN, RHO_HI)
     rows = [
         ("中小度地震", "回歸期約 30 年 ｜ 50 年超越機率約 80%", "小震不壞（結構體保持彈性）",
-         (1 / RATIO_D_OVER_SMALL,) * 2, (vstar_over_v(R_MAIN),) * 2, "V*", C["sfd"]),
+         (SMALL_DEMAND,) * 2, (vstar_over_v(R_MAIN),) * 2, "V*", C["sfd"]),
         ("設計地震", "回歸期 475 年 ｜ 50 年超越機率約 10%", "中震可修（韌性需求 ≤ Ra）",
          (1.0, 1.0), (1.0, 1.0), "V", C["bmd"]),
         ("最大考量地震", "回歸期 2500 年 ｜ 50 年超越機率約 2%", "大震不倒（韌性可用滿 R）",
@@ -77,7 +78,7 @@ def fig1():
         cv.text_px(28, y + 30, perf, 11.8, col, "start", weight="700")
         for x0, (a, b), peak, kind in ((xd, dem, dpeak, "d"), (xf, frc, fpeak, "f")):
             if kind == "d":
-                lab = f"{a:.2f}" if a == b else f"{a:.1f}～{b:.1f}"
+                lab = (f"約 {a:.2f}" if a < 1 else f"{a:.2f}") if a == b else f"{a:.1f}～{b:.1f}"
             else:
                 lab = f"{sym} = {a:.3f}" if a == b else f"{sym} = {a:.3f}～{b:.3f}"
             cv.rect_px(x0, y - 17, bw, 34, "#EDF1F6", 8)

@@ -14,8 +14,9 @@ $$\mathbf u=\sum_n\boldsymbol\phi_nq_n,\quad M_n\ddot q_n+C_n\dot q_n+K_nq_n=\bo
 <tr><td>模態座標、解耦方程、初始條件展開</td><td><span class="tg must">必背</span></td><td>3.1、3.2</td></tr>
 <tr><td>脈衝的模態初速 \(\boldsymbol\phi_n^T\mathbf I/M_n\)</td><td><span class="tg must">必背</span></td><td>3.3</td></tr>
 <tr><td>簡諧外力（地動）的模態穩態振幅</td><td><span class="tg must">必背</span></td><td>3.4</td></tr>
+<tr><td>無阻尼、靜止起始的簡諧反應 \(\dfrac{P_0/K}{1-r^2}(\sin\Omega t-r\sin\omega t)\)</td><td><span class="tg must">必背</span></td><td>3.5</td></tr>
 </table>
-<p class="note">證據：8 題用到正交與模態座標；只有 2015-3 印出 \(M_1\)、\(L_1\) 與模態方程。<a href="problems-view/SD-2019-2.html">2019-2</a>、<a href="problems-view/SD-2021-3.html">2021-3</a> 的模態展開係數要自己寫。</p>
+<p class="note">證據：9 題用到正交與模態座標；只有 2015-3 印出 \(M_1\)、\(L_1\) 與模態方程。<a href="problems-view/SD-2019-2.html">2019-2</a>、<a href="problems-view/SD-2021-3.html">2021-3</a> 的模態展開係數要自己寫。</p>
 </div>
 
 <h3 class="c">3.1　解耦：一棟樓變成幾台台車</h3>
@@ -56,6 +57,23 @@ $$\mathbf u=\sum_n\boldsymbol\phi_nq_n(t),\qquad \boldsymbol\phi_i^T\mathbf M\bo
 </div>
 <div class="trap"><b>陷阱</b>：穩態簡諧反應各振態<b>同頻率</b>（都是 \(\bar\omega\)），無阻尼時同相或反相，可以直接代數相加（求某瞬間的位移、基底彎矩）；這和地震反應譜「峰不同時」不一樣——只有後者需要 SRSS。</div>
 
+<h3 class="c">3.5　從靜止開始的簡諧外力：暫態項不能丟（<a href="problems-view/SD-2026-2.html">SD-2026-2</a>）</h3>
+<div class="box"><b>題目</b>　牆—\(2k\)—\(3m\)（\(u_2\)）—\(2k\)—\(2m\)（\(u_1\)），無阻尼，\(3m\) 受 \(F\sin\Omega t\)，\(\Omega=\sqrt{k/m}\)，\(t=0\) 靜止。㈠ 頻率與振態；㈡ 模態疊加求 \(u_1(t)\)、\(u_2(t)\)。</div>
+<div class="derive">
+<p><span class="st">①</span> \(\mathbf M=\mathrm{diag}(2m,3m)\)、\(\mathbf K=\begin{bmatrix}2k&-2k\\-2k&4k\end{bmatrix}\)（U1-2 教科書 3.1）。令 \(\lambda=m\omega^2/k\)：\((2-2\lambda)(4-3\lambda)-4=0\) ⇒ \(3\lambda^2-7\lambda+2=0\) ⇒ \(\lambda=\tfrac13,\ 2\)。</p>
+<p><span class="st">②</span> \(\boxed{\omega_1=\sqrt{k/3m},\ \boldsymbol\phi_1=\{3,2\}}\)；\(\boxed{\omega_2=\sqrt{2k/m},\ \boldsymbol\phi_2=\{1,-1\}}\)。正交：\(2(3)(1)+3(2)(-1)=0\) ✔</p>
+<p><span class="st">③</span> \(M_1=30m\)、\(M_2=5m\)；\(K_1=K_2=10k\)；模態外力 \(\boldsymbol\phi_n^T\mathbf p\)：\(2F\)、\(-F\)。</p>
+<p><span class="st">④</span> 每台台車從靜止被簡諧力推：特解 \(\dfrac{P_0/K}{1-r^2}\sin\Omega t\) 的初速不是零，要補一個自由振動把它抵掉 ⇒ \(\boxed{q=\dfrac{P_0/K}{1-r^2}\bigl(\sin\Omega t-r\sin\omega t\bigr)}\)，\(r=\Omega/\omega\)。這裡 \(r_1^2=3\)、\(r_2^2=\tfrac12\)。</p>
+<p><span class="st">⑤</span> \(u_1=3q_1+q_2\)、\(u_2=2q_1-q_2\)：
+$$u_1=\frac Fk\bigl[-0.5\sin\Omega t+0.520\sin\omega_1t+0.141\sin\omega_2t\bigr],\qquad u_2=\frac Fk\bigl[0.346\sin\omega_1t-0.141\sin\omega_2t\bigr]$$</p>
+</div>
+{{FIG:fig3_3|圖 3-3｜2026-2 的完整解（calcs.py 逐點計算；虛線＝只取穩態項）。無阻尼時暫態項永遠不會消失，\(u_2\) 甚至<b>只剩</b>暫態項。}}
+<div class="check"><b>兩條檢查</b><br>
+・初速：\(\dot u_1(0)\propto-0.5+0.520/\sqrt3+0.141\sqrt2=-0.5+0.3+0.2=0\) ✔；\(\dot u_2(0)\propto0.2-0.2=0\) ✔<br>
+・穩態直接解：\((\mathbf K-\Omega^2\mathbf M)\mathbf U=\{0,F\}\) ⇒ \(U_2=0\)、\(U_1=-F/2k\)，與 ⑤ 的 \(\sin\Omega t\) 項一致 ✔</div>
+<div class="why"><b>為什麼受力的 \(3m\) 穩態反而不動？</b>自由端的 \(2m\) 掛在 \(2k\) 上，自己的頻率是 \(\sqrt{2k/2m}=\sqrt{k/m}=\Omega\)，外力剛好敲在它的頻率上。它大幅振動，彈簧拉力恰好抵銷 \(F\)——這叫<b>反共振</b>，就是無阻尼的 TMD（<a href="textbook-SD-U3-2.html">U3-2 教科書</a> 6.1）。</div>
+<div class="trap"><b>陷阱</b>：只寫穩態解會得到 \(u_2\equiv0\)。題目寫「初始條件為靜止」，就是要你把 \(-r\sin\omega t\) 寫出來。</div>
+
 <div class="rebuild">
 <div class="rb-h">🧩 30 秒重建卡｜模態疊加</div>
 <ol>
@@ -66,7 +84,7 @@ $$\mathbf u=\sum_n\boldsymbol\phi_nq_n(t),\qquad \boldsymbol\phi_i^T\mathbf M\bo
 </ol>
 </div>
 
-<h3>3.5　🙈 蓋住重推</h3>
+<h3>3.6　🙈 蓋住重推</h3>
 <details><summary>Q1　2016-1 若脈衝改加在一樓，哪個振態分到比較多？</summary>
 <p>\(\boldsymbol\phi^T\mathbf I\)：第 1 振態 \(1\cdot I\)、第 2 振態 \(1\cdot I\)，但 \(M_1=2M_2\)，所以第 2 振態的模態初速是第 1 振態的 2 倍。</p></details>
 <details><summary>Q2　為什麼需要「阻尼也正交」的假設？</summary>
@@ -74,11 +92,15 @@ $$\mathbf u=\sum_n\boldsymbol\phi_nq_n(t),\qquad \boldsymbol\phi_i^T\mathbf M\bo
 <details><summary>Q3　（2008-1 ㈣）振態疊加反應譜法需要建立阻尼矩陣嗎？</summary>
 <p>不需要。只要各振態的阻尼比（決定用哪條反應譜），不需要 \(\mathbf C\) 本身。</p></details>
 
-<h3>3.6　本章陷阱總表</h3>
+<details><summary>Q4　（2026-2）若 \(\Omega=\sqrt{2k/m}\)，會怎樣？</summary>
+<p>\(\Omega=\omega_2\)，且第 2 振態的模態外力 \(-F\ne0\)：共振，無阻尼時 \(q_2\) 的振幅隨時間線性增加。</p></details>
+
+<h3>3.7　本章陷阱總表</h3>
 <table>
 <tr><th style="width:5%">#</th><th style="width:33%">錯誤做法</th><th>正確觀念</th></tr>
 <tr><td>1</td><td>\(q_n(0)=\boldsymbol\phi_n^T\mathbf u(0)\)（少了 M、沒除 \(M_n\)）</td><td>\(\boldsymbol\phi_n^T\mathbf M\mathbf u(0)/M_n\)</td></tr>
 <tr><td>2</td><td>脈衝的模態外力用 \(\mathbf I\) 本身</td><td>投影：\(\boldsymbol\phi_n^T\mathbf I\)</td></tr>
 <tr><td>3</td><td>歷時題也用 SRSS</td><td>歷時可以逐時刻精確相加；SRSS 是反應譜（只知峰值）時的近似</td></tr>
+<tr><td>4</td><td>無阻尼、靜止起始只寫穩態解</td><td>補 \(-r\sin\omega t\) 項；無阻尼時它不衰減（2026-2）</td></tr>
 </table>
 </section>

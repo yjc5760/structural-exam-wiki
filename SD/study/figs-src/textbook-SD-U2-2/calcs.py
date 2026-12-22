@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """SD-U2-2 建築耐震設計規範：教科書講義的所有數值。
-規範依據：建築物耐震設計規範及解說（內政部 111 年版）。單位依考題（kN、tf、m、s）。
+規範依據：建築物耐震設計規範及解說（內政部 113 年 3 月 1 日修正版）。單位依考題（kN、tf、m、s）。
 """
 import math
 import numpy as np
@@ -37,6 +37,14 @@ def SaD(T, SDS=SITE['SDS'], SD1=SITE['SD1']):
     if T <= 2.5 * T0:
         return SD1 / T
     return 0.4 * SDS
+
+
+# SD-2026-3：阻尼 10% 時 BS = 1.33、B1 = 1.25（規範表 3-1），T0 右移
+B10 = dict(BS=1.33, B1=1.25)
+B10['SDS'] = SITE['SDS'] / B10['BS']
+B10['SD1'] = SITE['SD1'] / B10['B1']
+B10['T0'] = B10['SD1'] / B10['SDS']
+B10['ratio'] = B10['T0'] / SITE['T0']          # 1.064
 
 
 # ---------- 第 3 章：Ra、Fu、(·)m ----------

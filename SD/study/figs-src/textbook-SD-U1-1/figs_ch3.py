@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """第 3 章：相量三角形、Rd 與相位、傳導率、TMD。"""
 from sdfig import *  # noqa
-from calcs import Rd, phase, TR, EX, H, Q2009, TMD, TMDR, tmd_response, PI
+from calcs import Rd, phase, TR, EX, H, Q2009, TMD, TMDR, tmd_response, PI, phase_abs, Q2026_1
 import math
 
 
@@ -109,4 +109,23 @@ def fig3_4():
     return svg(W, H_, o, 'TMD 頻率反應')
 
 
-ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2, 'fig3_3': fig3_3, 'fig3_4': fig3_4}
+def fig3_5():
+    W, H_ = 900, 380
+    pl = Plot(90, 40, 540, 280, 0, 2.5, 0, 180)
+    o = pl.axes([0, 0.5, 1, 1.5, 2, 2.5], [0, 45, 90, 135, 180], '*r*', 'φ（度）')
+    cols = {0.05: COMP, 0.10: KEY, 0.20: AC, 0.50: TEN}
+    o += pl.vline(1.0, c=MUT, w=1.2)
+    o += pl.curve(lambda r: math.degrees(phase(r, 0.20)), 0, 2.5, AC, 1.6, dash='6 4', n=500)
+    for xi, c in cols.items():
+        o += pl.curve(lambda r, xi=xi: math.degrees(phase_abs(r, xi)), 0, 2.5, c, 2.6, n=500)
+        o += pl.dot(1.0, Q2026_1[xi], COMP, 5)
+    o += T(pl.X(1.42), pl.Y(170), 'ξ = 0.05', 15, COMP, 'middle', 'bold')
+    for xi, y, c in ((0.10, 140, KEY), (0.20, 111, AC), (0.50, 68, TEN)):
+        o += T(pl.X(2.45), pl.Y(y), f'ξ = {xi:.2f}', 15, c, 'end', 'bold')
+    o += T(pl.X(0.05), pl.Y(150), '虛線：外力相位（ξ = 0.20）', 14, AC, 'start')
+    o += T(pl.X(0.05), pl.Y(137), '實線：絕對位移對地動', 14, INK, 'start')
+    o += box(660, 50, 230, 250, '共振 *r* = 1', ['tan φ = 1/(2ξ)'] + [f'ξ = {xi:.2f} → {Q2026_1[xi]:.1f}°' for xi in (0.05, 0.10, 0.20, 0.50, 1.0)] + ['阻尼越大', '落後越少'], KEY2, KEY, 16, 15)
+    return svg(W, H_, o, '基底激振的相位角')
+
+
+ALL = {'fig3_1': fig3_1, 'fig3_2': fig3_2, 'fig3_3': fig3_3, 'fig3_4': fig3_4, 'fig3_5': fig3_5}

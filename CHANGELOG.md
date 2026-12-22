@@ -188,3 +188,12 @@
 ## 2026-12-22 SM 複檢後補修（影響共用腳本）
 - `scripts/build_kb_index.py` 的 `SAFE_EDIT` 補認「答案與計算未變」，修正 SM 7 題信任標章誤標「盲解後有修改」；其他四科標章不變。`kb/` 重產。
 - `SM/study/data/start-links.txt` 補 4 份新教材；SM-2026-4 補 `codeClauses`。細目見 `SM/wiki/queries/log.md` AUDIT-FIX-2。未 commit。
+
+## 2026-12-22 SD 科稽核報告 7 項修正
+- 依使用者提供的唯讀稽核報告處理：7 份教科書補 115 年並重出 PDF、儀表板篩選與教材連結、起點頁、說明文件、索引 `number`、RC 殘留方法論移到 `SD/archive/`；細目見 `SD/wiki/queries/log.md` AUDIT-FIX。
+- `kb/` 重產（SD 115 年 4 題入帳）；共用腳本未改，`verificationStatus` 未動。未 commit。
+
+## 2026-12-22 耐震規範依據更新為 113 年 3 月 1 日修正版
+- 依使用者指示，五科引用的《建築物耐震設計規範及解說》改以 113.3.1 修正版為現行版；`SD/SUBJECT.md`、`RC/SUBJECT.md`、`SM/SUBJECT.md` §7、`scripts/subject_profiles.json`、`CLAUDE-SPEC.md`（`TW-SEIS@113`）同步。
+- 五科的數值答案都沒有改變；SD 有 20 題解析更新（其中 SD-2024-3、SD-2020-4 說明有誤已勘誤），講義、教科書、閃卡同步並重出 6 份 PDF。RC、SS、SM、SA 沒有受影響的題目，解析未動。細目見 `SD/wiki/queries/log.md` CODE-UPDATE。
+- 新增 `SD/raw/codes/`（規範公報與來源）。`kb/` 重產。未 commit。
