@@ -51,7 +51,7 @@ def fig6_2():
         o += pl.dot(t, rh_limit_dew3(t), WARN, 5)
         o += T(pl.X(t), pl.Y(rh_limit_dew3(t)) + 22, f'{rh_limit_dew3(t):.0f}%', 14, WARN, 'middle', 'bold')
     o += R(620, 64, 268, 242, KEY2, KEY, 1.4, 10)
-    rows = [('四項任一成立即不得塗裝', KEY, True), ('', INK, False), ('① 氣溫 ≤ 5°C', INK, False), ('② 相對溼度 ≥ 85%', INK, False),
+    rows = [('任一成立即不得塗裝', KEY, True), ('', INK, False), ('① 氣溫 ≤ 5°C', INK, False), ('② 相對溼度 ≥ 85%', INK, False),
             ('③ 鋼面未高於露點 3°C', WARN, True), ('④ 鋼面 ≥ 50°C', INK, False), ('', INK, False),
             ('鋼面＝氣溫時，③ 約在', INK, False), ('RH 82～84% 就成立', WARN, True), ('→ ③ 不是 ② 的重述', KEY, True)]
     for i, (s, c, b) in enumerate(rows):

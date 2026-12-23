@@ -128,7 +128,7 @@ def fig2_bolt_spacing():
     cv.math_px(W - Rm + 12, 344, f"s ≥ 3 d_{{b}}", 13, C["accent"], "start", weight="700")
     cv.text_px(W - Rm + 12, 378, "③ 容許法承壓需求（式 10.3-2）", 12, C["muted"], "start",
                weight="700")
-    cv.math_px(W - Rm + 12, 400, "s ≥ P/(F_{u}t) + d/2", 12.5, C["muted"], "start")
+    cv.math_px(W - Rm + 12, 400, "s ≥ 2P/(F_{u}t) + d/2", 12.5, C["muted"], "start")
     cv.text_px(W - Rm + 12, 434, f"數值示例（d_b = {DB_EX:g} mm）：", 12, C["text"], "start",
                weight="700")
     cv.text_px(W - Rm + 12, 456, f"① {S_MIN_K*DB_EX:.1f} mm　② {S_PREF_K*DB_EX:.0f} mm",

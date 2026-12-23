@@ -73,12 +73,12 @@ chk("FyAgt", FY * Agt, "27.72"); chk("Rn 單條", Rn, "86.31"); chk("上限", ca
 Rn = min(Rn, cap); BS1 = PHI_BS * Rn; BS = 4 * BS1
 chk("φRn 單條", BS1, "64.73"); chk("φRn 4 條", BS, "258.93"); chk("Tu/φRn", Tu / BS, "1.043", 3)
 # 6. §5 對照值
-AgT = 92.18                                              # 型鋼表值（含圓角 r = 16 mm）
-chk("圓角面積 4(1-π/4)r²", 4 * (1 - 3.141592653589793 / 4) * 1.6 ** 2, "2.20")
-chk("Ag 表值路徑", Ag + 4 * (1 - 3.141592653589793 / 4) * 1.6 ** 2, "92.18")
-chk("表值 φFyAg", PHI_Y * FY * AgT, "273.77"); chk("表值 An", AgT - ded, "79.30")
-chk("表值 Ae", U_TAB * (AgT - ded), "71.37"); chk("表值 φFuAe", PHI_U * FU * U_TAB * (AgT - ded), "267.64")
-chk("表值 Tu/φ", Tu / (PHI_U * FU * U_TAB * (AgT - ded)), "1.009", 3)
+AgT = 91.43                                              # 型鋼表值（含圓角 r = 13 mm，CNS 1490／JIS G 3192；2026-12-23 更正，原誤為 r = 16、92.18）
+chk("圓角面積 4(1-π/4)r²", 4 * (1 - 3.141592653589793 / 4) * 1.3 ** 2, "1.45")
+chk("Ag 表值路徑", Ag + 4 * (1 - 3.141592653589793 / 4) * 1.3 ** 2, "91.43")
+chk("表值 φFyAg", PHI_Y * FY * AgT, "271.55"); chk("表值 An", AgT - ded, "78.55")
+chk("表值 Ae", U_TAB * (AgT - ded), "70.70"); chk("表值 φFuAe", PHI_U * FU * U_TAB * (AgT - ded), "265.11")
+chk("表值 Tu/φ", Tu / (PHI_U * FU * U_TAB * (AgT - ded)), "1.018", 3)
 Ae_req = Tu / (PHI_U * FU); An_req = Ae_req / U_TAB
 chk("需要 Ae", Ae_req, "72.00"); chk("需要 An", An_req, "80.00"); chk("需要 Ag(斷裂)", An_req + ded, "92.88")
 chk("需要 Ag(降伏)", Tu / (PHI_Y * FY), "90.91")

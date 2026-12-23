@@ -99,6 +99,9 @@ Pe1E = math.pi ** 2 * E * Ix / (KX * L) ** 2
 chk("Pe1 π²EI/L²", Pe1E, "3,853.4", 1); chk("B1(π²EI)", 1 / (1 - PU / Pe1E), "1.032", 3)
 # 9. §5 對照：腹板均勻受壓（有效寬度觀念）
 chk("68/√Fcr", 68 / math.sqrt(Fcr), "47.69")
+# 2026-12-23：附錄 1 第 2 款，f = φcFcr
+chk("f = φcFcr", PHI_C * Fcr, "1.728", 3); chk("68/√f", 68 / math.sqrt(PHI_C * Fcr), "51.73"); chk("翼板受壓 λr", 25 / sq, "13.76")
+assert h / tw < 68 / math.sqrt(PHI_C * Fcr) and bf / 2 / tf < 25 / sq
 chk("Mp/My", Zx / Sx, "1.11")
 
 # 10. 陷阱段的數字

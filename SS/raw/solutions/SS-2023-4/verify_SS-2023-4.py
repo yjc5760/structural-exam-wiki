@@ -40,4 +40,7 @@ has("0.6F_yA_{gv} + F_uA_{nt}, & F_uA_{nt} \\ge 0.6F_uA_{nv}", "第一式條件"
 has("0.6F_uA_{nv} + F_yA_{gt}, & F_uA_{nt} < 0.6F_uA_{nv}", "第二式條件")
 has("\\le 0.6F_uA_{nv} + F_uA_{nt}$$", "上限")
 lacks("$$R_n = 0.6F_u A_{nv} + U_{bs} F_u A_{nt}$$", "舊：AISC U_bs 式當主線")
+has("0.90\\,F_yA_{we}", "CJP 拉伸（表 10.2-5）")
+has("0.80 \\times 0.6F_{EXX}", "CJP 剪切銲材（表 10.2-5）")
+lacks("\\phi F_u A_{weld}", "舊：CJP 拉伸 φFuA")
 print(f"MISMATCHES: {bad}")
