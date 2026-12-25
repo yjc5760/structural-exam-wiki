@@ -36,6 +36,7 @@ study/unit-XX-Un-m.html        ← 產出，勿手改
 
 - `"giveCol": false`：give 類公式不限定放在逐年表最後一欄（SS 的 give 類分散在各欄）；逐年表合計改為全欄加總，`--check` 也不檢查這條。預設 true（SA 行為）。
 - `"showDesignMethod": true`：題目列加註索引的 `designMethod`（LRFD／ASD／混合／概念題），有設計法欄位的科目（SS、RC）建議開。
+  SA 的 `designMethod` 是考卷指定的解法，另加 `"designMethodPrefix": "指定解法："`，題目列才讀得懂「不限」。
 - viz 圖示：索引有 `hasViz` 就用；沒有時自動偵測 `raw/solutions/<id>/*viz*.html`。
 
 ## 流程

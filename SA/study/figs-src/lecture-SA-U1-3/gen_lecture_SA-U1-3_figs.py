@@ -1285,5 +1285,7 @@ if __name__ == '__main__':
     p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
                      pathlib.Path(__file__).resolve().parents[2] / 'lecture-SA-U1-3.html')
     html, n = inject(p.read_text(encoding='utf-8'))
-    p.write_text(html, encoding='utf-8')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / 'scripts'))
+    from svg_slim import slim_html  # 簡化曲線點數，外觀不變
+    p.write_text(slim_html(html), encoding='utf-8', newline='\n')
     print(f'{p}: {n} figures regenerated')

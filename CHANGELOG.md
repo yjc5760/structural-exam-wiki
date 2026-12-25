@@ -230,3 +230,10 @@
 - `kb/trust.html` 表格、講義標題算式在手機上可左右捲動。
 - `.gitignore`：`*/study/practice/*.html`（練習卷 PDF 的中間檔，173 個、約 86 MB）不再進版控，PDF 照舊；使用者決定。
 - `skills/unit-flashcards`、`exam-start-page`、`subject-frequency-map`、`unit-overview`、`unit-lecture` 同步並重新打包 `.skill`。`verificationStatus` 未動。未 commit。
+
+## 2026-12-25 五科共用腳本：知識字典讀取、圖檔瘦身、概念徽章（SA/study 第二輪檢視報告）
+- `build_kb_index.py`：認得「## §3」標題與縮排的 L3 標題；沒有陷阱段落時改讀 §1「常見誤讀」表；「知識點∣說明∣卡關」三欄表正確拆欄、不再把表頭當條目；題意改讀題目正本的考卷原文（原有 195 題只顯示「見題目正本」）。陷阱 1840 → 1909 條（491 → 509 題全有），L3 479 → 481 題；信任標章不變，`kb/` 重產。
+- 新增 `scripts/svg_slim.py`：刪除內嵌 SVG 曲線上多餘的取樣點，外觀不變。教科書在 `textbook.json` 加 `"slimSvg": true` 才套用（目前只有 SA）；講義可直接對 HTML 執行。
+- `render_problem_view.py`：舊概念代號 `[[CONCEPT-ID]]`（18 種）轉成全站搜尋連結；其他科的解析沒有這類代號，頁面不受影響。
+- `build_unit_page.py`：新增選用欄位 `designMethodPrefix`（SA 用「指定解法：」）。
+- `skills/unit-lecture`、`unit-overview`、`unit-textbook` 補上述用法並重新打包 `.skill`。未 commit。

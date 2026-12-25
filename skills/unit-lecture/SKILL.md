@@ -463,8 +463,9 @@ footer{text-align:center;color:var(--mut);font-size:.83em;padding:26px;border-to
 
    教科書、閃卡連結、本文題號連結與手機版樣式不必手寫：跑 `python3 scripts/add_material_links.py XX`，
    會依 `start-links.json` 補上（檔案存在才加；可重複執行）。
-   SS 六份講義的共用樣式在 `SS/study/assets/lecture.css`（2026-12-25 起），新講義 `<link>` 它，
+   SS、SA 講義的共用樣式各在 `SS/study/assets/lecture.css`、`SA/study/assets/lecture.css`（2026-12-25 起），新講義 `<link>` 它，
    頁內 `<style>` 只寫該頁特有的規則；列印 PDF 時要連同這個檔一起帶到容器。
+   內嵌 SVG 的曲線取樣點多時，跑 `python3 scripts/svg_slim.py <講義.html>` 縮小檔案（外觀不變，可重複執行）。
 
 2. **單元總覽 → 講義**：`scripts/build_unit_page.py` 會自動偵測 `lecture-XX-Un-m.html`，
    講義做好後重跑一次即可（不手改產出的 HTML）。

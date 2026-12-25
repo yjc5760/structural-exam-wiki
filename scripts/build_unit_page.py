@@ -20,7 +20,8 @@
   * 每題的 f 索引都存在、考點群代號都存在
   * 「給數值」那一類公式（lv=give）必須位於逐年表最後一欄（資料檔 "giveCol": false 時不檢查，
     逐年表也不把最後一欄當成材料／斷面數值欄——SS 的 give 類公式分散在各欄）
-  * 資料檔 "showDesignMethod": true 時，題目列加註索引的 designMethod（LRFD／ASD／混合／概念題）
+  * 資料檔 "showDesignMethod": true 時，題目列加註索引的 designMethod（SS、RC 是 LRFD／ASD 等；
+    SA 是考卷指定的解法）；"designMethodPrefix" 可加前綴（SA 用「指定解法：」）
 """
 import argparse, collections, glob, html, json, os, re, sys, datetime
 
@@ -122,7 +123,8 @@ def build(unit, check=False):
         q["video"] = videos.get(q["id"], [])
         q["pr"] = study_links.practice_pdf(ROOT, q["id"])
         if D.get("showDesignMethod"):
-            q["dm"] = x.get("designMethod", "")
+            dm = x.get("designMethod", "")
+            q["dm"] = D.get("designMethodPrefix", "") + dm if dm else ""
 
     cnt = collections.Counter(x["primaryTopicId"] for x in qs if x.get("primaryTopicId"))
     rank = sorted(cnt.values(), reverse=True).index(cnt[unit]) + 1

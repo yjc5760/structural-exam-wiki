@@ -12,6 +12,7 @@
 
 導覽列自動產生：章節、textbook.json 的 nav_links、另一冊；同名的 PDF 與閃卡（flashcards-*）存在才加；
 科目有 start.html 才加「從這裡開始」返回列。正文的純文字題號（XX-YYYY-N）自動連到 problems-view。章名裡的 \\(…\\) 數學式保留，由 KaTeX 渲染。
+textbook.json 加 "slimSvg": true 時，輸出前用 svg_slim.py 簡化曲線點數（外觀不變，檔案小 1～4 成；選用）。
 """
 import datetime, importlib, json, os, re, sys
 from pathlib import Path
@@ -19,6 +20,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # 不在 figs-src 留 __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import study_links
+import svg_slim
 
 CSS = r'''
 :root{
@@ -219,6 +221,8 @@ def build(folder, cfg, V, out=None):
 </body>
 </html>
 '''
+    if cfg.get('slimSvg'):
+        html = svg_slim.slim_html(html)
     out = Path(out) if out else study / V['file']
     eol = '\r\n' if out.exists() and b'\r\n' in out.read_bytes()[:4096] else '\n'  # 沿用既有檔的換行
     with open(out, 'w', encoding='utf8', newline=eol) as f:

@@ -70,7 +70,7 @@ def section(text, head_re, level=2):
             continue
         lv = len(m.group(1))
         if start is None:
-            if lv == level and re.search(head_re, m.group(2)):
+            if lv == level and re.search(head_re, re.sub(r"^§\s*", "", m.group(2))):  # 「## §3 …」與「## 3. …」同義
                 start = i + 1
         elif lv <= level:
             return "\n".join(lines[start:i])
@@ -259,7 +259,17 @@ def extract_traps(md):
     """陷阱以 §3 為準；§3 沒寫時退而讀「涉及陷阱」專節，再讀 §2 的陷阱清單（舊格式題解把陷阱寫在那裡；2026-12-25 起）"""
     own = section(md, r"^(?:[4-9]|\d\d)[.\s].*陷阱")
     return (traps_in(section(md, r"^3[.\s]")) or pack(parse_items(own, trap_mode=True)) or
-            traps_in(section(md, r"^2[.\s]")))
+            traps_in(section(md, r"^2[.\s]")) or misreads(md))
+
+
+def misreads(md):
+    """都沒有陷阱段落時，改收 §1「常見誤讀」表（項目｜正確判讀｜常見誤讀）"""
+    out = []
+    for ln in section(md, r"^常見誤讀", level=3).split("\n"):
+        c = split_cells(ln) if ln.strip().startswith("|") and not SEP_ROW.match(ln) else []
+        if len(c) == 3 and c[0] != "項目" and c[1] and c[2]:
+            out.append([f"誤讀題意：{clean(c[0])}", f"誤讀成「{clean(c[2])}」；正確：{clean(c[1])}"])
+    return out
 
 
 def pack(raw):
@@ -293,7 +303,7 @@ def traps_in(sec):
 
 def extract_l3(md):
     lines = md.split("\n")
-    start = next((i for i, ln in enumerate(lines) if re.match(r"^#{3,4}\s*L3[：:]\s*.*深", ln)), None)
+    start = next((i for i, ln in enumerate(lines) if re.match(r"^\s{0,3}#{3,4}\s*L3[：:]\s*.*深", ln)), None)
     if start is None:
         return []
     body = []
@@ -303,9 +313,16 @@ def extract_l3(md):
         body.append(ln)
     out = []
     for r in parse_items("\n".join(body).replace("∣", "|")):
-        t, b = split_title(r)
-        if t and t not in ("知識點", "項目"):
-            out.append([t, b])
+        if " | " in r:  # 用「- 知識點 ∣ 說明 ∣ 卡關?」清單代替表格的寫法（表頭列略過）
+            pairs = []
+            for ln in r.split("\n"):
+                c = [re.sub(r"^(?:知識點|說明)\s+", "", clean(x)) for x in split_cells(ln.replace("**", ""))]
+                pairs.append((c[0], "；".join(x for x in c[1:] if x and x != "卡關?")))
+        else:
+            pairs = [split_title(r)]
+        for t, b in pairs:
+            if t and not re.match(r"(知識點|項目|欄位)(：|$)", t):
+                out.append([t, b])
     return out
 
 
@@ -326,6 +343,9 @@ def extract_problem(qdir, qid, md):
         t = p.read_text(encoding="utf-8")
         sec = section(t, r"考卷原文")
         txt = " ".join(clean(ln.lstrip("> ")) for ln in sec.split("\n") if ln.strip().startswith(">"))
+        if not txt:  # 原文沒有用引言格式寫的正本（SA 等）
+            txt = " ".join(clean(ln) for ln in sec.split("\n")
+                           if ln.strip() and ln.strip() != "---" and not re.match(r"#|!\[|\*?圖", ln.strip()))
         if txt:
             return txt[:400]
     sec = section(md, r"^1[.\s]")
@@ -416,7 +436,7 @@ def collect():
             if md and not traps:
                 s3 = section(md, r"^3[.\s]")
                 problems.append(f"{qid}：§3 有「陷阱」字樣但格式抽不到" if re.search(r"陷阱|易錯|常見錯誤", s3)
-                                else f"{qid}：正本沒有陷阱段落（§3{'不存在' if not s3 else '未寫陷阱'}，§2 與陷阱專節也沒有）")
+                                else f"{qid}：正本沒有陷阱段落（§3{'不存在' if not s3 else '未寫陷阱'}，§2、陷阱專節與常見誤讀表也沒有）")
             if md and not l3:
                 problems.append(f"{qid}：L3 格式抽不到" if re.search(r"^#{3,4}\s*L3", md, re.M)
                                 else f"{qid}：正本沒有 L3 段落")

@@ -176,6 +176,7 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 | 2026-11-14 | **一致性檢查後整理（不動答案）**：索引刪 20 題舊 schema 欄位（SA-2009／2010／2011／2013 的 mainCategory、subCategory、topicId、topicCategories、difficulty 等，含不存在的 SA-U4-x 與「待分類」）；8 題索引 tags 與解析標頭對齊（SA-2022-3 刪「細長拉桿」、SA-2010-1「零力桿件」→「滾支承反力方向」等），SA-2016-1 刪「靜定剛架」「靜力平衡」；42 份解析標頭統一為「`代碼` 大綱名稱」格式（SA-2008-1～4 的 YAML frontmatter 改標準標頭、補 6 份副分類行與 2 份分析法行）；SA-2014-1 刪生成口吻；lecture-SA-U3-2 §6 版本提醒由 AISC 341-16 改引現行台灣鋼結構極限設計法規範 13.9.1 第 7 款；problems-view 43 頁、dashboard-data.js（tags 8 題）、frequency-SA.html 同步；unit-SA-U1-2／U1-3／U2-1／U2-3／U2-4 與 lecture-SA-U3-2 PDF 重產 | wiki/queries/一致性檢查-SA-2026-11-14.md 第 1–6 項；分類稽核 4 → 0 問題 |
 | 2026-11-10 | **新建 SA-U3-2 單元總覽與觀念講義**：`study/data/unit-SA-U3-2.json`（3 考點群、16 條公式卡：必背 14、別賭 1〔反曲點位於中點，2019 有印、2020 沒印〕、通常會給 1）→ `study/unit-SA-U3-2.html`＋PDF；新建 `study/lecture-SA-U3-2.html`＋PDF（16 頁、11 張數值圖）；5 題題目瀏覽頁按鈕列接上單元總覽與講義、刪「尚無教材」提示；`frequency-SA.html` 重跑（教材欄偵測到 unit-SA-U3-2 與講義） | 本單元原本沒有任何教材。全 24 年文字抽取＋本單元 5 頁轉圖目視：無參考公式區，只印假設與題目專屬數據；詳見 wiki/queries/log.md（UNIT-SA-U3-2、LECTURE-SA-U3-2） |
 | 2026-11-20 | **單元總覽 6 頁檢查與更正**：U1-2 零力桿命題風險 4→3 次（2010-1、2017-1 勘誤後無零桿）、漂移解讀同步；公式用途改 U1-2（2002-2 補內鉸方程、2024-2 刪斜桿分量）、U2-1（2018-3 刪剪力／扭轉能）、U2-3（2021-1 刪沉陷固端彎矩）、U2-4（2024-4、2025-1 刪剪力棟架層勁度，2012-4、2015-4 刪靜態凝縮）；6 頁重建（補「← 從這裡開始」返回列），U1-2／U2-1／U2-3／U2-4 PDF 重出 | 逐題公式標記與題解原文核對（判準：題解實際寫出或套用才算）；級別判定不變 |
+| 2026-12-25 | **study 第二輪檢視報告修正**：9 頁題目頁的舊概念代號改為全站搜尋連結；U2-3 講義補產圖腳本；講義共用樣式抽到 `study/assets/lecture.css`；講義與教科書圖檔瘦身（外觀不變）；單元總覽標示考卷指定的解法；閃卡加 3 張 115 年考題重點；SA-2022-3 影片副標更正；PDF 19 份重印 | 使用者第二輪檢視報告，見 log STUDY-REVIEW-3 |
 | 2026-12-25 | **套用 study 第二輪改善**：題號連結、影片與練習卷入口、題目頁手機／列印樣式、閃卡進度與篩選；教科書 6、講義 6、單元總覽 7 PDF 重印；教科書與講義算式缺字修正 | 使用者決定四科比照 SS 重建，見 log STUDY-REVIEW-2 |
 
 ### 獨立 repo 時期的變更紀錄（2026-10-29～11-08，原 exam-wiki-SA/CLAUDE.md CHANGELOG，原樣保留）
@@ -230,5 +231,5 @@ Müller-Breslau 原理：解除欲求量對應的束制、施加單位變位，�
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **已完成**：`SA/dashboard-data.js` 自 2026-12-20（`fbb1c0f`）起由 `python scripts/refresh_dashboard.py SA` 產生（`KB_*` 7 欄格式，`SA/index.html` 已相容）；2026-12-21 補 `designMethod` 後重跑，`scripts/subject_profiles.json` 的 SA 分類軸同步改為「考卷指定的解法」。之後題目或分類有變，直接重跑即可 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SA` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 已建立（2026-11-15，11-20 依使用者清單更新）；`index.html` 頂部有「從這裡開始」入口（2026-12-21 補） |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/fixes/`（歷次一次性修正）留在 SA；講義附圖產生器 `gen_lecture_SA-*_figs.py` 於 2026-12-23 移到 `study/figs-src/lecture-SA-*/`（與 SS 相同），`lecture-SA-U2-3` 的附圖沒有產生腳本 |
+| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/fixes/`（歷次一次性修正）留在 SA；講義附圖產生器 `gen_lecture_SA-*_figs.py` 於 2026-12-23 移到 `study/figs-src/lecture-SA-*/`（與 SS 相同），`lecture-SA-U2-3` 的於 2026-12-25 依現有圖重寫，六份講義都有 |
 | 搬入前即有的死連結 | — | **已解決**（2026-12-21 複查）：3 份講義的投影片 PDF 按鈕已指向存在的 `lecture-SA-*.pdf`；problems-view 的「題目正本」連結改指 `../../raw/solutions/<id>/<id>-problem.md`；`SA-2025-1-figures-preview.html` 圖路徑已更正 |

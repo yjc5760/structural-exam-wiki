@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-05 21:58（2026-12-23 更新「三」的待補項目與「四」）
+> 更新時間：2026-12-25（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級與 SA 第二輪 `study/` 專屬優化）
 
 ---
 
@@ -59,7 +59,26 @@
 
 ---
 
-## 四、下一步建議
-1. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
-2. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
-3. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）
+## 四、2026-12-25 工作完成概況
+
+### 1. 五科共用教材腳本第二輪升級（commit `9af84c7`）
+- 升級五科共用教材建置管線（題號自動連結、影片與練習卷串接、題目頁手機／列印樣式、閃卡互動增強），完成 PDF 重印。
+- 將 `*/study/practice/*.html` 中間檔移出版控（`.gitignore`），僅保留 PDF 進版控。
+
+### 2. SA 第二輪 `study/` 專屬優化（`STUDY-REVIEW-3`）
+- **SVG 瘦身與共用樣式**：新增 `scripts/svg_slim.py` 壓縮曲線多餘取樣點；抽出 `SA/study/assets/lecture.css`，降低講義重複內嵌 CSS。
+- **補齊產圖腳本**：補寫 `SA/study/figs-src/lecture-SA-U2-3/gen_lecture_SA-U2-3_figs.py`（13 張圖）。
+- **單元總覽與閃卡**：7 份單元總覽啟用 `designMethod`「指定解法：」；閃卡 `SA-U1-3`、`SA-U2-3`、`SA-U2-4` 共補 3 張。
+- **勘誤與失效連結**：更正 `SA-2022-3` 影片副標「細長拉桿」→「X 形嵌板」；9 頁題目頁共 38 個失效 `[[CONCEPT-ID]]` 徽章改連全站搜尋。
+- **Skill 與 PDF 同步**：更新 `unit-lecture`、`unit-overview`、`unit-textbook` 三份 `SKILL.md` 並重打包 `.skill`；重印 SA 19 份 PDF（講義 6、教科書 6、單元總覽 7）。
+
+---
+
+## 五、下一步建議
+1. **SM／SD／RC 第二輪專屬項清理**：
+   - 修正重複 SVG `<marker id>`（`lecture-SM-U1-5`、`lecture-RC-U1-2`、`lecture-RC-U4-1` 的 `id="a2"` 箭頭衝突）。
+   - 補齊 `lecture-RC-U1-1` 題號連結、處理孤立練習卷 `SM-2015-4-practice.pdf`（並同步 `精選題索引.md`）。
+   - 講義抽共用 `lecture.css`、套用 `scripts/svg_slim.py` 瘦身，並將 SM／SD／RC 散落的產圖腳本歸位至 `study/figs-src/`。
+2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
+3. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
+4. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）

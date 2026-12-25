@@ -9,7 +9,7 @@
   - 清單前一行是普通文字時先補空行，否則 Python-Markdown 不認清單（2026-11-09 由 SA 的 md2view.py 併入）
   - 引言（> …）後緊接清單時也補空行，否則清單被吃進引言（2026-11-11 RC 搬入時加）
   - 正本有 **分析法：** 且頁首有 <p class="meta2">（SA 頁面）時，同步頁首的分析法欄位
-  - [[ID]] 轉為藍色徽章，同科有題目頁時可點（2026-12-25 起）；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
+  - [[ID]] 轉為藍色徽章，同科有題目頁時可點，舊 wiki 的概念代號改連全站搜尋（2026-12-25 起）；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
   - 頁面不存在時，以同目錄任一既有頁為版型，頁首（題號、年份、主副分類、單元／講義按鈕）依索引重設
   - 加 --fix-header：既有頁也依索引重設頁首（python scripts/render_problem_view.py --fix-header SA-2026-1 …）
   - 加 --fix-follow XX（科目代碼，不接題號）：該科全部頁面的「跟隨來源單元」腳本改認 textbook-／flashcards- 頁
@@ -25,6 +25,7 @@
 """
 import html, json, posixpath, re, sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,9 +67,23 @@ def pre(text):
 BADGE = 'background:#e3f2fd;color:#1565c0;border-radius:8px;padding:1px 7px;font-size:.88em;font-weight:600'
 
 
+# 舊七層 wiki 的概念代號 → 全站搜尋用的關鍵字（wiki 已封存，代號本身沒有頁面可連）
+CONCEPTS = {
+    "INFLUENCE-LINE": "影響線", "MULLER-BRESLAU-PRINCIPLE": "Müller-Breslau", "FORCE-METHOD": "諧合變位法",
+    "DEGREE-OF-INDETERMINACY": "靜不定度", "CONJUGATE-BEAM-METHOD": "共軛梁法", "SLOPE-DEFLECTION-EQUATION": "傾角變位法",
+    "SWAY-FRAME": "有側移剛架", "SWAY-EQUATION": "層剪力", "FIXED-END-MOMENT": "固端彎矩",
+    "MODIFIED-SLOPE-DEFLECTION": "遠端鉸接", "VIRTUAL-WORK": "虛功法", "TRUSS-SECTION-METHOD": "截面法",
+    "STIFFNESS-MATRIX": "勁度矩陣", "MATRIX-DISPLACEMENT-METHOD": "矩陣位移法", "CHORD-ROTATION": "弦轉角",
+    "CARRY-OVER-FACTOR": "傳遞係數", "MOMENT-DISTRIBUTION-METHOD": "彎矩分配法", "GERBER-BEAM": "Gerber",
+}
+
+
 def badge(m):
-    """[[ID]] → 徽章；同科有該題目頁就做成連結"""
+    """[[ID]] → 徽章；同科有該題目頁就做成連結，舊概念代號連到全站搜尋"""
     i = m.group(1)
+    if i in CONCEPTS:
+        return (f'<a href="../../../kb/search.html#q={quote(CONCEPTS[i])}" style="{BADGE};text-decoration:none">'
+                f'🔎 {CONCEPTS[i]}</a>')
     if VIEW and re.fullmatch(r"[A-Z]{2}-\d{4}-\d+", i) and (VIEW / f"{i}.html").exists():
         return f'<a href="../../study/problems-view/{i}.html" style="{BADGE};text-decoration:none">{i}</a>'
     return f'<span style="{BADGE}">{html.escape(i)}</span>'

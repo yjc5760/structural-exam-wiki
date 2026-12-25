@@ -105,6 +105,7 @@ python3 <skill>/scripts/new_unit.py XX-Un-m --volumes a,b   # 分冊（key 用�
 產生 `study/figs-src/textbook-XX-Un-m/`：`lib.py`、`plot.py`、`build.py`、`render_check.py`、`textbook.json`、`calcs.py`、`ch0.html`、`figs_ch0.py`。
 `build.py` 只是薄殼：版面、CSS、手機排版、導覽列都在根目錄 `scripts/build_textbook.py`（五科共用），要改版面改那一份；PDF 與閃卡連結依檔案是否存在自動加。
 然後編輯 `textbook.json`（`meta`、各冊 `title`／`h1`／`sub`／`theme`／`chapters`）。
+圖的曲線取樣點多、HTML 偏大時，加 `"slimSvg": true`，組裝時會用 `scripts/svg_slim.py` 刪掉多餘的點（外觀不變）。
 
 章號**跨冊連續**（上冊 0～6、下冊 7～12），交互參照時看章號就知道在哪一冊。
 
