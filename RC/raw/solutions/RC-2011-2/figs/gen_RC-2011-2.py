@@ -44,7 +44,7 @@ EPSY = FY / ES
 # §4 逐步公佈的位數：a 取兩位小數、εy 取 0.002059、k_yd 取兩位小數。
 # 圖上要與解題檔逐位相同，故沿用同一條四捨五入鏈。
 EPSY_PUB = round(EPSY, 6)
-EC   = 15000 * math.sqrt(FC)
+EC   = 12000 * math.sqrt(FC)     # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
 NRAT = ES / EC
 
 
@@ -282,7 +282,7 @@ compose([p_y, p_u],
 # 對 .md §4／§5 公佈值 assert
 # ══════════════════════════════════════════════════════════
 assert abs(B1 - 0.80) < 1e-9,               B1
-assert abs(NRAT - 7.27) < 0.005,            NRAT
+assert abs(NRAT - 9.087) < 0.005,            NRAT
 assert abs(M["cb"] - 59.30) < 0.01,         M["cb"]
 assert abs(M["ab"] - 47.44) < 0.01,         M["ab"]
 assert abs(M["Asb"] - 162.75) < 0.02,       M["Asb"]
@@ -293,10 +293,10 @@ assert abs(M["et"] - 0.002755) < 5e-6,      M["et"]
 assert abs(M["phi"] - 0.7129) < 5e-4,       M["phi"]
 assert abs(M["Mn"] / 1e5 - 505.8) < 0.2,    M["Mn"] / 1e5
 assert abs(M["phi"] * M["Mn"] / 1e5 - 360.6) < 0.3, M["phi"] * M["Mn"] / 1e5
-assert abs(M["ky_d"] - 45.63) < 0.02,       M["ky_d"]
-assert abs(M["phy"] * 1e5 - 3.787) < 0.001, M["phy"] * 1e5
+assert abs(M["ky_d"] - 49.61) < 0.02,       M["ky_d"]
+assert abs(M["phy"] * 1e5 - 4.086) < 0.001, M["phy"] * 1e5
 assert abs(M["phu"] * 1e5 - 5.755) < 0.005, M["phu"] * 1e5
-assert abs(M["mu"] - 1.52) < 0.01,          M["mu"]
+assert abs(M["mu"] - 1.41) < 0.01,          M["mu"]
 # 舊解誤讀版（§5 ⑥ 對照表）
 assert abs(A["cb"] - 53.37) < 0.02,         A["cb"]
 assert abs(A["Asb"] - 149.31) < 0.05,       A["Asb"]
@@ -304,8 +304,8 @@ assert abs(A["a"] - 37.43) < 0.02,          A["a"]
 assert abs(A["cu"] - 46.79) < 0.01,         A["cu"]
 assert abs(A["et"] - 0.002771) < 5e-6,      A["et"]
 assert abs(A["Mn"] / 1e5 - 418.7) < 0.4,    A["Mn"] / 1e5
-assert abs(A["ky_d"] - 40.95) < 0.05,       A["ky_d"]
-assert abs(A["mu"] - 1.53) < 0.01,          A["mu"]
+assert abs(A["ky_d"] - 44.55) < 0.05,       A["ky_d"]
+assert abs(A["mu"] - 1.42) < 0.01,          A["mu"]
 print(f"{TAG}: 3 圖 OK　d={M['d']:.0f} cb={M['cb']:.2f} Asb={M['Asb']:.2f} a={M['a']:.2f} "
       f"cu={M['cu']:.2f} et={M['et']:.6f} φ={M['phi']:.4f} φMn={M['phi']*M['Mn']/1e5:.1f} "
       f"kyd={M['ky_d']:.2f} μφ={M['mu']:.2f}　|| 舊解誤讀 φMn={A['phi']*A['Mn']/1e5:.1f} "

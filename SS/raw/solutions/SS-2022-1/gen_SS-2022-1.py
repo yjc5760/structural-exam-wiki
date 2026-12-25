@@ -50,10 +50,12 @@ LAM_P_AISC = 1.12*math.sqrt(E/FY)  # 27.85
 
 # ── Step 3：壓力強度（§4 三）──
 LAM_C   = KLR/math.pi*math.sqrt(FY/E)
-FCR     = 0.658**(LAM_C**2) * FY
+FCR     = (0.211*LAM_C**3 - 0.57*LAM_C**2 - 0.06*LAM_C + 1.0) * FY   # 主線：極限 §6.6 銲接箱型
 PN      = FCR*A
 PHI_PN  = PHI_C*PN
-PHI_PN_AISC = PHI_C_AISC*PN
+PN_GEN  = 0.658**(LAM_C**2) * FY * A          # 一般柱曲線（考卷參考式＝AISC）
+PHI_PN_EXAM = PHI_C*PN_GEN
+PHI_PN_AISC = PHI_C_AISC*PN_GEN
 
 # ── Step 4：彎曲強度（§4 四）──
 MP      = FY*Z                     # tf·cm
@@ -74,6 +76,7 @@ R_M2  = MU2/PHI_MN
 R_M3  = MU3/PHI_MN
 H11A  = R_AX + 8/9*(R_M2 + R_M3)
 R_AX_AISC = PU/PHI_PN_AISC
+H11A_EXAM = PU/PHI_PN_EXAM + 8/9*(R_M2 + R_M3)
 H11A_AISC = R_AX_AISC + 8/9*(R_M2 + R_M3)
 
 
@@ -209,7 +212,7 @@ def fig3_pm():
     cv.text_px(cv.X(B_[0]) + 12, cv.Y(B_[1]) + 16, f"B 折點 ({B_[0]:.1f}, {B_[1]:.1f})",
                12.5, C["compr"], "start", weight="700")
     cv.text_px(cv.X(Cc[0]) + 10, cv.Y(Cc[1]) - 16, "C 純彎", 12.5, C["compr"], "start", weight="700")
-    cv.text_px(cv.X(0.30), cv.Y(0.30), "安全域", 15, C["compr"], weight="700")
+    cv.text_px(cv.X(0.55), cv.Y(0.10), "安全域", 15, C["compr"], weight="700")
 
     # 本題需求點（雙軸彎矩合併於橫軸）
     mdem = R_M2 + R_M3
@@ -224,10 +227,10 @@ def fig3_pm():
     # AISC 對照點（φc = 0.90）
     cv.dot((mdem, R_AX_AISC), 5.0, fill=C["accent"], stroke="#FFFFFF", w=1.8)
     cv.text_px(cv.X(mdem) + 14, cv.Y(R_AX) + 36,
-               f"AISC φc = 0.90 ⇒ {H11A_AISC:.3f}", 12, C["accent"], "start", weight="700")
+               f"對照：考卷式 {H11A_EXAM:.3f}、AISC {H11A_AISC:.3f}", 12, C["accent"], "start", weight="700")
 
     cv.legend(W - Rm + 10, 168,
-              [(C["compr"], "設計強度折線"), (C["load"], "台灣 2010 需求點"),
+              [(C["compr"], "設計強度折線"), (C["load"], "台灣 2010 §6.6 需求點"),
                (C["accent"], "AISC 360-16 對照")], size=12, gap=21)
     cv.math_px(W - Rm + 10, 244, f"φ_{{c}}P_{{n}} = {PHI_PN:,.0f} tf", 13, C["text"], "start", weight="700")
     cv.math_px(W - Rm + 10, 268, f"φ_{{b}}M_{{n}} = {PHI_MN:,.1f} tf·m", 13, C["text"], "start", weight="700")

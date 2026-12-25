@@ -259,7 +259,7 @@ def fig2_mny():
     x0, bw = 300, 420
     peak = max(MNY_Z, MNY_LIM, MNY_LIM_AISC)
     rows = ((f"F_y Z_y", "全塑性彎矩", MNY_Z, C["muted"]),
-            (f"1.5 F_y S_y", "台灣 2010 規範 6.6 節上限", MNY_LIM, C["load"]),
+            (f"1.5 F_y S_y", "極限設計法 §7.2.6 上限", MNY_LIM, C["load"]),
             (f"1.6 F_y S_y", "AISC 360-16 §F6.1 上限", MNY_LIM_AISC, C["compr"]))
     for i, (nm, desc, val, col) in enumerate(rows):
         y = 148 + i*66

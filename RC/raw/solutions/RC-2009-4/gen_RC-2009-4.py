@@ -111,7 +111,7 @@ def save_png(svg_path):
 AP, AS = 4 * 1.77, 4 * 6.47                 # 預力鋼棒、D29 總面積 (cm^2)
 AC = 30.0 * 30.0 - AS - AP                  # 淨混凝土
 FC, ES = 350.0, 2.04e6
-EC, FR = 15000 * math.sqrt(FC), 2.0 * math.sqrt(FC)     # 自行假設（§1）
+EC, FR = 12000 * math.sqrt(FC), 2.0 * math.sqrt(FC)     # 考卷未給，112 年版 §19.2.2.1(b)、§19.2.3.1（2026-12-25 EC 由 15000 更正）
 FPE, FPY, FY = 13_200.0, 16_330.0, 4_200.0
 WMAX, DC = 0.03, 3.0
 EPS_C0 = -AP * FPE / (AC * EC + AS * ES)

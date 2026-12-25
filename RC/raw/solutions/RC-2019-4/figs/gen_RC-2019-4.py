@@ -122,7 +122,7 @@ def _q19_om(t):
     return Q19_K * Q19_L / 2 + Q19_MU * 4 * f / Q19_L
 Q19_PF = {t: Q19_PJ * math.exp(-_q19_om(t)) for t in (1, 2)}   # 跨中摩擦後
 Q19_A = Q19_B * Q19_HH; Q19_I = Q19_B * Q19_HH ** 3 / 12; Q19_YC = Q19_HH / 2
-Q19_N = Q19_EPS / (15000 * math.sqrt(Q19_FC))
+Q19_N = Q19_EPS / (12000 * math.sqrt(Q19_FC))   # 112 年版 §19.2.2.1(b)（2026-12-25 由考卷舊式 15000 更正）
 def _q19_dfc(P2, sec):                               # 鋼腱 2 施拉在鋼腱 1 位置的混凝土應力增量
     y = Q19_YMID if sec == "cen" else Q19_YEND
     e2, e1 = Q19_YC - y[2], Q19_YC - y[1]
@@ -176,14 +176,14 @@ def panel_q19_bar():
 def fig2_tendons():
     return compose([panel_q19_elev(), panel_q19_bar()], cols=1,
                    title=f"{TAG} 圖 2　兩腱線形、摩擦與施拉順序造成的彈性縮短",
-                   sub="單位 cm、tf；高程自梁底量起；Ec＝15000√f'c",
+                   sub="單位 cm、tf；高程自梁底量起；Ec＝12000√f'c",
                    note="攔：A-A／B-B 對調；當成單端張拉；拋物線長取 3500；漏算鋼腱 1 的彈性縮短")
 
 
 def check_solution():
-    for name, got, want, tol in [("P1c", Q19_RES["P1,Cen"], 309.4, 0.05), ("P2c", Q19_RES["P2,Cen"], 328.1, 0.05),
-                                 ("P1e", Q19_RES["P1,End"], 366.3, 0.05), ("P2e", Q19_RES["P2,End"], 369.0, 1e-9),
-                                 ("dfc c", Q19_DFC_C, 121.53, 0.01), ("dfc e", Q19_DFC_E, 12.81, 0.01), ("n", Q19_N, 7.020, 5e-4)]:
+    for name, got, want, tol in [("P1c", Q19_RES["P1,Cen"], 303.1, 0.06), ("P2c", Q19_RES["P2,Cen"], 328.1, 0.05),
+                                 ("P1e", Q19_RES["P1,End"], 365.6, 0.05), ("P2e", Q19_RES["P2,End"], 369.0, 1e-9),
+                                 ("dfc c", Q19_DFC_C, 121.53, 0.01), ("dfc e", Q19_DFC_E, 12.81, 0.01), ("n", Q19_N, 8.775, 5e-4)]:
         assert abs(got - want) <= tol, (name, got, want)
     print("check_solution：§4 對帳全過")
 

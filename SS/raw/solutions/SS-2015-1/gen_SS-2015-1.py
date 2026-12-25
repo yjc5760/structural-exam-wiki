@@ -143,7 +143,7 @@ def q_sec(h, b, tw, tf):
 Q_TAB = [(s, q_sec(*s[:4])) for s in Q_SECS]
 Q_PICK = next(s for s, p in Q_TAB if p["phimp"] >= Q_MU and p["lp"] >= Q_LB)
 Q_PP = q_sec(*Q_PICK[:4])
-Q_VN = 0.9 * 0.6 * Q_FY * Q_PP["hw"] * Q_PP["tw"]        # 224.9
+Q_VN = 0.9 * 0.6 * Q_FY * (Q_PICK[0] / 10) * Q_PP["tw"]   # 237.9（極限 §7.3.1：全高 d）
 Q_DL = 23 * PL * (SPAN * 100) ** 3 / (648 * Q_E * Q_PP["ix"])   # 0.892 cm
 Q_DA = SPAN * 100 / 360
 

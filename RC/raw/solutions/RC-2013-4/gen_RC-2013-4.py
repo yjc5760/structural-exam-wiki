@@ -76,7 +76,7 @@ GAM_B1 = 0.5                          # 參考式係數（γp/β1）
 EPS_CU = 0.003
 A_G, I_G = B_W * H_T, B_W * H_T ** 3 / 12
 D_P = H_T / 2 + ECC
-E_C = 15_000 * math.sqrt(FC)          # 自行假設
+E_C = 12_000 * math.sqrt(FC)          # 考卷未給，112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
 BETA1 = 0.85 - 0.05 * (FC - 280) / 70
 RHO = A_PS / (B_W * D_P)
 F_PS = F_PU * (1 - GAM_B1 * RHO * F_PU / FC)
@@ -139,6 +139,6 @@ FIGURES = [(fig1_strain, "§4 Step 8", "只算 fps/Ep；漏掉有效預應變或
 if __name__ == "__main__":
     for f, _, _ in FIGURES:
         f()
-    assert round(F_PS) == 15290 and round(C_NA, 2) == 13.92 and abs(EPS_U - 12.98e-3) < 0.01e-3, (F_PS, C_NA, EPS_U)
-    assert abs(EPS_PE - 4.902e-3) < 1e-6 and abs(EPS_CE - 0.3002e-3) < 1e-6 and abs(EPS_FL - 7.778e-3) < 2e-6, (EPS_PE, EPS_CE, EPS_FL)
+    assert round(F_PS) == 15290 and round(C_NA, 2) == 13.92 and abs(EPS_U - 13.05e-3) < 0.01e-3, (F_PS, C_NA, EPS_U)
+    assert abs(EPS_PE - 4.902e-3) < 1e-6 and abs(EPS_CE - 0.3753e-3) < 1e-6 and abs(EPS_FL - 7.776e-3) < 2e-6, (EPS_PE, EPS_CE, EPS_FL)
     print(TAG, "OK", f"εps,u={EPS_U*1e3:.3f}e-3")

@@ -74,7 +74,7 @@ $\Delta_{i,sus}$＝持續載重（靜載重＋持續活載重）水準的總即�
 
 $$\Delta_{total} = \Delta_{i,D+L} + \lambda_\Delta\,\Delta_{i,sus}$$
 
-（等價：$\Delta_{i,sus}(1+\lambda_\Delta) + (\Delta_{i,D+L}-\Delta_{i,sus})$。驗算 RC-2007-2：$\Delta_{i,D+L}$＝1.339、$\Delta_{i,sus}$＝0.460、$\lambda_\Delta$＝1.094 → 1.84 cm，兩種寫法相同。）
+（等價：$\Delta_{i,sus}(1+\lambda_\Delta) + (\Delta_{i,D+L}-\Delta_{i,sus})$。驗算 RC-2007-2：$\Delta_{i,D+L}$＝1.445、$\Delta_{i,sus}$＝0.513、$\lambda_\Delta$＝1.094 → 2.01 cm，兩種寫法相同。）
 
 ---
 

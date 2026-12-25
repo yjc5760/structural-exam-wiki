@@ -539,7 +539,7 @@ def fig_ss():
     fcc = fc + 4.1 * fL
     eco = 0.002
     ecc = eco * (1 + 5 * (fcc / fc - 1))
-    Ec = 15000 * math.sqrt(fc)
+    Ec = 12000 * math.sqrt(fc)
     ecu_c = 0.004 + 1.4 * rho * fyt * 0.09 / fcc
     s = Svg(760, 390)
     ax = Axes(s, 70, 40, 600, 270, (0, 0.016), (0, 450))
@@ -646,11 +646,11 @@ def fig_delta():
     s.text(ax.X(1) - 6, ax.Y(4.7), 'Pu = 0.75Pc：挫屈（δ → ∞）', 12, INK, 'end', True)
     s.line(ax.X(0), ax.Y(1), ax.X(1), ax.Y(1), '#9e9e9e', 1, '3 3')
     s.text(ax.X(0.62), ax.Y(1) + 18, 'δns ≥ 1.0 下限（細點線＝未截平的 Cm/(1−x)）', 11, '#616161')
-    x0, d0 = 400 / (0.75 * 1362), 0.822 / (1 - 400 / (0.75 * 1362))
+    x0, d0 = 400 / (0.75 * 1089.15), 0.822 / (1 - 400 / (0.75 * 1089.15))
     s.circ(ax.X(x0), ax.Y(d0), 6.5, '#e65100', '#fff', 1.6)
     s.line(ax.X(x0), ax.Y(d0), ax.X(x0), ax.Y(0), '#e65100', 1, '3 3')
     s.line(ax.X(x0), ax.Y(d0), ax.X(x0) - 30, ax.Y(d0) - 38, '#e65100', 1)
-    label_box(s, ax.X(x0) - 12, ax.Y(d0) - 70, [(f'RC-2006-2：{x0:.3f} → δns = {d0:.3f}', True), ('Mc = 1.351 × 27 = 36.5 tf·m', False)], '#e65100', anchor='end')
+    label_box(s, ax.X(x0) - 12, ax.Y(d0) - 70, [(f'RC-2006-2：{x0:.3f} → δns = {d0:.3f}', True), ('Mc = 1.611 × 27 = 43.5 tf·m', False)], '#e65100', anchor='end')
     s.text(ax.X(0.4), ax.Y(4.75), '常見健康範圍 0.2–0.6', 11.5, GRN, 'middle', True)
     s.line(90, 368, 122, 368, BLUE, 3)
     s.text(128, 372, 'Cm = 1.0', 12)

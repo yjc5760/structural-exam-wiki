@@ -322,7 +322,8 @@ def ex2022():
     r['A'] = e['bo'] ** 2 - bi ** 2
     r['Z'] = (e['bo'] ** 3 - bi ** 3) / 4
     r['lc'] = lam_c(e['KLr'], e['Fy'], e['E'])
-    r['Fcr'] = Fcr_lrfd(r['lc'], e['Fy'])
+    l = r['lc']   # 銲接箱型受壓構材：極限 §6.6（λc ≤ 1.5）
+    r['Fcr'] = (0.211 * l ** 3 - 0.57 * l ** 2 - 0.06 * l + 1.0) * e['Fy']
     r['phiPn'] = 0.85 * r['Fcr'] * r['A']
     r['phiMn'] = 0.9 * e['Fy'] * r['Z'] / 100        # tf·m
     r['pr'] = e['Pu'] / r['phiPn']

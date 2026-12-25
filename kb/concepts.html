@@ -30,11 +30,19 @@ ul.items{margin:4px 0 6px;padding-left:20px}ul.items li{margin:3px 0}.t{font-wei
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:.88rem}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.08)}
 .qlink{display:inline-block;margin:2px 4px 2px 0;font-size:.82rem;text-decoration:none;color:var(--c,var(--ac))}
 .note{font-size:.82rem;color:var(--mut)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-radius:4px}
+.cl{border-top:1px solid var(--line);padding:6px 0}.clr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 14px;align-items:start}
+.clb{display:flex;gap:8px;align-items:baseline;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;padding:3px 0;cursor:pointer}.clb code{white-space:nowrap}.clb:hover .ct{text-decoration:underline}
+.clb::before{content:"▸";color:var(--ac)}.clb[aria-expanded=true]::before{content:"▾"}
+.clx{border-left:3px solid var(--ac);background:rgba(127,127,127,.07);border-radius:0 8px 8px 0;margin:6px 0 8px;padding:8px 14px;font-size:.92rem;line-height:1.75;overflow-wrap:anywhere}.clx p{margin:5px 0}.clx p.ed{color:var(--mut);font-size:.84rem}
+.clx .tw{position:relative;overflow-x:auto;margin:6px 0 10px}.clx table{display:table;width:auto;min-width:50%}.clx th,.clx td{overflow-wrap:normal;min-width:4.5em}.clx .katex-display{overflow-x:auto;overflow-y:hidden;margin:.5em 0;padding:3px 0}
+.clx p>.katex{white-space:normal}
+@media (max-width:760px){.clr{grid-template-columns:minmax(0,1fr)}.clx{padding:8px 10px}}
 .more{display:block;margin:10px auto;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}</style></head><body><div class="wrap">
 <nav><a href="search.html">🔎 全站搜尋</a><a href="traps.html">⚠️ 陷阱字典</a><a href="l3.html">🧠 L3 深層知識</a><a href="concepts.html" class=on>🏷️ 概念與跨科</a><a href="trust.html">🛡️ 可信度</a><a href="../index.html">🏠 五科首頁</a></nav><h1>概念與跨科脈絡</h1><p class="sub">概念字典 <code>concept_vocabulary.json</code> 把同義標籤歸成一個概念；跨科脈絡 <code>cross_subject_links.json</code> 只記單元層連結，共同概念由標籤自動算出。標「待確認」者請審閱後把 confirmed 改 true。</p>
-<h2 style="font-size:1.05rem">跨科脈絡（已整理）</h2><div id="chains"></div><h2 style="font-size:1.05rem">跨科共同概念最多的單元組合（自動偵測，未確認）</h2><div id="sugg"></div><h2 style="font-size:1.05rem">規範條文反查</h2><div id="ccov"></div><div id="clauses"></div><h2 style="font-size:1.05rem">概念字典</h2><div class="bar"><input type="search" id="cf" placeholder="篩選概念或標籤"></div><p class="note" id="cinfo"></p><div id="cout"></div>
+<h2 style="font-size:1.05rem">跨科脈絡（已整理）</h2><div id="chains"></div><h2 style="font-size:1.05rem">跨科共同概念最多的單元組合（自動偵測，未確認）</h2><div id="sugg"></div><h2 style="font-size:1.05rem">規範條文反查</h2><p class="note">展開規範後，點條號或標題可看條文原文。</p><div id="ccov"></div><div id="clauses"></div><h2 style="font-size:1.05rem">概念字典</h2><div class="bar"><input type="search" id="cf" placeholder="篩選概念或標籤"></div><p class="note" id="cinfo"></p><div id="cout"></div>
 </div>
-<script src="kb-data.js"></script>
+<script src="kb-data.js?v=980eb4f911"></script>
+<script src="clause-data.js?v=0f2209a55d"></script>
 <script>
 const S=KB.subjects, T=KB.tiers;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -58,6 +66,14 @@ document.getElementById('sugg').innerHTML=`<table><tr><th>單元 A</th><th>單�
 const cov=Object.keys(S).map(s=>{const q=KB.q.filter(r=>r.s===s);return [s,q.length,q.filter(r=>r.cc.length).length,q.filter(r=>r.ck&&!r.cc.length).length,q.filter(r=>!r.ck)]});
 document.getElementById('ccov').innerHTML=`<p class="note">這裡只列題解主線用到、且對照過規範原文的條文，不是規範的全部條文。沒有出現的題目分兩種：核對過但主線沒有用到條文（例如純力學題），或尚未核對。</p><table style="margin-bottom:10px"><tr><th>科目</th><th>題數</th><th>已標註條文</th><th>核對過、主線沒有條文</th><th>尚未核對或缺規範原文</th></tr>${cov.map(([s,n,a,b,c])=>`<tr><td><b style="color:${S[s].color}">${s}</b> ${S[s].name}</td><td>${n}</td><td>${a}</td><td>${b||''}</td><td>${c.length?c.length+' 題'+(c.length<=10?'：'+c.map(r=>qlink(r.id)).join(''):''):''}</td></tr>`).join('')}</table>`;
 const cg={};Object.entries(KB.clauses).forEach(([k,qs])=>{const i=k.indexOf(':');(cg[k.slice(0,i)]=cg[k.slice(0,i)]||[]).push([k.slice(i+1),qs])});
-document.getElementById('clauses').innerHTML=Object.entries(cg).map(([c,l])=>{const [b,v]=c.split('@');return `<details><summary>${esc(KB.codeNames[b]||b)}${v?`（${esc(v)}${v.length<4?' 年版':''}）`:''}：${l.length} 條、${new Set(l.flatMap(x=>x[1])).size} 題</summary><table><tr><th style="white-space:nowrap">條號</th><th>題目</th></tr>${l.map(([n,qs])=>`<tr><td><code>${esc(n)}</code></td><td>${qs.map(qlink).join('')}</td></tr>`).join('')}</table><p class="note">索引代碼：<code>${esc(c)}</code></p></details>`}).join('');
+const CT=(window.KBC||{}).t||{},CS=(window.KBC||{}).src||{};
+document.getElementById('clauses').innerHTML=Object.entries(cg).map(([c,l])=>{const [b,v]=c.split('@');return `<details><summary>${esc(KB.codeNames[b]||b)}${v?`（${esc(v)}${v.length<4?' 年版':''}）`:''}：${l.length} 條、${new Set(l.flatMap(x=>x[1])).size} 題</summary>${l.map(([n,qs])=>{const t=CT[c+':'+n];return `<div class="cl"><div class="clr">${t?`<button class="clb" type="button" aria-expanded="false" data-c="${esc(c+':'+n)}"><code>${esc(n)}</code><span class="ct">${esc(t[0])}</span></button>`:`<div><code>${esc(n)}</code> <span class="note">（條文內容尚未建檔）</span></div>`}<div>${qs.map(qlink).join('')}</div></div></div>`}).join('')}<p class="note">索引代碼：<code>${esc(c)}</code>${CS[c]?`　原文檔案：<code>${esc(CS[c])}</code>`:''}</p></details>`}).join('');
+// 條文內容點開才產生、才排公式；原文照錄，〔編註：…〕以灰字區別
+const para=x=>{if(Array.isArray(x))return `<div class="tw"><table><tr>${x[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${x.slice(1).map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const k=x.startsWith('〔編註')?'ed':'';return `<p${k?` class="${k}"`:''}>${esc(x)}</p>`};
+document.getElementById('clauses').addEventListener('click',e=>{const b=e.target.closest('.clb');if(!b)return;const row=b.closest('.cl');let x=row.querySelector('.clx');
+ if(!x){const t=CT[b.dataset.c],c=b.dataset.c.split(':')[0];x=document.createElement('div');x.className='clx';x.hidden=true;
+  x.innerHTML=t[3].map(para).join('')+`<p class="note">${t[2]?esc(t[2])+'。':''}照錄規範本文，不含解說。出處：原文 PDF 第 ${esc(t[1].replace(/,/g,'、'))} 頁。</p>`;row.appendChild(x);math(x)}
+ x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))});
 </script>
 </body></html>

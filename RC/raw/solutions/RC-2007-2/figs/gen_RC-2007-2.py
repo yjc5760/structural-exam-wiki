@@ -21,7 +21,7 @@ AS1 = AS2 = 4 * 5.07; ASP, DP = 8.55, 6.5                       # 8-D25 兩排�
 WD = 2.4 * 0.30 * 0.60 * 10 + 1.0                                # kgf/cm（自重＋0.1 tf/m）
 WS = WD + 0.2 * 20.0; WT = WD + 20.0                             # D＋0.2L、D＋L
 
-EC = 15000 * math.sqrt(FC); N = ES / EC
+EC = 12000 * math.sqrt(FC); N = ES / EC      # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
 IG = B * H ** 3 / 12; MCR = 2 * math.sqrt(FC) * IG / (H / 2)
 _a, _b = B / 2, (N - 1) * ASP + N * (AS1 + AS2)
 _c = -((N - 1) * ASP * DP + N * (AS1 * D1 + AS2 * D2))
@@ -52,7 +52,7 @@ def fig1_curve():
     cv.text_px(W / 2, 32, f"{TAG} 圖 1　載重–跨中即時撓度曲線：差值法 vs 直接法", 17.5, weight="700")
     cv.text_px(W / 2, 57, "曲線由 Δ(w)＝5wL^{4}/(384 E_{c} I_{e}(w)) 逐點現算；I_{e} 隨載重水準下降，所以曲線上彎", 13, C["muted"])
     x0, y0, pw, ph = 100, 90, 560, 420          # 繪圖區（像素，y 向上）
-    wmax, dmax = 28.0, 1.5
+    wmax, dmax = 28.0, 1.75
     X = lambda w: x0 + w / wmax * pw
     Y = lambda d: y0 + d / dmax * ph
     cv.line((x0, y0), (x0 + pw, y0), C["member"], 1.6)
@@ -60,7 +60,7 @@ def fig1_curve():
     for w in range(0, 29, 4):
         cv.line((X(w), y0), (X(w), y0 - 6), C["member"], 1)
         cv.text((X(w), y0 - 20), f"{w}", 12, C["muted"])
-    for k in range(0, 7):
+    for k in range(0, 8):
         d = k * 0.25
         cv.line((x0, Y(d)), (x0 - 6, Y(d)), C["member"], 1)
         cv.text((x0 - 12, Y(d)), f"{d:.2f}", 12, C["muted"], anchor="end")
@@ -102,7 +102,7 @@ def fig1_curve():
     for i, (s, col) in enumerate(rows):
         if s:
             cv.text_px(tx, 120 + i * 26, s, 13, col, "start", weight="700" if i in (0, 8) else "400")
-    cv.text_px(W / 2, Hh - 24, f"E_{{c}}＝15000√f'c＝{EC:,.0f} kgf/cm²；I_{{cr}}＝{ICR:,.0f}；I_{{e}}：D {ie(WD*L*L/8):,.0f}、D＋0.2L {ie(WS*L*L/8):,.0f}、D＋L {ie(WT*L*L/8):,.0f}（cm^{{4}}）", 12.5, C["muted"])
+    cv.text_px(W / 2, Hh - 24, f"E_{{c}}＝12000√f'c＝{EC:,.0f} kgf/cm²；I_{{cr}}＝{ICR:,.0f}；I_{{e}}：D {ie(WD*L*L/8):,.0f}、D＋0.2L {ie(WS*L*L/8):,.0f}、D＋L {ie(WT*L*L/8):,.0f}（cm^{{4}}）", 12.5, C["muted"])
     return cv.svg()
 
 
@@ -110,10 +110,10 @@ FIGURES = [("1-load-deflection", fig1_curve, "直接法（把部分載重單獨�
 
 
 def check_solution():
-    for name, got, want, tol in [("Icr", ICR, 397629, 300), ("Ie_D", ie(WD * L * L / 8), 519606, 300),
-                                 ("Ie_DL", ie(WT * L * L / 8), 401793, 300),
-                                 ("㈠", DD, 0.218, 0.0015), ("㈡總", DS, 0.460, 0.0015), ("㈡增", SUS_INC, 0.242, 0.0015),
-                                 ("㈢", LIVE, 1.121, 0.0015), ("㈣", TOT1, 1.84, 0.006), ("㈤", TOT5, 2.06, 0.006)]:
+    for name, got, want, tol in [("Icr", ICR, 462928, 300), ("Ie_D", ie(WD * L * L / 8), 530322, 300),
+                                 ("Ie_DL", ie(WT * L * L / 8), 465540, 300),
+                                 ("㈠", DD, 0.266, 0.0015), ("㈡總", DS, 0.513, 0.0015), ("㈡增", SUS_INC, 0.246, 0.0015),
+                                 ("㈢", LIVE, 1.178, 0.0015), ("㈣", TOT1, 2.01, 0.006), ("㈤", TOT5, 2.25, 0.006)]:
         assert abs(got - want) <= tol, (name, got, want)
     print("check_solution：§4 對帳全過")
 

@@ -177,7 +177,7 @@ def rc2011_3():
     s = C.at(c)
     # 曲率韌性：使用軸力 N = Pn/1.3
     N = Pn / 1.3
-    Ec = 15000 * math.sqrt(C.fc)
+    Ec = 12000 * math.sqrt(C.fc)
     ey = C.ey
     As, Asp, d, dp, b = 3 * 8.143, 3 * 8.143, 54.0, 6.0, 40.0
 
@@ -202,7 +202,7 @@ def rc2011_3():
 def mu_phi_2011(N):
     """RC-2011-3 斷面在軸力 N（kgf）下的 φy、φu、μφ（同題解方法）。"""
     C = Col(40, 60, [(6, 3 * 8.143), (54, 3 * 8.143)], 350, 4200)
-    Ec = 15000 * math.sqrt(350); ey = C.ey
+    Ec = 12000 * math.sqrt(350); ey = C.ey
     As = Asp = 3 * 8.143; d, dp, b = 54.0, 6.0, 40.0
     def resid(k):
         return 0.5 * Ec * ey / (d - k) * k * b * k + Asp * (ES - Ec) * ey * (k - dp) / (d - k) - (N + As * C.fy)
@@ -268,7 +268,7 @@ def rc2017_2():
 
 
 def rc2006_2():
-    Ig_Ec = 130727e6      # Ec·Ig（題解值，kgf·cm²）
+    Ig_Ec = 12000 * math.sqrt(280) * 50 ** 4 / 12      # Ec·Ig（Ec 依 112 年版 §19.2.2.1）
     EI = 0.4 * Ig_Ec / 1.3
     klu = 540.0
     Pc = math.pi ** 2 * EI / klu ** 2
@@ -283,7 +283,7 @@ def rc2016_3():
     r = 0.3 * h
     klr = 0.9 * 800 / r
     lim = min(34 + 12 * 0.875, 40)
-    Ec = 15000 * math.sqrt(280)
+    Ec = 12000 * math.sqrt(280)   # 112 年版 §19.2.2.1(b)（考卷印舊式 15000）
     Ig = h ** 4 / 12
     EI = 0.25 * Ec * Ig
     Pc = math.pi ** 2 * EI / (0.9 * 800) ** 2

@@ -3,8 +3,8 @@
 """五科知識索引：由正本編譯「全站搜尋＋L3 深層知識索引＋陷阱字典＋信任標章＋概念反查」
 
 用法（根目錄執行）：
-  python scripts/build_kb_index.py            全部重建（kb/ 六頁＋題目瀏覽頁信任標章）
-  python scripts/build_kb_index.py --check    只檢查（概念字典、跨科脈絡、抽取失敗的題目），不寫檔
+  python scripts/build_kb_index.py            全部重建（kb/ 各頁＋題目瀏覽頁信任標章）
+  python scripts/build_kb_index.py --check    只檢查（概念字典、跨科脈絡、抽取失敗的題目、缺條文原文的條號），不寫檔
   python scripts/build_kb_index.py --no-badges  不動 XX/study/problems-view/
 
 只讀的來源（正本）：
@@ -15,9 +15,10 @@
   concept_vocabulary.json                          標籤同義詞與上位概念（根目錄）
   cross_subject_links.json                         跨科單元脈絡（根目錄）
   syllabus_taxonomy.json                           子項名稱
+  clause_texts/<索引代碼>.md                       規範條文原文（條文反查用；格式見 CLAUDE-SPEC.md「條文原文檔」）
 
 產出（全部可重跑覆寫，不手改）：
-  kb/kb-data.js · kb/search.html · kb/traps.html · kb/l3.html · kb/trust.html · kb/concepts.html
+  kb/kb-data.js · kb/clause-data.js（只有 concepts.html 載入）· kb/search.html · kb/traps.html · kb/l3.html · kb/trust.html · kb/concepts.html
   XX/study/problems-view/<id>.html 頁首 <!--trust-->…<!--/trust--> 一段（只動這一段）
 
 信任標章（由 ledger 與 verificationStatus 推得，不另存狀態欄位）：
@@ -28,6 +29,7 @@
   🟠 盲解不確定　🔴 分歧待處理：盲解與解析不同且尚未裁定　⚪ 未盲解
 2026-11-28 建立（知識庫升級第 1、2、4、5 步）。
 """
+import hashlib
 import html
 import json
 import re
@@ -470,6 +472,65 @@ def clause_key(c):
             [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.split(r"(\d+)", no) if x])
 
 
+# ───────────────────────── 條文原文（clause_texts/<規範代碼>@<版本>.md） ─────────────────────────
+CLAUSE_DIR = REPO / "clause_texts"
+CLAUSE_HEAD = re.compile(r"^## (\S+) \| ([^|]+?) \| p\.(\d+(?:,\d+)*)(?: \| (節錄[^|]*))?$")
+
+
+def load_clause_texts():
+    """讀條文原文檔。回傳 ({索引代碼: {title, pages, note, body}}, {規範: 原文檔案}, 錯誤清單)。
+    body 每個元素是一段文字（str）或一張表（list of rows，首列為表頭）。格式見 CLAUDE-SPEC.md「條文原文檔」。"""
+    texts, sources, errs = {}, {}, []
+    for f in sorted(CLAUSE_DIR.glob("*.md")):
+        code, cur, table = f.stem, None, None
+        for no, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            line = line.strip()
+            if line.startswith("|") and cur is not None:
+                cells = [c.strip() for c in line[1:].removesuffix("|").split("|")]
+                if table is None:
+                    table = [cells]
+                    cur["body"].append(table)
+                elif len(cells) != len(table[0]):
+                    errs.append(f"clause_texts/{f.name}:{no} 表格欄數與表頭不同")
+                elif not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                    table.append(cells)
+                continue
+            table = None
+            if line.startswith("## "):
+                m = CLAUSE_HEAD.match(line)
+                if not m:
+                    errs.append(f"clause_texts/{f.name}:{no} 條目標題格式不對：{line[:40]}")
+                    cur = {"body": []}
+                    continue
+                key = f"{code}:{m[1]}"
+                if key in texts:
+                    errs.append(f"clause_texts/{f.name}:{no} 條號重複：{m[1]}")
+                cur = texts[key] = {"title": m[2], "pages": m[3], "note": m[4] or "", "body": []}
+            elif cur is None:
+                if line.startswith("原文檔案："):
+                    sources[code] = line.split("：", 1)[1]
+                elif line.startswith("索引代碼：") and line.split("：", 1)[1] != code:
+                    errs.append(f"clause_texts/{f.name}:{no} 索引代碼與檔名不同")
+            elif line:
+                if line.replace("$$", "").count("$") % 2 or line.count("$$") % 2:
+                    errs.append(f"clause_texts/{f.name}:{no} 公式的 $ 沒有成對")
+                cur["body"].append(line)
+    errs += [f"clause_texts：{k} 沒有條文內容" for k, v in texts.items() if not v["body"]]
+    return texts, sources, errs
+
+
+def check_clause_texts(texts, rows):
+    """題目標了條文、卻沒有原文可看的，要提醒補；原文檔裡沒有題目使用的條文也提醒。"""
+    used = defaultdict(list)
+    for r in rows:
+        for c in r["cc"]:
+            used[c].append(r["id"])
+    warns = [f"條文原文缺漏：{c}（{'、'.join(used[c][:5])}{' 等' if len(used[c]) > 5 else ''}）→ 請補進 clause_texts/{c.split(':')[0]}.md"
+             for c in sorted(set(used) - set(texts), key=clause_key)]
+    warns += [f"條文原文沒有題目使用：{c}" for c in sorted(set(texts) - set(used), key=clause_key)]
+    return warns
+
+
 def check_vocab(vocab, rows, topics, links):
     errs, warns = [], []
     alltags = Counter(t for r in rows for t in r["tags"])
@@ -609,6 +670,13 @@ ul.items{margin:4px 0 6px;padding-left:20px}ul.items li{margin:3px 0}.t{font-wei
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:.88rem}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.08)}
 .qlink{display:inline-block;margin:2px 4px 2px 0;font-size:.82rem;text-decoration:none;color:var(--c,var(--ac))}
 .note{font-size:.82rem;color:var(--mut)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-radius:4px}
+.cl{border-top:1px solid var(--line);padding:6px 0}.clr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 14px;align-items:start}
+.clb{display:flex;gap:8px;align-items:baseline;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;padding:3px 0;cursor:pointer}.clb code{white-space:nowrap}.clb:hover .ct{text-decoration:underline}
+.clb::before{content:"▸";color:var(--ac)}.clb[aria-expanded=true]::before{content:"▾"}
+.clx{border-left:3px solid var(--ac);background:rgba(127,127,127,.07);border-radius:0 8px 8px 0;margin:6px 0 8px;padding:8px 14px;font-size:.92rem;line-height:1.75;overflow-wrap:anywhere}.clx p{margin:5px 0}.clx p.ed{color:var(--mut);font-size:.84rem}
+.clx .tw{position:relative;overflow-x:auto;margin:6px 0 10px}.clx table{display:table;width:auto;min-width:50%}.clx th,.clx td{overflow-wrap:normal;min-width:4.5em}.clx .katex-display{overflow-x:auto;overflow-y:hidden;margin:.5em 0;padding:3px 0}
+.clx p>.katex{white-space:normal}
+@media (max-width:760px){.clr{grid-template-columns:minmax(0,1fr)}.clx{padding:8px 10px}}
 .more{display:block;margin:10px auto;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}"""
 
 NAV = [("search.html", "🔎 全站搜尋"), ("traps.html", "⚠️ 陷阱字典"), ("l3.html", "🧠 L3 深層知識"),
@@ -627,7 +695,7 @@ function lazyMath(root){root.querySelectorAll('details').forEach(d=>d.addEventLi
 """
 
 
-def shell(fname, title, sub, body, script):
+def shell(fname, title, sub, body, script, extra=""):
     nav = "".join(f'<a href="{h}"{" class=on" if h == fname else ""}>{t}</a>' for h, t in NAV)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
@@ -641,7 +709,7 @@ def shell(fname, title, sub, body, script):
 <nav>{nav}</nav><h1>{title}</h1><p class="sub">{sub}</p>
 {body}
 </div>
-<script src="kb-data.js"></script>
+<script src="kb-data.js?v=@KBVER@"></script>{extra}
 <script>{COMMON_JS}
 {script}</script>
 </body></html>
@@ -724,7 +792,15 @@ document.getElementById('sugg').innerHTML=`<table><tr><th>單元 A</th><th>單�
 const cov=Object.keys(S).map(s=>{const q=KB.q.filter(r=>r.s===s);return [s,q.length,q.filter(r=>r.cc.length).length,q.filter(r=>r.ck&&!r.cc.length).length,q.filter(r=>!r.ck)]});
 document.getElementById('ccov').innerHTML=`<p class="note">這裡只列題解主線用到、且對照過規範原文的條文，不是規範的全部條文。沒有出現的題目分兩種：核對過但主線沒有用到條文（例如純力學題），或尚未核對。</p><table style="margin-bottom:10px"><tr><th>科目</th><th>題數</th><th>已標註條文</th><th>核對過、主線沒有條文</th><th>尚未核對或缺規範原文</th></tr>${cov.map(([s,n,a,b,c])=>`<tr><td><b style="color:${S[s].color}">${s}</b> ${S[s].name}</td><td>${n}</td><td>${a}</td><td>${b||''}</td><td>${c.length?c.length+' 題'+(c.length<=10?'：'+c.map(r=>qlink(r.id)).join(''):''):''}</td></tr>`).join('')}</table>`;
 const cg={};Object.entries(KB.clauses).forEach(([k,qs])=>{const i=k.indexOf(':');(cg[k.slice(0,i)]=cg[k.slice(0,i)]||[]).push([k.slice(i+1),qs])});
-document.getElementById('clauses').innerHTML=Object.entries(cg).map(([c,l])=>{const [b,v]=c.split('@');return `<details><summary>${esc(KB.codeNames[b]||b)}${v?`（${esc(v)}${v.length<4?' 年版':''}）`:''}：${l.length} 條、${new Set(l.flatMap(x=>x[1])).size} 題</summary><table><tr><th style="white-space:nowrap">條號</th><th>題目</th></tr>${l.map(([n,qs])=>`<tr><td><code>${esc(n)}</code></td><td>${qs.map(qlink).join('')}</td></tr>`).join('')}</table><p class="note">索引代碼：<code>${esc(c)}</code></p></details>`}).join('');
+const CT=(window.KBC||{}).t||{},CS=(window.KBC||{}).src||{};
+document.getElementById('clauses').innerHTML=Object.entries(cg).map(([c,l])=>{const [b,v]=c.split('@');return `<details><summary>${esc(KB.codeNames[b]||b)}${v?`（${esc(v)}${v.length<4?' 年版':''}）`:''}：${l.length} 條、${new Set(l.flatMap(x=>x[1])).size} 題</summary>${l.map(([n,qs])=>{const t=CT[c+':'+n];return `<div class="cl"><div class="clr">${t?`<button class="clb" type="button" aria-expanded="false" data-c="${esc(c+':'+n)}"><code>${esc(n)}</code><span class="ct">${esc(t[0])}</span></button>`:`<div><code>${esc(n)}</code> <span class="note">（條文內容尚未建檔）</span></div>`}<div>${qs.map(qlink).join('')}</div></div></div>`}).join('')}<p class="note">索引代碼：<code>${esc(c)}</code>${CS[c]?`　原文檔案：<code>${esc(CS[c])}</code>`:''}</p></details>`}).join('');
+// 條文內容點開才產生、才排公式；原文照錄，〔編註：…〕以灰字區別
+const para=x=>{if(Array.isArray(x))return `<div class="tw"><table><tr>${x[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${x.slice(1).map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const k=x.startsWith('〔編註')?'ed':'';return `<p${k?` class="${k}"`:''}>${esc(x)}</p>`};
+document.getElementById('clauses').addEventListener('click',e=>{const b=e.target.closest('.clb');if(!b)return;const row=b.closest('.cl');let x=row.querySelector('.clx');
+ if(!x){const t=CT[b.dataset.c],c=b.dataset.c.split(':')[0];x=document.createElement('div');x.className='clx';x.hidden=true;
+  x.innerHTML=t[3].map(para).join('')+`<p class="note">${t[2]?esc(t[2])+'。':''}照錄規範本文，不含解說。出處：原文 PDF 第 ${esc(t[1].replace(/,/g,'、'))} 頁。</p>`;row.appendChild(x);math(x)}
+ x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))});
 """
 
 TIER_DESC = {
@@ -739,11 +815,14 @@ TIER_DESC = {
 }
 
 
-def write_pages(data):
+def write_pages(data, clause_data):
     OUT.mkdir(exist_ok=True)
-    (OUT / "kb-data.js").write_text(
-        "// 由 scripts/build_kb_index.py 產生，請勿手改\nwindow.KB=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
-        encoding="utf-8")
+    js = "// 由 scripts/build_kb_index.py 產生，請勿手改\nwindow.KB=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (OUT / "kb-data.js").write_text(js, encoding="utf-8")
+    ver = hashlib.sha256(js.encode("utf-8")).hexdigest()[:10]   # 內容一變網址就變，瀏覽器不會拿快取的舊資料（2026-12-25）
+    cjs = "// 由 scripts/build_kb_index.py 從 clause_texts/ 產生，請勿手改；只有 concepts.html 載入\nwindow.KBC=" + json.dumps(clause_data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (OUT / "clause-data.js").write_text(cjs, encoding="utf-8")
+    cver = hashlib.sha256(cjs.encode("utf-8")).hexdigest()[:10]
     pages = {
         "search.html": shell("search.html", "全站搜尋", "五科題意、核心觀念、陷阱、L3 深層知識、標籤一次搜；同義詞自動展開（依 concept_vocabulary.json）。資料由正本編譯，勘誤後重跑 <code>python scripts/build_kb_index.py</code>。",
                              '<div class="bar"><input type="search" id="q" placeholder="例：Lb Lp、剪力遲滯、block shear、穿孔剪力、SRSS" autofocus>'
@@ -762,12 +841,12 @@ def write_pages(data):
         "concepts.html": shell("concepts.html", "概念與跨科脈絡", "概念字典 <code>concept_vocabulary.json</code> 把同義標籤歸成一個概念；跨科脈絡 <code>cross_subject_links.json</code> 只記單元層連結，共同概念由標籤自動算出。標「待確認」者請審閱後把 confirmed 改 true。",
                                '<h2 style="font-size:1.05rem">跨科脈絡（已整理）</h2><div id="chains"></div>'
                                '<h2 style="font-size:1.05rem">跨科共同概念最多的單元組合（自動偵測，未確認）</h2><div id="sugg"></div>'
-                               '<h2 style="font-size:1.05rem">規範條文反查</h2><div id="ccov"></div><div id="clauses"></div>'
+                               '<h2 style="font-size:1.05rem">規範條文反查</h2><p class="note">展開規範後，點條號或標題可看條文原文。</p><div id="ccov"></div><div id="clauses"></div>'
                                '<h2 style="font-size:1.05rem">概念字典</h2><div class="bar"><input type="search" id="cf" placeholder="篩選概念或標籤"></div><p class="note" id="cinfo"></p><div id="cout"></div>',
-                               CONCEPT_JS),
+                               CONCEPT_JS, f'\n<script src="clause-data.js?v={cver}"></script>'),
     }
     for name, txt in pages.items():
-        (OUT / name).write_text(txt, encoding="utf-8")
+        (OUT / name).write_text(txt.replace("@KBVER@", ver), encoding="utf-8")
 
 
 # ───────────────────────── 題目瀏覽頁標章 ─────────────────────────
@@ -811,6 +890,9 @@ def main(argv):
     vocab = load_json(REPO / "concept_vocabulary.json", {"concepts": []})
     links = load_json(REPO / "cross_subject_links.json", {"chains": []})
     errs, warns = check_vocab(vocab, rows, topics, links)
+    texts, sources, cerrs = load_clause_texts()
+    errs += cerrs
+    warns += check_clause_texts(texts, rows)
     for e in errs:
         print("✖", e)
     for w in warns:
@@ -820,8 +902,10 @@ def main(argv):
     ntr, nl3 = sum(len(r["traps"]) for r in rows), sum(len(r["l3"]) for r in rows)
     print(f"題目 {len(rows)}；陷阱 {ntr} 條（{sum(1 for r in rows if r['traps'])} 題）；L3 {nl3} 條（{sum(1 for r in rows if r['l3'])} 題）")
     print("可信度：" + "、".join(f"{TIERS[k][1]} {n}" for k, n in sorted(Counter(r['tr'] for r in rows).items(), key=lambda x: TIERS[x[0]][3])))
+    tagged = {c for r in rows for c in r["cc"]}
+    print(f"規範條文：已標註 {len(tagged)} 條，有原文 {len(tagged & set(texts))} 條")
     if errs:
-        sys.exit("概念字典或跨科脈絡有錯誤，未寫檔")
+        sys.exit("概念字典、跨科脈絡或條文原文檔有錯誤，未寫檔")
     if check:
         return
     cout, hot, chains, sugg, clauses = derive(rows, vocab, links, topics)
@@ -833,8 +917,8 @@ def main(argv):
         "tiers": TIERS, "q": rows, "concepts": cout, "hot": hot, "chains": chains, "sugg": sugg, "clauses": clauses, "codeNames": CODE_NAMES,
         "stats": {"tags": len(used), "conceptTags": sum(1 for t in used if any(t in c["syn"] for c in cout))},
     }
-    write_pages(data)
-    print(f"→ kb/（6 個檔，kb-data.js {(OUT / 'kb-data.js').stat().st_size / 1024:,.0f} KB）")
+    write_pages(data, {"src": sources, "t": {k: [v["title"], v["pages"], v["note"], v["body"]] for k, v in texts.items()}})
+    print(f"→ kb/（7 個檔，clause-data.js {(OUT / 'clause-data.js').stat().st_size / 1024:,.0f} KB，kb-data.js {(OUT / 'kb-data.js').stat().st_size / 1024:,.0f} KB）")
     if "--no-badges" not in argv:
         n, miss = apply_badges(rows)
         print(f"→ 題目瀏覽頁信任標章：更新 {n} 頁" + (f"；找不到頁面或頁首 {len(miss)} 題：{' '.join(miss[:10])}" if miss else ""))

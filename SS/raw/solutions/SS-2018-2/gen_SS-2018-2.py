@@ -38,10 +38,24 @@ Q_BT = Q_BI / Q_T                                # 23.0
 Q_LR_AISC = 1.40 * math.sqrt(Q_E / Q_FY)         # 34.8
 Q_LR_TW = 63 / math.sqrt(Q_FY)                   # 34.7（現行台灣規範 表4.5-1 箱型翼板 λr）
 Q_KLR = max(Q_K1, Q_K2) * Q_L / Q_R              # 30.55
-Q_LC = Q_KLR / math.pi * math.sqrt(Q_FY / Q_E)   # 0.391
-Q_FCR = math.exp(-0.419 * Q_LC ** 2) * Q_FY      # 3.095
-Q_PN = Q_FCR * Q_A
-Q_PHI = {"0.85（現行台灣規範）": 0.85, "0.90（AISC 360-16，對照）": 0.90}
+Q_LC = round(Q_KLR / math.pi * math.sqrt(Q_FY / Q_E), 3)   # 0.391（與解析逐步取位一致）
+
+
+def box66(l):
+    """極限設計法 §6.6 銲接箱型受壓構材 Fcr/Fy"""
+    return 0.211 * l ** 3 - 0.57 * l ** 2 - 0.06 * l + 1.0 if l <= 1.5 else 0.764 / l ** 2
+
+
+def gen62(l):
+    """一般受壓構材（考卷參考公式）Fcr/Fy"""
+    return math.exp(-0.419 * l ** 2) if l <= 1.5 else 0.877 / l ** 2
+
+
+Q_FCR = box66(Q_LC) * Q_FY                       # 2.977（主線 §6.6）
+Q_PN = Q_FCR * Q_A                               # 2,926
+Q_PN_P = gen62(Q_LC) * Q_FY * Q_A                # 3,043（考卷式，對照）
+Q_CASES = [("主線：台灣 §6.6，φc = 0.85", 0.85, Q_PN), ("對照：考卷式，φc = 0.85", 0.85, Q_PN_P),
+           ("對照：AISC 360，φc = 0.90", 0.90, Q_PN_P)]
 
 
 def fig1_section():
@@ -97,31 +111,34 @@ def fig2_strength():
     cv.text_px((X0 + X1) / 2, YB + 42, "λc", 13, C["text"], weight="700")
     cv.text_px(X0 - 4, YT - 18, "Fcr / Fy", 13, C["text"], "start", weight="700")
     ls = [lmax * i / 250 for i in range(0, 251)]
-    cv.poly([(PX(l), H1 - PY(math.exp(-0.419 * l * l) if l <= 1.5 else 0.877 / l ** 2)) for l in ls], C["bmd"], 2.8)
+    cv.poly([(PX(l), H1 - PY(gen62(l))) for l in ls], C["muted"], 1.6, dash="6 4")
+    cv.poly([(PX(l), H1 - PY(box66(l))) for l in ls], C["bmd"], 2.8)
+    cv.text_px(PX(1.55), PY(0.70), "虛線：一般柱（考卷式）", 12, C["muted"], "start")
+    cv.text_px(PX(0.45), PY(0.30), "實線：銲接箱型（§6.6）", 12, C["bmd"], "start", weight="700")
     _hl(cv, H1, PX(1.5), YB, PX(1.5), YT, C["accent"], 1.2, dash="5 4")
     cv.text_px(PX(1.5) + 4, YT + 6, "1.5", 12, C["accent"], "start")
     rr = Q_FCR / Q_FY
     _hl(cv, H1, PX(Q_LC), YB, PX(Q_LC), PY(rr), C["load"], 1.2, dash="4 3")
     cv.dot((PX(Q_LC), H1 - PY(rr)), 6.5, fill=C["load"])
-    cv.text_px(PX(Q_LC) + 10, PY(0.42), f"λc = {Q_LC:.3f}", 12.5, C["load"], "start", weight="700")
-    cv.text_px(PX(Q_LC) + 10, PY(0.42) + 22, f"Fcr/Fy = {rr:.4f}", 12.5, C["load"], "start")
+    cv.text_px(PX(Q_LC) + 10, PY(0.60), f"λc = {Q_LC:.3f}", 12.5, C["load"], "start", weight="700")
+    cv.text_px(PX(Q_LC) + 10, PY(0.60) + 22, f"Fcr/Fy = {rr:.4f}", 12.5, C["load"], "start")
     x0, sc = 610, 0.11
     cv.text_px(x0, 140, f"Fcr = {rr:.4f} × {Q_FY} = {Q_FCR:.3f}", 13, C["text"], "start")
     cv.text_px(x0, 170, f"Pn = {Q_FCR:.3f} × {Q_A:.2f} = {Q_PN:,.0f} tf", 13, C["text"], "start")
-    for i, (lab, phi) in enumerate(Q_PHI.items()):
+    for i, (lab, phi, pn) in enumerate(Q_CASES):
         y = 230 + i * 92
-        cap = phi * Q_PN
-        cv.text_px(x0, y - 22, f"φc = {lab}", 12.5, C["text"], "start")
+        cap = phi * pn
+        cv.text_px(x0, y - 22, lab, 12.5, C["text"], "start")
         cv.rect_px(x0, y - 10, sc * cap, 20, C["fill_m"], 3, stroke=C["bmd"], sw=1.2)
         cv.rect_px(x0, y - 10, sc * Q_PU, 20, C["load"], 3)
         cv.text_px(x0 + sc * cap + 6, y, f"{cap:,.0f}", 12.5, C["bmd"], "start", weight="700")
         cv.text_px(x0, y + 26, f"Pu / φcPn = {Q_PU:,.0f} / {cap:,.0f} = {Q_PU / cap:.3f}", 12.5, C["bmd"], "start", weight="700")
-    cv.text_px(x0, H1 - 46, "紅：Pu = 1,119 tf；外框：φcPn", 12, C["muted"], "start")
+    cv.text_px(x0, H1 - 36, "紅：Pu = 1,119 tf；外框：φcPn", 12, C["muted"], "start")
     path = os.path.join(OUT, f"{TAG}-fig-2-strength.svg")
     compose([cv], cols=1,
             title=f"圖 2　λc = {Q_LC:.3f}（非彈性），φcPn = {0.85 * Q_PN:,.0f} tf，Pu / φcPn = {Q_PU / (0.85 * Q_PN):.3f} ⇒ OK",
             sub="控制方向取兩個 K 的大者 2.397；正方形斷面兩軸 r 相同",
-            note="取較小 K（2.284）會高估強度；λc ≤ 1.5 才用指數式",
+            note="取較小 K（2.284）會高估強度；考卷式是一般柱曲線，銲接箱型柱在台灣規範另有較低的 §6.6",
             path=path)
     return path
 

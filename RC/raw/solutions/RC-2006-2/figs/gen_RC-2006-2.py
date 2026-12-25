@@ -41,7 +41,7 @@ R    = 0.3 * H                       # 方形斷面的迴轉半徑近似
 SLEND = K * LU / R
 RATIO = M1 / M2                      # 單曲率取正（ACI 318-02 慣例）
 LIMIT = min(40.0, 34 - 12 * RATIO)
-EC   = 15000 * math.sqrt(FC)
+EC   = 12000 * math.sqrt(FC)            # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
 IG   = B * H ** 3 / 12
 # I_se：3×3 扣中心 → 繞形心軸，兩外排各 3 根 @ 18 cm，中排 2 根 @ 0
 ARM  = H / 2 - COVER_TO_BAR
@@ -233,9 +233,9 @@ def fig3_magnifier():
     cv.dot((t0, Y(DNS_S)), 6.4, fill=C["load"], stroke="#FFFFFF", w=2.0)
     cv.line((t0, Y(1)), (t0, Y(DNS_S)), C["load"], 1.4, dash="4 4")
     cv.line((0, Y(DNS_S)), (t0, Y(DNS_S)), C["load"], 1.4, dash="4 4")
-    cv.text_px(cv.X(t0) + 12, cv.Y(Y(DNS_S)) - 14,
+    cv.text_px(cv.X(t0) + 12, cv.Y(Y(DNS_S)) + 22,
                f"本題 δ_{{ns}} = {DNS_S:.3f}", 13.5, C["load"], "start", weight="700")
-    cv.text_px(cv.X(t0) + 12, cv.Y(Y(DNS_S)) + 8,
+    cv.text_px(cv.X(t0) + 12, cv.Y(Y(DNS_S)) + 44,
                f"P_u/(0.75P_c) = {t0:.4f}", 12.2, C["muted"], "start")
 
     # 精確 EI 的對照點
@@ -388,19 +388,19 @@ def main():
         ("kl_u/r",   SLEND,    36.0,     0.001),
         ("M1/M2",    RATIO,    0.5556,   0.0005),
         ("界限",      LIMIT,    27.333,   0.005),
-        ("E_c",      EC,       250998,   3),
+        ("E_c",      EC,       200798,   3),
         ("I_g",      IG,       520833,   1),
         ("I_se",     ISE,      15824,    1),
-        ("EI 簡化",   EI_S,     4.0224e10, 5e6),
-        ("P_c 簡化",  PC_S*TF,  1361.4,   0.3),
+        ("EI 簡化",   EI_S,     3.2179e10, 5e6),
+        ("P_c 簡化",  PC_S*TF,  1089.2,   0.3),
         ("C_m",      CM,       0.8222,   0.0005),
-        ("δ_ns",     DNS_S,    1.3518,   0.0005),
+        ("δ_ns",     DNS_S,    1.6112,   0.0005),
         ("M_2,min",  M2MIN*TFM, 12.0,    0.01),
-        ("M_c",      MC_S*TFM, 36.50,    0.02),
-        ("EI 精確",   EI_P,     4.4944e10, 5e6),
-        ("P_c 精確",  PC_P*TF,  1521.2,   0.3),
-        ("δ_ns 精確", DNS_P,    1.2661,   0.0005),
-        ("M_c 精確",  MC_P*TFM, 34.19,    0.02),
+        ("M_c",      MC_S*TFM, 43.50,    0.02),
+        ("EI 精確",   EI_P,     4.0921e10, 5e6),
+        ("P_c 精確",  PC_P*TF,  1385.0,   0.3),
+        ("δ_ns 精確", DNS_P,    1.3371,   0.0005),
+        ("M_c 精確",  MC_P*TFM, 36.10,    0.02),
     ]
     print("── 與 RC-2006-2.md §4 對帳 ──")
     for name, got, want, tol in checks:

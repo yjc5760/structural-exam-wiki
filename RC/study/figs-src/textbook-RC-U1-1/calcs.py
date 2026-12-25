@@ -39,7 +39,7 @@ def tfm(m):  # kgf·cm → tf·m
     return m / 1e5
 
 
-def ec(fc, k=15000):
+def ec(fc, k=12000):
     return k * math.sqrt(fc)
 
 
@@ -318,7 +318,7 @@ def rc2024_1():
 
 
 # ------------------------------------------------------------ 第 7 章：彎矩–曲率
-def mphi(fc, b=40.0, h=60.0, d=53.0, As=None, fy=4200.0, k_ec=15000):
+def mphi(fc, b=40.0, h=60.0, d=53.0, As=None, fy=4200.0, k_ec=12000):
     As = As if As is not None else 4 * AB['D25']
     Ecc = ec(fc, k_ec)
     n = ES / Ecc

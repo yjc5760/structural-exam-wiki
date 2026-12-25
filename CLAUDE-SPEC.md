@@ -81,7 +81,7 @@
 | `dashboard-data.js` | `XX/` | 只由 `scripts/refresh_dashboard.py` 產生 |
 | `concept_vocabulary.json` | 根目錄 | 受控概念字典；格式與規則寫在檔內 `_meta`；改完跑 `python scripts/build_kb_index.py --check` |
 | `cross_subject_links.json` | 根目錄 | 跨科單元脈絡；`units` 只能填合法子項 id；`confirmed` 由使用者改 |
-| `kb/*.html`、`kb/kb-data.js` | 根目錄 | 只由 `scripts/build_kb_index.py` 產生，不手改 |
+| `kb/*.html`、`kb/kb-data.js` | 根目錄 | 只由 `scripts/build_kb_index.py` 產生，不手改；頁面以 `kb-data.js?v=<內容雜湊>` 載入，避免瀏覽器用到快取的舊資料 |
 | 題目瀏覽頁 `<!--trust-->…<!--/trust-->` | `XX/study/problems-view/` | 信任標章，只由 `scripts/build_kb_index.py` 寫入 |
 
 ---
@@ -126,6 +126,22 @@
 - 斷面分析的通用基本假設（如 RC 第 22.2 節的應變諧和、等值應力塊）不逐題標；`22.2.2.4.3`（β₁）只在 β₁ 不是 0.85 或題解明引時標。
 - `"codeClauses": []` 表示已核對、主線沒有用到規範條文；**沒有這個欄位**表示尚未核對或缺規範原文。`kb/concepts.html` 的標註進度依此計算。
 規範改版時，`kb/concepts.html`「規範條文反查」可列出引用舊版條文的題目。
+
+**條文原文檔**（2026-12-25 起）：每一條標進 `codeClauses` 的條文，都要在根目錄 `clause_texts/<代碼>@<版本>.md` 有標題與原文，
+供「規範條文反查」點開閱讀。缺原文時 `build_kb_index.py`（含 `--check`）會列出「條文原文缺漏」；檔案格式錯誤則停止寫檔。
+
+```
+索引代碼：TW-RC@112
+原文檔案：RC/raw/codes/….pdf
+
+## 22.9.4.2 | 剪力摩擦 › 標稱剪力強度 | p.406 | 節錄：……（全文收錄時省略這一欄）
+
+段落之間空一行；行內公式 $…$，獨立公式 $$… \tag{22.9.4.2}$$，表格用 Markdown 表格。
+```
+
+- 只照錄規範**條文本文**，不改寫、不收解說；頁碼是 PDF 頁次。條文很長時可只收題目用到的項次，並在「節錄」欄寫明收了哪些。
+- 公式與表格一律看頁面影像轉 LaTeX，不可只靠文字擷取（會漏符號、上下標）。看不清楚的標出來，不猜。
+- 原文疑似誤植時照印，另起一段寫〔編註：…〕說明；圖不收，用〔編註：…〕指回原文頁。
 
 | 代碼 | 規範 | 現行版本（以 `XX/SUBJECT.md` §7 為準） |
 |------|------|------|

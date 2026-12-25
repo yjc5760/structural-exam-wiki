@@ -22,7 +22,7 @@ U_EY = U_FY / U_ES
 
 
 def ductility(fc):
-    n = U_ES / (15000 * math.sqrt(fc))
+    n = U_ES / (12000 * math.sqrt(fc))      # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
     rho = U_AS / (U_B * U_D)
     k = math.sqrt((n * rho) ** 2 + 2 * n * rho) - n * rho
     phy = U_EY / (U_D * (1 - k))
@@ -85,9 +85,9 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for fn, sec, catches in FIGURES:
         print(f"{os.path.basename(fn()):<32} {sec:<18} 攔：{catches}")
-    exp = [(0.3433, 5.916e-5, 14.03, 2.138e-4, 3.61), (0.3242, 5.748e-5, 10.53, 2.850e-4, 4.96)]   # §4
+    exp = [(0.3746, 6.212e-5, 14.03, 2.138e-4, 3.44), (0.3543, 6.016e-5, 10.53, 2.850e-4, 4.74)]   # §4
     for r, (k, py, c, pu, mu) in zip(RU, exp):
         assert abs(r["k"] - k) < 2e-4 and abs(r["phy"] / py - 1) < 2e-3 and abs(r["c"] - c) < 0.01
         assert abs(r["phu"] / pu - 1) < 2e-3 and abs(r["mu"] - mu) < 0.006
-    assert abs(RU[1]["mu"] / RU[0]["mu"] - 1.37) < 0.005
+    assert abs(RU[1]["mu"] / RU[0]["mu"] - 1.38) < 0.005
     print("assert（解題圖解）OK")

@@ -441,7 +441,7 @@ def fig7():
     A, I, Sb, e, dp = 3600.0, 2_430_000.0, 54_000.0, 35.0, 80.0
     Pe = 6.16 * 9900
     fcp = 350.0
-    Ec = 15000 * math.sqrt(fcp)
+    Ec = 12000 * math.sqrt(fcp)   # 112 年版 §19.2.2.1(b)
     EI = Ec * I
     fr = 2.0 * math.sqrt(fcp)
     Mbal = Pe * e

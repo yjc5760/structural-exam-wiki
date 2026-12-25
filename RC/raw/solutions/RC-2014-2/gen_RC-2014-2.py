@@ -21,7 +21,7 @@ TAG = "RC-2014-2"
 B, H, D = 30.0, 60.0, 53.5
 FC, FY, AS, EEL = 210.0, 4200.0, 30.4, 0.00055
 ES, ECU = 2.04e6, 0.003
-EC = 15000 * math.sqrt(FC)                 # 卷首公式
+EC = 12000 * math.sqrt(FC)                 # 112 年版 §19.2.2.1(b)（2026-12-25 由考卷舊式 15000 更正）
 N = ES / EC
 FR = 2.0 * math.sqrt(FC)                   # §4 採規範 fr = 2√f'c（考卷未給）
 B1 = 0.85
@@ -90,10 +90,10 @@ if __name__ == "__main__":
     for fn, sec, catches in FIGURES:
         print(f"{os.path.basename(fn()):<32} {sec:<18} 攔：{catches}")
     # 與 RC-2014-2.md §4 公佈值核對
-    assert round(N, 3) == 9.385 and round(YBAR, 2) == 32.92 and round(IT) == 663307
-    # §4 公佈 Mcr = 7.097、Mn = 53.10（中間值四捨五入鏈造成末位差），圖上取 7.10、53.1
-    assert abs(MCR / 1e5 - 7.097) < 0.002 and round(PCR * 1e6, 3) == 4.923
-    assert round(KD, 2) == 23.78 and round(PEL * 1e5, 3) == 2.313 and round(MEL / 1e5, 2) == 19.43
+    assert round(N, 3) == 11.731 and round(YBAR, 2) == 33.61 and round(IT) == 692517
+    # §4 公佈 Mcr = 7.604、Mn = 53.10（中間值四捨五入鏈造成末位差），圖上取 7.60、53.1
+    assert abs(MCR / 1e5 - 7.604) < 0.002 and round(PCR * 1e6, 3) == 6.314
+    assert round(KD, 2) == 25.71 and round(PEL * 1e5, 3) == 2.140 and round(MEL / 1e5, 2) == 16.57
     assert round(C_, 2) == 28.05 and round(PU * 1e4, 3) == 1.070 and abs(MN / 1e5 - 53.10) < 0.02
-    assert round(PU / PCR, 1) == 21.7 and round(MN / MCR, 2) == 7.48
+    assert round(PU / PCR, 1) == 16.9 and round(MN / MCR, 2) == 6.98
     print("assert OK")

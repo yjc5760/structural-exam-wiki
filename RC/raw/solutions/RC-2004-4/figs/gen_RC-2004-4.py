@@ -101,7 +101,7 @@ FIGURES = [("1-problem", fig1_problem, "柱 70 cm 讀成 Y 向；單曲率讀成
 
 # ══ 解題圖解（2026-11-15 圖解補繪 DIAG-RC-U3-3-B2；數值由常數現算，檔尾對 §4 assert）══
 from structdraw import Canvas as _Cv
-EC4 = 15000 * math.sqrt(280.0)
+EC4 = 12000 * math.sqrt(280.0)   # 112 年版 §19.2.2.1(b)（2026-12-25 由考卷舊式 15000 更正）
 PD4, PL4 = 200.0, 100.0
 PU4 = 1.2 * PD4 + 1.6 * PL4                       # §4 ①
 BD4 = 1.2 * PD4 / PU4                             # βdns（軸力比）
@@ -197,8 +197,8 @@ def check_solution():
     for name, got, want, tol in [("Pu", PU4, 400, 1e-9), ("Mxb", MXB, 27.2, 1e-9), ("Myt", MYT, 31.2, 1e-9),
                                  ("klx", SX4["klr"], 35.33, 0.005), ("limx", SX4["lim"], 23.41, 0.005),
                                  ("kly", SY4["klr"], 25.24, 0.005), ("limy", SY4["lim"], 25.69, 0.005),
-                                 ("Pcx", SX4["Pc"], 1607.6, 0.05), ("Cmx", SX4["Cm"], 0.953, 5e-4), ("dx", SX4["d"], 1.426, 5e-4),
-                                 ("Mux", SX4["Mc"], 38.8, 0.05), ("Muy", SY4["Mc"], 31.2, 1e-9), ("Y600", SY6["Mc"], 34.9, 0.05)]:
+                                 ("Pcx", SX4["Pc"], 1286.1, 0.05), ("Cmx", SX4["Cm"], 0.953, 5e-4), ("dx", SX4["d"], 1.628, 5e-4),
+                                 ("Mux", SX4["Mc"], 44.3, 0.05), ("Muy", SY4["Mc"], 31.2, 1e-9), ("Y600", SY6["Mc"], 37.5, 0.05)]:
         assert abs(got - want) <= tol, (name, got, want)
     assert SX4["slender"] and not SY4["slender"] and SY6["slender"]
     print("check_solution：§4 對帳全過")

@@ -82,7 +82,8 @@ WORK = section(C_WORK)
 
 # ── 韌性：φ_y（彈性裂縫斷面）與 φ_u（Whitney）──────────────
 N_SERVICE = P_TARGET / GAMMA
-N_RATIO = ES / (15000 * math.sqrt(FC))     # n = Es/Ec
+E_CON = 12000 * math.sqrt(FC)               # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
+N_RATIO = ES / E_CON     # n = Es/Ec
 
 
 def elastic_na(N):
@@ -90,7 +91,7 @@ def elastic_na(N):
     def f(k):
         # 線性應變：壓力面 eps_c = eps_y * k/(d-k)；混凝土壓力 + 鋼筋力 = N
         eps_c = EPSY * k / (D - k)
-        Ec = 15000 * math.sqrt(FC)
+        Ec = E_CON
         Cc = 0.5 * eps_c * Ec * k * B
         tot = Cc
         for d in ROWS:
@@ -360,11 +361,11 @@ def main():
         ("M_n tfm",  w["Mn"] * TFM,   98.24,    0.05),
         ("φM_n tfm", w["phi"] * w["Mn"] * TFM, 68.82, 0.05),
         ("N tf",     N_SERVICE * TF,  206.0,    0.2),
-        ("k",        K_Y,             25.048,   0.06),
-        ("φ_y",      PHI_Y,           7.111e-5, 3e-7),
+        ("k",        K_Y,             26.639,   0.06),
+        ("φ_y",      PHI_Y,           7.525e-5, 3e-7),
         ("c*",       C_U,             22.405,   0.06),
         ("φ_u",      PHI_U,           1.339e-4, 5e-7),
-        ("μ_φ",      MU,              1.883,    0.02),
+        ("μ_φ",      MU,              1.779,    0.01),
     ]
     print("── 與 RC-2011-3.md §4 對帳 ──")
     for name, got, want, tol in checks:

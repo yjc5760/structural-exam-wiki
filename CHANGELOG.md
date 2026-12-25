@@ -256,3 +256,15 @@
 - SS、RC、SD、SM 的 `codeClauses` 整批核對回填：由 23 題、59 條增為 261 題、288 條；SA 未做。各科細目見 `XX/wiki/queries/log.md` CODE-CLAUSES。
 - `build_kb_index.py`：「規範條文反查」加上各科標註進度，條文依規範分組、依條號數字大小排序。
 - `CLAUDE-SPEC.md`、`CLAUDE.md`：`TW-SS` 拆成 `TW-SS-LRFD`／`TW-SS-ASD`／`TW-SS-CONST`（三本條號重複）；補標註原則與空陣列的意義。`skills/exam-solve` 的範例代碼尚未同步。未 commit。
+
+## 2026-12-25 RC、SS 規範依據勘誤，知識庫頁資料檔加版本
+- 條文標註時發現的疑點經使用者指示更正：RC 16 題、SS 11 題（答案改變與下游見 `RC/wiki/queries/log.md`、`SS/wiki/queries/log.md` ERRATA）。
+- `build_kb_index.py`：`kb/*.html` 改以 `kb-data.js?v=<內容雜湊>` 載入資料。原因：使用者重整後反查頁仍顯示舊進度，是瀏覽器快取了舊的 `kb-data.js`；內容一變網址就變，不會再拿到舊檔。直接開本機檔案、`prune_deploy.py` 不受影響。未 commit。
+
+## 2026-12-25 規範條文反查加上條文標題與原文（使用者：「條號，少條文，希望能看到條文內容」）
+- 新增 `clause_texts/`（6 檔、291 條）：由各科 `raw/codes/` 的現行規範照錄條文本文，附 PDF 頁碼；公式與表格對照頁面影像轉成 LaTeX。原文疑似誤植處照印並加〔編註〕。
+- `build_kb_index.py`：讀 `clause_texts/` 產生 `kb/clause-data.js`（只有反查頁載入，點開才排版公式）；已標條號缺原文時列出「條文原文缺漏」，檔案格式錯誤則停止寫檔。
+- `CLAUDE-SPEC.md` 新增「條文原文檔」一節，`CLAUDE.md` 目錄同步。未 commit。
+
+## 2026-12-25 規範版本規則補例：考卷印的 Ec 舊式也改用現行式（使用者決定）
+- `CLAUDE.md`「規範版本」加例：考卷印 $E_c=15{,}000\sqrt{f'_c}$ → 用 112 年版 §19.2.2.1(b) 的 $12{,}000\sqrt{f'_c}$；考卷直接給 $E_c$ 或 $n$ 的數值則照用。RC 7 題同步更正（5 題答案改變），見 `RC/wiki/queries/log.md` ERRATA。未 commit。

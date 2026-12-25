@@ -41,7 +41,7 @@ def fig7_2():
     o += T(pl.X(x6) + 10, pl.Y(A6['dns']) + 20, f"{A6['dns']:.3f}", 14, WARN, 'start', 'bold')
     x16 = A16['x']
     o += pl.dot(x16, A16['Cm'] / (1 - x16), TEN, 7)
-    o += T(pl.X(x16) + 10, pl.Y(A16['Cm'] / (1 - x16)) + 5, f"{A16['dns_raw']:.2f} → 取 1.0", 14, TEN, 'start', 'bold')
+    o += T(pl.X(x16) - 12, pl.Y(A16['Cm'] / (1 - x16)) + 5, f"{A16['dns']:.3f}", 14, TEN, 'end', 'bold')
     o += box(680, 80, 210, 240, '讀圖', ['橫軸越靠近 1', '→ 放大越劇烈', '', '*C*_{m} 是「等值均勻', '彎矩」的折減', '雙曲率兩端彎矩', '互相抵消一部分'], KEY2, KEY, 15, 14.5)
     return svg(W, H, o, '彎矩放大')
 
