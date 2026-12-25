@@ -271,4 +271,4 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 14. **知識索引只由正本編譯**（2026-11-28 起）：`kb/` 與題目瀏覽頁的信任標章只由 `scripts/build_kb_index.py` 產生，不手改；
     信任狀態由 audit-ledger 與 `verificationStatus` 推得，不另存欄位。同義標籤補進 `concept_vocabulary.json`（不回頭改舊 tags）；
     跨科脈絡只寫在 `cross_subject_links.json`（單元層），不寫進題解或分類；規範條文代碼寫在 `question_index.json` 的 `codeClauses`，
-    **只填對照過規範原文的條號**，勘誤或依現行規範改寫解析時順手補，不整批回填
+    **只填對照過規範原文的條號**，勘誤或依現行規範改寫解析時順手補（SS、RC、SD、SM 已於 2026-12-25 整批核對回填一次）

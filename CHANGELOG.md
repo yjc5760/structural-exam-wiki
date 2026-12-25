@@ -251,3 +251,8 @@
 - `study_links.py`：新增 `SHORT_ID`（目前只有 RC），本文「2007-3」這類省略科目碼的題號也連到題目頁；頁面不存在、年份區間、接在他科題號後的不連。其他四科輸出不變。
 - `render_problem_view.py`：概念代號對照表加入 RC 的 5 個；正本用反引號寫的題號，題目頁存在就做成徽章連結（`--fix-ui` 這次只對 RC 執行；其他科下次重產才會反映）。
 - `skills/unit-lecture`：附圖腳本位置與共用 `lecture.css` 的說明加入 RC，已重新打包 `.skill`。RC 細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。
+
+## 2026-12-25 規範條文標註補齊與反查頁進度（使用者詢問 kb/concepts.html 條文是否只有這些）
+- SS、RC、SD、SM 的 `codeClauses` 整批核對回填：由 23 題、59 條增為 261 題、288 條；SA 未做。各科細目見 `XX/wiki/queries/log.md` CODE-CLAUSES。
+- `build_kb_index.py`：「規範條文反查」加上各科標註進度，條文依規範分組、依條號數字大小排序。
+- `CLAUDE-SPEC.md`、`CLAUDE.md`：`TW-SS` 拆成 `TW-SS-LRFD`／`TW-SS-ASD`／`TW-SS-CONST`（三本條號重複）；補標註原則與空陣列的意義。`skills/exam-solve` 的範例代碼尚未同步。未 commit。

@@ -2111,3 +2111,9 @@ LATERAL-TORSIONAL-BUCKLING.md：`[[PLASTIC-MOMENT-MP]]` → `[塑性彎矩 Mp](P
 - **PDF**：教科書 10、講義 6、單元總覽 7 重印，頁數都不變。
 - **不成立**：`start-links.txt` 與 `.json` 同步，`parse_links.py --dry-run` 無差異。全站深色模式不做（講義、教科書的圖顏色寫死，會看不清），閃卡維持深色。
 - **檢查**：`build_unit_page.py --check` 7/7、`build_flashcards.py --check` 無 ✗⚠、390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`xcheck.py SS` A=52、B=1、C=8（與修正前相同，皆在 archive）。`verificationStatus` 未動，未 commit。
+
+## [2026-12-25] CODE-CLAUSES | 規範條文標註整批補齊
+
+- 依使用者決定，全科題解主線用到的規範條文逐條對照 `raw/codes/` 原文後，寫入 `question_index.json` 的 `codeClauses`。
+- 結果：88 題有標註、13 題主線沒有用到條文；SS-2011-1 考 AISC 360-2010 第 C 章，手邊沒有原文，未標。極限設計法、容許應力設計法、施工規範條號互相重複，代碼改為 `TW-SS-LRFD@99`、`TW-SS-ASD@99`、`TW-SS-CONST@96`。
+- 空陣列＝核對過、主線沒有用到條文；沒有欄位＝尚未核對或缺原文。題解正本、`verificationStatus` 未動，未 commit。

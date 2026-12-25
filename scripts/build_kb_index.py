@@ -445,12 +445,29 @@ def collect():
             rows.append({
                 "id": qid, "s": code, "y": int(qid.split("-")[1]), "roc": q.get("year"),
                 "t": q.get("primaryTopicId", ""), "st": q.get("secondaryTopicIds") or [],
-                "tags": q.get("tags") or [], "cc": q.get("codeClauses") or [],
+                "tags": q.get("tags") or [], "cc": q.get("codeClauses") or [], "ck": int("codeClauses" in q),
                 "tr": tier, "tn": note, "rep": ent.get("report", ""),
                 "prob": extract_problem(qdir, qid, md), "core": extract_core(md),
                 "traps": traps, "l3": l3,
             })
     return topics, rows, problems
+
+
+# 規範代碼 → 頁面顯示名稱（代碼表見 CLAUDE-SPEC.md）；順序即頁面分組順序
+CODE_NAMES = {
+    "TW-SS-LRFD": "鋼結構極限設計法規範及解說", "TW-SS-ASD": "鋼結構容許應力設計法規範及解說",
+    "TW-SS-CONST": "鋼構造建築物鋼結構施工規範", "TW-RC": "建築物混凝土結構設計規範",
+    "TW-SEIS": "建築物耐震設計規範及解說", "TW-BRIDGE-SEIS": "公路橋梁耐震設計規範",
+    "TW-FOUND": "建築物基礎構造設計規範",
+}
+
+
+def clause_key(c):
+    """條號依數字大小排序（9.7 在 9.10 前），規範依 CODE_NAMES 順序、未列者排最後。"""
+    code, _, no = c.partition(":")
+    base, names = code.split("@")[0], list(CODE_NAMES)
+    return (names.index(base) if base in names else len(names), code,
+            [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.split(r"(\d+)", no) if x])
 
 
 def check_vocab(vocab, rows, topics, links):
@@ -559,12 +576,12 @@ def derive(rows, vocab, links, topics):
         ch["pairs"] = [[a, b, [lab(x) for x in s]] for a, b, s in ch["pairs"]]
     sugg = [[a, b, [lab(x) for x in s], n] for a, b, s, n in sugg[:25]]
 
-    # 規範條文反查（question_index 的 codeClauses，勘誤時逐步補）
+    # 規範條文反查（question_index 的 codeClauses；欄位不存在＝尚未核對，空陣列＝核對過、主線沒有用到條文）
     clauses = defaultdict(list)
     for r in rows:
         for c in r["cc"]:
             clauses[c].append(r["id"])
-    return cout, dict(hotout), chains, sugg, {k: sorted(v) for k, v in sorted(clauses.items())}
+    return cout, dict(hotout), chains, sugg, {k: sorted(v) for k, v in sorted(clauses.items(), key=lambda x: clause_key(x[0]))}
 
 
 # ───────────────────────── 頁面 ─────────────────────────
@@ -704,7 +721,10 @@ const cf=document.getElementById('cf');cf.oninput=()=>cbuild(cf.value);cbuild(''
 const ul=u=>`<b style="color:${S[u.slice(0,2)].color}">${u}</b> ${esc(KB.topics[u]||'')}`;
 document.getElementById('chains').innerHTML=KB.chains.map(ch=>`<div class="card"><div class="qh"><b>${esc(ch.name)}</b>${ch.confirmed?'':'<span class="note">（待確認）</span>'}</div><div>${ch.units.map(ul).join(' ↔ ')}</div><div class="note">${esc(ch.why)}</div>${ch.pairs.map(([a,b,s])=>`<div class="note">${a} × ${b} 共同概念：${s.length?s.map(esc).join('、'):'（目前標籤沒有交集）'}</div>`).join('')}</div>`).join('');
 document.getElementById('sugg').innerHTML=`<table><tr><th>單元 A</th><th>單元 B</th><th>共同概念數</th><th>共同概念（前 12）</th></tr>`+KB.sugg.map(([a,b,s,n])=>`<tr><td>${ul(a)}</td><td>${ul(b)}</td><td>${n}</td><td class="note">${s.map(esc).join('、')}</td></tr>`).join('')+'</table>';
-const cl=Object.entries(KB.clauses);document.getElementById('clauses').innerHTML=cl.length?`<table><tr><th>條文</th><th>題目</th></tr>${cl.map(([k,qs])=>`<tr><td><code>${esc(k)}</code></td><td>${qs.map(qlink).join('')}</td></tr>`).join('')}</table>`:'<p class="note">尚無題目標註 <code>codeClauses</code>。勘誤或依現行規範改寫解析時，於 question_index.json 補上（格式見 CLAUDE-SPEC.md），重跑本腳本即出現在這裡。</p>';
+const cov=Object.keys(S).map(s=>{const q=KB.q.filter(r=>r.s===s);return [s,q.length,q.filter(r=>r.cc.length).length,q.filter(r=>r.ck&&!r.cc.length).length,q.filter(r=>!r.ck)]});
+document.getElementById('ccov').innerHTML=`<p class="note">這裡只列題解主線用到、且對照過規範原文的條文，不是規範的全部條文。沒有出現的題目分兩種：核對過但主線沒有用到條文（例如純力學題），或尚未核對。</p><table style="margin-bottom:10px"><tr><th>科目</th><th>題數</th><th>已標註條文</th><th>核對過、主線沒有條文</th><th>尚未核對或缺規範原文</th></tr>${cov.map(([s,n,a,b,c])=>`<tr><td><b style="color:${S[s].color}">${s}</b> ${S[s].name}</td><td>${n}</td><td>${a}</td><td>${b||''}</td><td>${c.length?c.length+' 題'+(c.length<=10?'：'+c.map(r=>qlink(r.id)).join(''):''):''}</td></tr>`).join('')}</table>`;
+const cg={};Object.entries(KB.clauses).forEach(([k,qs])=>{const i=k.indexOf(':');(cg[k.slice(0,i)]=cg[k.slice(0,i)]||[]).push([k.slice(i+1),qs])});
+document.getElementById('clauses').innerHTML=Object.entries(cg).map(([c,l])=>{const [b,v]=c.split('@');return `<details><summary>${esc(KB.codeNames[b]||b)}${v?`（${esc(v)}${v.length<4?' 年版':''}）`:''}：${l.length} 條、${new Set(l.flatMap(x=>x[1])).size} 題</summary><table><tr><th style="white-space:nowrap">條號</th><th>題目</th></tr>${l.map(([n,qs])=>`<tr><td><code>${esc(n)}</code></td><td>${qs.map(qlink).join('')}</td></tr>`).join('')}</table><p class="note">索引代碼：<code>${esc(c)}</code></p></details>`}).join('');
 """
 
 TIER_DESC = {
@@ -742,7 +762,7 @@ def write_pages(data):
         "concepts.html": shell("concepts.html", "概念與跨科脈絡", "概念字典 <code>concept_vocabulary.json</code> 把同義標籤歸成一個概念；跨科脈絡 <code>cross_subject_links.json</code> 只記單元層連結，共同概念由標籤自動算出。標「待確認」者請審閱後把 confirmed 改 true。",
                                '<h2 style="font-size:1.05rem">跨科脈絡（已整理）</h2><div id="chains"></div>'
                                '<h2 style="font-size:1.05rem">跨科共同概念最多的單元組合（自動偵測，未確認）</h2><div id="sugg"></div>'
-                               '<h2 style="font-size:1.05rem">規範條文反查</h2><div id="clauses"></div>'
+                               '<h2 style="font-size:1.05rem">規範條文反查</h2><div id="ccov"></div><div id="clauses"></div>'
                                '<h2 style="font-size:1.05rem">概念字典</h2><div class="bar"><input type="search" id="cf" placeholder="篩選概念或標籤"></div><p class="note" id="cinfo"></p><div id="cout"></div>',
                                CONCEPT_JS),
     }
@@ -810,7 +830,7 @@ def main(argv):
         "built": date.today().isoformat(),
         "subjects": {c: {"name": n, "color": col} for c, n, col in SUBJ},
         "topics": {k: v for k, v in topics.items() if k[:2] in dict((c, 1) for c, _, _ in SUBJ)},
-        "tiers": TIERS, "q": rows, "concepts": cout, "hot": hot, "chains": chains, "sugg": sugg, "clauses": clauses,
+        "tiers": TIERS, "q": rows, "concepts": cout, "hot": hot, "chains": chains, "sugg": sugg, "clauses": clauses, "codeNames": CODE_NAMES,
         "stats": {"tags": len(used), "conceptTags": sum(1 for t in used if any(t in c["syn"] for c in cout))},
     }
     write_pages(data)
