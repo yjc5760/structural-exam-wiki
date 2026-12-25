@@ -58,4 +58,11 @@ d = 23 * PL * L ** 3 / (648 * E * I); chk("δL", d, "0.892", 3); chk("δ使用�
 
 for n, v, c, s, f in rows:
     print(f"{n:<22} {v:>14.6g}  {c:>12}  {s} {f}")
+# ── 2026-12-25 追加：AISC 對照 φv
+def true(name, ok):
+    global bad
+    bad += (not ok)
+    print(f"{'OK ' if ok else 'NG '} {name}")
+
+true("φvVn = 0.9×264.3 = 237.9", abs(0.9*264.3 - 237.9) < 0.1)
 print(f"MISMATCHES: {bad}")

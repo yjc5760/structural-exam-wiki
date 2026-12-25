@@ -60,4 +60,13 @@ chk("φvVn（全高）", 0.9 * 0.6 * FY * 2 * BO * T, "912", 0)
 
 for n, v, c, s, f in rows:
     print(f"{n:<22} {v:>14.6g}  {c:>12}  {s} {f}")
+# ── 2026-12-25 追加：箱形 φv = 0.90
+def true(name, ok):
+    global bad
+    bad += (not ok)
+    print(f"{'OK ' if ok else 'NG '} {name}")
+
+_v = 0.6*3.3*471.04
+true("Vn 932.7、φVn 839.4", abs(_v - 932.7) < 0.1 and abs(0.9*_v - 839.4) < 0.1)
+true("63/√3.3 = 34.68", abs(63/3.3**0.5 - 34.68) < 0.01)
 print(f"MISMATCHES: {bad}")

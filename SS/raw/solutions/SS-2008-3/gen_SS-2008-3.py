@@ -14,7 +14,7 @@ SS-2008-3 簡支 H 型鋼梁（兩端局部均佈、四點側撐）LRFD 容許�
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -152,10 +152,10 @@ def q_mn_lrfd(lb, cb, mp, mr, lp, lr, sx, x1, x2, ry):
 # 解題圖解（2026-11-03 補繪）——數值全部取自 SS-2008-3.md §4，由下式即時算出
 # ══════════════════════════════════════════════════════════════
 import math
-Q_FY, Q_FR, Q_E, Q_G = 3.5, 0.69, 2100.0, 840.0
+Q_FY, Q_FR, Q_E, Q_G = 3.5, 0.70, 2100.0, 840.0
 Q_SX, Q_ZX, Q_IY, Q_RY, Q_J, Q_CW, Q_A = 2802.0, 3212.0, 3388.0, 4.65, 181.0, 2317464.0, 156.77
 Q_MP = Q_FY * Q_ZX                                        # 11,242
-Q_MR = (Q_FY - Q_FR) * Q_SX                               # 7,874
+Q_MR = (Q_FY - Q_FR) * Q_SX                               # 7,846
 Q_X1 = math.pi / Q_SX * math.sqrt(Q_E * Q_G * Q_J * Q_A / 2)
 Q_X2 = 4 * Q_CW / Q_IY * (Q_SX / (Q_G * Q_J)) ** 2
 Q_LP = 80 * Q_RY / math.sqrt(Q_FY)
@@ -165,7 +165,7 @@ mn = lambda lb, cb: q_mn_lrfd(max(lb, 1e-6), cb, Q_MP, Q_MR, Q_LP, Q_LR, Q_SX, Q
 Q_MCR = mn(Q_LB, 1.0)                                     # 7,465
 Q_MCR2 = math.pi / Q_LB * math.sqrt(Q_E * Q_IY * Q_G * Q_J + (math.pi * Q_E / Q_LB) ** 2 * Q_IY * Q_CW)   # 雙路徑
 Q_MW = lambda x: 6 * x - x * x / 2 if x <= 6 else (18.0 if x <= 12 else 6 * (18 - x) - (18 - x) ** 2 / 2)   # M/w
-Q_CB_AB = 12.5 * 18 / (2.5 * 18 + 3 * Q_MW(1.5) + 4 * Q_MW(3) + 3 * Q_MW(4.5))   # 1.30
+Q_CB_AB = 1.75                                            # 三項式，M1/M2 = 0（考卷公式＝極限 §7.2.2）
 Q_CB_BC = 1.0
 Q_PHIMN = {"AB": 0.9 * mn(Q_LB, Q_CB_AB) / 100, "BC": 0.9 * Q_MCR / 100, "CD": 0.9 * mn(Q_LB, Q_CB_AB) / 100}
 Q_WCR = min(v / 18 for v in Q_PHIMN.values())             # 3.73 t/m
@@ -192,14 +192,14 @@ def fig1_cb():
         cv.line((x, 0), (x, Q_MW(x) * sc), C["bmd"], 1, dash="3 3")
         cv.text((x, Q_MW(x) * sc), f"{Q_MW(x):g}", 11, C["bmd"], dy=-10)
     cv.text((9, 18 * sc), "18w（均勻彎矩）", 12.5, C["bmd"], dy=-12, weight="700")
-    for i, (seg, cb, note) in enumerate((("AB", Q_CB_AB, "四分點式"), ("BC", Q_CB_BC, "均勻彎矩"), ("CD", Q_CB_AB, "對稱"))):
+    for i, (seg, cb, note) in enumerate((("AB", Q_CB_AB, "M1/M2 = 0"), ("BC", Q_CB_BC, "M1/M2 = −1（均勻彎矩）"), ("CD", Q_CB_AB, "對稱"))):
         xm = (i + 0.5) * SEG
         cv.text((xm, 0), f"Cb = {cb:.2f}", 14, C["load"] if seg == "BC" else C["compr"], dy=24, weight="700")
         cv.text((xm, 0), note, 11.5, C["muted"], dy=44)
     path = os.path.join(OUT, f"{TAG}-fig-1-cb.svg")
     compose([cv], cols=1,
             title=f"圖 1　三段 Lb 都是 6 m，但 BC 段均勻彎矩 Cb = 1.0 最不利；AB、CD 段 Cb = {Q_CB_AB:.2f}",
-            sub=f"AB 四分點 M = 7.875w、13.5w、16.875w，Mmax = 18w：Cb = 12.5 × 18 / (2.5 × 18 + 3 × 7.875 + 4 × 13.5 + 3 × 16.875)",
+            sub="Cb = 1.75 + 1.05(M1/M2) + 0.3(M1/M2)²；AB 段 M1 = 0 → 1.75，BC 段單曲率 M1/M2 = −1 → 1.0",
             note="以為 BC 段沒載重就不控制是錯的：它的彎矩最大且均勻，受壓翼板整段受同樣壓力",
             path=path)
     return path
@@ -231,7 +231,7 @@ def fig2_curve():
     for seg, cb, col, dx, anc, nd in (("BC", 1.0, C["load"], -12, "end", 2), ("AB、CD", Q_CB_AB, C["compr"], 12, "start", 1)):
         v = 0.9 * mn(Q_LB, cb) / 100
         cv.dot((PX(Q_LB), H1 - PY(v)), 6.5, fill=col)
-        cv.text_px(PX(Q_LB) + dx, PY(v) + 4, f"{seg}：{v:.{nd}f}", 13, col, anc, weight="700")
+        cv.text_px(PX(Q_LB) + dx, PY(v) + (4 if seg == "BC" else -9), f"{seg}：{v:.{nd}f}", 13, col, anc, weight="700")
     cv.legend(X0 + 20, YB - 60, [(C["bmd"], "Cb = 1.0"), (C["compr"], f"Cb = {Q_CB_AB:.2f}（≤ φMp）")], size=12, gap=19)
     xt = 670
     rows = [(f"Mcr（Cb = 1）= {Q_MCR:,.0f} t·cm", C["text"], "400"),
@@ -258,7 +258,7 @@ FIGURES = [
     (fig1_problem, "§1（題目正本 §4）",
      "把「兩側」讀成全跨均佈（BC 也有 w）；側撐只看兩端而以 L 當無支長度；A、D 支承讀反"),
     (fig1_cb, "§4 Step 6",
-     "BC 段無載重而忽略；BC 段 Cb 取 1.75；AB 段四分點彎矩算錯"),
+     "BC 段無載重而忽略；BC 段 Cb 取 1.75"),
     (fig2_curve, "§4 Step 3–5、7",
      "Lb 判成非彈性區而用直線內插；控制段選錯"),
 ]

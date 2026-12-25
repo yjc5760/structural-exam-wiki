@@ -10,7 +10,7 @@ SS-2012-1 W14×90 非結實翼板簡支梁 LRFD 最大活載重 — 解題圖解
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -35,7 +35,8 @@ Q_WD = 5.8                               # kN/m
 Q_MP = Q_FY * Q_ZX / 1e6                 # 900.47 kN·m
 Q_MR = (Q_FY - Q_FR) * Q_SX / 1e6        # 658.48
 Q_LAMF = round(Q_BF / (2 * Q_TF), 2)     # 10.22（解析取二位）
-Q_CB = 12.5 / (2.5 + 3 * 0.75 + 4 + 3 * 0.75)   # 1.136
+Q_CB = 1.0                               # 我國極限 §7.2.2：段內彎矩 ≥ M2
+Q_CB_EX = 12.5 / (2.5 + 3 * 0.75 + 4 + 3 * 0.75)   # 1.136，考卷四分點式（對照）
 Q_MN_FLB = Q_MP - (Q_MP - Q_MR) * (Q_LAMF - Q_LAMP) / (Q_LAMR - Q_LAMP)
 Q_MN_LTB = min(round(Q_CB, 3) * (Q_MP - (Q_MP - Q_MR) * (Q_L - Q_LP) / (Q_LR - Q_LP)), Q_MP)
 Q_PHI_FLB, Q_PHI_LTB = 0.9 * Q_MN_FLB, 0.9 * Q_MN_LTB
@@ -71,7 +72,7 @@ def _scale_panel(title, sub, x_lo, x_hi, xp, xr, xv, mn_v, lab_x, cb=1.0, fmt="{
         cv.text_px(PX(x), YB + 18, fmt.format(x), 11.5, C["accent"])
     _hl(cv, H1, PX(xv), YB, PX(xv), PY(mn_v), C["load"], 1.3, dash="3 3")
     cv.dot((PX(xv), H1 - PY(mn_v)), 6.5, fill=C["load"])
-    cv.text_px(PX(xv) + (-12 if cb != 1.0 else 10), PY(mn_v) - 12, f"Mn ≈ {mn_v:.0f}", 13, C["load"], "end" if cb != 1.0 else "start", weight="700")
+    cv.text_px(PX(xv) + (-12 if cb != 1.0 else 10), PY(mn_v) + (22 if cb != 1.0 else -12), f"Mn ≈ {mn_v:.0f}", 13, C["load"], "end" if cb != 1.0 else "start", weight="700")
     cv.text_px(PX(xv), YB + 34, fmt.format(xv), 11.5, C["load"], weight="700")
     cv.text_px(PX(x_lo) + 6, PY(Q_MP) - 10, f"Mp = {Q_MP:.2f}", 11.5, C["bmd"], "start")
     cv.text_px(PX(xr) - 4, PY(Q_MR) + 16, f"Mr = {Q_MR:.2f}", 11.5, C["bmd"], "end")
@@ -81,12 +82,12 @@ def _scale_panel(title, sub, x_lo, x_hi, xp, xr, xv, mn_v, lab_x, cb=1.0, fmt="{
 def fig1_limit():
     p1 = _scale_panel("翼板局部挫屈 FLB", f"λf = 368/(2 × 18) = {Q_LAMF}：介於 λp、λr → 非結實",
                       8.0, 24.0, Q_LAMP, Q_LAMR, Q_LAMF, Q_MN_FLB, "λ = bf / 2tf", fmt="{:g}")
-    p2 = _scale_panel("側向扭轉挫屈 LTB", f"Lb = 10 m 介於 Lp、Lr；Cb = {Q_CB:.3f}（均佈載重）",
-                      4.0, 12.0, Q_LP, Q_LR, Q_L, Q_MN_LTB, "Lb（m）", cb=round(Q_CB, 3))
+    p2 = _scale_panel("側向扭轉挫屈 LTB", f"Lb = 10 m 介於 Lp、Lr；Cb = {Q_CB:.1f}（段內彎矩大於端彎矩）",
+                      4.0, 12.0, Q_LP, Q_LR, Q_L, Q_MN_LTB, "Lb（m）", cb=round(Q_CB_EX, 3))
     path = os.path.join(OUT, f"{TAG}-fig-1-limit.svg")
     compose([p1, p2], cols=2,
             title=f"圖 1　兩個極限狀態都是 Mp 到 Mr 的直線內插：FLB Mn ≈ {Q_MN_FLB:.0f}，LTB Mn ≈ {Q_MN_LTB:.0f} kN·m（控制）",
-            sub=f"φbMn = min({Q_PHI_FLB:.1f}, {Q_PHI_LTB:.1f}) = {Q_PHIMN:.1f} kN·m；虛線為 Cb × 直線（上限 Mp）",
+            sub=f"φbMn = min({Q_PHI_FLB:.1f}, {Q_PHI_LTB:.1f}) = {Q_PHIMN:.1f} kN·m；虛線為考卷四分點式 Cb = 1.136 的對照（上限 Mp）",
             note="翼板 10.22 剛超過 λp，只算 LTB 會漏掉 FLB；Cb 只乘在 LTB，不乘在 FLB",
             path=path)
     return path

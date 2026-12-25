@@ -590,7 +590,7 @@ $$\lambda_c = \frac{KL}{r\pi}\sqrt{\frac{F_y}{E}}\;;\ \text{For}\ \lambda_c \le 
 </tr>
 <tr>
 <td>$C_m = 1.0$ 的條件</td>
-<td>含橫向載重構件用 $C_m = 1.0$（保守）；純端矩構件用 $0.6 - 0.4(M_1/M_2)$</td>
+<td>含橫向載重構件用 $C_m = 1.0$（保守）；純端矩構件用 $0.6 - 0.4(M_1/M_2)$，$M_1$、$M_2$ 取彎曲平面無支撐段的兩端，單曲率為負</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -605,10 +605,10 @@ $$\lambda_c = \frac{KL}{r\pi}\sqrt{\frac{F_y}{E}}\;;\ \text{For}\ \lambda_c \le 
 <h3>Step 1：建立彎矩分布</h3>
 <p><strong>有效長度設定：</strong></p>
 <ul>
-<li>強軸（x 軸）：$K_x L_x = 1.0 \times 1200 = 1200$ cm（端點 A、C 為鉸，B 的束制不阻止強軸面內位移）</li>
+<li>強軸（x 軸）：$K_x L_x = 1.0 \times 1200 = 1200$ cm（兩端 A、C 可自由轉動，B 的束制不阻止強軸面內位移）</li>
 <li>弱軸（y 軸）：$K_y L_y = 1.0 \times 600 = 600$ cm（B 點束制阻止弱軸位移，各段 $L_b = 600$ cm）</li>
 </ul>
-<p><strong>彎矩疊加（A、C 為鉸支，偏心矩 $M_A = P \cdot d$ 施加於 A 端）：</strong></p>
+<p><strong>彎矩疊加（A 為滾支承、C 為鉸支承，合為簡支梁，偏心矩 $M_A = P \cdot d$ 施加於 A 端）：</strong></p>
 <p>偏心矩引起的彎矩（線性分布，從 A 到 C）：<br />
 $$M_{ecc}(x) = P \cdot d \cdot \left(1 - \frac{x}{L}\right) = 25P\left(1 - \frac{x}{1200}\right)$$</p>
 <p>H 引起的彎矩（三角形，峰值在 B）：<br />
@@ -666,6 +666,7 @@ $$M_H\bigg|_{x=600} = \frac{H \cdot L}{4} = \frac{2.5 \times 1200}{4} = 750 \tex
 <p>$$A_f = b_f \cdot t_f = 20.3 \times 1.31 = 26.59 \text{ cm}^2$$</p>
 <p>$$A_w = (d - 2t_f) \cdot t_w = (30.3 - 2 \times 1.31) \times 0.749 = 27.68 \times 0.749 = 20.73 \text{ cm}^2$$</p>
 <p>$$r_T = \sqrt{\frac{1830/2}{26.59 + 20.73/6}} = \sqrt{\frac{915}{26.59 + 3.455}} = \sqrt{\frac{915}{30.045}} = \sqrt{30.46} = 5.52 \text{ cm}$$</p>
+<p><strong>先確認要不要折減（容許 §4.5、§7.2.2）：</strong> $b_f/2t_f = 7.75 \le 17/\sqrt{F_y} = 10.75$、$h/t_w = 27.68/0.749 = 37.0 \le 170/\sqrt{F_y} = 107.5$（軸壓折減後仍遠大於 37），為結實斷面；$L_c = \min\left(\dfrac{20b_f}{\sqrt{F_y}},\ \dfrac{1400}{(d/A_f)F_y}\right) = \min(256.8,\ 491.5) = 256.8$ cm $&lt; L_b = 600$ cm，不能用 $0.66F_y$，依 §7.2.3 計算、上限 $0.60F_y$。</p>
 <p><strong>判斷 LTB 公式適用範圍（$L_b = 600$ cm，$C_b = 1.75$ for segment B-C）：</strong></p>
 <p>$$L/r_T = 600/5.52 = 108.7$$</p>
 <p>$$\sqrt{\frac{7160 C_b}{F_y}} = \sqrt{\frac{7160 \times 1.75}{2.5}} = \sqrt{5012} = 70.8$$</p>
@@ -674,10 +675,11 @@ $$M_H\bigg|_{x=600} = \frac{H \cdot L}{4} = \frac{2.5 \times 1200}{4} = 750 \tex
 <p>$$F_{b,(7.2\text{-}6)} = \left[\frac{2}{3} - \frac{F_y (L/r_T)^2}{107600 C_b}\right] F_y = \left[0.667 - \frac{2.5 \times 108.7^2}{107600 \times 1.75}\right] \times 2.5$$</p>
 <p>$$= \left[0.667 - \frac{29{,}540}{188{,}300}\right] \times 2.5 = [0.667 - 0.157] \times 2.5 = 0.510 \times 2.5 = 1.275 \text{ t/cm}^2$$</p>
 <p><strong>公式 (7.2-8) 校核：</strong></p>
-<p>$$\frac{L_d}{A_f} = \frac{600 \times 30.3}{26.59} = 683.6$$</p>
-<p>$$F_{b,(7.2\text{-}8)} = \frac{840 C_b}{L_d/A_f} = \frac{840 \times 1.75}{683.6} = 2.15 \text{ t/cm}^2 &gt; 0.6F_y = 1.5 \text{ t/cm}^2$$</p>
+<p>$$\frac{Ld}{A_f} = \frac{600 \times 30.3}{26.59} = 683.6$$</p>
+<p>$$F_{b,(7.2\text{-}8)} = \frac{840 C_b}{Ld/A_f} = \frac{840 \times 1.75}{683.6} = 2.15 \text{ t/cm}^2 &gt; 0.6F_y = 1.5 \text{ t/cm}^2$$</p>
 <p>取兩公式較大值，但不超過 $0.6F_y$：</p>
 <p>$$\boxed{F_{bx} = \max(1.275, 2.15) = 2.15 \text{ t/cm}^2 \to \text{蓋頂} \to F_{bx} = 0.6F_y = 1.5 \text{ t/cm}^2}$$</p>
+<p><strong>A-B 段也要查：</strong> 兩段共用 $M_B$，A-B 段是單曲率、$C_b$ 較小，反而較不利。以 $P = 11.14$ t 代入，$M_1/M_2 = -278.5/889.3 = -0.313$，$C_b = 1.75 + 1.05(-0.313) + 0.3(0.313)^2 = 1.45$；式 (7.2-6) 得 1.19、式 (7.2-8) 得 $840 \times 1.45/683.6 = 1.78$ t/cm² $&gt; 0.6F_y$，仍取 1.5 t/cm²，兩段相同。</p>
 <hr />
 <h3>Step 4：歐拉應力 $F'_{ex}$</h3>
 <p>（彎曲在強軸平面，用強軸有效長度 $K_x L_x = 1200$ cm）</p>
@@ -754,8 +756,9 @@ $P/(76 \times 0.700) &gt; 0.15 \Rightarrow P &gt; 7.98$ t</p>
 </tbody>
 </table>
 <h3>Cm = 1.0 的意義</h3>
-<p>$C_m = 1.0$ 適用於有橫向載重（如 H）的構件。若僅有端部彎矩：<br />
-$$C_m = 0.6 - 0.4(M_A/M_B) = 0.6 - 0.4 \times \frac{25P}{12.5P+750}$$</p>
+<p>依容許 §8.2，兩端點間有橫向載重（如 H）時，端點<strong>未受束制</strong>取 $C_m = 1.0$、受束制取 0.85。若只有端部彎矩（沒有 H），才用<br />
+$$C_m = 0.6 - 0.4\left(\frac{M_1}{M_2}\right)$$<br />
+其中 $M_1$、$M_2$ 是<strong>強軸彎曲平面無支撐段兩端</strong>的彎矩。本題 B 點只擋弱軸，強軸的無支撐段是全長 A–C，所以比值是 $M_C/M_A = 0$，$C_m = 0.6$；單曲率時比值取負、雙曲率取正。</p>
 <p>本題以較保守的 $C_m = 1.0$ 給定，體現「橫向載重造成撓度放大」的考量。</p>
 <h3>二階效應的物理意義</h3>
 <p>穩定方程式中的放大係數 $1/(1 - f_a/F'_{ex})$：</p>
@@ -765,7 +768,8 @@ $$C_m = 0.6 - 0.4(M_A/M_B) = 0.6 - 0.4 \times \frac{25P}{12.5P+750}$$</p>
 </ul>
 <p>偏心矩 $P \times d$ + 橫向 $H$，加上 P-Δ 放大，使容許 P 僅約 11.1 t（約為純壓容許值 $F_a \times A = 0.700 \times 76 = 53.2$ t 的 20.9%）。</p>
 <hr />
-<p><em>圖解補繪：2026-11-03（向量圖 2 張，腳本 <code>gen_SS-2008-4.py</code>，改輸入可原地重跑；SVG 供 wiki／PDF，2× PNG 供 pptx／影片）</em></p></main>
+<p><em>圖解補繪：2026-11-03（向量圖 2 張，腳本 <code>gen_SS-2008-4.py</code>，改輸入可原地重跑；SVG 供 wiki／PDF，2× PNG 供 pptx／影片）</em></p>
+<p><em>修正日期：2026-12-25（補結實斷面與 $L_c$ = 256.8 cm 檢核、補較不利之 A-B 段 $C_b$ = 1.45（$F_{bx}$ 仍為 1.5 t/cm²）；§5 $C_m$ 式更正（強軸無支撐段為 A–C，端矩比用 $M_C/M_A$，單曲率取負）；A 為滾支承、C 為鉸支承；$L_d/A_f$ 更正為 $Ld/A_f$。答案不變；依 SS 題解稽核報告 2026-12-25 逐項核對）</em></p></main>
 <footer>來源：raw/solutions/SS-2008-4/SS-2008-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>
 /* 跟隨來源單元：若由 unit-/lecture-/textbook-/flashcards-SS-Un-m*.html 點入，

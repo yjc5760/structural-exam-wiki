@@ -18,7 +18,7 @@ SS-2010-4 樓版支撐鋼梁之斷面選擇與撓度檢核 — 解題圖解產�
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -76,10 +76,10 @@ for nm, sx, zx, ix, ry, wt in CANDS:
 
 # §5.5 RH298×149 的翼板局部挫屈（FLB）獨立佐證
 BF_298, TF_298 = 14.9, 0.8            # cm（＝ H-298×149×5.5×8）
-FR = 0.703                            # tf/cm^2（10 ksi）
+FR = 0.70                             # tf/cm^2（極限表 4.5-1，熱軋）
 LAM_F = BF_298 / (2 * TF_298)                       # 9.313
 LAM_P = 17 / math.sqrt(FY)                          # 9.061
-LAM_R = 37.39 / math.sqrt(FY - FR)                  # 22.28
+LAM_R = 37.0 / math.sqrt(FY - FR)                   # 22.03
 MP_298 = FY * 475.0                                 # 1,672 tf·cm
 MR_298 = (FY - FR) * 424.0                          # 1,194 tf·cm
 MN_FLB = MP_298 - (MP_298 - MR_298) * (LAM_F - LAM_P) / (LAM_R - LAM_P)   # 1,663

@@ -12,7 +12,7 @@ SS-2012-4 梁柱接頭剪力板栓接設計（LRFD）— 題目附圖重繪腳�
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -128,16 +128,20 @@ Q_RB = Q_PHI * Q_FNV * Q_AB / 1e3                # 77.75 kN/顆                 
 Q_N  = math.ceil(Q_VU / Q_RB)                    # 3                             Step 2
 Q_LE, Q_S = 1.5 * Q_D, 3 * Q_D                   # 30、60                        Step 3
 Q_YS = [Q_LE + k * Q_S for k in range(Q_N)]      # 30、90、150
-Q_DH = Q_D + 2                                   # 22                            Step 4
-Q_LC_E, Q_LC_I = Q_LE - Q_DH / 2, Q_S - Q_DH     # 19、38
+Q_DH = Q_D + 1.5                                 # 21.5（標準孔，表 10.3-5）
+Q_DN = Q_DH + 1.5                                # 23（淨斷面孔寬，§4.2）                            Step 4
+Q_LC_E, Q_LC_I = Q_LE - Q_DH / 2, Q_S - Q_DH     # 19.25、38.5
 Q_RN_E = min(1.2 * Q_LC_E * Q_FU, 2.4 * Q_D * Q_FU)   # ×t（N/mm）
 Q_RN_I = min(1.2 * Q_LC_I * Q_FU, 2.4 * Q_D * Q_FU)
-Q_BRG = Q_PHI * (2 * Q_RN_E + (Q_N - 2) * Q_RN_I)     # 27,360 t
-Q_RUP = Q_PHI * 0.6 * Q_FU * (HP - Q_N * Q_DH)        # 20,520 t              Step 5
+Q_BRG = Q_PHI * (Q_RN_E + (Q_N - 1) * Q_RN_I)         # 34,650 t（順力端 1 顆為邊緣孔）
+Q_RUP = Q_PHI * 0.6 * Q_FU * (HP - Q_N * Q_DN)        # 19,980 t              Step 5
 Q_YLD = 0.9 * 0.6 * Q_FY * HP                         # 24,106 t              Step 6
-Q_TREQ = {"承壓": Q_VU * 1e3 / Q_BRG, "剪力降伏": Q_VU * 1e3 / Q_YLD, "淨斷面剪力破壞": Q_VU * 1e3 / Q_RUP}
+Q_BS_NV = Q_YS[-1] - (Q_N - 0.5) * Q_DN               # 92.5（剪力面 150，扣 2.5 孔）
+Q_BS_GT = WP - Q_XB
+Q_BSR = Q_PHI * (0.6 * Q_FU * Q_BS_NV + Q_FY * Q_BS_GT)   # 24,090 t（§10.4，剪力面斷、拉力面降伏）
+Q_TREQ = {"承壓": Q_VU * 1e3 / Q_BRG, "剪力降伏": Q_VU * 1e3 / Q_YLD, "塊狀剪力": Q_VU * 1e3 / Q_BSR, "淨斷面剪力破壞": Q_VU * 1e3 / Q_RUP}
 Q_TUSE = 10.0
-Q_CAPS = {"螺栓剪力": Q_N * Q_RB, "承壓": Q_BRG * Q_TUSE / 1e3, "剪力降伏": Q_YLD * Q_TUSE / 1e3,
+Q_CAPS = {"螺栓剪力": Q_N * Q_RB, "承壓": Q_BRG * Q_TUSE / 1e3, "剪力降伏": Q_YLD * Q_TUSE / 1e3, "塊狀剪力": Q_BSR * Q_TUSE / 1e3,
           "淨斷面剪力破壞": Q_RUP * Q_TUSE / 1e3}
 
 
@@ -159,12 +163,12 @@ def fig1_plate():
     cv.dim((0, HP), (Q_XB, HP), f"{Q_XB:.0f}", off=-22, label_off=-13, size=12.5)
     cv.dim((Q_XB, HP), (WP, HP), f"{WP - Q_XB:.0f}", off=-22, label_off=-13, size=12.5)
     cv.text_px(cv.X(Q_XB) - 10, cv.Y(-12) + 18, "淨剪斷面（紅虛線）", 12, C["load"], "middle", weight="700")
-    cv.text_px(W1 / 2, H1 - 56, f"Anv = (180 − {Q_N} × {Q_DH:.0f}) t = {HP - Q_N * Q_DH:.0f} t", 14, C["text"], weight="700")
-    cv.text_px(W1 / 2, H1 - 30, f"孔徑 {Q_DH:.0f} mm（標準孔 d + 2）；Agv = 180 t", 12.5, C["muted"])
+    cv.text_px(W1 / 2, H1 - 56, f"Anv = (180 − {Q_N} × {Q_DN:.0f}) t = {HP - Q_N * Q_DN:.0f} t", 14, C["text"], weight="700")
+    cv.text_px(W1 / 2, H1 - 30, f"標準孔 {Q_DH:.1f} mm，淨斷面孔寬再加 1.5 = {Q_DN:.0f} mm；Agv = 180 t", 12.5, C["muted"])
     p1 = cv
 
     cv = Canvas(W1, H1, sx=sx, ox=190, oy=150)
-    cv.panel("② 承壓的淨距 Lc：邊緣孔只有一半", "Rn = 1.2 Lc t Fu ≤ 2.4 d t Fu")
+    cv.panel("② 承壓的淨距 Lc：順力端 1 顆是邊緣孔", "Rn = 1.2 Lc t Fu ≤ 2.4 d t Fu")
     cv.polygon([(0, 0), (WP, 0), (WP, HP), (0, HP)], "rgba(63,74,90,0.06)", C["member"], 1.2)
     for y in Q_YS:
         cv.circle((Q_XB, y), Q_DH / 2, fill="#FFFFFF", stroke=C["member"], w=2.0)
@@ -173,16 +177,16 @@ def fig1_plate():
            [(Q_YS[k] + Q_DH / 2, Q_YS[k + 1] - Q_DH / 2, Q_LC_I, C["bmd"]) for k in range(Q_N - 1)]
     for a, b, lc, col in segs:
         cv.line((Q_XB + 18, a), (Q_XB + 18, b), col, 4.0, cap="butt")
-        cv.text_px(cv.X(WP) + 10, cv.Y((a + b) / 2), f"Lc = {lc:.0f}", 12.5, col, "start", weight="700")
-    cv.text_px(W1 / 2, H1 - 82, f"邊緣孔：1.2 × {Q_LC_E:.0f} × 400 = {Q_RN_E:,.0f} t（N）", 12.5, C["load"], weight="700")
-    cv.text_px(W1 / 2, H1 - 56, f"內部孔：1.2 × {Q_LC_I:.0f} × 400 = {Q_RN_I:,.0f} t ≤ 2.4dtFu = {2.4 * Q_D * Q_FU:,.0f} t", 12.5, C["bmd"], weight="700")
-    cv.text_px(W1 / 2, H1 - 30, f"φ ΣRn = 0.75 × (2 × {Q_RN_E:,.0f} + {Q_RN_I:,.0f}) = {Q_BRG:,.0f} t", 12.5, C["text"])
+        cv.text_px(cv.X(WP) + 10, cv.Y((a + b) / 2), f"Lc = {lc:g}", 12.5, col, "start", weight="700")
+    cv.text_px(W1 / 2, H1 - 82, f"邊緣孔：1.2 × {Q_LC_E:g} × 400 = {Q_RN_E:,.0f} t（N）", 12.5, C["load"], weight="700")
+    cv.text_px(W1 / 2, H1 - 56, f"內部孔：1.2 × {Q_LC_I:g} × 400 = {Q_RN_I:,.0f} t ≤ 2.4dtFu = {2.4 * Q_D * Q_FU:,.0f} t", 12.5, C["bmd"], weight="700")
+    cv.text_px(W1 / 2, H1 - 30, f"φ ΣRn = 0.75 × ({Q_RN_E:,.0f} + 2 × {Q_RN_I:,.0f}) = {Q_BRG:,.0f} t", 12.5, C["text"])
     p2 = cv
     path = os.path.join(OUT, f"{TAG}-fig-1-plate.svg")
     compose([p1, p2], cols=2,
             title=f"圖 1　3 顆 M20：1.5d + 2 × 3d + 1.5d = 180 mm 恰好排滿",
             sub=f"φRn（單剪）= 0.75 × 330 × {Q_AB:.1f} = {Q_RB:.2f} kN/顆；{Q_VU:g}/{Q_RB:.2f} = {Q_VU / Q_RB:.2f} → {Q_N} 顆",
-            note="下方邊緣孔（剪力方向）的淨距只有 19 mm，承壓容量約為內部孔的一半",
+            note="下方邊緣孔（剪力方向）的淨距只有 19.25 mm，承壓容量是內部孔的一半；上面兩顆都朝下一個孔",
             path=path)
     return path
 
@@ -194,7 +198,7 @@ def fig2_thick():
     x0, sc = 200, 30.0
     tmax = max(Q_TREQ.values())
     for i, (nm, v) in enumerate(Q_TREQ.items()):
-        y = 150 + i * 72
+        y = 140 + i * 60
         col = C["load"] if v == tmax else C["ghost"]
         cv.text_px(x0 - 12, y, nm, 13, C["text"], "end", weight="700" if v == tmax else "400")
         cv.rect_px(x0, y - 15, sc * v, 30, col, 4)
@@ -208,9 +212,9 @@ def fig2_thick():
     p1 = cv
     cv = Canvas(W1, H1, sx=1)
     cv.panel(f"② t = {Q_TUSE:g} mm 的各項容量（kN）", f"需求 Vu = {Q_VU:g} kN")
-    x0, sc = 200, 1.1
+    x0, sc = 200, 0.68
     for i, (nm, v) in enumerate(Q_CAPS.items()):
-        y = 140 + i * 64
+        y = 130 + i * 54
         cv.text_px(x0 - 12, y, nm, 13, C["text"], "end")
         cv.rect_px(x0, y - 14, sc * v, 28, C["bmd"], 4)
         cv.text_px(x0 + sc * v + 8, y, f"{v:.1f}", 13, C["bmd"], "start", weight="700")
@@ -221,8 +225,8 @@ def fig2_thick():
     path = os.path.join(OUT, f"{TAG}-fig-2-thick.svg")
     compose([p1, p2], cols=2,
             title=f"圖 2　t ≥ {tmax:.2f} mm（淨斷面剪力破壞）→ 採 {Q_TUSE:g} mm",
-            sub=f"承壓 φΣRn = {Q_BRG:,.0f}t、降伏 0.9 × 0.6Fy × 180t = {Q_YLD:,.0f}t、破壞 0.75 × 0.6Fu × {HP - Q_N * Q_DH:.0f}t = {Q_RUP:,.0f}t（N）",
-            note="三個極限狀態都與 t 成正比，所以「所需板厚」可以直接並排比較",
+            sub=f"承壓 φΣRn = {Q_BRG:,.0f}t、降伏 0.9 × 0.6Fy × 180t = {Q_YLD:,.0f}t、塊剪 {Q_BSR:,.0f}t、破壞 0.75 × 0.6Fu × {HP - Q_N * Q_DN:.0f}t = {Q_RUP:,.0f}t（N）",
+            note="四個極限狀態都與 t 成正比，所以「所需板厚」可以直接並排比較",
             path=path)
     return path
 
@@ -231,7 +235,7 @@ FIGURES = [
     (fig1_problem, "§1（題目正本 §4）",
      "180／80 對調（把 80 當板長而排不下螺栓）；把螺栓配成兩行"),
     (fig1_plate, "§4 Step 1–4",
-     "邊距、間距配錯；淨剪面積未扣孔或扣錯孔徑；邊緣孔承壓誤用內部孔的 Lc"),
+     "邊距、間距配錯；淨剪面積未扣孔或扣錯孔徑；上下兩顆都當邊緣孔"),
     (fig2_thick, "§4 Step 5–7",
      "以剪力降伏（7.47 mm）為控制，忽略淨斷面剪力破壞"),
 ]

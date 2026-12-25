@@ -7,7 +7,6 @@ import math
 B = bolt_A325()
 G = bearing_general()
 D = ss2012_4()
-D23 = ss2012_4(dh_net=23)
 
 
 def fig2_1():
@@ -107,7 +106,7 @@ def fig2_3():
         o += L(cx + db / 2 * s, cy, cx + db / 2 * s, bot, COMP, 2.6, '6 4')
         o += dim(cx + dh / 2 * s + 30, top, cx + dh / 2 * s + 30, bot, '', COMP)
         lc = D['Lc_edge'] if k == 0 else D['Lc_int']
-        o += T(cx + dh / 2 * s + 40, (top + bot) / 2 + 5, f'*L*_{{c}} = {lc:.0f} mm', 15, COMP, 'start', 'bold')
+        o += T(cx + dh / 2 * s + 40, (top + bot) / 2 + 5, f'*L*_{{c}} = {lc:g} mm', 15, COMP, 'start', 'bold')
         o += T(px - 10, cy + 5, nm, 15, INK, 'end', 'bold')
     o += T(px + pw / 2, py + ph + 26, '自由邊（剪力往這邊推）', 14, MUT, 'middle')
     o += T(240, 438, '兩條剪出線 × 0.6*F*_{u} × *L*_{c}*t* = 1.2*L*_{c}*tF*_{u}', 15, KEY, 'middle', 'bold')
@@ -164,7 +163,7 @@ def fig2_5():
         px = 120 + k * 440
         py = 70
         pw, ph = D['w'] * s, D['h'] * s
-        title = '(a) 剪力降伏與剪力斷裂' if k == 0 else '(b) 塊狀剪力（題解未檢核）'
+        title = '(a) 剪力降伏與剪力斷裂' if k == 0 else '(b) 塊狀剪力'
         o += T(px + pw / 2 + 40, 30, title, 16, INK, 'middle', 'bold')
         # 柱面
         o += R(px - 30, py - 30, 30, ph + 60, STEEL3, INK, 1.4)
@@ -194,8 +193,8 @@ def fig2_5():
     o += T(330, 500, f'紅：沿螺栓線剪斷，扣 3 孔 → *A*_{{nv}} = {D["Anv_t"]:.0f}*t*', 15, COMP, 'middle', 'bold')
     o += T(330, 528, f'綠：靠柱面全斷面降伏 → *A*_{{gv}} = {D["Agv_t"]:.0f}*t*', 15, TEN, 'middle', 'bold')
     # (b) 說明
-    o += T(740, 500, f'剪力面 *A*_{{gv}} = {D["bs_Agv_t"]:.0f}*t*、*A*_{{nv}} = {D["bs_Anv_t"]:.0f}*t*', 15, COMP, 'middle', 'bold')
-    o += T(740, 526, f'拉力面 *A*_{{nt}} = (40 − 11)*t* = {D["bs_Ant_t"]:.0f}*t*', 15, AC, 'middle', 'bold')
+    o += T(740, 500, f'剪力面 *A*_{{gv}} = {D["bs_Agv_t"]:.0f}*t*、*A*_{{nv}} = {D["bs_Anv_t"]:g}*t*', 15, COMP, 'middle', 'bold')
+    o += T(740, 526, f'拉力面 *A*_{{nt}} = (40 − 11.5)*t* = {D["bs_Ant_t"]:g}*t*', 15, AC, 'middle', 'bold')
     o += T(740, 552, '剪力面扣 2.5 孔、拉力面扣 0.5 孔', 15, INK, 'middle')
     return svg(W, H, o, 'SS-2012-4 剪力板的三種斷面')
 
@@ -212,13 +211,11 @@ def fig2_6():
         c = COMP if abs(v - tmax) < 1e-9 else STEEL
         o += R(pl.X(0), yc - 17, pl.X(v) - pl.X(0), 34, COMP2 if c == COMP else STEEL2, c, 1.8, 3)
         o += T(pl.X(0) - 10, yc + 5, nm, 15, INK, 'end', 'bold')
-        xv = pl.X(max(v, D23['t_rup'])) + 10 if c == COMP else pl.X(v) + 8
+        xv = pl.X(v) + 8
         o += T(xv, yc + 5, f'{v:.2f}', 15, c, 'start', 'bold')
     o += pl.vline(D['t_use'], 0, 5, TEN, 2.6, '7 5')
     o += T(pl.X(D['t_use']), pl.y0 - 6, f'採用 *t* = {D["t_use"]:.0f} mm', 15, TEN, 'middle', 'bold')
-    o += L(pl.X(D23['t_rup']), pl.Y(4.4 - 3) - 22, pl.X(D23['t_rup']), pl.Y(4.4 - 3) + 22, KEY, 2.4)
-    o += T(pl.X(D23['t_rup']) - 4, pl.Y(4.4 - 3) + 40, f'孔徑取 *d* + 3 = 23 mm：{D23["t_rup"]:.2f}', 14, KEY, 'end', 'bold')
-    o += T(450, 362, '控制的是剪力斷裂；孔徑用 22 或 23 mm，答案都是 10 mm', 15, MUT, 'middle')
+    o += T(450, 362, '控制的是剪力斷裂（淨面積孔寬 *d* + 3 = 23 mm）→ 進位取 10 mm', 15, MUT, 'middle')
     return svg(W, H, o, 'SS-2012-4 所需板厚')
 
 

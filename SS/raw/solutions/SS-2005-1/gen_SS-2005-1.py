@@ -14,7 +14,7 @@ SS-2005-1 單角鋼螺栓接合之設計拉力強度 — 解題圖解產生腳�
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 from recipes import bar_compare
@@ -28,7 +28,8 @@ TAG = "SS-2005-1"
 # §1 幾何（cm）
 W_LEG  = 20.0           # 連接肢寬（L200×200×20）
 T      = 2.0            # 肢厚
-D_H    = 2.35           # 螺栓孔徑
+D_H    = 2.35           # 螺栓標稱孔徑（承壓 Lc 用）
+D_N    = D_H + 0.15     # 淨斷面孔寬（極限 §4.2：標稱孔徑 + 1.5 mm）
 D_B    = 2.2            # 螺栓直徑
 E_END  = 5.0            # 端距（自角鋼端至第 1 列）
 S_LONG = 7.5            # 列距（沿載重方向）
@@ -41,16 +42,17 @@ FNV    = 4.2            # tf/cm^2（螺紋不在剪力平面）
 # §4.5 剪力面
 L_SH   = E_END + 2 * S_LONG                 # 20 cm
 A_GV1  = L_SH * T                           # 40.0 cm^2（每面）
-A_NV1  = (L_SH - 2.5 * D_H) * T             # 28.25 cm^2（扣 2.5 孔）
+A_NV1  = (L_SH - 2.5 * D_N) * T             # 27.50 cm^2（扣 2.5 孔）
 PHI_BS = 0.75
 N_BOLT = 6
 A_G    = (2 * W_LEG - T) * T                # 76.0 cm^2
 A_B    = math.pi * D_B ** 2 / 4             # 3.801 cm^2
 # §4.3／4.4／4.6／4.7 其餘四個極限狀態（由算式算出，勿手填）
 P_GSY  = 0.9 * FY * A_G                                   # 171.0
-P_NSF  = 0.75 * FU * 0.85 * (A_G - 2 * D_H * T)           # 174.1
+P_NSF  = 0.75 * FU * 0.85 * (A_G - 2 * D_N * T)           # 172.5
 P_BOLT = 0.75 * FNV * A_B * N_BOLT                        # 71.8
-P_BRG  = 0.75 * 2.4 * D_B * T * FU * N_BOLT               # 194.8
+_RB    = lambda lc: min(1.2 * lc, 2.4 * D_B) * T * FU      # §10.3.9 式 (10.3-2)
+P_BRG  = 0.75 * (2 * _RB(E_END - D_H / 2) + 4 * _RB(S_LONG - D_H))   # 186.3
 # §5.2 若螺紋改在剪力平面（F_nv ≈ 0.8 × 4.2）
 P_BOLT_N = 0.75 * 0.8 * FNV * A_B * N_BOLT                # 57.5
 
@@ -74,7 +76,7 @@ def block_shear_tw(ys, yt0, yt1):
     agv, anv = nsh * A_GV1, nsh * A_NV1
     holes = sum(0.5 if y in ys else 1.0 for y in ROWS if yt0 <= y <= yt1)
     agt = (yt1 - yt0) * T
-    ant = (yt1 - yt0 - holes * D_H) * T
+    ant = (yt1 - yt0 - holes * D_N) * T
     if FU * ant >= 0.6 * FU * anv:
         case, rn = "I", 0.6 * FY * agv + FU * ant
         parts = (0.6 * FY * agv, FU * ant)
@@ -106,7 +108,7 @@ PATHS = [
      [Y_ROW2, Y_ROW1], Y_ROW2, Y_ROW1),
 ]
 BS = {code: block_shear_tw(ys, y0, y1) for code, _, _, ys, y0, y1 in PATHS}
-P_BSR = BS["6 栓塊"]["phirn"]                                   # 100.2
+P_BSR = BS["6 栓塊"]["phirn"]                                   # 98.8
 LIMITS = [("④ 螺栓剪力", P_BOLT), ("③ 塊狀剪力（6 栓塊）", P_BSR),
           ("① 全斷面降伏", P_GSY), ("② 淨斷面斷裂", P_NSF), ("⑤ 承壓", P_BRG)]
 P_ANS  = min(v for _, v in LIMITS)                               # 71.8（螺栓剪力）
@@ -272,8 +274,8 @@ def fig3_limit_states():
           P_GSY, f"0.9 F_y A_g = {P_GSY:.1f} tf", C["muted"]),
          ("② 淨斷面斷裂 NSF", "考卷表格 U = 0.85",
           P_NSF, f"0.75 F_u A_e = {P_NSF:.1f} tf", C["muted"]),
-         ("⑤ 螺栓孔承壓", "R_n = 2.4 d t F_u",
-          P_BRG, f"0.75(2.4 d t F_u)(6) = {P_BRG:.1f} tf", C["muted"])],
+         ("⑤ 螺栓孔承壓", "R_n = 1.2 L_c t F_u ≤ 2.4 d t F_u",
+          P_BRG, f"0.75(2×37.6 + 4×43.3) = {P_BRG:.1f} tf", C["muted"])],
         title=f"五個極限狀態全部算完：螺栓剪力 {P_BOLT:.1f} tf 控制，塊狀剪力 {P_BSR:.1f} tf 次之",
         sub="題目特地交代「F_{nv} = 4.2 tf/cm^{2}」與「螺紋不在剪力平面上」，"
             "就是要考生算出這個控制值",
@@ -335,7 +337,7 @@ FIGURES = [
     (fig1_problem, "§1（題目正本 §4）",
      "7.5 cm 量測基準讀錯（自肢趾量起）；末顆至接合板邊緣 5 cm 誤當角鋼端距"),
     (fig2_block_shear,  "§4.5",
-     "把只含 3 栓、只承 P/2 的單行撕出塊直接與總拉力比較（誤得 68.5 tf 控制），"
+     "把只含 3 栓、只承 P/2 的單行撕出塊直接與總拉力比較（單式誤得 68.1 tf 控制），"
      "並漏算含全部 6 栓的撕出塊"),
     (fig3_limit_states, "§4.8·§5.1",
      "把單行撕出塊誤判為控制項；正確為螺栓剪力 71.8 tf 控制"),

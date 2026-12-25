@@ -36,4 +36,11 @@ def lacks(s, name=""):
 has("大於 40mm", "本文「大於 40mm」")
 has("40mm 以上(含)", "解說「40mm 以上(含)」")
 has("**40 mm**", "答案 40 mm")
+# ── 2026-12-25 追加：SS 題解稽核報告 2026-12-25 逐項核對後的勘誤：§13.9.2、§13.6.2、SN-A
+def true(name, ok):
+    global bad
+    bad += (not ok)
+    print(f"{'OK ' if ok else 'NG '} {name}")
+
+has("52t_w"); has("連續板間"); lacks("\\max"); lacks("僅限定上限"); has("5M_p/V_p")
 print(f"MISMATCHES: {bad}")

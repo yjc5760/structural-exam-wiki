@@ -298,7 +298,7 @@ LTB 是側向彎曲與扭轉的<strong>耦合</strong>失穩，必須同時發�
 </tr>
 <tr>
 <td>設計強度</td>
-<td>直接取 $\phi_b M_{ny} = \phi_b M_{py} = \phi_b Z_y F_y$</td>
+<td>取 $\phi_b M_{ny} = \phi_b\min(Z_yF_y,\ 1.5F_yS_y)$（極限 §7.2.6）</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -320,7 +320,7 @@ LTB 是側向彎曲與扭轉的<strong>耦合</strong>失穩，必須同時發�
 </tr>
 <tr>
 <td>$M_{cr}$ 的組成</td>
-<td>$EI_y$（側向剛度）+ $GJ$（純扭）+ $EI_yC_w$（翹曲）三項共同決定臨界彎矩</td>
+<td>$EI_y$（側向剛度）+ $GJ$（純扭）+ $EC_w$（翹曲）三項共同決定臨界彎矩</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -372,7 +372,7 @@ LTB 發生需同時滿足：</p>
 <ul>
 <li>$EI_y$：弱軸彎曲剛度</li>
 <li>$GJ$：純扭轉剛度</li>
-<li>$EI_y C_w$：翹曲剛度</li>
+<li>$EC_w$：翹曲剛度（在根號內與 $EI_y$ 相乘）</li>
 </ul>
 <hr />
 <h3>(二) 強軸 vs 弱軸彎曲：是否需要考慮 LTB</h3>
@@ -437,9 +437,9 @@ LTB 發生需同時滿足：</p>
 <li>強軸彎曲：逃逸方向（弱軸）剛度更弱 → <strong>可能逃逸</strong> → LTB 會發生</li>
 <li>弱軸彎曲：逃逸方向（強軸）剛度更強 → <strong>不可能逃逸到剛度更高的方向</strong> → LTB <strong>不會發生</strong></li>
 </ul>
-<p>數學上，若強制令弱軸彎曲梁發生側向失穩，等效 $M_{cr}$ 會趨向無限大：</p>
+<p>近似地把 $I_y$ 換成 $I_x$，$M_{cr}$ 至少放大 $\sqrt{I_x/I_y}$ 倍：</p>
 <p>$$M_{cr}^{\text{weak axis}} \propto \sqrt{EI_x \cdot GJ + \cdots} \gg M_{cr}^{\text{strong axis}}$$</p>
-<p>因為 $I_x \gg I_y$，所以弱軸彎曲的 LTB 臨界彎矩極大，設計中不可能達到此值，故規範允許弱軸彎曲<strong>不考慮 LTB</strong>，設計強度直接取 $\phi_b M_{ny} = \phi_b M_{py}$（全截面塑性）。</p>
+<p>因為 $I_x \gg I_y$，且精確的平衡方程式還有一項彎曲曲率修正 $1/\sqrt{1 - I_{\text{側}}/I_{\text{彎}}}$，當繞弱軸彎曲（$I_{\text{彎}} \le I_{\text{側}}$）時沒有實數解，也就是理論上不會側向扭轉挫屈，故規範允許弱軸彎曲<strong>不考慮 LTB</strong>，標稱強度取 $M_{ny} = M_{py} \le 1.5M_y$（極限 §7.2.6）。</p>
 <p>$$\boxed{\text{弱軸彎曲：} M_{cr} \propto \sqrt{EI_x} \gg M_{py} \quad \Rightarrow \quad \text{LTB 不會在達到 } M_{py} \text{ 前發生}}$$</p>
 <hr />
 <p><strong>結論對比表：</strong></p>
@@ -472,12 +472,12 @@ LTB 發生需同時滿足：</p>
 <h3>弱軸彎曲的設計強度</h3>
 <p>LRFD 規範中，弱軸彎曲（無 LTB 控制）：</p>
 <ul>
-<li>結實斷面（$\lambda \leq \lambda_p$）：$M_n = M_{py} = Z_y F_y$</li>
-<li>非結實斷面（$\lambda_p &lt; \lambda \leq \lambda_r$）：線性內插至 $0.7F_y S_y$</li>
+<li>結實斷面（$\lambda \leq \lambda_p$）：$M_n = \min(Z_yF_y,\ 1.5F_yS_y)$，$L_b$ 不受限制（極限 §7.2.6）</li>
+<li>非結實斷面（$\lambda_p &lt; \lambda \leq \lambda_r$）：線性內插至 $M_r = F_yS_y$（極限附錄 3 表 A-3.1；AISC 360-05 以後才是 $0.7F_yS_y$）</li>
 <li>不需要計算 $L_b$、$L_p$、$L_r$ 等側扭挫屈參數</li>
 </ul>
 <h3>圓形截面 vs H 型鋼</h3>
-<p>圓形截面（圓管或實心圓）：$I_x = I_y$，無強弱軸之分，<strong>任何彎曲方向均不發生 LTB</strong>（類似弱軸彎曲的情況）。這也是為什麼圓截面柱的設計不考慮 LTB。</p>
+<p>圓形截面（圓管或實心圓）：$I_x = I_y$，無強弱軸之分，<strong>任何彎曲方向均不發生 LTB</strong>（類似弱軸彎曲的情況）。所以圓截面<strong>梁</strong>的設計不考慮 LTB。</p>
 <h3>考場安全答法</h3>
 <table>
 <thead>
@@ -501,6 +501,7 @@ LTB 發生需同時滿足：</p>
 </tr>
 </tbody>
 </table>
+<p><em>修正日期：2026-12-25（翹曲剛度更正為 $EC_w$；弱軸彎曲補我國極限 §7.2.6 之上限 $1.5M_y$，非結實斷面 $M_r = F_yS_y$（附錄 3）；弱軸不發生 LTB 的理由改用曲率修正項說明；「圓截面柱」更正為圓截面梁。主旨不變；最終答案不變；依 SS 題解稽核報告 2026-12-25 逐項核對）</em></p>
 </main>
 <footer>來源：raw/solutions/SS-2016-4/SS-2016-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>

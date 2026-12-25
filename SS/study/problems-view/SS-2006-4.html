@@ -57,7 +57,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </head>
 <body>
 <header>
-  <h1>SS-2006-4 題目解析</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SS-2006-4" title="盲解 2026-11-01：一致" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#1d4ed8;border:1.5px solid #1d4ed8;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🔵 盲解一致</a><!--/trust-->
+  <h1>SS-2006-4 題目解析</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SS-2006-4" title="盲解 2026-11-01：一致；勘誤 2026-12-25；之後又修改 2026-12-25（頁尾未註明答案不變）" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#c2410c;border:1.5px solid #c2410c;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🟠 盲解後有修改</a><!--/trust-->
   <a class="quick" href="../unit-SS-U1-2.html" title="SS-U1-2 梁桿件 單元總覽">&#128269; U1-2 單元總覽</a><a class="lect" href="../lecture-SS-U1-2.html" title="SS-U1-2 梁桿件 觀念講義">&#128218; U1-2 梁桿件 講義</a>
 <!--tools--><div class="tools"><a href="../../start.html">🧭 從這裡開始</a><a href="../../index.html">🗂️ 儀表板</a></div><!--/tools-->
 </header>
@@ -239,8 +239,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 │  ⌒⌒⌒⌒⌒⌒（挫屈後波形）         │
 │                                 │
 └─────────────────────────────────┘  ← 下翼板
-         ↑                ↑
-       剪力 V             剪力 V
+  ↓ 左側剪力 V          右側剪力 V ↑   （板格兩側大小相等、方向相反）
 </code></pre>
 <hr />
 <h3>(三) 避免板梁發生剪力挫屈的方法</h3>
@@ -252,13 +251,15 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p>$$k_v = 5 + \frac{5}{(a/h)^2}$$</p>
 <ul>
 <li>$a/h$ 越小（加勁板越密）→ $k_v$ 越大 → $\tau_{cr}$ 越高</li>
-<li>規範限制：中間加勁板間距 $a \leq 3h$（避免 $k_v$ 過低）</li>
+<li>規範限制（極限 §7.3.2）：$a/h &gt; 3.0$ 或 $a/h &gt; [260/(h/t_w)]^2$ 時 $k_v$ 只能取 5.0，等於加勁板不起作用。所以間距要同時滿足 $a/h \le 3.0$ 與 $a/h \le [260/(h/t_w)]^2$；$h/t_w &gt; 150$ 時後者較嚴</li>
 </ul>
 <p><strong>方法三：配置縱向加勁板（Longitudinal Stiffener）</strong></p>
 <p>沿腹板高度方向設置水平加勁板，提高腹板在彎曲壓力方向的挫屈強度，通常用於超大型橋梁板梁。</p>
-<p><strong>規範控制（腹板高厚比限制）：</strong></p>
-<p>$$\frac{h}{t_w} \leq \frac{14{,}000}{\sqrt{F_y(F_y + 70)}} \quad \text{（無加勁板）}$$</p>
-<p>$$\frac{h}{t_w} \leq \frac{322}{\sqrt{F_y}} \quad \text{（有加勁板，$F_y$ 單位 kgf/cm²）}$$</p>
+<p><strong>規範控制（腹板高厚比限制，極限 §7.6；$F_{yf}$ 為翼板降伏應力，tf/cm²）：</strong></p>
+<p>$$\frac{h}{t_w} &lt; 260 \quad \text{（無加勁板）}$$</p>
+<p>$$\frac{h}{t_w} \leq \frac{530}{\sqrt{F_{yf}}} \quad \text{（有加勁板，}a/h \le 1.5\text{）}\qquad \frac{h}{t_w} \leq \frac{985}{\sqrt{F_{yf}(F_{yf} + 1.16)}} \quad \text{（有加勁板，}a/h &gt; 1.5\text{）}$$</p>
+<p>例：$F_{yf} = 2.5$ tf/cm² 時，兩式分別為 335 與 326。</p>
+<p>另外，$h/t_w \le 110/\sqrt{F_{yw}}$，或 $V_u$ 不超過 $k_v = 5$ 所得的設計剪力強度時，不需要橫向加勁板（§7.4、§7.6.3）。</p>
 <hr />
 <h3>(四) 張力場效應（Tension Field Action）</h3>
 <p><strong>定義：</strong></p>
@@ -266,16 +267,16 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p><strong>力學類比：</strong></p>
 <p>挫屈後的腹板板格可類比為一個「N形桁架（Pratt Truss）」：</p>
 <ul>
-<li>加勁板（垂直板）→ 壓力斜撐（Compression Strut）</li>
+<li>加勁板（垂直板）→ 垂直壓桿（Compression Post）</li>
 <li>腹板對角拉力帶 → 拉力斜桿（Tension Diagonal）</li>
 <li>翼板 → 上下弦桿（承受水平分量）</li>
 </ul>
 <p><strong>後挫屈剪力強度（含張力場效應）：</strong></p>
-<p>AISC 規範中，含張力場效應的腹板標稱剪力強度（適用於有中間加勁板且無端板格限制的板格）：</p>
-<p>$$V_n = 0.6 F_y A_w \left[ C_v + \frac{1 - C_v}{1.15\sqrt{1 + (a/h)^2}} \right]$$</p>
+<p>現行極限規範 §7.6.2 式 (7.6-18)，$h/t_w &gt; 50\sqrt{k_v/F_{yw}}$ 且配置適合的橫向加勁板時（AISC LRFD 同式）：</p>
+<p>$$V_n = 0.6 F_{yw} A_w \left[ C_v + \frac{1 - C_v}{1.15\sqrt{1 + (a/h)^2}} \right]$$</p>
 <p>其中：</p>
 <ul>
-<li>$C_v$：剪力挫屈折減係數（$C_v = 1.0$ 表示腹板未發生挫屈，$C_v &lt; 1.0$ 表示已挫屈）</li>
+<li>$C_v$：腹板臨界剪應力與剪力降伏應力之比；$50\sqrt{k_v/F_{yw}} \le h/t_w \le 60\sqrt{k_v/F_{yw}}$ 時 $C_v = \dfrac{50\sqrt{k_v/F_{yw}}}{h/t_w}$，更大時 $C_v = \dfrac{3100k_v}{(h/t_w)^2F_{yw}}$（$C_v = 1.0$ 表示降伏前不挫屈）</li>
 <li>方括號內第一項 $C_v$：腹板已挫屈的殘餘剪力貢獻</li>
 <li>方括號內第二項：<strong>張力場效應</strong>的後挫屈強度貢獻</li>
 </ul>
@@ -290,15 +291,19 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
      ‖            ‖
   加勁板（受壓）  加勁板（受壓）
 
-拉力帶（腹板）+ 壓力撐（加勁板）+ 弦桿（翼板）= 類桁架傳力
+拉力帶（腹板）+ 垂直壓桿（加勁板）+ 弦桿（翼板）= 類桁架傳力
 </code></pre>
 <p><strong>張力場效應的限制條件：</strong></p>
-<p>規範規定以下情況<strong>不得</strong>考慮張力場效應：</p>
+<p>極限規範 §7.6.2 規定以下情況<strong>不得</strong>考慮張力場效應，只能用 $V_n = 0.6F_{yw}A_wC_v$（式 7.6-21）：</p>
 <ol>
-<li>端板格（End Panel，梁端支承附近的第一個板格）——翼板無法提供足夠錨定力</li>
-<li>$2A_w / (A_{ft} + A_{fc}) &gt; 2.5$（腹板面積過大相對於翼板）</li>
-<li>$h/b_f &gt; 3$ 或 $h/b_f &gt; 6$（翼板過窄，無法錨定拉力帶）</li>
+<li>混合梁（翼板與腹板鋼種不同）</li>
+<li>腹板深度漸變的板梁</li>
+<li>$a/h &gt; 3.0$ 或 $a/h &gt; [260/(h/t_w)]^2$（加勁板太稀，桁架不成立）</li>
 </ol>
+<p>另外，<strong>端板格</strong>（End Panel，梁端第一個板格）外側沒有相鄰板格平衡拉力帶的水平分力，實務與 AISC 都不計張力場。</p>
+<blockquote>
+<p><strong>對照 AISC 360：</strong> 另列 $2A_w/(A_{fc} + A_{ft}) &gt; 2.5$、$h/b_{fc} &gt; 6.0$ 或 $h/b_{ft} &gt; 6.0$（翼板太弱或太窄，錨定力不足）時不得計張力場，本國規範無此兩項。</p>
+</blockquote>
 <hr />
 <h2>3.5 變數層次分析（Variable Hierarchy Analysis）</h2>
 <blockquote>
@@ -392,7 +397,12 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td>加勁板間距限制</td>
-<td>$a \leq 3h$（避免 $k_v$ 過低）</td>
+<td>$a/h \le 3.0$ 且 $\le [260/(h/t_w)]^2$，否則 $k_v = 5.0$</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>腹板高厚比上限</td>
+<td>無加勁板 260；有加勁板 $530/\sqrt{F_{yf}}$（$a/h \le 1.5$）、$985/\sqrt{F_{yf}(F_{yf}+1.16)}$（$a/h &gt; 1.5$）</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -419,7 +429,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td>不得用張力場的情形</td>
-<td>①端板格 ②腹板面積過大 ③翼板過窄</td>
+<td>①混合梁 ②腹板變深度 ③$a/h &gt; 3.0$ 或 $&gt; [260/(h/t_w)]^2$；端板格實務上也不計</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -451,7 +461,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td>張力場類桁架傳力</td>
-<td>加勁板（壓撐）+ 腹板拉力帶 + 翼板（弦桿）形成 Pratt 桁架類比</td>
+<td>加勁板（垂直壓桿）+ 腹板拉力帶 + 翼板（弦桿）形成 Pratt 桁架類比</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -492,7 +502,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <h2>5. 涉及陷阱</h2>
 <ol>
 <li><strong>剪力挫屈方向</strong>：挫屈是沿<strong>壓力主應力（−45°）</strong> 方向發生，但張力場是沿<strong>拉力主應力（+45°）</strong> 方向發展，兩者方向正好垂直，考生常混淆。</li>
-<li><strong>端板格不可考慮張力場</strong>：端板格因翼板錨定力不足，規範規定不得利用張力場效應，必須以純剪力挫屈強度（$V_n = 0.6F_yA_wC_v$）設計。</li>
+<li><strong>端板格不可考慮張力場</strong>：端板格外側沒有相鄰板格可以平衡拉力帶，實務與 AISC 都不計張力場，以純剪力挫屈強度（$V_n = 0.6F_yA_wC_v$）設計。</li>
 <li><strong>加勁板是「結果」不是「原因」</strong>：加勁板是<strong>防止</strong>剪力挫屈的手段，並不是剪力挫屈發生的原因。</li>
 <li><strong>$C_v = 1.0$ 不代表沒有挫屈疑慮</strong>：$C_v = 1.0$ 僅代表腹板達到剪力降伏前不會挫屈，不代表 $h/t_w$ 一定小。</li>
 </ol>
@@ -502,6 +512,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p>熱軋型鋼的腹板高厚比小（$h/t_w \leq 2.45\sqrt{E/F_y}$），幾乎不發生剪力挫屈，剪力強度以全腹板降伏 $V_n = 0.6F_yA_w$ 計算（$C_v = 1.0$）。板梁則主動接受腹板會挫屈的事實，利用張力場效應發揮後挫屈強度，以「犧牲腹板板件穩定性換取整體重量效率」為設計哲學。</p>
 <p><strong>Wagner 張力場理論：</strong></p>
 <p>張力場效應最早由 Wagner（1929）在航空結構中提出（Aircraft Skin Panels），後來被 Basler（1961）引入鋼結構板梁設計，是現代板梁設計規範的理論基礎。</p>
+<p><em>修正日期：2026-12-25（腹板高厚比上限更正：原 $14{,}000/\sqrt{F_y(F_y+70)}$、$322/\sqrt{F_y}$ 為錯置的 AISC 英制式且單位錯標，改依極限規範 §7.6 之 260、$530/\sqrt{F_{yf}}$、$985/\sqrt{F_{yf}(F_{yf}+1.16)}$；不得計張力場的情形改依 §7.6.2（混合梁、變深度、$a/h$ 過大），AISC 另兩項列對照並把 $h/b_f$ 改為 6.0；補加勁板間距 $[260/(h/t_w)]^2$；加勁板為垂直壓桿、示意圖板格兩側剪力改為反向；<code>verify_SS-2006-4.py</code> 0 不符）</em></p>
 </main>
 <footer>來源：raw/solutions/SS-2006-4/SS-2006-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>

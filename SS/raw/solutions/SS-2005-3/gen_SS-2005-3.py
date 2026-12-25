@@ -12,7 +12,7 @@ SS-2005-3 箱型懸臂梁銲接於柱（ASD 彈性法，彎矩＋扭矩）— �
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -194,10 +194,10 @@ Q_IZ = sum(t * L * (y - Q_YB) ** 2 + (t * L ** 3 / 12 if d == "y" else 0) for t,
 Q_IY = sum(t * L * z ** 2 + (t * L ** 3 / 12 if d == "z" else 0) for t, L, d, y, z in Q_WELDS)
 Q_J  = Q_IZ + Q_IY
 Q_M, Q_T = E_M, E_T                                # M = 50P、T = 14P               §4.3
-Q_YC, Q_ZC = -Q_LW2 / 2, Q_H                       # 控制點（腹板銲下端、外側）     §4.4
+Q_YC, Q_ZC = -Q_LW2 / 2, -Q_H                      # 控制點（腹板銲下端、外側）     §4.4
 Q_DC = Q_YB - Q_YC                                 # 15.42
 Q_FN = Q_M * Q_DC / Q_IZ
-Q_FV = 1 / Q_A + Q_T * Q_ZC / Q_J
+Q_FV = 1 / Q_A + Q_T * abs(Q_ZC) / Q_J   # P 同側：扭矩剪力與 V 同向
 Q_FH = Q_T * Q_DC / Q_J
 Q_FR = math.sqrt(Q_FN ** 2 + Q_FV ** 2 + Q_FH ** 2)
 Q_FW = 0.3 * 4.9                                   # 容許 1.47 t/cm²               §4.5
@@ -227,7 +227,8 @@ def fig1_section():
     cv.text_px(cv.X(-Q_H + T) + 8, cv.Y(Q_YB) - 12, f"銲道群中性軸（中線上方 {Q_YB:.2f}）", 12.5, C["accent"], "start", weight="700")
     cv.dim((Q_H + 2, Q_YC), (Q_H + 2, Q_YB), f"{Q_DC:.2f}", off=34, label_off=26, size=13)
     cv.dot((Q_ZC, Q_YC), 7, fill=C["load"])
-    cv.text_px(cv.X(Q_ZC) + 14, cv.Y(Q_YC) + 26, "控制點 (y, z) = (−10, 15)", 12.5, C["load"], "start", weight="700")
+    cv.text_px(cv.X(Q_ZC) - 14, cv.Y(Q_YC) + 26, "控制點 (y, z)", 12.5, C["load"], "end", weight="700")
+    cv.text_px(cv.X(Q_ZC) - 14, cv.Y(Q_YC) + 44, "= (−10, −15)", 12.5, C["load"], "end", weight="700")
     zp = -Q_T
     cv.arrow((zp, Q_H + 6), (zp, Q_H + 0.4), C["load"], 3.2, 11)
     cv.text_px(cv.X(zp) - 8, cv.Y(Q_H + 5), "P", 15, C["load"], "end", weight="700")
@@ -288,7 +289,7 @@ def fig2_comp():
     path = os.path.join(OUT, f"{TAG}-fig-2-comp.svg")
     compose([p1, p2], cols=2,
             title=f"圖 2　控制點 fr = {Q_FR:.4f}P ⇒ P = {Q_P:.1f} tf",
-            sub=f"fn = M·d/Iz、fv = P/A + T·z/J、fh = T·d/J（d = {Q_DC:.2f}、z = {Q_ZC:g} cm）",
+            sub=f"fn = M·d/Iz、fv = P/A + T·z/J、fh = T·d/J（d = {Q_DC:.2f}、|z| = {abs(Q_ZC):g} cm）",
             note="懸臂端偏心 50 cm 的彎矩才是主角；扭矩 14P 與直接剪力只佔合成應力的一小部分",
             path=path)
     return path

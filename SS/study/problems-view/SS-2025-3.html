@@ -242,7 +242,7 @@ $F_r$ 不直接影響 $M_p$（$M_p = F_y Z_x$ 與殘留應力無關），只影�
 <p>⚠️ <strong>陷阱0：題目給了就用題目的，問什麼答什麼</strong><br />
 本題直接給 $L_p = 3.4$ m、$L_r = 10.5$ m、$C_b = 1$——自行以公式重算 $L_p$ 只會引入不一致（舊版解析即誤用 AISC 的 $1.76r_y\sqrt{E/F_y}$ 算得 2.92 m）。題目求「<strong>標稱</strong>彎矩強度」，答 $M_n$；同年第一題寫「設計彎矩強度」才要乘 $\phi_b$。</p>
 <p>⚠️ <strong>陷阱4：$M_r$ 的應用場合</strong><br />
-本題 $L_b &lt; L_p$，最終 $M_n = M_p$，$M_r$ 本身不直接代入 $M_n$ 公式，但仍需計算作為 LTB 線性插值公式的下界（萬一 $L_b$ 介於 $L_p$ 和 $L_r$ 之間時才用到插值：$M_n = M_p - (M_p - M_r)(L_b - L_p)/(L_r - L_p)$）。</p>
+本題 $L_b &lt; L_p$，最終 $M_n = M_p$，$M_r$ 本身不直接代入 $M_n$ 公式，但仍需計算作為 LTB 線性插值公式的下界（萬一 $L_b$ 介於 $L_p$ 和 $L_r$ 之間時才用到插值：$M_n = C_b[M_p - (M_p - M_r)(L_b - L_p)/(L_r - L_p)] \le M_p$）。</p>
 </blockquote>
 <hr />
 <h2>3.5 變數層次分析（Variable Hierarchy Analysis）</h2>
@@ -584,18 +584,18 @@ $$M_r = (F_y - F_r) \times S_x = (3.5 - 0.7) \times 5{,}628.6 = 2.8 \times 5{,}6
 <tr>
 <td>非彈性 LTB</td>
 <td>$L_p &lt; L_b \leq L_r$</td>
-<td>$M_n = M_p - (M_p - M_r)\dfrac{L_b - L_p}{L_r - L_p}$</td>
+<td>$M_n = C_b\left[M_p - (M_p - M_r)\dfrac{L_b - L_p}{L_r - L_p}\right] \le M_p$</td>
 </tr>
 <tr>
 <td>彈性 LTB</td>
 <td>$L_b &gt; L_r$</td>
-<td>$M_n = M_{cr}$（彈性臨界彎矩）</td>
+<td>$M_n = M_{cr} \le M_p$（彈性臨界彎矩，已含 $C_b$）</td>
 </tr>
 </tbody>
 </table>
 <p>本題 $L_b = 3.0$ m 小於題給 $L_p = 3.4$ m，故屬<strong>塑性區</strong>，$M_n = M_p$，無需使用插值公式。</p>
 <blockquote>
-<p>💡 <strong>臨界觀察：</strong> 如果 $L_b$ 再增加約 400mm（達到 3.4m），設計強度就開始線性下降。本題的設計點非常靠近 $L_p$ 邊界，提醒工程師側向支撐間距的敏感性。</p>
+<p>💡 <strong>臨界觀察：</strong> 如果 $L_b$ 再增加約 400mm（達到 3.4m），標稱彎矩強度就開始線性下降（本題 $C_b = 1$）。本題的設計點非常靠近 $L_p$ 邊界，提醒工程師側向支撐間距的敏感性。</p>
 </blockquote>
 <h3>$M_p$ 與 $M_r$ 的物理意義</h3>
 <p>$$M_p = F_y Z_x \quad \longleftarrow \quad \text{全截面降伏（最高強度）}$$<br />
@@ -618,6 +618,7 @@ $$M_r = (F_y - F_r) S_x \quad \longleftarrow \quad \text{翼板端部應力達 }
 <hr />
 <p><em>圖解補繪：2026-11-03（向量圖 2 張，腳本 <code>gen_SS-2025-3.py</code>，改輸入可原地重跑；SVG 供 wiki／PDF，2× PNG 供 pptx／影片）</em></p>
 <p><em>修正日期：2026-12-23（落實檢查時勘誤：§5 原寫殘留應力「縮短了非彈性 LTB 的範圍」，方向相反；$F_r$ 使 $M_r$ 降低、$L_r$ 變長，非彈性範圍變寬。答案不變：$M_n$ = 218.7 tf·m）</em></p>
+<p><em>修正日期：2026-12-25（LTB 公式補 $C_b$ 與 $\le M_p$ 上限；「設計強度」更正為標稱彎矩強度。答案不變；依 SS 題解稽核報告 2026-12-25 逐項核對）</em></p>
 </main>
 <footer>來源：raw/solutions/SS-2025-3/SS-2025-3.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>

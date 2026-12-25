@@ -11,7 +11,7 @@ L、L_b 為符號，圖形比例示意。
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -153,7 +153,7 @@ def fig2_sway():
     cv.arrow((B1[0] + 0.02, B1[1] - 0.30), (B1[0] + 0.30, B1[1] - 0.30), C["sfd"], 2.6, 10)
     cv.text((B1[0] + 0.30, B1[1] - 0.30), "P·δ/L", 13.5, C["sfd"], "start", dx=8, weight="700")
     cv.dim((0, L_DRAW - 0.08), (Q_DL, L_DRAW - 0.08), "δ", off=0, label_off=-14)
-    cv.text_px(W1 / 2, PH - 50, "抗側：AB 自身彎曲（柱身反曲）", 13, C["text"], weight="700")
+    cv.text_px(W1 / 2, PH - 50, "抗側：AB 自身彎曲（柱身單曲率、無反曲點）", 13, C["text"], weight="700")
     cv.text_px(W1 / 2, PH - 26, f"Pcr = π²EI/({Q_K0:g}L)²", 13, C["muted"])
     p1 = cv
     cv = Canvas(W1, PH, sx=210, ox=110, oy=110)

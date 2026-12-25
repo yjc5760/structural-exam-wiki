@@ -11,9 +11,11 @@
 
 梁柱同時承受軸力 $P_u$ 與彎矩 $M_u$，兩者共同消耗斷面強度，以**兩段線性互制方程式**描述安全邊界：
 
-$$\text{當 } \frac{P_u}{\phi_c P_n} \geq 0.2：\quad \frac{P_u}{\phi_c P_n} + \frac{8}{9}\left(\frac{M_{ux}}{\phi_b M_{nx}} + \frac{M_{uy}}{\phi_b M_{ny}}\right) \leq 1.0 \quad \cdots (H1\text{-}1a)$$
+$$\text{當 } \frac{P_u}{\phi_c P_n} \geq 0.2：\quad \frac{P_u}{\phi_c P_n} + \frac{8}{9}\left(\frac{M_{ux}}{\phi_b M_{nx}} + \frac{M_{uy}}{\phi_b M_{ny}}\right) \leq 1.0 \quad \cdots (8.2\text{-}1a)$$
 
-$$\text{當 } \frac{P_u}{\phi_c P_n} < 0.2：\quad \frac{P_u}{2\phi_c P_n} + \left(\frac{M_{ux}}{\phi_b M_{nx}} + \frac{M_{uy}}{\phi_b M_{ny}}\right) \leq 1.0 \quad \cdots (H1\text{-}1b)$$
+$$\text{當 } \frac{P_u}{\phi_c P_n} < 0.2：\quad \frac{P_u}{2\phi_c P_n} + \left(\frac{M_{ux}}{\phi_b M_{nx}} + \frac{M_{uy}}{\phi_b M_{ny}}\right) \leq 1.0 \quad \cdots (8.2\text{-}1b)$$
+
+（編號依台灣極限設計規範 §8.2；AISC 360 稱 H1-1a、H1-1b，且 $\phi_c = 0.90$。）
 
 - $\phi_c P_n = 0.85 F_{cr} A$（壓力強度，含 $\lambda_c$ 計算）
 - $\phi_b M_n = 0.9 M_n$（彎矩強度，含 LTB 判斷）
@@ -28,8 +30,9 @@ Step 1  計算軸壓設計強度 φcPn
         → 用 LRFD-Column 流程（λc → Fcr → φcPn）
 
 Step 2  計算彎矩設計強度 φbMnx（及 φbMny 若有雙軸彎矩）
-        → 用 LTB-3Zone 流程（確認 Lb → Mn → φbMn）
-        單軸彎矩只算 x 軸；雙軸彎矩兩軸都算
+        強軸 → 用 LTB-3Zone 流程（確認 Lb → Mn → φbMn）
+        弱軸 → 不發生 LTB，與 Lb 無關（§7.2.6）：
+               Mny = Fy·Zy ≤ 1.5·Fy·Sy（結實斷面）
 
 Step 3  計算二階設計彎矩 Mux（含 B1B2 放大）
         有側移框架：Mux = B1 Mnt + B2 Mlt
@@ -37,8 +40,8 @@ Step 3  計算二階設計彎矩 Mux（含 B1B2 放大）
 
 Step 4  判斷適用方程式
         計算 Pu/(φcPn)：
-        ≥ 0.2 → 用 H1-1a
-        < 0.2 → 用 H1-1b
+        ≥ 0.2 → 用式 (8.2-1a)
+        < 0.2 → 用式 (8.2-1b)
 
 Step 5  代入互制方程式，確認 ≤ 1.0
         若 > 1.0 → 斷面不足，需加大斷面
@@ -47,7 +50,7 @@ Step 5  代入互制方程式，確認 ≤ 1.0
 Step 6  P-M 互制圖繪製（若題目要求）
         x 軸：M/φbMn（0 至 1）
         y 軸：P/φcPn（0 至 1）
-        折線：(M, P) = (0, 1) → (0.9, 0.2) → (1, 0)（H1-1a/b 的兩段；P = 0.2 時 H1-1a 得 M = 0.8 × 9/8 = 0.9）
+        折線：(M, P) = (0, 1) → (0.9, 0.2) → (1, 0)（兩式的兩段；P = 0.2 時式 (8.2-1a) 得 M = 0.8 × 9/8 = 0.9）
         標示設計點 (Mux/φbMnx, Pu/φcPn) 並確認在折線內
 ```
 
@@ -59,7 +62,13 @@ $$\frac{f_a}{F_a} + \frac{C_{mx} f_{bx}}{(1 - f_a/F'_{ex})F_{bx}} + \frac{C_{my}
 
 $$\frac{f_a}{0.6F_y} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
 
-取兩個方程式均需滿足（同 LRFD 取嚴者控制）。
+兩式都要滿足（容許應力規範 §8.2 式 (8.2-1) 穩定、(8.2-2) 強度）。當 $f_a/F_a \le 0.15$ 時，可改用一式 (8.2-3)：
+
+$$\frac{f_a}{F_a} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
+
+$$F'_e = \frac{12\pi^2E}{23(KL_b/r_b)^2}\quad(8.2\text{-}4)$$
+
+$F'_e$ 的 $KL_b/r_b$ 取**彎曲平面**的值（算 $F_a$ 用兩軸最大的 $KL/r$，兩者不同）。$C_m$：可側移 0.85；無側移且無橫向載重 $0.6-0.4(M_1/M_2)$（式 8.2-5，雙曲率為正）；無側移有橫向載重，端有束制 0.85、無束制 1.0。
 
 ---
 
@@ -67,7 +76,7 @@ $$\frac{f_a}{0.6F_y} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
 
 | # | 陷阱 | 對策 |
 |---|------|------|
-| 1 | **先判斷 Pu/φcPn 再選公式** | 不要直接套 H1-1a，0.2 是分水嶺 |
+| 1 | **先判斷 Pu/φcPn 再選公式** | 不要直接套式 (8.2-1a)，0.2 是分水嶺 |
 | 2 | **φc ≠ φb**：壓力 0.85，彎矩 0.90 | 壓力桿件 φc=0.85；彎矩桿件 φb=0.90 |
 | 3 | **Mux 要用二階彎矩** | 題目給的是一階彎矩時，需先乘 B1（構件彎矩）和 B2（層間彎矩） |
 | 4 | **雙軸彎矩兩項都要加** | 有 Muy 時，式中第二項是 Mux/φbMnx + Muy/φbMny |
@@ -90,3 +99,5 @@ $$\frac{f_a}{0.6F_y} + \frac{f_{bx}}{F_{bx}} + \frac{f_{by}}{F_{by}} \leq 1.0$$
 > 修正日期：2026-11-01（Step 6 P-M 折線轉折點由 (1/9, 0.2) 更正為 (0.9, 0.2)：H1-1a 於 $P_u/\phi P_n = 0.2$ 時 $M/\phi M_n = 0.8 \times 9/8 = 0.9$，與 H1-1b 相接。）
 
 > 修正日期：2026-12-21（ASD 互制穩定式第三項補 $C_{my}$、第二項標為 $C_{mx}$。依 SS 稽核報告 2026-12-20。）
+
+> 修正日期：2026-12-25（編號改用台灣極限 §8.2 式 (8.2-1a)、(8.2-1b)；弱軸強度改為 $F_yZ_y \le 1.5F_yS_y$，不走 LTB 流程；ASD 補式 (8.2-3)、$F'_e$ 與 $C_m$ 定義。）

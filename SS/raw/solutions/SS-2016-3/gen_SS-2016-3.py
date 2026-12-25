@@ -11,7 +11,7 @@ b、t 為符號，比例示意；三段寬度與應力大小依圖面數值。
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -172,7 +172,7 @@ def fig2_curve():
     cv.text_px(PX(60), PY(Q_FPL) - 16, "平台：Fcr = 0.75Fy", 12.5, C["bmd"], weight="700")
     cv.text_px(PX(150), PY(1.1), "Euler π²E/(L/r)²", 12.5, C["muted"], "start")
     xt = 720
-    rows = [("三段：", C["text"], "700"),
+    rows = [("四段：", C["text"], "700"),
             (f"L/r ≤ {Q_LR3:.1f}：全斷面降伏 {Q_FMAX:.2f}", C["text"], "400"),
             (f"{Q_LR3:.1f}–{Q_LR2:.1f}：π²E/[27(L/r)²]", C["text"], "400"),
             (f"{Q_LR2:.1f}–{Q_LR1:.1f}：平台 {Q_FPL:.3f}", C["bmd"], "700"),
@@ -196,7 +196,7 @@ FIGURES = [
     (fig1_problem, "§1（題目正本 §4）",
      "把斷面讀成 H 型鋼；把壓、拉段位置對調；忽略圖面數值不自平衡"),
     (fig1_stage, "§4 (四) 步驟 1、3、4",
-     "比例限取 Fy 而忘了扣殘留應力；強軸 Ie/I 寫成 1/3（漏三次方）；中間塊降伏所需增量不乘 3"),
+     "比例限取 Fy 而忘了扣殘留應力；強軸 Ie/I 寫成 1/3（漏三次方）；中間塊增量換算平均應力忘了除以 3"),
     (fig2_curve, "§4 (四) 步驟 2–5",
      "曲線畫成平滑過渡、漏掉 1.875 平台；三個轉折點算錯；以為長柱也受殘留應力影響"),
 ]

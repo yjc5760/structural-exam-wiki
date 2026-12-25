@@ -11,7 +11,7 @@ SS-2024-2 圓管與十字形連接板之縱向填角銲接頭 — 題目附圖�
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -140,7 +140,8 @@ Q_FEXX = 4.92
 Q_KW = 0.75 * 0.6 * Q_FEXX * 0.707                       # 1.565 t/cm per cm leg
 Q_WREQ = Q_TU / (round(Q_KW, 3) * Q_SW) * 10             # 3.4 mm
 Q_WMIN = 8.0
-Q_WMAX = 0.75 * 0.6 * Q_FU * Q_TC / round(Q_KW, 3) * 10  # 8.9 mm
+Q_WMAX = Q_TC * 10 - 1.5  # 8.5 mm（最大銲腳 t − 1.5）
+Q_BM = min(0.90 * 0.6 * 2.3, 0.75 * 0.6 * Q_FU) * Q_TC  # 1.242 t/cm，管壁母材剪力降伏控制
 
 
 def fig1_shearlag():
@@ -198,15 +199,15 @@ def fig2_weld():
         cv.text_px(PX(w), Y + 24, f"{w}", 11.5, C["muted"])
     cv.rect_px(PX(Q_WMIN), Y - 16, PX(Q_WMAX) - PX(Q_WMIN), 32, "rgba(46,125,50,0.25)", 2)
     marks = [(Q_WREQ, f"強度需求 {Q_WREQ:.1f}", C["compr"], -46), (Q_WMIN, f"最小銲腳 {Q_WMIN:g}（tg = 20 查表）", C["bmd"], -76),
-             (Q_WMAX, f"上限 {Q_WMAX:.1f}（不強於管壁）", C["load"], 52)]
+             (Q_WMAX, f"最大銲腳 {Q_WMAX:.1f}（t − 1.5）", C["load"], 52)]
     for w, lab, col, dy in marks:
         _hl(cv, H1, PX(w), Y - 20, PX(w), Y + 20, col, 2.4)
         cv.text_px(PX(w), Y + dy, lab, 12.5, col, weight="700")
-    cv.text_px(W1 / 2, H1 - 40, f"取 w = max({Q_WREQ:.1f}, {Q_WMIN:g}) = 8 mm ≤ {Q_WMAX:.1f} ✓；8 mm 銲道強度 {round(Q_KW, 3) * 0.8 * Q_SW:.1f} t ≫ {Q_TU:.1f} t", 13.5, C["bmd"], weight="700")
+    cv.text_px(W1 / 2, H1 - 40, f"取 w = max({Q_WREQ:.1f}, {Q_WMIN:g}) = 8 mm ≤ {Q_WMAX:.1f} ✓；8 mm 接合強度 {min(round(Q_KW, 3) * 0.8, Q_BM) * Q_SW:.1f} t ≫ {Q_TU:.1f} t", 13.5, C["bmd"], weight="700")
     path = os.path.join(OUT, f"{TAG}-fig-2-weld.svg")
     compose([cv], cols=1,
-            title="圖 2　銲腳由最小銲腳 8 mm 控制，落在強度需求 3.4 與母材上限 8.9 之間",
-            sub=f"w_req = {Q_TU:.1f} / ({Q_KW:.3f} × {Q_SW:.1f})；上限：{Q_KW:.3f}w ≤ 0.75 × 0.6 × {Q_FU} × {Q_TC:g}",
+            title="圖 2　銲腳由最小銲腳 8 mm 控制，落在強度需求 3.4 與最大銲腳 8.5 之間",
+            sub=f"w_req = {Q_TU:.1f} / ({Q_KW:.3f} × {Q_SW:.1f})；最大銲腳 t − 1.5 = {Q_WMAX:.1f} mm",
             note="最小銲腳依較厚板（連接板 20 mm）查表，且不超過較薄板（管壁 10 mm）；只算強度會得 3.4 mm，不符最小銲腳",
             path=path)
     return path
@@ -218,7 +219,7 @@ FIGURES = [
     (fig1_shearlag, "§4（一）Step 1–4",
      "U 取 1.0；x̄ 量到管中心；開槽未扣；只算全斷面降伏"),
     (fig2_weld, "§4（二）Step 5–10",
-     "只算強度需求 3.4 mm；最小銲腳查較薄板；忘了不強於母材的上限"),
+     "只算強度需求 3.4 mm；最小銲腳查較薄板；忘了最大銲腳 t − 1.5"),
 ]
 
 if __name__ == "__main__":

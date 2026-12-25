@@ -13,7 +13,7 @@ def fig7_1():
     W, H = 900, 440
     s = 3.2
     ox, oy = 110, 340
-    o = T(330, 28, 'SS-2017-4：⊐ 形銲道（依比例，cm）', 16, INK, 'middle', 'bold')
+    o = T(330, 28, 'SS-2017-4：⊏ 形銲道（依比例，cm）', 16, INK, 'middle', 'bold')
     o += R(ox - 40, oy - B['dv'] * s - 20, 40, B['dv'] * s + 40, STEEL3, INK, 1.2)
     o += T(ox - 20, oy + 46, '柱', 15, INK, 'middle', 'bold')
     plate = [(ox, oy), (ox, oy - B['dv'] * s), (ox + 100 * s, oy - B['dv'] * s), (ox + 100 * s, oy - B['dv'] * s * 0.7), (ox + B['b'] * s, oy)]

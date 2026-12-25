@@ -25,7 +25,7 @@ def fig13_1():
             o += A(x + bw + 2, 125, x + bw + gap - 2, 125, INK, 2.2, 9)
     o += R(110, 220, 680, 60, KEY2, KEY, 1.4, 10)
     o += T(450, 246, '開頭一句總論（保險絲／換手鏈），中間逐部位五格，', 15, KEY, 'middle', 'bold')
-    o += T(450, 270, '結尾一句因果鏈（例：Northridge → 移除背襯板＋高韌性銲材＋UT＋塑鉸外移）', 15, KEY, 'middle', 'bold')
+    o += T(450, 270, '結尾一句因果鏈（例：Northridge → 根部缺口處理＋高韌性銲材＋UT＋塑鉸外移）', 15, KEY, 'middle', 'bold')
     return svg(W, H, o, '概念題答法')
 
 

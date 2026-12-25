@@ -10,7 +10,7 @@
 import sys, os, math
 _HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.environ.get("SD_SKILL",
-                       os.path.normpath(os.path.join(_HERE, "..", "..", "..",
+                       os.path.normpath(os.path.join(_HERE, "..", "..", "..", "..",
                                                      "skills", "struct-diagram")))
 sys.path.insert(0, os.path.join(SKILL, "scripts"))
 from structdraw import Canvas, C, compose
@@ -251,7 +251,7 @@ def fig3_method_compare():
 Q_D   = 80.0      # #1 左垂直銲道 80 cm
 Q_B   = 40.0      # #2 水平銲道末端距垂直銲道 40 cm（上下等長）
 Q_E   = 50.0      # #4 水平銲道末端至 P 作用線 50 cm
-#                   #1 ⊐ 形：右側不銲；#3 尺寸線上圓點＝分段記號；#6 單面（待確認）
+#                   #1 ⊏ 形：右側不銲；#3 尺寸線上圓點＝分段記號；#6 單面（待確認）
 # 示意（考卷未標）：柱翼板外框、托架板右端與斜切
 Q_CX0, Q_CX1, Q_CY0, Q_CY1 = -25.0, 65.0, -27.0, 99.0
 Q_XR, Q_YK = 122.0, 31.0
@@ -267,7 +267,7 @@ def fig1_problem():
     cv.line((Q_CX1, 0), (Q_CX1, Q_D), C["member"], 1.6, dash="7 5")
     # 托架板
     cv.polygon([(0, 0), (Q_CX1, 0), (Q_XR, Q_YK), (Q_XR, Q_D), (0, Q_D)], C["fill_c"], C["member"], 2.0)
-    # 銲道（⊐ 形，右側開口）
+    # 銲道（⊏ 形，右側開口）
     cv.poly([(Q_B, Q_D), (0, Q_D), (0, 0), (Q_B, 0)], C["load"], 6.5)
     # P
     xp = Q_B + Q_E

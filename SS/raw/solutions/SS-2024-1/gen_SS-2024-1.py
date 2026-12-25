@@ -13,7 +13,7 @@ SS-2024-1 具塊狀殘餘應力之柱強度曲線 — 解題圖解產生腳本
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -130,7 +130,7 @@ def fig2_section():
     a.text_px(PW2 / 2, PH2 - 58,
               "外側 4 塊在平均應力達 0.5F_y 時「整塊同時降伏」", 12.5, C["muted"])
     a.text_px(PW2 / 2, PH2 - 33,
-              "中央段與腹板為拉應力 → 需 1.4F_y 才降伏 ⇒ 全程彈性",
+              "中央段與腹板為拉應力 → 需 1.4F_y 才降伏 ⇒ F 小於 Fy 時保持彈性",
               13, C["tension"], weight="700")
 
     b = Canvas(PW2, PH2, sx=SX2, ox=OX2, oy=OY2)
@@ -154,7 +154,7 @@ def fig2_section():
             title="強軸挫屈：被挖掉的是力臂最長的 4 塊，剛度直接掉一半",
             sub=f"被挖掉的慣性矩以「面積 × 力臂平方」為主項，故強軸只剩 {RATIO:.3f} 倍剛度；"
                 f"若改問弱軸，扣除量正比於翼板寬度的三次方，只剩 {RATIO_Y:.3f} 倍",
-            note="翼板中央段與腹板為殘餘拉應力，軸壓下永不降伏——有效斷面就是這兩者（含填角）",
+            note="翼板中央段與腹板為殘餘拉應力，F 小於 Fy 時保持彈性——有效斷面就是這兩者（含填角）",
             path=f"{OUT}/{TAG}-fig-2-section.svg")
     return f"{OUT}/{TAG}-fig-2-section.svg"
 

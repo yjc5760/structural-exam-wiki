@@ -38,4 +38,18 @@ has("260\\sim430°C$、2 小時", "EXXXX 260~430°C、2 h")
 has("370\\sim430°C$、1 小時", "EXXXX-X 370~430°C、1 h")
 has("$120°C$", "保持 120°C")
 lacks("300\\sim400°C", "舊值 300~400°C")
+def true(name, ok):
+    global bad
+    bad += (not ok)
+    print(f"{'OK ' if ok else 'NG '} {name}")
+# ── 2026-12-25 追加：(一) 剪力流方向
+bf, tf, d, tw = 40.0, 2.1, 40.0, 1.3
+Iy = 2*tf*bf**3/12
+n = 4000; dx = bf/n
+q = [tf/2*((bf/2)**2 - (-bf/2+(k+.5)*dx)**2)/Iy for k in range(n)]
+num("兩翼板合力／Vx", 2*sum(q)*dx, 1.0, 1e-4)
+num("qmax 比", max(q)/(tf*bf**2/(8*Iy)), 1.0, 1e-4)
+true("全寬同號", min(q) >= 0)
+num("2bf·tf", 2*bf*tf, 168); num("d·tw", d*tw, 52)
+lacks("向中央匯聚"); lacks("薄板彎曲行為"); lacks("向中心匯聚**"); has("全寬同向")
 print(f"MISMATCHES: {bad}")

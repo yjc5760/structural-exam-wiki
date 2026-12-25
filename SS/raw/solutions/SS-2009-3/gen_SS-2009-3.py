@@ -11,7 +11,7 @@ SS-2009-3 H 型鋼斷面之 Mp/My、Vn 與弱軸 λc — 題目附圖重繪腳�
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -96,7 +96,7 @@ Q_QW = (Q_H / 2 * Q_TW) * (Q_H / 4)                   # 383.1
 Q_ZX = 2 * (Q_QF + Q_QW)
 Q_MP = Q_FY * Q_ZX
 Q_HTW = Q_H / Q_TW                                    # 30.1
-Q_HLIM = 2.45 * math.sqrt(Q_E / Q_FY)                 # 59.1
+Q_HLIM = 50 * math.sqrt(5 / Q_FY)                     # 59.8（極限 §7.3.2，kv = 5）
 Q_AW = Q_D * Q_TW                                     # 75.0
 Q_VN = 0.6 * Q_FY * Q_AW                              # 157.5
 Q_IY = 2 * Q_TF * Q_BF ** 3 / 12 + Q_H * Q_TW ** 3 / 12
@@ -166,7 +166,7 @@ def fig3_checks():
     PW1, PH1 = 560, 520
     # (a) 剪力
     a = Canvas(PW1, PH1)
-    a.panel("(a) 剪力：Aw = d × tw（含翼板厚）", f"h/tw = {Q_HTW:.1f} 小於 2.45√(E/Fy) = {Q_HLIM:.1f} → Cv = 1.0")
+    a.panel("(a) 剪力：Aw = d × tw（含翼板厚）", f"h/tw = {Q_HTW:.1f} 小於 50√(kv/Fy) = {Q_HLIM:.1f} → 不挫屈")
     s = 6.4
     cx, cy = 130.0, 300.0
     yt, yb = _q_hsec(a, cx, cy, s, "#DDE2E9", "#DDE2E9")
@@ -177,8 +177,8 @@ def fig3_checks():
     _pT(a, cx + 112, yt - 16, "d = 50.0", 12.5, C["sfd"], weight="700")
     _pT(a, cx, yb + 24, "紫色條：Aw = 50.0 × 1.5", 12, C["sfd"], weight="700")
     rows = [(f"Aw = {_fmt(Q_AW, 1)} cm²", C["text"], "700"),
-            ("Vn = 0.6 Fy Aw Cv", C["muted"], "400"),
-            ("= 0.6 × 3.5 × 75.0 × 1.0", C["muted"], "400"),
+            ("Vn = 0.6 Fy Aw（式 7.3-1）", C["muted"], "400"),
+            ("= 0.6 × 3.5 × 75.0", C["muted"], "400"),
             (f"= {_fmt(Q_VN, 1)} tf", C["sfd"], "700"),
             ("", C["text"], "400"),
             ("h/tw 用淨高 45.2 判斷挫屈；", C["muted"], "400"),
@@ -217,7 +217,7 @@ def fig3_checks():
     _pT(b, (X0 + X1) / 2 + 40, Y1 + 10, f"ry = √({_fmt(round(Q_IY - Q_H * Q_TW ** 3 / 12) + round(Q_H * Q_TW ** 3 / 12, 1), 0)} / {Q_A:.2f}) = {Q_RY:.3f} cm", 12, C["text"], weight="700")
     path = os.path.join(OUT, f"{TAG}-fig-3-checks.svg")
     compose([a, b], cols=2,
-            title=f"圖 3　Vn = {_fmt(Q_VN, 1)} tf（Cv = 1.0）；弱軸 λc = {Q_LC:.3f} ≤ 1.5",
+            title=f"圖 3　Vn = {_fmt(Q_VN, 1)} tf（腹板不挫屈）；弱軸 λc = {Q_LC:.3f} ≤ 1.5",
             sub="㈡ 剪力面積取 d·tw；㈢ 只問 λc，Fcr 僅供參考",
             note="剪力常見錯：Aw 用淨高 h × tw（67.8）；λc 常見錯：用強軸 rx 或漏乘 √(Fy/E)/π",
             path=path)

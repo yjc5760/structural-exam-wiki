@@ -48,7 +48,7 @@ def fig10_1():
     o += A(x0 + 120, yt, x0 + 40, yt, TEN, 3, 11)
     o += R(x0 + 30, yt - 8, 90, 16, STEEL3, INK, 1.2)
     o += T(x0 + 130, yt + 40, '柱壁面外彎曲', 15, COMP, 'start', 'bold')
-    o += T(x0 + 130, yt + 64, '→ 翼板中央應力集中', 14, INK, 'start')
+    o += T(x0 + 130, yt + 64, '→ 翼板兩側緣應力集中', 14, INK, 'start')
     o += T(x0 + 130, yt + 88, '→ CJP 根部脆斷', 14, INK, 'start')
     o += T(x0 + 130, yb - 20, '節點域過度剪力變形', 15, COMP, 'start', 'bold')
     o += T(x0 + 130, yb + 4, '（菱形變形）', 14, INK, 'start')

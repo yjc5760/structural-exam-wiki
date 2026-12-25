@@ -80,8 +80,8 @@ def bearing_general():
 # ------------------------------------------------------------------ SS-2012-4 剪力板（貫穿範例 A）
 def ss2012_4(t=None, dh_net=None):
     """SS-2012-4：剪力板 180×80 mm，3 顆 M20 A325-N 承壓型，Vu = 180 kN，A36（Fy 248、Fu 400 MPa）。
-    題解：孔徑 22 mm（d+2）同時用於承壓 Lc 與淨剪面積。
-    dh_net：淨面積用的孔徑（預設 22，與題解相同；傳 23 可看 d+3 的規則）。"""
+    承壓 Lc 用標準孔 d+1.5 = 21.5 mm（表 10.3-5）；淨面積孔寬再加 1.5 = 23 mm（§4.2）。
+    dh_net：淨面積用的孔寬（預設 23；可傳其他值比較）。"""
     d = dict(h=180.0, w=80.0, x_bolt=40.0, Vu=180e3, db=20.0, Fnv=330.0, Fy=248.0, Fu=400.0, n_req=None)
     d['Ab'] = math.pi * d['db'] ** 2 / 4
     d['phiRn_bolt'] = 0.75 * d['Fnv'] * d['Ab']                 # N/顆
@@ -89,8 +89,8 @@ def ss2012_4(t=None, dh_net=None):
     d['n'] = math.ceil(d['n_exact'])
     d['Le'] = 1.5 * d['db']; d['s'] = 3 * d['db']
     d['h_check'] = 2 * d['Le'] + (d['n'] - 1) * d['s']
-    d['dh'] = d['db'] + 2                                       # 22 mm 標準孔
-    dhn = d['dh'] if dh_net is None else dh_net
+    d['dh'] = d['db'] + 1.5                                     # 21.5 mm 標準孔
+    dhn = d['dh'] + 1.5 if dh_net is None else dh_net
     d['dh_net'] = dhn
     # 承壓（每 mm 板厚，N/mm）
     d['Lc_edge'] = d['Le'] - d['dh'] / 2
@@ -101,7 +101,7 @@ def ss2012_4(t=None, dh_net=None):
     d['cap_per_t'] = cap
     d['tear_edge'] = 1.2 * d['Lc_edge'] * d['Fu']
     d['tear_int'] = 1.2 * d['Lc_int'] * d['Fu']
-    d['phiRn_bear_t'] = 0.75 * (2 * d['Rn_edge'] + (d['n'] - 2) * d['Rn_int'])
+    d['phiRn_bear_t'] = 0.75 * (d['Rn_edge'] + (d['n'] - 1) * d['Rn_int'])   # 單向受力只有順力端 1 顆是邊緣孔
     d['t_bear'] = d['Vu'] / d['phiRn_bear_t']
     # 剪力斷裂（淨）與剪力降伏（毛）
     d['Anv_t'] = d['h'] - d['n'] * dhn
@@ -110,11 +110,11 @@ def ss2012_4(t=None, dh_net=None):
     d['Agv_t'] = d['h']
     d['phiYld_t'] = 0.9 * 0.6 * d['Fy'] * d['Agv_t']
     d['t_yld'] = d['Vu'] / d['phiYld_t']
-    # 塊狀剪力（題解未檢核，本講義補算）：剪力面沿螺栓線（上緣 → 最下一顆），拉力面由最下一顆到自由邊
+    # 塊狀剪力：剪力面沿螺栓線（上緣 → 最下一顆），拉力面由最下一顆到自由邊
     d['Leh'] = d['w'] - d['x_bolt']                             # 40 mm
     d['bs_Agv_t'] = d['Le'] + (d['n'] - 1) * d['s']            # 150
-    d['bs_Anv_t'] = d['bs_Agv_t'] - (d['n'] - 0.5) * dhn       # 95
-    d['bs_Ant_t'] = d['Leh'] - 0.5 * dhn                       # 29
+    d['bs_Anv_t'] = d['bs_Agv_t'] - (d['n'] - 0.5) * dhn       # 92.5
+    d['bs_Ant_t'] = d['Leh'] - 0.5 * dhn                       # 28.5
     d['bs_Agt_t'] = d['Leh']                                    # 40
     # 現行台灣規範 極限 §10.4：依 F_uA_nt 與 0.6F_uA_nv 大小擇一式，皆不大於上限（兩面都斷）
     up = 0.6 * d['Fu'] * d['bs_Anv_t'] + d['Fu'] * d['bs_Ant_t']
@@ -468,7 +468,7 @@ def seismic_beam(Lclear=6000.0, Fy_tf=2.4):
     Iy = 2 * d['tf'] * d['bf'] ** 3 / 12 + hw * d['tw'] ** 3 / 12
     A = 2 * d['bf'] * d['tf'] + hw * d['tw']
     d['ry_cm'] = math.sqrt(Iy / A) / 10
-    d['Lb_max'] = 170 * d['ry_cm'] / math.sqrt(d['Fy'])
+    d['Lb_max'] = 170 * d['ry_cm'] / d['Fy']   # 極限 §13.6.7，分母為 Fy
     d['Pbr'] = 0.02 * d['Fy'] * (d['bf'] / 10) * (d['tf'] / 10)
     return d
 
@@ -479,9 +479,9 @@ def yield_ratio():
 
 
 def plate_shear_variant(h=300.0):
-    """🙈 Q4：同 SS-2012-4 但板高 h、仍 3 顆、孔徑 22：比較剪力降伏與剪力斷裂。"""
+    """🙈 Q4：同 SS-2012-4 但板高 h、仍 3 顆：比較剪力降伏與剪力斷裂。"""
     D = ss2012_4()
-    Anv = h - 3 * D['dh']
+    Anv = h - 3 * D['dh_net']
     rup = 0.75 * 0.6 * D['Fu'] * Anv
     yld = 0.9 * 0.6 * D['Fy'] * h
     return dict(h=h, Anv_t=Anv, rup_t=rup, yld_t=yld, t_rup=D['Vu'] / rup, t_yld=D['Vu'] / yld,
@@ -510,9 +510,9 @@ if __name__ == '__main__':
     _show('1/√3', shear_ratio())
     _show('A325', bolt_A325())
     _show('bearing', bearing_general())
-    _show('SS-2012-4（孔徑 22，同題解）', ss2012_4())
-    s23 = ss2012_4(dh_net=23)
-    print('  d+3 = 23 mm 時：Anv/t =', s23['Anv_t'], ' t_rup =', round(s23['t_rup'], 2), ' t_bs =', round(s23['t_bs'], 2))
+    _show('SS-2012-4', ss2012_4())
+    s23 = ss2012_4(dh_net=22)
+    print('  孔寬誤用 22 mm 時：Anv/t =', s23['Anv_t'], ' t_rup =', round(s23['t_rup'], 2), ' t_bs =', round(s23['t_bs'], 2))
     _show('板高變化（Q4）與臨界比', plate_shear_variant())
     for nm, fn in [('SS-2024-2', ss2024_2), ('半圓 x̄', semicircle_xbar), ('SS-2022-2', ss2022_2), ('slip M20', slip_M20),
                    ('SS-2004-2', ss2004_2), ('weld', weld_general), ('SS-2015-2 weld', ss2015_2_weld), ('SS-2002-4', ss2002_4),

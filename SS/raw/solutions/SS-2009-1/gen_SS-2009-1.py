@@ -10,7 +10,7 @@ import sys, os, math
 # 若把本檔搬到別處，設環境變數 SD_SKILL 指向 struct-diagram 目錄即可。
 _HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.environ.get("SD_SKILL",
-                       os.path.normpath(os.path.join(_HERE, "..", "..", "..",
+                       os.path.normpath(os.path.join(_HERE, "..", "..", "..", "..",
                                                      "skills", "struct-diagram")))
 sys.path.insert(0, os.path.join(SKILL, "scripts"))
 from structdraw import Canvas, C, compose
@@ -148,18 +148,18 @@ def fig1_scwb():
                     f'stroke-width="2" stroke-dasharray="7 5"/>')
 
     # 不等式
-    x0 = 534
+    x0 = 543
     cv.text_px(x0, 176, "我國規範 (13.6-3)", 15, C["text"], "start", weight="700")
     cv.math_px(x0, 214, "Σ Z_{c}( F_{yc} − P_{uc}/A_{g} )", 16, C["member"], "start", weight="700")
     cv.parts.append(f'<line x1="{x0}" y1="232" x2="{x0+226}" y2="232" '
                     f'stroke="{C["text"]}" stroke-width="2.2"/>')
-    cv.math_px(x0, 254, f"{OVERSTR_TW} × Σ Z_{{b}} F_{{yb}}", 16, C["load"], "start", weight="700")
-    cv.math_px(x0 + 240, 234, "≥ 1.0", 17, C["text"], "start", weight="700")
+    cv.math_px(x0, 254, "Σ Z_{b} F_{yb}", 16, C["load"], "start", weight="700")
+    cv.math_px(x0 + 240, 234, f"≥ {OVERSTR_TW}", 17, C["text"], "start", weight="700")
 
     cv.text_px(x0, 292, "分子：接頭上、下兩柱段之和", 12.5, C["member"], "start", weight="700")
     cv.text_px(x0, 312, "　　　扣掉軸壓已佔用的應力容量", 12, C["muted"], "start")
     cv.text_px(x0, 340, "分母：接頭左、右兩梁之和", 12.5, C["load"], "start", weight="700")
-    cv.text_px(x0, 360, f"　　　乘 {OVERSTR_TW}（材料超強＋應變硬化）", 12, C["muted"], "start")
+    cv.text_px(x0, 360, f"　　　比值須達 {OVERSTR_TW}（材料超強＋應變硬化）", 12, C["muted"], "start")
     cv.text_px(x0, 396, "AISC 341 對照：", 12.5, C["accent"], "start", weight="700")
     cv.text_px(x0, 416, f"梁側改為 1.1R_y（R_y = {RY_LOW}～{RY_HIGH}）並另加 M_uv",
                12, C["accent"], "start")
@@ -170,7 +170,7 @@ def fig1_scwb():
 
     cv.text_px(W/2, 34, "圖 1　強柱弱梁：不等式兩側各自加總的範圍（子題一）", 17.5,
                C["text"], weight="700")
-    cv.text_px(W/2, 58, "1.25 乘在「被高估的一方」＝梁側；柱側則要扣掉軸壓佔用的應力容量",
+    cv.text_px(W/2, 58, "1.25 是替「被低估的一方」＝梁側放大；柱側則要扣掉軸壓佔用的應力容量",
                13, C["muted"])
     cv.text_px(W/2, 84, "灰虛線框＝柱側 Σ（上下兩段）；紅虛線框＝梁側 Σ（左右兩支）",
                12.5, C["accent"])

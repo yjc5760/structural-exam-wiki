@@ -13,7 +13,7 @@ SS-2019-3 托架偏心載重之 H 型鋼柱（ASD 檢核）— 題目附圖重�
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -142,7 +142,7 @@ K_AB, K_BC = 3 / L_AB, 3 / L_BC               # 遠端鉸：k = 3EI/L（EI 約�
 M_BA = M_B * K_AB / (K_AB + K_BC)             # 8
 M_BC = M_B * K_BC / (K_AB + K_BC)             # 4
 R_A, R_C = M_BA / L_AB, M_BC / L_BC
-R_B  = R_A + R_C
+R_B  = R_A - R_C   # RA 向左、RC 向右，RB 為兩者之差（ΣH = 0）
 # 誤讀：A–C 單跨簡支、B 點無支承
 L_AC = L_AB + L_BC
 R_W  = M_B / L_AC
@@ -201,8 +201,8 @@ def _model_panel(title, sub, braced, m_above, m_below, reacts):
 def fig1_models():
     p1 = _model_panel("① 正解：B 點靠牆滾支 ⇒ 兩跨連續", "節點力矩依勁度 3EI/L 分配：短跨分多",
                       True, M_BA, M_BC,
-                      ((150, f"RA = {R_A:.2f}"), (150 + 330 * L_AB / L_AC, f"RB = {R_B:.2f}"),
-                       (480, f"RC = {R_C:.2f}")))
+                      ((150, f"RA = {R_A:.2f}←"), (150 + 330 * L_AB / L_AC, f"RB = {R_B:.2f}→"),
+                       (480, f"RC = {R_C:.2f}→")))
     p1.text_px(260, 600 - 40, f"A-B {M_BA:g}、B-C {M_BC:g} tf·m（2 : 1）", 13.5, C["bmd"], weight="700")
     p2 = _model_panel("② 誤讀：漏看 B 點支承 ⇒ 9 m 單跨", "反力 = M/L，B 點兩側彎矩與距離成正比",
                       False, MW_ABOVE, MW_BELOW,

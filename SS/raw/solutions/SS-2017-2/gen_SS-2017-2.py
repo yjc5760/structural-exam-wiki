@@ -8,7 +8,7 @@
 import sys, os, math
 _HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.environ.get("SD_SKILL",
-                       os.path.normpath(os.path.join(_HERE, "..", "..", "..",
+                       os.path.normpath(os.path.join(_HERE, "..", "..", "..", "..",
                                                      "skills", "struct-diagram")))
 sys.path.insert(0, os.path.join(SKILL, "scripts"))
 from structdraw import Canvas, C, compose
@@ -27,11 +27,11 @@ DU = 1.13                 # 實際／規定最小預拉力之比（AISC）      
 # 台灣 ASD 表 C10.3-2（標準孔），單位 tf/cm^2                          §5
 FV = {
     "A325 摩阻型":       1.19,
-    "A325 承壓型 N":     1.48,
-    "A325 承壓型 X":     2.11,
+    "A325 承壓型 N":     1.45,
+    "A325 承壓型 X":     2.10,
     "A490 摩阻型":       1.47,
-    "A490 承壓型 N":     1.97,
-    "A490 承壓型 X":     2.81,
+    "A490 承壓型 N":     1.95,
+    "A490 承壓型 X":     2.80,
 }
 RATIO_A490 = FV["A490 摩阻型"] / FV["A490 承壓型 X"]      # 0.523
 

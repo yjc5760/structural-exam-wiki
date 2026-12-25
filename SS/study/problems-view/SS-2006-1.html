@@ -57,7 +57,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </head>
 <body>
 <header>
-  <h1>SS-2006-1 題目解析</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SS-2006-1" title="盲解 2026-10-31：一致" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#1d4ed8;border:1.5px solid #1d4ed8;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🔵 盲解一致</a><!--/trust-->
+  <h1>SS-2006-1 題目解析</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SS-2006-1" title="盲解 2026-10-31：一致；勘誤 2026-12-25；之後又修改 2026-12-25（頁尾未註明答案不變）" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#c2410c;border:1.5px solid #c2410c;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🟠 盲解後有修改</a><!--/trust-->
   <a class="quick" href="../unit-SS-U1-1.html" title="SS-U1-1 拉力及壓力桿件 單元總覽">&#128269; U1-1 單元總覽</a><a class="lect" href="../lecture-SS-U1-1.html" title="SS-U1-1 拉力及壓力桿件 觀念講義">&#128218; U1-1 拉力及壓力桿件 講義</a>
 <!--tools--><div class="tools"><a href="../../start.html">🧭 從這裡開始</a><a href="../../index.html">🗂️ 儀表板</a></div><!--/tools-->
 </header>
@@ -229,7 +229,8 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p>結實斷面的設計目標，就是確保斷面的局部板件在整體達到塑性彎矩 $M_p$ 並完成充分塑性轉動之前，不會提前發生局部挫屈。換言之，「結實斷面」是「無局部挫屈疑慮」的同義詞。</p>
 <blockquote>
 <p>台灣規範中，H型鋼翼板典型結實界限：<br />
-$$\lambda_{pf} = \frac{b_f}{2t_f} \leq \frac{65}{\sqrt{F_y}}$$（$F_y$ 單位 kgf/cm²）</p>
+$$\frac{b_f}{2t_f} \leq \lambda_p = \frac{17}{\sqrt{F_y}}$$（極限規範表 4.5-1，$F_y$ 單位 tf/cm²；$F_y = 2.5$ 時 $\lambda_p = 10.75$）</p>
+<p>常見的 $65/\sqrt{F_y}$ 是 AISC 英制式，$F_y$ 要用 ksi（36 ksi 時為 10.8），不可直接代公制。</p>
 </blockquote>
 <hr />
 <h3>(二) 影響鋼柱彎曲挫屈的主要參數</h3>
@@ -278,11 +279,11 @@ LTB 狀態：梁向側面偏移 + 斷面扭轉
           受壓翼板偏向一側
           受拉翼板偏向另一側
 </code></pre>
-<p><strong>前提條件：</strong> LTB 的發生需要<strong>雙軸不對稱的剛度</strong>（I型斷面：強軸 $I_x \gg$ 弱軸 $I_y$）以及<strong>足夠長的無支撐長度</strong>。若梁為閉合箱型斷面（扭轉剛度極大），LTB 通常不是控制因素。</p>
+<p><strong>前提條件：</strong> LTB 的發生需要<strong>強、弱軸抗彎剛度差異大</strong>（I 型斷面 $I_x \gg I_y$，斷面本身仍是雙軸對稱）、<strong>開口斷面抗扭剛度小</strong>，以及<strong>足夠長的無支撐長度</strong>。若梁為閉合箱型斷面（扭轉剛度極大），LTB 通常不是控制因素。</p>
 <hr />
 <h3>(四) 影響鋼梁 LTB 的主要參數</h3>
-<p><strong>彈性 LTB 臨界彎矩（AISC 形式）：</strong></p>
-<p>$$M_{cr} = \frac{\pi}{L_b}\sqrt{EI_y \cdot GJ} \cdot \sqrt{1 + \frac{\pi^2 EC_w}{GJL_b^2}}$$</p>
+<p><strong>彈性 LTB 臨界彎矩（極限規範 §7.2.3，式 7.2-11）：</strong></p>
+<p>$$M_{cr} = C_b\frac{\pi}{L_b}\sqrt{EI_yGJ + \left(\frac{\pi E}{L_b}\right)^2I_yC_w} = C_b\frac{\pi}{L_b}\sqrt{EI_y \cdot GJ} \cdot \sqrt{1 + \frac{\pi^2 EC_w}{GJL_b^2}} \le M_p$$</p>
 <p>由此可歸納主要影響參數：</p>
 <table>
 <thead>
@@ -338,13 +339,16 @@ LTB 狀態：梁向側面偏移 + 斷面扭轉
 </tr>
 </tbody>
 </table>
-<p><strong>$C_b$ 修正係數公式（AISC）：</strong></p>
+<p><strong>$C_b$ 修正係數公式（極限規範 §7.2.2）：</strong></p>
+<p>$$C_b = 1.75 + 1.05\left(\frac{M_1}{M_2}\right) + 0.3\left(\frac{M_1}{M_2}\right)^2 \le 2.3$$</p>
+<p>$M_1$、$M_2$ 為無支撐段兩端較小、較大彎矩；$M_1/M_2$ 雙曲率取正、單曲率取負。段內任一點彎矩 $\ge M_2$，或側向無支撐的懸臂梁，取 $C_b = 1.0$。</p>
+<p><strong>對照：AISC 四分點式</strong>（本國解說亦列出）</p>
 <p>$$C_b = \frac{12.5 M_{max}}{2.5 M_{max} + 3 M_A + 4 M_B + 3 M_C}$$</p>
 <p>其中 $M_{max}$ 為無支撐段最大彎矩，$M_A$、$M_B$、$M_C$ 分別為 $1/4$、$1/2$、$3/4$ 點彎矩。</p>
 <p><strong>設計分區（依 $L_b$ 大小）：</strong></p>
 <p>$$L_b \leq L_p \quad \Rightarrow \quad \phi_b M_n = \phi_b M_p \quad \text{（無 LTB）}$$<br />
 $$L_p &lt; L_b \leq L_r \quad \Rightarrow \quad \phi_b M_n \text{ 線性折減（非彈性 LTB）}$$<br />
-$$L_b &gt; L_r \quad \Rightarrow \quad \phi_b M_n = \phi_b M_{cr} \quad \text{（彈性 LTB）}$$</p>
+$$L_b &gt; L_r \quad \Rightarrow \quad \phi_b M_n = \phi_b M_{cr} \le \phi_b M_p \quad \text{（彈性 LTB）}$$</p>
 <hr />
 <h2>3.5 變數層次分析（Variable Hierarchy Analysis）</h2>
 <blockquote>
@@ -390,7 +394,7 @@ $$L_b &gt; L_r \quad \Rightarrow \quad \phi_b M_n = \phi_b M_{cr} \quad \text{�
 </tr>
 <tr>
 <td>$\lambda_p$</td>
-<td>結實界限（翼板：$65/\sqrt{F_y}$）</td>
+<td>結實界限（翼板：$17/\sqrt{F_y}$，tf/cm²）</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -449,7 +453,7 @@ $$L_b &gt; L_r \quad \Rightarrow \quad \phi_b M_n = \phi_b M_{cr} \quad \text{�
 </tr>
 <tr>
 <td>$M_{cr}$</td>
-<td>$\frac{\pi}{L_b}\sqrt{EI_y GJ}\cdot\sqrt{1+\pi^2 EC_w/(GJL_b^2)}$</td>
+<td>$C_b\frac{\pi}{L_b}\sqrt{EI_y GJ}\cdot\sqrt{1+\pi^2 EC_w/(GJL_b^2)} \le M_p$</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -548,6 +552,7 @@ $$L_b &gt; L_r \quad \Rightarrow \quad \phi_b M_n = \phi_b M_{cr} \quad \text{�
 <p><strong>殘留應力對柱強度的影響機制：</strong></p>
 <p>熱軋 H 型鋼翼板端部有約 $0.3F_y$ 的壓縮殘留應力。當外施壓力使翼板端部纖維先達降伏，截面有效剛度下降（$E_t &lt; E$），彎曲挫屈提前以非彈性模式發生，導致實際強度低於彈性 Euler 載重，這正是 LRFD 設計公式中 $0.658^{\lambda_c^2}$ 曲線的物理根源。</p>
 <p><em>修正日期：2026-11-02（§1 全文重述改為指向題目正本 <code>SS-2006-1-problem.md</code>（已確認）＋常見誤讀＋本解記號，避免題意兩份不同步；解題內容與答案不變）</em></p>
+<p><em>修正日期：2026-12-25（翼板結實界限由 $65/\sqrt{F_y}$ 誤標 kgf/cm² 更正為規範表 4.5-1 之 $17/\sqrt{F_y}$（tf/cm²）；$M_{cr}$ 補 $C_b$ 與 $\le M_p$；$C_b$ 主式改為極限規範 §7.2.2 端彎矩比式，四分點式改列對照；「雙軸不對稱的剛度」改為強弱軸剛度差異；<code>verify_SS-2006-1.py</code> 0 不符）</em></p>
 </main>
 <footer>來源：raw/solutions/SS-2006-1/SS-2006-1.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>

@@ -10,7 +10,7 @@ SS-2017-3 H700×300×25×50 軸壓柱 ASD 容許應力合理性 — 解題圖解
 """
 import sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -148,7 +148,7 @@ def fig2_fa():
     compose([cv], cols=1,
             title=f"圖 2　正確 Fa = {q_fa_fy(Q_SY):.3f}Fy；工程師的 0.34Fy 相當於 KL/r ≈ {Q_K_ENG:.0f} 的柱",
             sub="弱軸細長比落在彈性段，Fa 與 Fy 無關",
-            note="KL/r 超過 Cc 仍套非彈性公式、或只看強軸，都會得到偏高的 Fa",
+            note="只看強軸、或 K 與 r 配錯軸，都會得到偏高的 Fa",
             path=path)
     return path
 

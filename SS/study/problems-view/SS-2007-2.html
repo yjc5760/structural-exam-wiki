@@ -261,7 +261,7 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 <p>本題核心：<strong>ASD 雙軸彎矩梁柱桿件完整驗算流程</strong>。</p>
 <p>關鍵難點：</p>
 <ol>
-<li>弱軸細長比 $KL/r_y = 144.7 &gt; C_c = 107.3$，進入<strong>彈性挫屈</strong>區段 → $F_a$ 很小，且 $F'_{ey} = F_a$，使放大係數 $1/(1-f_a/F'_{ey})$ 顯著放大弱軸彎矩效應</li>
+<li>弱軸細長比 $KL/r_y = 144.7 &gt; C_c = 107.3$，進入<strong>彈性挫屈</strong>區段 → $F_a$ 很小；此時 $F_a$ 與 $F'_{ey}$（Euler 應力除以 23/12）是同一式，兩者相等，使放大係數 $1/(1-f_a/F'_{ey})$ 顯著放大弱軸彎矩效應</li>
 <li>強軸 LTB（L/rT 落在非彈性 LTB 範圍）→ Fbx 需以公式計算，不能直接用 0.66Fy</li>
 <li>判斷 fa/Fa ≥ 0.15 → 必須用 Equation (2) 含放大係數</li>
 </ol>
@@ -278,7 +278,7 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 </ol>
 <p><strong>關鍵陷阱：</strong></p>
 <ol>
-<li><strong>F'ey ≠ Euler 公式</strong>：當弱軸為彈性挫屈時，$F'_{ey} = F_a$（與 Fa 計算式相同），而非另外算一個 Euler 值</li>
+<li><strong>$F'_{ey}$ 永遠是 Euler 應力除以 23/12</strong>（容許 §8.2 式 8.2-4），用彎曲平面自己的 $KL/r$，不管是否超過 $C_c$。本題弱軸恰好控制 $F_a$ 且為彈性挫屈，$F_a$ 用的也是這一式，才會 $F'_{ey} = F_a$；換成 $KL/r \le C_c$ 的柱，兩者就不相等</li>
 <li><strong>兩個互制方程式都要查</strong>：Equation (2) 和 Equation (3) 均不得超過 1.0</li>
 <li><strong>M1/M2 = 0 的影響</strong>：矩一端為零 → Cm = 0.6，Cb = 1.75（不是 1.0）</li>
 </ol>
@@ -503,8 +503,8 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 </thead>
 <tbody>
 <tr>
-<td>翼板結實判斷</td>
-<td>$b_f/(2t_f) = 7.5 \leq 65/\sqrt{F_y(\text{ksi})}$ ✓</td>
+<td>斷面結實判斷</td>
+<td>翼板 $b_f/(2t_f) = 7.5 \le 17/\sqrt{F_y} = 9.09$ ✓；腹板 $h/t_w = 46/1.5 = 30.7 \le \dfrac{170}{\sqrt{F_y}}\left(1 - 3.74\dfrac{f_a}{F_y}\right) = 70.3$ ✓</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -563,7 +563,7 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 </tr>
 <tr>
 <td>$F'_{ey} = F_a$（彈性挫屈時）</td>
-<td>弱軸彈性挫屈時，$F'_{ey}$ 與 $F_a$ 使用完全相同公式，兩者數值相等</td>
+<td>$F'_{ey}$ 恆為 Euler 應力除以 23/12；弱軸控制且彈性挫屈時 $F_a$ 用的是同一式，所以數值相等</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -578,7 +578,7 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 </tr>
 <tr>
 <td>ASD LTB 兩公式取較大值</td>
-<td>$F_{b1}$（L/rT 公式）與 $F_{b2}$（Ld/Af 公式）各自適用不同 LTB 範圍，取較大值</td>
+<td>$F_{b1}$（L/rT 公式）與 $F_{b2}$（Ld/Af 公式）在 $L &gt; L_c$ 時都可用（前者代表翹曲抗力、後者代表聖維南扭轉抗力），取較大值，且不超過 $0.60F_y$</td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
@@ -607,13 +607,14 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 <p><strong>判斷互制方程式類型：</strong></p>
 <p>$$\frac{f_a}{F_a} = \frac{0.2116}{0.502} = 0.422 &gt; 0.15 \implies \text{使用 Equation (2)}$$</p>
 <h3>Step 4：容許強軸彎矩應力 Fbx（含 LTB）</h3>
+<p>先確認要不要折減（容許 §7.2.2）：$L_c = \min\left(\dfrac{20b_f}{\sqrt{F_y}},\ \dfrac{1400}{(d/A_f)F_y}\right) = \min(320.7,\ 480) = 320.7$ cm $&lt; L = 1000$ cm，不能用 $0.66F_y$，須依 §7.2.3 計算。</p>
 <p>$$\frac{L}{r_T} = \frac{1000}{7.94} = 125.9$$</p>
 <p>$$\sqrt{\frac{7160 C_b}{F_y}} = \sqrt{\frac{7160 \times 1.75}{3.5}} = 59.8 \quad ; \quad \sqrt{\frac{35800 C_b}{F_y}} = 133.8$$</p>
 <p>$\because 59.8 &lt; 125.9 &lt; 133.8$ → 非彈性 LTB：</p>
 <p>$$F_{b1} = \left[\frac{2}{3} - \frac{F_y(L/r_T)^2}{107600 C_b}\right]F_y = \left[0.6667 - 0.2947\right] \times 3.5 = 1.302 \text{ tf/cm}^2$$</p>
 <p>$$A_f = b_f \times t_f = 30 \times 2.0 = 60 \text{ cm}^2 \quad ; \quad \frac{Ld}{A_f} = \frac{1000 \times 50}{60} = 833.3$$</p>
 <p>$$F_{b2} = \frac{840 C_b}{Ld/A_f} = \frac{840 \times 1.75}{833.3} = 1.764 \text{ tf/cm}^2$$</p>
-<p>$$F_{bx} = \max(1.302,\ 1.764) = \boxed{1.764 \text{ tf/cm}^2}$$</p>
+<p>$$F_{bx} = \max(1.302,\ 1.764) = \boxed{1.764 \text{ tf/cm}^2} \le 0.60F_y = 2.10 \text{ tf/cm}^2 \ ✓$$</p>
 <h3>Step 5：容許弱軸彎矩應力 Fby</h3>
 <p>$$F_{by} = 0.75 F_y = 0.75 \times 3.5 = \boxed{2.625 \text{ tf/cm}^2}$$</p>
 <h3>Step 6：歐拉應力 F'e</h3>
@@ -630,7 +631,7 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 <hr />
 <h2>5. 關鍵爭議點與進階探討</h2>
 <p><strong>關鍵觀察：弱軸彈性挫屈的特殊性</strong></p>
-<p>當 $KL/r_y &gt; C_c$ 時，$F'_{ey} = F_a$，導致放大係數 $1/(1-f_a/F'_{ey})$ 的分母極小（= 0.578），使弱軸彎矩項被放大 1.73 倍。這是本題超過限制的主要原因，提示考試重點：<strong>細長柱的 Fa 很小時，弱軸彎矩的二階放大效應會非常顯著</strong>。</p>
+<p>當弱軸控制且 $KL/r_y &gt; C_c$ 時，$F'_{ey} = F_a$，$F'_{ey}$ 很小，導致放大係數 $1/(1-f_a/F'_{ey})$ 的分母極小（= 0.578），使弱軸彎矩項被放大 1.73 倍。這是本題超過限制的主要原因，提示考試重點：<strong>細長柱的 Fa 很小時，弱軸彎矩的二階放大效應會非常顯著</strong>。</p>
 <p><strong>改善方向（實務）：</strong></p>
 <ul>
 <li>縮短柱長（加設中間側向支撐點 → 降低 $KL/r_y$）</li>
@@ -640,7 +641,8 @@ $$C_m = 0.6 - 0.4(M_1/M_2) \quad;\quad C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)
 <p><strong>與 LRFD 的比較：</strong><br />
 ASD 在此情境的放大係數 $C_m/(1-f_a/F'_e)$ 對應 LRFD 的 $B_1$ 放大係數，兩者物理意義相同（P-δ 效應）。</p>
 <hr />
-<p><em>圖解補繪：2026-11-03（向量圖 2 張，腳本 <code>gen_SS-2007-2.py</code>，改輸入可原地重跑；SVG 供 wiki／PDF，2× PNG 供 pptx／影片）</em></p></main>
+<p><em>圖解補繪：2026-11-03（向量圖 2 張，腳本 <code>gen_SS-2007-2.py</code>，改輸入可原地重跑；SVG 供 wiki／PDF，2× PNG 供 pptx／影片）</em></p>
+<p><em>修正日期：2026-12-25（更正 $F'_{ey}$ 的定義說明（恆為 Euler 應力除以 23/12，本題與 $F_a$ 相等只因弱軸控制且彈性挫屈）；結實斷面改用公制 $17/\sqrt{F_y}$ 並補腹板；補 $L_c$ = 320.7 cm 與上限 $0.60F_y$ 檢核。1.300、1.085 與結論不變；最終答案不變；依 SS 題解稽核報告 2026-12-25 逐項核對）</em></p></main>
 <footer>來源：raw/solutions/SS-2007-2/SS-2007-2.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 <script>
 /* 跟隨來源單元：若由 unit-/lecture-/textbook-/flashcards-SS-Un-m*.html 點入，

@@ -10,7 +10,7 @@ SS-2021-3 耐震固接－滾支鋼梁之選斷面與塑性極限強度 — 題�
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "skills", "struct-diagram", "scripts"))
+                                "..", "..", "..", "..", "skills", "struct-diagram", "scripts"))
 
 from structdraw import Canvas, C, compose
 
@@ -125,7 +125,7 @@ def fig1_ltb():
         _hl(cv, H1, PX(l), YB, PX(l), YT, C["accent"], 1.1, dash="4 4")
         cv.text_px(PX(l) + 4, YT + 6, f"{lab} = {l:.0f}", 11.5, C["accent"], "start")
     for lb, cb, col, lab, dx, dy, anc in ((Q_LB0, 1.0, C["load"], "Lb = 1200、Cb = 1", -12, -14, "end"), (Q_LB0, 1.75, C["compr"], "Cb = 1.75", -12, -14, "end"),
-                                         (Q_LB1, 1.0, C["bmd"], "加側撐 Lb = 300", -10, -16, "end")):
+                                         (Q_LB1, 1.0, C["bmd"], "Lb ≤ 300", -10, -16, "end")):
         v = mn(lb, cb) / 100
         cv.dot((PX(lb), H1 - PY(v)), 6.5, fill=col)
         cv.text_px(PX(lb) + dx, PY(v) + dy, f"{lab}：{v:.1f}", 12.5, col, anc, weight="700")
@@ -136,15 +136,16 @@ def fig1_ltb():
             (f"Mn = {mn(Q_LB0, 1) / 100:.1f}～{mn(Q_LB0, 1.75) / 100:.1f} t·m", C["load"], "700"),
             (f"均小於 Mp = {Q_MP / 100:.1f}：無法塑性", C["load"], "700"),
             ("", C["text"], "400"),
-            ("每 300 cm 加一處側撐（3 處）", C["bmd"], "700"),
-            (f"Lb = 300 ≤ Lp = {Q_LP:.1f} ⇒ Mn = Mp", C["bmd"], "700"),
-            ("耐震上限 170ry/√Fy = 639 cm 不控制", C["muted"], "400")]
+            ("側撐設在 3、5、7、9 m（4 處）", C["bmd"], "700"),
+            (f"Lb ≤ 300 ≤ Lp = {Q_LP:.1f} ⇒ Mn = Mp", C["bmd"], "700"),
+            ("耐震上限 170ry/Fy = 341.5 cm 不控制", C["muted"], "400"),
+            ("塑性鉸段 Lpd ≥ 200.9 cm ⇒ 取 200 cm", C["bmd"], "700")]
     for i, (s, col, wt) in enumerate(rows):
         if s:
             cv.text_px(xt, 140 + i * 32, s, 13, col, "start", weight=wt)
     path = os.path.join(OUT, f"{TAG}-fig-1-ltb.svg")
     compose([cv], cols=1,
-            title=f"圖 1　只在兩端側撐時 Mn 最多 {mn(Q_LB0, 1.75) / 100:.1f} t·m 小於 Mp；每 3 m 加側撐後 Lb ≤ Lp，可發揮 Mp = {Q_MP / 100:.1f} t·m",
+            title=f"圖 1　只在兩端側撐時 Mn 最多 {mn(Q_LB0, 1.75) / 100:.1f} t·m 小於 Mp；加側撐使 Lb ≤ Lp，可發揮 Mp = {Q_MP / 100:.1f} t·m",
             sub="考卷的 1.75 式只適用線性彎矩圖；本題拋物線彎矩圖保守取 Cb = 1.0",
             note="即使取 Cb = 1.75 仍不到 Mp：不加側撐就談塑性極限強度是錯的",
             path=path)
@@ -167,14 +168,14 @@ def fig2_mech():
     for x, lab in ((0, "塑性鉸 A（固端，−Mp）"), (xh, "塑性鉸（+Mp）")):
         cv.dot((x, -dh if x else 0), 8, fill="#FFFFFF", stroke=C["load"], w=2.6)
         cv.text((x, -dh if x else 0), lab, 12.5, C["load"], "start" if x == 0 else "middle", dx=16 if x == 0 else 0, dy=26 if x else -16, weight="700")
-    for k in (1, 2, 3):
-        cv.line((3 * k, 0.25), (3 * k, -0.25), C["accent"], 3, cap="butt")
-        cv.text((3 * k, 0.25), f"側撐 {3 * k} m", 11, C["accent"], dy=-10)
+    for k in (3, 5, 7, 9):                    # 塑性鉸（7.03 m）處一處，兩側各 200 cm ≤ Lpd；其餘 ≤ Lp
+        cv.line((k, 0.25), (k, -0.25), C["accent"], 3, cap="butt")
+        cv.text((k, 0.25), f"側撐 {k} m", 11, C["accent"], dy=-10)
     cv.dim((xh, -dh - 0.9), (L, -dh - 0.9), f"0.414L = {Q_X * L:.2f} m", off=0, label_off=16)
     path = os.path.join(OUT, f"{TAG}-fig-2-mech.svg")
     compose([cv], cols=1,
             title=f"圖 2　塑性極限強度 wu = 11.66Mp/L² = {Q_WU:.1f} t/m（φ 後 {0.9 * Q_WU:.1f}）",
-            sub="跨內塑性鉸落在 6～9 m 側撐段內，兩側都有側撐",
+            sub="跨內塑性鉸處（7 m）設側撐，兩側各 200 cm ≤ Lpd = 200.9 cm",
             note="跨內鉸若取跨中、或漏了固端鉸，崩塌載重都會算錯；虛功法對鉸位置求極小，得距簡支端 0.414L",
             path=path)
     return path
