@@ -1,5 +1,8 @@
 """Tiny SVG helper: every coordinate is computed by the caller from physical values."""
-import re, html
+import html, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "scripts"))
+from svg_slim import slim_svg  # noqa: E402  刪掉曲線多餘的取樣點，外觀不變
 
 FONT = "Noto Sans TC, Microsoft JhengHei, sans-serif"
 AIR, AIR_S = "#f5f5f5", "#9e9e9e"
@@ -90,5 +93,5 @@ def arrow_defs(ids=(("ar", "#455a64"),)):
 
 
 def svg(w, h, body, idp=""):
-    return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" '
-            f'font-family="{FONT}">\n' + "\n".join(body) + "\n</svg>")
+    return slim_svg(f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" '
+                    f'font-family="{FONT}">\n' + "\n".join(body) + "\n</svg>")

@@ -237,3 +237,6 @@
 - `render_problem_view.py`：舊概念代號 `[[CONCEPT-ID]]`（18 種）轉成全站搜尋連結；其他科的解析沒有這類代號，頁面不受影響。
 - `build_unit_page.py`：新增選用欄位 `designMethodPrefix`（SA 用「指定解法：」）。
 - `skills/unit-lecture`、`unit-overview`、`unit-textbook` 補上述用法並重新打包 `.skill`。未 commit。
+
+## 2026-12-25 unit-lecture skill：講義附圖腳本位置與共用樣式（SM/study 第三輪檢視報告）
+- `skills/unit-lecture`：附圖腳本統一放 `XX/study/figs-src/lecture-XX-Un-m/`；同頁多張圖的箭頭 id 要加前綴；SM 講義也改用共用 `lecture.css`。已重新打包 `.skill`。SM 的修改細目見 `SM/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。

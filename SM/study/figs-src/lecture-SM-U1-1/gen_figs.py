@@ -1,5 +1,5 @@
 """Generate all precise SVG figures for lecture-SM-U1-1. Every length comes from a computed value."""
-import json, math, re
+import json, math, re, sys
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from svglib import *
@@ -693,8 +693,12 @@ def figD():
 if __name__ == "__main__":
     FIG.update(f0=fig0(), f1=fig1(), fA=figA(), f3=fig3(), f4=fig4(), f4b=fig4b(), f5=fig5(),
                f6=fig6(), f6b=fig6b(), fC=figC(), fD=figD())
-    import os
-    os.makedirs("figs", exist_ok=True)
-    for k, v in FIG.items():
-        open(f"figs/{k}.svg", "w", encoding="utf-8").write(v)
     print(json.dumps(NUM, indent=1, default=float, ensure_ascii=False))
+    if len(sys.argv) > 1:          # python3 gen_figs.py ../../lecture-SM-U1-1.html
+        h = open(sys.argv[1], encoding="utf-8", newline="").read()
+        for k, v in FIG.items():
+            h, n = re.subn(rf"(<!--FIG:{k}-->\n)<svg\b.*?</svg>", lambda m: m[1] + v, h, flags=re.S)
+            if n != 1:
+                raise SystemExit(f"FIG:{k} count = {n}")
+        open(sys.argv[1], "w", encoding="utf-8", newline="").write(h)
+        print("injected", len(FIG))

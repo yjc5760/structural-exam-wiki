@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-25（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級與 SA 第二輪 `study/` 專屬優化）
+> 更新時間：2026-12-25（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM 第三輪 `study/` 專屬優化）
 
 ---
 
@@ -72,13 +72,19 @@
 - **勘誤與失效連結**：更正 `SA-2022-3` 影片副標「細長拉桿」→「X 形嵌板」；9 頁題目頁共 38 個失效 `[[CONCEPT-ID]]` 徽章改連全站搜尋。
 - **Skill 與 PDF 同步**：更新 `unit-lecture`、`unit-overview`、`unit-textbook` 三份 `SKILL.md` 並重打包 `.skill`；重印 SA 19 份 PDF（講義 6、教科書 6、單元總覽 7）。
 
+### 3. SM 第三輪 `study/` 專屬優化（`STUDY-REVIEW-3`）
+- **重複 ID 與共用樣式**：修正 `lecture-SM-U1-5` 3 組重複箭頭 `id`（改為各圖前綴）；抽出 `SM/study/assets/lecture.css`。
+- **曲線瘦身與 PDF**：`lecture-SM-U1-3` 419 → 281 KB，8 本教科書啟用 `slimSvg`（2.09 → 1.80 MB）；重印 20 份 PDF（頁數不變）。
+- **產圖腳本統一歸位**：`SM/scripts/lecture-figs/*`（15 檔）與 `SM/study/gen_lecture-SM-U1-5_figs.py` 移至 `SM/study/figs-src/lecture-SM-*/`，並補寫 U1-3／U2-3／U3-1 曲線腳本與 `curvekit.py`。
+- **索引、起點頁、日期與 Skill**：精選題索引對齊 11 份講義（補 U1-2／U1-4、U2-1 改現行 6 題、`SM-2015-4` 練習卷納入 U1-4 候補）；起點頁補 U1-2／U1-4／U2-1 精選題；U2-2 閃卡與單元總覽日期改為 `2026-12-23`；`skills/unit-lecture` 同步並重打包 `.skill`。
+
 ---
 
 ## 五、下一步建議
-1. **SM／SD／RC 第二輪專屬項清理**：
-   - 修正重複 SVG `<marker id>`（`lecture-SM-U1-5`、`lecture-RC-U1-2`、`lecture-RC-U4-1` 的 `id="a2"` 箭頭衝突）。
-   - 補齊 `lecture-RC-U1-1` 題號連結、處理孤立練習卷 `SM-2015-4-practice.pdf`（並同步 `精選題索引.md`）。
-   - 講義抽共用 `lecture.css`、套用 `scripts/svg_slim.py` 瘦身，並將 SM／SD／RC 散落的產圖腳本歸位至 `study/figs-src/`。
+1. **SD／RC 第二輪專屬項清理**：
+   - 修正重複 SVG `<marker id>`（`lecture-RC-U1-2`、`lecture-RC-U4-1` 的 `id="a2"` 箭頭衝突）。
+   - 補齊 `lecture-RC-U1-1` 題號連結。
+   - SD／RC 講義抽共用 `lecture.css`、套用 `scripts/svg_slim.py` 瘦身，並將散落的產圖腳本歸位至 `study/figs-src/`。
 2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
 3. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
 4. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）

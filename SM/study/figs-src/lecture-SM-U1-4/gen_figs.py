@@ -2,7 +2,7 @@
 用法：python3 gen_figs.py <lecture.html>"""
 import sys, os, re, math
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'U1-1')); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'lecture-SM-U1-1')); sys.path.insert(0, HERE)
 from svglib import *
 from calcs import N, Icorner, newmark_radii, GW
 FIG = {}
@@ -215,7 +215,7 @@ def inject(path):
         tag = f'<!--FIG:{k_}-->'
         if s.count(tag) != 1: raise SystemExit(f'marker {tag} count = {s.count(tag)}')
         s = re.sub(re.escape(tag) + r'\s*<svg\b.*?</svg>', lambda m: tag + '\n' + v, s, flags=re.S)
-    open(path, 'w', encoding='utf-8').write(s); print('injected', len(FIG))
+    open(path, 'w', encoding='utf-8', newline='').write(s); print('injected', len(FIG))
 
 if __name__ == '__main__':
     if len(sys.argv) > 1: inject(sys.argv[1])

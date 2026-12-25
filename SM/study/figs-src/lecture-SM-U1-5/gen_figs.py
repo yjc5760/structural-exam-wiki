@@ -43,7 +43,8 @@ def rich(s, size):
 
 
 class SVG:
-    def __init__(self, w, h):
+    def __init__(self, w, h, idp):
+        self.idp = idp  # marker id 前綴：同一頁多張圖的 id 不可重複
         self.w, self.h, self.e, self.defs = w, h, [], {}
 
     def add(self, s):
@@ -57,7 +58,7 @@ class SVG:
                  % (f(x1), f(y1), f(x2), f(y2), c, w, d, m, o))
 
     def marker(self, c):
-        mid = "ar" + c.strip("#")
+        mid = "ar_%s_%s" % (self.idp, c.strip("#"))
         self.defs[mid] = ('<marker id="%s" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" '
                           'markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="%s"/></marker>' % (mid, c))
         return mid
@@ -140,7 +141,7 @@ def fig_plane():
     phi = asind(R / C)                      # 34.26
     th = 45 + phi / 2                       # 62.13
     sff, tff = C - R * sind(phi), R * cosd(phi)
-    g = SVG(880, 380)
+    g = SVG(880, 380, "plane")
     # --- specimen
     g.text(26, 26, "實體試體（SM-2018-2）", 14, BLU, True)
     x0, y0, W, H = 96, 78, 120, 200
@@ -200,7 +201,7 @@ def fig_plane():
 
 # ---------------------------------------------------------------- 2.1 SUU / UUU
 def fig_uu():
-    g = SVG(880, 262)
+    g = SVG(880, 262, "uu")
     g.text(26, 24, "SUU：飽和不壓密不排水", 14, RED, True)
     g.text(476, 24, "UUU：不飽和不壓密不排水", 14, ORG, True)
     g.add('<g transform="translate(0,-78)">')
@@ -253,7 +254,7 @@ def fig_uu():
 # ---------------------------------------------------------------- 2.2 CU two circles (SM-2018-2)
 def fig_cu():
     s3, s1, uf = 100.0, 185.0, 67.0
-    g = SVG(880, 350)
+    g = SVG(880, 350, "cu")
     m = Mohr(g, 70, 286, 1.6)
     m.axes(352, 150, "σ, σ′ (kPa)", "τ (kPa)")
     Ce, R = m.circle(s3 - uf, s1 - uf, GRN, GRN2)
@@ -301,7 +302,7 @@ def fig_2008():
     du = 1.7 / 3 * dq
     s1f, s3f = sv0 + 2 / 3 * dq - du, sh0 + 1 / 3 * dq - du
     w1, w3 = sv0 + 2 / 3 * dq, sh0 + 1 / 3 * dq        # forgot Δu
-    g = SVG(880, 380)
+    g = SVG(880, 380, "f2008")
     m = Mohr(g, 60, 300, 5.2)
     m.axes(106, 52, "σ′ (kPa)", "τ (kPa)")
     m.env(0, 30, 0, 82, RED, 2.4)
@@ -350,7 +351,7 @@ def fig_2008():
 # ---------------------------------------------------------------- 4.1 NC similarity (SM-2018-2 total)
 def fig_similar():
     a = (100.0, 185.0); b = (250.0, 250 * 1.85)
-    g = SVG(880, 262)
+    g = SVG(880, 262, "similar")
     m = Mohr(g, 50, 222, 1.04)
     m.axes(520, 170, "σ (kPa)", "τ (kPa)")
     phi = asind(85 / 285)
@@ -381,7 +382,7 @@ def fig_su():
     s3e = sv0 / Kp
     C, R = (sv0 + s3e) / 2, (sv0 - s3e) / 2
     uf = 50 - s3e
-    g = SVG(880, 360)
+    g = SVG(880, 360, "su")
     m = Mohr(g, 60, 292, 2.6)
     m.axes(186, 92, "σ, σ′ (kPa)", "τ (kPa)")
     m.env(0, phi, 0, 150, RED, 2.4)
@@ -424,7 +425,7 @@ def fig_paths():
     pAC, pLE = p0 + (qf - q0), p0 - (qf - q0)
     pe = pAC - uAC
     rows = [(0.25, 189, 52, -17), (0.50, 238, 100, -18), (0.75, 268, 120, -28)]
-    g = SVG(880, 470)
+    g = SVG(880, 470, "paths")
     px0, sx, oy, sy = 200.0, 2.2, 404, 2.2
     X = lambda p: 100 + (p - px0) * sx
     Y = lambda q: oy - q * sy
@@ -499,7 +500,7 @@ def fig_falsec():
     c, ph = 15.0, 25.0
     tnc = c / sv0 + tand(ph)
     phnc = math.degrees(math.atan(tnc))
-    g = SVG(880, 370)
+    g = SVG(880, 370, "falsec")
     m = Mohr(g, 80, 316, 1.1)
     m.axes(450, 250, "σ′ (kN/m²)", "τ (kN/m²)")
     g.rect(m.X(49), m.Y(236), (147 - 49) * m.s, 236 * m.s, "#ffcdd2", "none", 0, 0, "0.45")
@@ -533,7 +534,7 @@ def fig_falsec():
 
 
 if __name__ == "__main__":
-    import json, sys
+    import sys
     out = {}
     for name, fn in [("plane", fig_plane), ("uu", fig_uu), ("cu", fig_cu), ("f2008", fig_2008),
                      ("similar", fig_similar), ("su", fig_su), ("paths", fig_paths), ("falsec", fig_falsec)]:
@@ -542,4 +543,11 @@ if __name__ == "__main__":
             out[name] = r[0]; print(name, {k: round(v, 3) for k, v in r[1].items()})
         else:
             out[name] = r
-    json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "figs.json", "w"), ensure_ascii=False)
+    if len(sys.argv) > 1:          # python3 gen_figs.py ../../lecture-SM-U1-5.html
+        h = open(sys.argv[1], encoding="utf-8", newline="").read()
+        for k, v in out.items():
+            h, n = re.subn(rf"(<!--FIG:{k}-->\n)<svg\b.*?</svg>", lambda m: m[1] + v, h, flags=re.S)
+            if n != 1:
+                raise SystemExit(f"FIG:{k} count = {n}")
+        open(sys.argv[1], "w", encoding="utf-8", newline="").write(h)
+        print("injected", len(out))

@@ -58,16 +58,16 @@ SM/
 ├── SUBJECT.md         ← SM 科目設定（子項表、分析法判準、標籤詞彙、解題邏輯、CHANGELOG、與根目錄規則的差異）
 ├── 檔案架構索引表.md · 知識庫使用說明書.md
 ├── start.html        ← 從這裡開始 · index.html ← 離線儀表板 · dashboard-data.js（題庫快照，`refresh_dashboard.py SM` 產生）
-├── scripts/           ← 只放 SM 專屬腳本（lecture-figs/ 各單元講義附圖）；共用腳本在根目錄 scripts/
+├── scripts/           ← 只放 SM 專屬的一次性修正腳本（fixes/）；共用腳本在根目錄 scripts/
 │
 ├── study/
 │   ├── unit-*.html    ← 單元總覽 + .pdf（由 data/unit-*.json 產生）
 │   ├── textbook-*.html ← 教科書 + .pdf（由 figs-src/textbook-*/ 產生） · flashcards-*.html ← 閃卡
 │   ├── lecture-*.html ← 觀念講義 + .pdf（unit-lecture）
 │   ├── frequency-SM.html ← 全科出題頻率熱圖（v1.2） · data/ ← 單元總覽、閃卡、起點頁資料
-│   ├── gen_lecture-SM-U1-5_figs.py ← U1-5 講義附圖產生器
+│   ├── figs-src/lecture-*/ ← 講義附圖腳本（`gen_figs.py`）
 │   ├── problems-view/ ← 題目渲染頁
-│   └── assets/katex/  ← 本機 KaTeX（勿刪）
+│   └── assets/        ← katex/ 本機 KaTeX、lecture.css 講義共用樣式（勿刪）
 │
 ├── raw/               ← 原始資料（預設唯讀；例外見根目錄 CLAUDE.md 規則 1）
 │   ├── exams/         ← 考卷 PDF（SM-YYYY_土壤力學與基礎設計.pdf）

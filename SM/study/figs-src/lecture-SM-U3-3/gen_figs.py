@@ -1,7 +1,7 @@
 """lecture-SM-U3-3 figures. All geometry/numbers from calcs.py (題解對帳).
 Usage: python3 gen_figs.py <lecture.html>"""
 import sys, os, re, math
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'U1-1'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lecture-SM-U1-1'))
 from svglib import *
 from calcs import N, fs14
 d = math.radians
@@ -334,7 +334,7 @@ def inject(path):
         tag = f'<!--FIG:{k_}-->'
         if s.count(tag) != 1: raise SystemExit(f'marker {tag} count = {s.count(tag)}')
         s = re.sub(re.escape(tag) + r'\s*<svg\b.*?</svg>', lambda m: tag + '\n' + v, s, flags=re.S)
-    open(path, 'w', encoding='utf-8').write(s); print('injected', len(FIG))
+    open(path, 'w', encoding='utf-8', newline='').write(s); print('injected', len(FIG))
 
 if __name__ == '__main__':
     if len(sys.argv) > 1: inject(sys.argv[1])

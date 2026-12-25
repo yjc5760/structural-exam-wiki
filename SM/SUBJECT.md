@@ -335,6 +335,7 @@ Coulomb 理論（可考慮牆背傾角、填土坡度、牆土摩擦角 δ）：
 
 | 日期 | 變更 | 原因 |
 |------|------|------|
+| 2026-12-25 | **`study/` 第三輪檢視報告修正**：U1-5 箭頭 id 重複、U2-2 資料日期、精選題索引、U1-2／U1-4／U2-1 起點頁練題入口；11 份講義改用共用 `lecture.css`；講義附圖腳本歸位並補 U1-3、U2-3、U3-1；教科書 8、講義 11、`unit-SM-U2-2` PDF 重印 | 使用者交辦 study 檢視報告，見 log STUDY-REVIEW-3 |
 | 2026-12-25 | **套用 study 第二輪改善**：題號連結、影片與練習卷入口、題目頁手機／列印樣式、閃卡進度與篩選；教科書 8、講義 11、單元總覽 11 PDF 重印 | 使用者決定四科比照 SS 重建，見 log STUDY-REVIEW-2 |
 | 2026-12-23 | **`study/` 檢視報告修正**：新建 `unit-SM-U1-2`（主 3＋副 10，17 條公式）並接入起點頁、儀表板、熱圖；11 份講義、8 本教科書補起點頁、教科書、閃卡連結與手機版面；8 本教科書改用 `scripts/build_textbook.py`；30 份教材 PDF 重出、44 份練習卷 PDF 無損壓縮；SM-2019-4 補一處數學式定界符（答案不變） | 使用者提供的 study 檢視報告 |
 | 2026-12-23 | **勘誤 SM-2023-3 ㈡**：樁底 $N_q$ 37.73 → 規範表-解 5.3-3 的 62，$Q_p$ 1407.6 → 2313.0 kN；U2-2 單元總覽、講義、教科書、閃卡同步；SM-2007-3、SM-2013-4 §5 補正規範敘述 | 題目指定參照基礎構造設計規範；使用者核定 |
@@ -384,6 +385,7 @@ Coulomb 理論（可考慮牆背傾角、填土坡度、牆土摩擦角 δ）：
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | `dashboard-data.js` 已是 `KB_*` 格式，可照常執行 `refresh_dashboard.py SM`；`index.html` 為 SM 版（篩選選單為分析法四值，內建 `KB_*`／`SM_*` 相容層）。新增單元教材時要一併更新 `index.html` 的 `UNIT_PAGES` |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SM` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 2026-11-24 建立，正本 `study/data/start-links.json` |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/lecture-figs/U1-1/`（`gen_figs.py`＋`svglib.py`，U1-1 講義附圖）、`scripts/lecture-figs/U2-1/`、`U2-2/`、`U3-2/`、`U3-3/`、`U1-4/`、`U1-2/`（`calcs.py`＋`gen_figs.py`，講義附圖；U2-1 另有 `flownet.py`，U1-2 的數值檔名為 `seepage_calcs.py` 並沿用 U2-1 的 k2、k3 圖），共用 U1-1 的 `svglib.py`、`study/gen_lecture-SM-U1-5_figs.py`（U1-5 講義附圖，原 repo 就放在 study/，未搬動以免講義內引用失效）；兩者都寫到執行目錄下的 `figs/` |
+| 講義附圖腳本 | 共用腳本在根目錄 `scripts/` | 2026-12-25 起集中在 `study/figs-src/lecture-SM-Un-m/gen_figs.py`（11 個單元；原 `scripts/lecture-figs/`、`study/gen_lecture-SM-U1-5_figs.py`）。U1-1 的 `svglib.py` 由 U1-2、U1-4、U2-1、U2-2、U3-2、U3-3 共用，U1-2 另沿用 U2-1 的 k2、k3；U1-3、U2-3、U3-1 用 `figs-src/curvekit.py`＋`tmpl/*.svg`，只涵蓋有計算曲線的 10＋2＋2 張，其餘示意圖直接改講義 HTML。U1-1 需要 scipy、U1-2 與 U2-1 需要 scipy 與 contourpy |
+| 講義共用樣式 | 各頁內嵌 | 2026-12-25 起共用 `study/assets/lecture.css`，各頁 `<style>` 只留特有規則 |
 | 影片 | — | `影片講義/` 搬入時有 9 份圖文講義，現由 `.gitignore` 排除、資料夾內已無此目錄；影片連結見 `start.html`；`解題過程影片/` 為 gitignore 的本機資料夾，未建立 |
 | `raw/exams/命題大綱.pdf`、`raw/json/pdf_*.txt` | 命題大綱正本在根目錄 | 原 repo 的副本與考卷文字抽取，屬 raw 證據，保留不動 |
