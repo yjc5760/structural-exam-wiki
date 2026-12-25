@@ -5,6 +5,7 @@
 產圖腳本把曲線（連水平直線也一樣）取樣成幾百個點，SVG 常佔 HTML 的八成。這裡在輸出前：
   1. <path>（只含 M／L／Z）、<polyline>、<polygon> 刪掉多餘的點（RDP），偏離原線不超過 TOL px
   2. 相鄰、樣式相同、邊緣相接的四邊形長條（影響線、彎矩圖的塗色）合併成一個 <polygon>
+  3. 有箭頭標記（marker）的元素不動，同一張圖裡其他曲線照樣簡化（2026-12-25）
 座標本身不四捨五入，文字、直線、圓、箭頭都不動；含曲線指令（C、A…）的 <path> 原樣保留。
 
 用法：
@@ -79,7 +80,7 @@ def _merge_strips(svg):
     for m in STRIP.finditer(svg):
         gap = svg[pos:m.start()]
         p = PT.findall(m[1])
-        quad = len(p) == 4 and 'stroke="none"' in m[2]
+        quad = len(p) == 4 and 'stroke="none"' in m[2] and 'marker' not in m[2]
         if run and gap == '' and quad and m[2] == run[0] and p[0] == run[1][-1] and p[1] == run[2][-1]:
             run[1].append(p[3]); run[2].append(p[2]); run[3] += m[0]; run[4] += 1
         else:
@@ -96,11 +97,12 @@ def _merge_strips(svg):
 
 
 def slim_svg(svg):
-    if '<marker' in svg:  # 標記會畫在每個頂點上，不能刪點
+    # 標記會畫在頂點上，帶標記的元素不能刪點；標記由 <g> 或 <style> 套用時分不出是誰的，整張不動
+    if re.search(r'<(?:g|svg)\b[^>]*marker-|<style\b[^<]*marker', svg):
         return svg
     svg = _merge_strips(svg)
-    svg = re.sub(r'(<path[^>]*?\sd=")([^"]*)(")', _path, svg)
-    return re.sub(r'(<poly(?:line|gon)[^>]*?\spoints=")([^"]*)(")', _points, svg)
+    svg = re.sub(r'(<path\b(?![^>]*marker)[^>]*?\sd=")([^"]*)(")', _path, svg)
+    return re.sub(r'(<poly(?:line|gon)\b(?![^>]*marker)[^>]*?\spoints=")([^"]*)(")', _points, svg)
 
 
 def slim_html(html):

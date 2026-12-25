@@ -1,9 +1,9 @@
 """lecture-SD-U2-3.html 的全部 SVG 圖（座標全部由 calcs.py 的數值算出）。
-用法：python gen_figs.py ../../../study/lecture-SD-U2-3.html"""
+用法：python3 -B SD/study/figs-src/lecture-SD-U2-3/gen_figs.py　→ 就地換掉頁面中的圖"""
 import math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'common')); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, HERE)
 from figkit import *  # noqa
 import calcs as K
 
@@ -225,5 +225,4 @@ def fig_flow():
 FIGS = dict(f0=fig_two_roles, f1=fig_weights, f2=fig_bridge, f3=fig_shapes, f4=fig_tripartite, f5=fig_codespec, f6=fig_flow)
 
 if __name__ == '__main__':
-    html = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', '..', 'study', 'lecture-SD-U2-3.html')
-    embed(html, {k: f() for k, f in FIGS.items()})
+    embed('SD-U2-3', {k: f() for k, f in FIGS.items()})

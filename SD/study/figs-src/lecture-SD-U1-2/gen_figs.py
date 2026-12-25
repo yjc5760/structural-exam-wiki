@@ -1,11 +1,10 @@
 """
-gen_lecture_SD-U1-2.py — lecture-SD-U1-2.html 的向量圖解產生器
+gen_figs.py — lecture-SD-U1-2.html 的向量圖解產生器
 ================================================================
 所有幾何由公式算出（struct-diagram 鐵則）：改參數重跑，圖跟著變。
-輸出：figs/U1-2-fig-*.svg（直接內嵌進 lecture-SD-U1-2.html）
+輸出：就地換掉 study/lecture-SD-U1-2.html 中 <!--FIG:U1-2-fig-*--> 標記的 9 張圖
 
-用法：python scripts/lecture_U1-2_figs.py [structdraw 所在目錄] [輸出目錄]
-      預設：structdraw 取同目錄的 structdraw.py（struct-diagram skill 的 primitives），輸出到 figs_U1-2/
+用法：python3 -B SD/study/figs-src/lecture-SD-U1-2/gen_figs.py
 需求：numpy、scipy
 """
 import sys, os, math
@@ -14,11 +13,23 @@ from scipy.optimize import brentq
 from scipy.integrate import quad
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else HERE)
+sys.path.insert(0, os.path.join(HERE, ".."))
 from structdraw import Canvas, C, FONT, FONT_M, esc  # noqa: E402
+from figkit import embed  # noqa: E402
 
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "figs_U1-2")
-os.makedirs(OUT, exist_ok=True)
+OUT = {}
+# 無障礙說明（aria-label），鍵即頁面的圖號
+LABEL = {
+    "U1-2-fig-A-dalembert": "牛頓法與 D'Alembert 法自由體圖對照",
+    "U1-2-fig-B-virtual-work": "剛性桿虛位移與虛功",
+    "U1-2-fig-C-inverted-pendulum": "倒擺幾何與位能曲線",
+    "U1-2-fig-D-static-eq": "垂直懸吊彈簧三狀態",
+    "U1-2-fig-E-base-excitation": "地震激振的絕對座標與相對座標",
+    "U1-2-fig-F-influence": "L 形構架水平與轉動地震影響向量",
+    "U1-2-fig-G-generalized": "懸臂梁形函數與廣義量面積",
+    "U1-2-fig-H-geometric": "軸壓柱頂端下沉與幾何勁度",
+    "U1-2-fig-I-modes": "三種邊界條件之梁振態",
+}
 
 DOT1 = "̇"   # 上一點（速度）
 DOT2 = "̈"   # 上兩點（加速度）
@@ -50,9 +61,7 @@ def save(name, svg):
     # θ 上加點：組合字元在部分襯線字型會失敗，改用「間距型」點號 + dx/dy 疊上去（淨位移為 0）
     svg = svg.replace("θ" + DOT2, 'θ<tspan dx="-0.46em" dy="-0.42em">¨</tspan><tspan dx="0.06em" dy="0.42em">​</tspan>')
     svg = svg.replace("θ" + DOT1, 'θ<tspan dx="-0.40em" dy="-0.42em">˙</tspan><tspan dx="0.10em" dy="0.42em">​</tspan>')
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-        f.write(svg)
-    print("wrote", name)
+    OUT[name] = svg.replace("<svg ", f'<svg aria-label="{LABEL[name]}" ', 1)
 
 
 def spring(cv, p0, p1, n=6, amp=0.13, color=C["bmd"], w=2.2, lead=0.18):
@@ -209,7 +218,7 @@ def fig_dalembert():
     b.math((bx0 + mw / 2 + 0.08, 1.52), "N", 12.5, C["member2"], "start")
     b.text_px(W / 2, H - 52, "m" + UDD + " + c" + UD + " + ku = p(t)", 15.5, C["text"], font=FONT_M, italic=True)
     b.text_px(W / 2, H - 28, "三個阻抗力同向（都與正方向相反）→ 方程式左邊三項同號", 12, C["accent"])
-    save("U1-2-fig-A-dalembert.svg", hcompose([a, b], "fA"))
+    save("U1-2-fig-A-dalembert", hcompose([a, b], "fA"))
 
 
 # ═══════════════════ 圖 B　§2 虛功：剛性桿 ＋ 彈簧 ＋ 質量 ═══════════════════
@@ -264,7 +273,7 @@ def fig_virtual_work():
     cv.line((x, 203), (x + 180, 203), C["border"], 1.2)
     cv.text_px(x, 224, "總和 = 0、消去 δθ：", 12.5, C["muted"], "start")
     cv.math_px(x, 252, "mL^{2}" + THDD + " + ka^{2}θ = p(t)L", 14.5, C["text"], "start", "700")
-    save("U1-2-fig-B-virtual-work.svg", cv.svg().replace("<svg ", '<svg role="img" ', 1))
+    save("U1-2-fig-B-virtual-work", cv.svg().replace("<svg ", '<svg role="img" ', 1))
 
 
 # ═══════════════════ 圖 C　§3.1 倒擺：幾何 ＋ 位能曲線 ═══════════════════
@@ -344,7 +353,7 @@ def fig_inverted_pendulum():
         b.text_px(lx + 28, ly + i * 22, lab, 11.5, col, "start", "700")
     b.text_px(260, 324, "k_{eff} = ∂^{2}V/∂θ^{2}|_{0} = kL^{2} − mgL", 13, C["text"], weight="700", font=FONT_M, italic=True)
     b.text_px(260, 352, "彈簧給正曲率、重力給負曲率；兩者相等時二次項消失", 12, C["muted"])
-    save("U1-2-fig-C-inverted-pendulum.svg", hcompose([a, b], "fC"))
+    save("U1-2-fig-C-inverted-pendulum", hcompose([a, b], "fC"))
 
 
 # ═══════════════════ 圖 D　§4.1 從靜平衡位置量 ═══════════════════
@@ -388,7 +397,7 @@ def fig_static_eq():
         cv.math((cx + 0.12, cy + F0 * ext / DST - 0.02), "kδ_{st}" if ext == DST else "k(δ_{st}+u)", 12, C["bmd"], "start")
         cv.math((x, 0.58), eq, 13.5, C["text"])
     cv.text((0.7, 0.58), "（虛線質量：托住不放，彈簧未受力）", 11.5, C["muted"])
-    save("U1-2-fig-D-static-eq.svg", cv.svg().replace("<svg ", '<svg role="img" ', 1))
+    save("U1-2-fig-D-static-eq", cv.svg().replace("<svg ", '<svg role="img" ', 1))
 
 
 # ═══════════════════ 圖 E　§4.2 絕對 vs 相對座標 ═══════════════════
@@ -441,7 +450,7 @@ def fig_base_excitation():
     b.text((U + B + 0.2, HH - 0.75), "實際向左", 10.5, C["muted"], "start")
     b.text_px(W / 2, H - 44, ("m" + UDD + " + c" + UD + " + ku = −m" + UDD + "_{g}"), 14, C["text"], font=FONT_M, italic=True)
     b.text_px(W / 2, H - 20, "u 就是柱的變形 → 直接決定內力與層間變位", 12, C["muted"])
-    save("U1-2-fig-E-base-excitation.svg", hcompose([a, b], "fE"))
+    save("U1-2-fig-E-base-excitation", hcompose([a, b], "fE"))
 
 
 # ═══════════════════ 圖 F　§4.3 L 形構架影響向量（SD-2004-4） ═══════════════════
@@ -518,7 +527,7 @@ def fig_influence():
     c.math((0.30, 0.5), "θ", 13, C["accent"], "start")
     c.text_px(W / 2, H - 50, "{ι_{θ}} = {h_{1}, h_{1}+h_{2}, x_{3}}^{T}", 13.5, C["text"], weight="700", font=FONT_M)
     c.text_px(W / 2, H - 28, "單位：長度（每弧度）", 12, C["muted"])
-    save("U1-2-fig-F-influence.svg", hcompose([a, b, c], "fF"))
+    save("U1-2-fig-F-influence", hcompose([a, b, c], "fF"))
 
 
 # ═══════════════════ 圖 G　§6 廣義單自由度：懸臂梁 ψ(x) ═══════════════════
@@ -594,7 +603,7 @@ def fig_generalized():
     b.text_px(lx, ly + 82, "虛線框 = 1 × L（相當於總荷重 p_{0}L）", 10.5, C["member2"], "start")
     b.text_px(240, 322, "靠近固端 ψ ≈ 0：那裡的荷重與質量「使不上力」", 12, C["accent"], weight="700")
     b.text_px(240, 342, f"所以 p* &lt; p_{0}L、m* &lt; m̄L；Γ = L*/m* = {I1/I2:.3f}", 12, C["muted"])
-    save("U1-2-fig-G-generalized.svg", hcompose([a, b], "fG"))
+    save("U1-2-fig-G-generalized", hcompose([a, b], "fG"))
 
 
 # ═══════════════════ 圖 H　§6.3 軸壓下沉：幾何勁度 ═══════════════════
@@ -650,7 +659,7 @@ def fig_geometric():
         else:
             cv.text_px(x + 12, yy, s, 15, col, "start", "700", font=FONT_M, italic=True)
         yy += 30 if not zh else 27
-    save("U1-2-fig-H-geometric.svg", cv.svg().replace("<svg ", '<svg role="img" ', 1))
+    save("U1-2-fig-H-geometric", cv.svg().replace("<svg ", '<svg role="img" ', 1))
     return drop_lin / L, drop_exact / L
 
 
@@ -685,7 +694,7 @@ def fig_modes():
         cv.text_px(W / 2, 244, f"ω_{1} = {b1**2:.3f}·√(EI/m̄L^{4})", 12.5, C["text"])
         cv.text_px(W / 2, 270, f"第二振態（虛線）β_{2}L = {b2:.3f}", 11.5, C["sfd"])
         panels.append(cv)
-    save("U1-2-fig-I-modes.svg", hcompose(panels, "fI"))
+    save("U1-2-fig-I-modes", hcompose(panels, "fI"))
 
 
 if __name__ == "__main__":
@@ -698,3 +707,4 @@ if __name__ == "__main__":
     fig_generalized()
     print("geometric drop (lin, exact):", fig_geometric())
     fig_modes()
+    embed("SD-U1-2", OUT)

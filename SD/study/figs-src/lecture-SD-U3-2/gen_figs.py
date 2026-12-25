@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-build_figs_SD-U3-2.py — 產生 study/lecture-SD-U3-2.html 的全部向量圖（15 張 SVG）
+gen_figs.py — 產生 study/lecture-SD-U3-2.html 的全部向量圖（15 張 SVG）
 所有幾何座標由公式／數值計算而來，不手打：
   * 反應譜 S_a=0.48/T<=0.8、S_d=S_a g T^2/4pi^2（§0）
   * 5 層剪力屋架特徵向量（固定基礎 vs k_b=k/30 隔震）（§1.2）
@@ -10,12 +10,15 @@ build_figs_SD-U3-2.py — 產生 study/lecture-SD-U3-2.html 的全部向量圖�
   * FPS 單擺幾何與力三角形（§3.3）；SD-2018-4 R=D/(A-mu)（§3.4）
   * 雙線性遲滯逐步計算 vs FVD F=c*udot 的相位（§4.1）；cos^2(theta)（§4.2）
   * Den Hartog 主質量振幅解析式（mu=5%）（§4.5）；D_TM 扭轉放大（§5.1）
-用法：python scripts/build_figs_SD-U3-2.py study/lecture-SD-U3-2.html
-      → 以 data-fig 屬性就地替換頁面中對應的 <svg>（需 numpy、scipy）
+用法：python3 -B SD/study/figs-src/lecture-SD-U3-2/gen_figs.py
+      → 依 data-fig 就地換掉頁面中對應的 <svg>（需 numpy、scipy）
 """
 """Tiny SVG builder: every coordinate comes from data/formulas."""
-import re, html, sys, pathlib
+import re, html
 import numpy as np
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import embed  # noqa: E402
 
 C = dict(red='#c62828', green='#2e7d32', blue='#1565c0', orange='#ef6c00', purple='#6a1b9a',
          teal='#00838f', ink='#263238', mut='#607d8b', grid='#e6ebee', axis='#78909c',
@@ -993,9 +996,4 @@ for _fn in (fig_spectrum, fig_series, fig_rigid, fig_loops, fig_B, fig_iter, fig
     FIGS[re.search(r'data-fig="([^"]+)"', _r).group(1)] = _r
 
 if __name__ == '__main__':
-    p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'study/lecture-SD-U3-2.html')
-    s = p.read_text(encoding='utf-8'); n = 0
-    for k, v in FIGS.items():
-        s, c = re.subn(r'<svg data-fig="%s".*?</svg>' % re.escape(k), lambda m: v, s, flags=re.S); n += c
-    p.write_text(s, encoding='utf-8')
-    print(f'replaced {n}/{len(FIGS)} figures in {p}')
+    embed('SD-U3-2', FIGS)

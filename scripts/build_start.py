@@ -112,14 +112,16 @@ class Site:
             if len(vids) == 1 and vids[0][0] == "動畫版":
                 vids = [("觀念講義影片（動畫版）", vids[0][1])]
             vid_line = f"<li>{inline_links(vids)}</li>" if vids else ""
+        sols = ""
         if u["solutions"]:
             sols = "".join(f'<li>{a(h, f"<span class=qid>{escape(q)}</span> {escape(t)}")}{self.practice(q)}</li>'
                            for q, t, h in u["solutions"])
-        else:
-            sols = "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}{self.practice(q)}</li>'
-                           for q, t, h in u["practice"])
+        if u["practice"]:   # 有影片的題目不重列；兩者並存時只補沒有影片的精選題
+            has = {x[0] for x in u["solutions"]}
+            sols += "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}{self.practice(q)}</li>'
+                           for q, t, h in u["practice"] if q not in has)
         if u["solutions"] or u["practice"]:   # 沒有影片／精選題的練習卷另列，避免找不到
-            shown = {x[0] for x in u["solutions"] or u["practice"]}
+            shown = {x[0] for x in u["solutions"] + u["practice"]}
             rest = [q for q in self.primary.get(u["id"], []) if q not in shown and study_links.practice_pdf(self.repo, q)]
             sols += "".join(f'<li><span class=qid>{escape(q)}</span>{self.practice(q)}</li>' for q in rest)
         nvid, nq = len(u["solutions"]), self.per_unit.get(u["id"], 0)

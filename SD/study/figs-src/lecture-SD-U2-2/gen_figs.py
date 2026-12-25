@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-build_figs_SD-U2-2.py — 產生 lecture-SD-U2-2.html 的全部向量圖（SVG）
+gen_figs.py — 產生 lecture-SD-U2-2.html 的全部向量圖（SVG）
 所有幾何座標由下列數值計算而來，不手打：
   * 反應譜四段式（台灣規範，T0D = S1D/SDS）
   * Fu 依週期分段（規範式 2-12；SD-2007-1 解析）
   * (SaD/Fu)m 修正式（規範 2.2；SD-2020-4 解析）
   * SD-2025-1 等效靜力法全部數字
   * 弱層判定：該層「強度/設計層剪力」比 < 上層比值 80%（規範表 1-1 第 5 項）
-用法：python build_figs_SD-U2-2.py  → 回傳 dict{name: svg_string}，或直接 import FIGS
+用法：python3 -B SD/study/figs-src/lecture-SD-U2-2/gen_figs.py　→ 就地換掉頁面中的 9 張圖（決策流程圖手寫在頁面裡，不由本檔產生）
 """
 import math
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import embed  # noqa: E402
 
 # ---------- 共用工具 ----------
 INK = "#263238"; MUT = "#546e7a"; GRID = "#cfd8dc"; AX = "#455a64"
@@ -131,14 +134,14 @@ def fig0():
     b.append(L(460, 14, 460, 352, GRY_M, 2, "7,5"))
     b.append(T(228, 32, "需求側：地震要多少（越乘越大）", 16, "middle", RED, "bold"))
     b.append(T(692, 32, "供給側：結構肯壞多少（越除越小）", 16, "middle", GRN, "bold"))
-    left = [("震區係數 SS、S1（危害度分析）", False),
+    left = [("震區係數 SS(D)、S1(D)（依鄉鎮查表）", False),
             ("× 場址放大 Fa、Fv（地盤軟硬）", False),
-            ("＝ 最大考量地震 SMS、SM1（約 2500 年）", False),
-            ("× 2/3（＝÷1.5）→ 設計地震 SDS、S1D（475 年）", True),
+            ("＝ 設計地震 SDS、S1D（475 年）", False),
+            ("（旁註）MCE 另查 SS(M)、S1(M)，非 ×1.5", True),
             ("代入週期 T → 四段譜 → SaD", False),
             ("× W（地震時跟著晃的重量）→ 彈性需求 Ve", False)]
     right = [("結構系統韌性容量 R（規範表列）", False),
-             ("Ra = 1 + (R−1)/1.5（同一個 1.5）", True),
+             ("Ra = 1 + (R−1)/1.5（韌性只准用 2/3）", True),
              ("依週期取 Fu：Ra／√(2Ra−1)／內插（§3.2）", False),
              ("÷ αy（起始降伏超強：設計→首根降伏）", False),
              ("÷ 1.4（系統超強：首根降伏→全面塑化）", False),
@@ -151,7 +154,7 @@ def fig0():
             b.append(T(col + 158, y + 21, s, 12.5, "middle", tx, "bold" if hi else None))
             if k < len(items) - 1:
                 b.append(arrow(col + 158, y + 32, col + 158, y + 45, mid, st, 1.8))
-    b.append(T(460, 340, "左右兩個 1.5 是同一件事：設計地震只准用掉「最大考量地震韌性額度」的 2/3（§2.2、§3.3）",
+    b.append(T(460, 340, "右邊的 1.5 來自解說 2.9：設計地震只准用掉非彈性韌性額度的 2/3（臺北盆地 1/2），不是譜值比（§2.2、§3.3）",
                12.5, "middle", PUR, "bold"))
     # ---- 數字瀑布（SD-2025-1）----
     y0 = 372
@@ -191,7 +194,7 @@ def fig1():
          "中震可修", "生命安全（LS）", "可降伏，韌性需求 ≤ Ra", "損壞可修，不危及人命",
          "V = (I / 1.4αy)(SaD/Fu)m W", "§0 那條主式"),
         (620, "最大考量地震", RED_L, "#ef5350", RED_D, RED,
-         "50 年超越機率 2%", "回歸期約 2500 年（罕見）", "譜值 SaM ≈ 1.5 SaD",
+         "50 年超越機率 2%", "回歸期約 2500 年（罕見）", "SaM 另查表（與 SaD 比值不固定）",
          "大震不倒", "防止崩塌（CP）", "韌性可用滿至 R", "可不堪修復，但必須站著",
          "VM = (I / 1.4αy)(SaM/FuM)m W", "FuM 以 R（非 Ra）計；另檢核弱層（§5.2）"),
     ]
@@ -266,8 +269,8 @@ def fig1b():
     b.append(R(lx, 30, 286, 260, "#fafcfd", GRY_M, 8))
     rows = [(RED, None, "V*/V = Fu/3　長週期（Fu = Ra）"),
             (RED, "7,4", "V*/V = Fu/3　中週期（Fu = √(2Ra−1)）"),
-            (PUR, None, "VM/V = 1.5Fu/FuM = 1 + 0.5/R　長週期"),
-            (PUR, "7,4", "VM/V　中週期（FuM = √(2R−1)）")]
+            (PUR, None, "VM/V 長週期（示意 SaM/SaD＝1.5）"),
+            (PUR, "7,4", "VM/V 中週期（同上示意比值）")]
     for k, (col, dash, s) in enumerate(rows):
         y = 54 + k * 26
         b.append(L(lx + 14, y - 4, lx + 44, y - 4, col, 3 if not dash else 2.2, dash))
@@ -276,8 +279,8 @@ def fig1b():
     b.append(T(lx + 14, 192, "• 紅實線過 1.0 → 長週期高韌性建築", 11.5, "start", INK))
     b.append(T(lx + 26, 210, "由「中小度地震」控制", 11.5, "start", RED, "bold"))
     b.append(T(lx + 14, 230, "• 中週期 Fu 小，紅虛線永遠 < 1", 11.5, "start", INK))
-    b.append(T(lx + 14, 250, "• VM 只比 V 大 10%～50%", 11.5, "start", INK))
-    b.append(T(lx + 14, 270, "　→「地震越大設計力越大」不可靠", 11.5, "start", MUT))
+    b.append(T(lx + 14, 250, "• 紫線取比值 1.5 示意；比值不固定", 11.5, "start", INK))
+    b.append(T(lx + 14, 270, "　比值 &lt; R/Ra 時 VM &lt; V", 11.5, "start", MUT))
     return svg(920, 340, b, "V*/V 與 VM/V 隨韌性容量 R 的變化")
 
 
@@ -654,20 +657,6 @@ def fig5():
     return svg(920, 466, b, "12 層跳層斷面：需求與供給剖面、強度需求比與弱層判定")
 
 
-# ============================================================
-# FIG 6　§7 決策流程（沿用版面，修正內容）
-# ============================================================
-def fig6(orig_svg):
-    s = orig_svg
-    s = s.replace("1.5 → 韌性只認 2/3（§3.3）", "1.5 → SaM/SaD，與 2/3 同源（§3.3）")
-    s = s.replace("Fu → 等位移／等能量（§3.2）", "Fu → 等位移／等能量／內插（§3.2）")
-    s = s.replace("倒三角合力在 2/3 H，加 Ft 略高", "離散樓層 ≈0.71H，加 Ft 再高一點")
-    s = s.replace("③ 點出現行規範版本的差異（如 Ft 已淡出）", "③ 點出規範版本差異（如 Ft、中小度地震回歸期）")
-    s = s.replace('<svg viewBox="0 0 920 660" xmlns="http://www.w3.org/2000/svg">',
-                  '<svg viewBox="0 0 920 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SD-U2-2 解題決策流程">')
-    return s
-
-
 FIG_FUNCS = dict(fig0=fig0, fig1=fig1, fig1b=fig1b, fig2=fig2, fig3=fig3, fig3b=fig3b,
                  fig3c=fig3c, fig4=fig4, fig5=fig5)
 
@@ -676,3 +665,4 @@ if __name__ == "__main__":
     print("Fi", [round(x, 3) for x in FI]); print("Vi", [round(x, 3) for x in VS])
     print("ratios", [round(x, 3) for x in RAT]); print("flags", FLAG)
     print("grad", [round(x, 3) for x in RAT_G])
+    embed('SD-U2-2', {k: fn() for k, fn in FIG_FUNCS.items()})

@@ -34,7 +34,7 @@
 | 特定題目的解析 | `raw/solutions/SD-YYYY-N/SD-YYYY-N.md` |
 | 題目渲染頁（公式／附圖可讀） | `study/problems-view/SD-YYYY-N.html` |
 | 單元總覽（考什麼、公式給／背、每題要背哪幾條） | `study/unit-SD-UN-n.html`（+ 同名 `.pdf`；U1-1、U1-2、U1-3、U2-2、U2-3、U3-1、U3-2；資料檔 `study/data/unit-SD-UN-n.json`，`python ../scripts/build_unit_page.py SD-UN-n` 產生）。舊的命題分析、給／背分界兩頁已封存於 `archive/study/` |
-| 單元觀念講義 | `study/lecture-SD-UN-n.html`（+ 同名 `.pdf`；7 個子項全部有。圖由程式依數值繪製：U2-3、U3-1 在 `scripts/lecture-figs/SD-UN-n/`，其餘在 `scripts/` 下各講義的產生器） |
+| 單元觀念講義 | `study/lecture-SD-UN-n.html`（+ 同名 `.pdf`；7 個子項全部有。圖由程式依數值繪製：`study/figs-src/lecture-SD-UN-n/gen_figs.py`，執行後就地換掉頁面的圖；共用樣式在 `study/assets/lecture.css`） |
 | 單元教科書（公式推導） | `study/textbook-SD-UN-n.html`（+ 同名 `.pdf`；7 個子項；原始檔 `study/figs-src/textbook-SD-UN-n/`，`python3 build.py all` 產生） |
 | 必記重點閃卡 | `study/flashcards-SD-UN-n.html`（7 個子項） |
 | 限時練習卷 | `study/practice/`（目錄 `精選題索引.md`） |
@@ -57,7 +57,7 @@ SD/
 ├── 檔案架構索引表.md · 知識庫使用說明書.md
 ├── start.html         ← 從這裡開始（起點頁）
 ├── index.html         ← 離線儀表板 · dashboard-data.js（題庫快照）
-├── scripts/           ← 只放 SD 專屬腳本（講義附圖產生器＋structdraw.py）；共用腳本在根目錄 scripts/
+├── scripts/           ← 只剩 fixes/（一次性修正、驗算腳本）；講義附圖產生器在 study/figs-src/，共用腳本在根目錄 scripts/
 │
 ├── study/
 │   ├── unit-*.html    ← 單元總覽 + .pdf（unit-overview；資料檔 data/unit-*.json）

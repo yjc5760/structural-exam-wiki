@@ -18,7 +18,7 @@
   - 加 --fix-empty-nav XX：只補該科空的頁首按鈕列，不重渲染內文（2026-12-23 起）
   - 頁首按鈕列（SA .hbtns、RC .navbtns）沒有任何單元頁可連時，改放「從這裡開始」與「儀表板」兩顆（2026-12-23 起）
   - 加 --fix-ui XX：該科全部頁面補手機／列印樣式與頁首工具列（從這裡開始、儀表板、練習卷 PDF、解題影片），
-    不重渲染內文，可重複執行（2026-12-25 起）。SS 另把歷來四版內嵌樣式與來源追蹤腳本統一成一版。
+    並把內文裡還是純文字的題號、舊概念代號徽章換成連結；不重渲染內文，可重複執行（2026-12-25 起）。SS 另把歷來四版內嵌樣式與來源追蹤腳本統一成一版。
     新增練習卷或解題影片（start-links.json）後要再跑一次；已有工具列的頁面，單題重渲染時會自動更新
   - 頁首的信任標章（<!--trust-->…<!--/trust-->）不在 <main> 內，重渲染會保留；狀態更新請跑 scripts/build_kb_index.py
 需要：pip install markdown
@@ -75,6 +75,12 @@ CONCEPTS = {
     "MODIFIED-SLOPE-DEFLECTION": "遠端鉸接", "VIRTUAL-WORK": "虛功法", "TRUSS-SECTION-METHOD": "截面法",
     "STIFFNESS-MATRIX": "勁度矩陣", "MATRIX-DISPLACEMENT-METHOD": "矩陣位移法", "CHORD-ROTATION": "弦轉角",
     "CARRY-OVER-FACTOR": "傳遞係數", "MOMENT-DISTRIBUTION-METHOD": "彎矩分配法", "GERBER-BEAM": "Gerber",
+    # SD（2026-12-25）
+    "modal_superposition": "振態疊加", "response_spectrum_analysis": "反應譜", "SRSS_combination": "SRSS",
+    "shear_frame_stiffness": "剪力屋架", "modal_participation_factor": "振態參與", "effective_modal_mass": "有效振態質量",
+    "spectral_displacement": "譜位移", "base_isolation_principle": "隔震原理", "friction_pendulum_system": "摩擦單擺",
+    "FPS_equivalent_stiffness": "FPS", "isolation_period": "隔震週期", "sliding_isolation": "滑動",
+    "effective_lateral_stiffness": "等效勁度", "seismic_isolation_design": "隔震設計", "SD-C-011": "設計反應譜",
 }
 
 
@@ -366,15 +372,24 @@ def apply_ui(t, qid, videos, follow=None):
     return head + mid + tail
 
 
+OLD_BADGE = re.compile(rf'<span style="{re.escape(BADGE)}">([^<]+)</span>')
+
+
+def refresh_badges(t):
+    """既有頁面裡還是純文字的徽章（題號、舊概念代號）換成連結；認不得的代號原樣保留"""
+    return OLD_BADGE.sub(badge, t)
+
+
 def fix_ui(subj):
-    global ROOT
+    global ROOT, VIEW
     ROOT = REPO / subj
+    VIEW = ROOT / "study/problems-view"
     videos = study_links.solution_videos(ROOT)
     follow = ss_follow() if subj == "SS" else None
     n = 0
     for p in sorted((ROOT / "study/problems-view").glob("*.html")):
         raw = p.read_bytes().decode("utf-8")
-        new = apply_ui(raw.replace("\r\n", "\n"), p.stem, videos, follow)
+        new = refresh_badges(apply_ui(raw.replace("\r\n", "\n"), p.stem, videos, follow))
         if "\r\n" in raw:
             new = new.replace("\n", "\r\n")
         if new != raw:

@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
-"""lecture-SD-U1-1.html 的公式驅動 SVG 產生器（2026-10-24）。所有座標由公式計算；python lecture_U1_1_figs.py figs.json 輸出各圖 SVG 字串。"""
-import math, json
+"""lecture-SD-U1-1.html 的公式驅動 SVG 產生器（2026-10-24）。所有座標由公式計算；python3 -B SD/study/figs-src/lecture-SD-U1-1/gen_figs.py 就地換掉頁面中的圖。"""
+import math
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import embed  # noqa: E402
 
 def f(v): return f"{v:.1f}"
 def poly(pts): return " ".join(f"{f(x)},{f(y)}" for x, y in pts)
@@ -483,5 +486,5 @@ if __name__ == "__main__":
     out["hyst"] = fig_hyst()
     out["crit"], r5 = fig_crit()
     out["beam"], r6 = fig_beam()
-    import sys; json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "figs.json", "w", encoding="utf-8"), ensure_ascii=False)
+    embed('SD-U1-1', out)
     print(r1); print({str(k): (round(v[0], 3), round(v[1], 3)) for k, v in r2.items()}); print(r3); print(r4); print(r5); print(r6)

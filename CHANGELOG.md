@@ -240,3 +240,9 @@
 
 ## 2026-12-25 unit-lecture skill：講義附圖腳本位置與共用樣式（SM/study 第三輪檢視報告）
 - `skills/unit-lecture`：附圖腳本統一放 `XX/study/figs-src/lecture-XX-Un-m/`；同頁多張圖的箭頭 id 要加前綴；SM 講義也改用共用 `lecture.css`。已重新打包 `.skill`。SM 的修改細目見 `SM/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。
+
+## 2026-12-25 五科共用腳本：圖檔瘦身、徽章連結、起點頁（SD/study 檢視報告）
+- `svg_slim.py`：含箭頭標記的圖不再整張跳過，只保留帶標記的元素，其他曲線照樣簡化。
+- `render_problem_view.py`：概念代號對照表加入 SD 的 15 個；`--fix-ui` 會把既有頁面中純文字的題號、概念徽章換成連結（這次只對 SD 執行）。
+- `build_start.py`：單元同時有 `solutions`（影片）與 `practice`（精選題）時，把沒有影片的精選題接在影片後面；目前只影響 SD-U1-2。
+- `skills/unit-lecture`：附圖腳本位置與共用 `lecture.css` 的說明加入 SD，已重新打包 `.skill`；`skills/README.md` 的腳本路徑同步。SD 細目見 `SD/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。

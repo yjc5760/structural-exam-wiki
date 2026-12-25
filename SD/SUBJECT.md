@@ -333,6 +333,7 @@ CQC 組合：X_total = √[ΣΣρᵢⱼ·Xᵢ·Xⱼ]
 | 2026-12-22 | §7 耐震規範改為 113 年 3 月 1 日修正版，新增 `raw/codes/`；20 題解析與下游教材同步 | 使用者指示以最新規範解題 |
 | 2026-12-23 | **`study/` 檢視報告修正**：7 份講義、7 本教科書補起點頁、教科書、閃卡連結與手機版面；教科書改用 `scripts/build_textbook.py`；21 份教材 PDF 重出（`lecture-SD-U3-2.pdf` 6.0 → 2.2 MB）、35 份練習卷 PDF 無損壓縮 | 使用者提供的 study 檢視報告 |
 | 2026-12-25 | **套用 study 第二輪改善**：題號連結、影片與練習卷入口、題目頁手機／列印樣式、閃卡進度與篩選；教科書 7、講義 7、單元總覽 7 PDF 重印 | 使用者決定四科比照 SS 重建，見 log STUDY-REVIEW-2 |
+| 2026-12-25 | **study 第三輪檢視修正**：講義附圖腳本集中到 `study/figs-src/`、7 份講義改用共用 `assets/lecture.css`、講義與教科書曲線瘦身、舊概念徽章改為搜尋連結、SD-U1-2 起點頁補 SD-2009-1；15 份 PDF 重印（頁數不變） | 使用者貼上報告並指示處理；細目見 `wiki/queries/log.md` STUDY-REVIEW-3 |
 
 ### 獨立 repo 時期的變更紀錄（2026-10-29～11-11，原 exam-wiki-SD/CLAUDE.md CHANGELOG，原樣保留）
 
@@ -370,6 +371,6 @@ CQC 組合：X_total = √[ΣΣρᵢⱼ·Xᵢ·Xⱼ]
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | `index.html` 沿用原 repo 版面，已相容 `KB_*`；資料一律用 `python scripts/refresh_dashboard.py SD` 更新（舊 `refresh-dashboard.ps1` 已移到 `archive/scripts/`）。篩選用 `designMethod` 四值 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SD` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 2026-11-26 建立，正本 `study/data/start-links.json` |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/` 的 5 支講義附圖產生器＋`structdraw.py`（struct-diagram 的 primitives 副本，被 `lecture_*` 以同目錄 import）；在 `SD/` 下執行 |
+| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/` 只剩 `fixes/`。講義附圖產生器在 `study/figs-src/lecture-SD-Un-m/gen_figs.py`，共用 `study/figs-src/figkit.py`（嵌回頁面）與 `structdraw.py`（struct-diagram 的 primitives 副本）；需 numpy，U1-2、U3-2 另需 scipy |
 | 影片 | — | 舊 `影片講義/` 已移出版控；現行影片都在 YouTube，清單見 `study/data/start-links.txt` 與 `start.html` |
 | `raw/exams/命題大綱.pdf`、`raw/json/pdf_*.txt` | 命題大綱正本在根目錄 | 原 repo 的副本與考卷文字抽取，屬 raw 證據，保留不動 |

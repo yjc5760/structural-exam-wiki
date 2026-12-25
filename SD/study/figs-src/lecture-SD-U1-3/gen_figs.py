@@ -2,10 +2,12 @@
 """
 lecture-SD-U1-3.html 向量圖產生器
 所有曲線由講義內文的公式直接計算（不手描），重跑即可重現。
-用法：python lecture_U1-3_figs.py  → 輸出 figs_U1-3/*.svg（每張圖一個檔）
+用法：python3 -B SD/study/figs-src/lecture-SD-U1-3/gen_figs.py　→ 就地換掉頁面中的圖，並印出驗算數值
 """
-import math, os, json
+import json, math, os, sys
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import embed  # noqa: E402
 
 C = dict(red="#c62828", ora="#ef6c00", blu="#1565c0", grn="#2e7d32", pur="#6a1b9a",
          ink="#263238", ink2="#37474f", mut="#78909c", axis="#455a64", grid="#eceff1",
@@ -783,8 +785,5 @@ def fig_shapes():
 if __name__ == "__main__":
     for fn in (fig_overview, fig_D, fig_TR, fig_SRS, fig_decay, fig_exB, fig_modes, fig_spec, fig_rho, fig_rayleigh, fig_flow, fig_shapes):
         fn()
-    os.makedirs("figs_U1-3", exist_ok=True)
-    for k, v in OUT.items():
-        open(f"figs_U1-3/{k}.svg", "w", encoding="utf-8").write(v)
-    json.dump(CHECK, open("figs_U1-3/check.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    embed("SD-U1-3", OUT)
     print(json.dumps(CHECK, ensure_ascii=False, indent=1))

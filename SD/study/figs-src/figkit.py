@@ -1,12 +1,13 @@
-"""figkit.py — SD 講義圖的共用小工具（建立在 scripts/structdraw.py 之上）。
+"""figkit.py — SD 講義圖的共用小工具（建立在同目錄的 structdraw.py 之上，即 struct-diagram skill 的 primitives 副本）。
 - Plot：資料座標 → 像素（線性或對數軸），曲線一律取點畫折線
 - flow：決策流程圖（方框／菱形／帶標籤箭頭），節點座標用格線
-- embed：把 HTML 中 <!--FIG:id--> 後的 <svg>…</svg> 換成新圖；找不到或重複就報錯
+- embed：把 HTML 中 <!--FIG:id--> 後的 <svg>…</svg> 換成新圖（先經共用 scripts/svg_slim.py 簡化曲線點數）；找不到或重複就報錯
 """
 import math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'scripts'))
 from structdraw import Canvas, C, FONT, FONT_M, est_width, mtext  # noqa
+from svg_slim import slim_svg  # noqa
 
 def new(w, h):
     return Canvas(w, h, sx=1.0, ox=0.0, oy=0.0)
@@ -103,12 +104,14 @@ def finish(svg, fid):
     """id 加圖號前綴，避免同頁不同圖互相污染"""
     return svg.replace('sdclip', f'{fid}-clip')
 
-def embed(html_path, figs):
-    s = open(html_path, encoding='utf-8').read()
+def embed(unit, figs):
+    """figs：{圖號: svg}，就地換進 study/lecture-<unit>.html；圖號要和頁面的 <!--FIG:圖號--> 對得上"""
+    html_path = os.path.join(HERE, '..', f'lecture-{unit}.html')
+    s = open(html_path, encoding='utf-8', newline='').read()
     for fid, svg in figs.items():
         pat = re.compile(r'(<!--FIG:%s-->\s*)<svg.*?</svg>' % re.escape(fid), re.S)
         n = len(pat.findall(s))
         if n != 1: raise SystemExit(f'FIG:{fid} 出現 {n} 次（應為 1）')
-        s = pat.sub(lambda m: m.group(1) + finish(svg, fid), s)
-    open(html_path, 'w', encoding='utf-8').write(s)
-    print(f'embedded {len(figs)} figs -> {html_path}')
+        s = pat.sub(lambda m: m.group(1) + slim_svg(finish(svg, fid)), s)
+    open(html_path, 'w', encoding='utf-8', newline='').write(s)
+    print(f'embedded {len(figs)} figs -> {os.path.normpath(html_path)}')
