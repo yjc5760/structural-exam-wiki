@@ -2366,3 +2366,7 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 - **§3／L3 缺漏**：回報的 24 題多數是字典沒讀到（見根目錄 CHANGELOG）。解析正本確實沒有 L3 段落的 16 題：2008-1～4、2013-1、2013-2、2013-4、2015-4、2018-3、2018-4、2019-3、2019-4、2021-4、2022-1、2022-2、2022-4；依規則 1 不補寫。
 - **PDF**：講義 6、教科書 6、單元總覽 7 重印；頁數與舊檔相同，講義與教科書文字無差異。
 - **檢查**：36 頁在 390／1280 寬無溢出、KaTeX 錯誤 0；`build_unit_page.py --check`、`build_flashcards.py --check`、`audit_classification.py` 通過。`verificationStatus` 未動，未 commit。
+
+## [2026-12-25] FORMAT | SA-2003-1 彎矩分配表表頭
+
+- 表頭誤用 LaTeX `\multicolumn`，網頁顯示成原始碼；改為兩欄都標 B，題目頁重建。數值、答案與 `verificationStatus` 未動。未 commit。
