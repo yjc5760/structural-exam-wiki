@@ -11,12 +11,14 @@
   python3 scripts/build_textbook.py XX/study/figs-src/textbook-XX-Un-m all
 
 導覽列自動產生：章節、textbook.json 的 nav_links、另一冊；同名的 PDF 與閃卡（flashcards-*）存在才加；
-科目有 start.html 才加「從這裡開始」返回列。章名裡的 \\(…\\) 數學式保留，由 KaTeX 渲染。
+科目有 start.html 才加「從這裡開始」返回列。正文的純文字題號（XX-YYYY-N）自動連到 problems-view。章名裡的 \\(…\\) 數學式保留，由 KaTeX 渲染。
 """
 import datetime, importlib, json, os, re, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # 不在 figs-src 留 __pycache__
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import study_links
 
 CSS = r'''
 :root{
@@ -152,6 +154,11 @@ def nav_title(h2):
     return (num.group(1) if num else ''), short or t
 
 
+def escape_math_lt(src):
+    """數學式裡的 < 後面緊接字母時（如 \\(c<d'\\)），瀏覽器會當成標籤吃掉後文；改成 &lt;（2026-12-25 起）"""
+    return re.sub(r'\\\(.*?\\\)|\$\$.*?\$\$', lambda m: m[0] if '</' in m[0] else re.sub(r'<(?=[A-Za-z])', '&lt;', m[0]), src, flags=re.S)
+
+
 def build(folder, cfg, V, out=None):
     study = folder.parent.parent
     mods = []
@@ -162,11 +169,13 @@ def build(folder, cfg, V, out=None):
     for ch in V['chapters']:
         src = (folder / f'{ch}.html').read_text(encoding='utf8')
         src = re.sub(r'\{\{FIG:([\w]+)\|(.*?)\}\}', lambda m: fig_html(m.group(1), m.group(2), mods), src, flags=re.S)
-        body.append(src)
+        body.append(escape_math_lt(src))
         m = re.search(r'<h2[^>]*>(.*?)</h2>', src, re.S)
         num, short = nav_title(m.group(1) if m else ch)
         navs.append(f'<a href="#{ch}">{num} {short}</a>')
     assert '{{FIG:' not in ''.join(body), '還有未解析的 {{FIG:}}'
+    # 正文裡的純文字題號自動連到題目頁（2026-12-25 起；避開既有連結、圖、數學式、章名）
+    content, nid = study_links.link_ids(''.join(body), study.parent)
     links = ''.join(f'<a href="{h}">{t}</a>' for h, t in cfg.get('nav_links', []))
     fc = V['file'].replace('textbook-', 'flashcards-', 1)
     if (study / fc).exists():
@@ -203,7 +212,7 @@ def build(folder, cfg, V, out=None):
 </header>
 <nav>{''.join(navs)}{links}</nav>
 <main>
-{''.join(body)}
+{content}
 </main>
 <a id="totop" href="#top" title="回到頂部" aria-label="回到頂部">↑</a>
 <footer>{cfg['code']} 教科書講義（{V['h1']}）｜由 scripts/build_textbook.py 從 study/figs-src/textbook-{cfg['code']}/ 組裝；圖全部由 figs_ch*.py 依 calcs.py 數值以程式繪製｜{today}</footer>
@@ -214,7 +223,7 @@ def build(folder, cfg, V, out=None):
     eol = '\r\n' if out.exists() and b'\r\n' in out.read_bytes()[:4096] else '\n'  # 沿用既有檔的換行
     with open(out, 'w', encoding='utf8', newline=eol) as f:
         f.write(html)
-    print('wrote', out, len(html))
+    print('wrote', out, len(html), f'題號自動連結 {nid}')
     return out
 
 

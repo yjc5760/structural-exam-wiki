@@ -9,11 +9,16 @@
 - 插在 <nav> 內「單元總覽」連結之前；包在 <!--materials-->…<!--/materials--> 之間，重跑時整段換新
 - 頁面沒有「從這裡開始」返回列、而該科有 start.html 時，一併補上
 - head 末尾沒有手機版樣式（<style id="mobile-css">，只限螢幕、不影響列印）時補上
-- 講義本文是手工維護的 HTML，本腳本只動上述三處；換行（CRLF／LF）沿用原檔
+- 本文的純文字題號（XX-YYYY-N）加上題目頁連結（2026-12-25 起；避開既有連結、圖、數學式、章名）
+- 講義本文是手工維護的 HTML，本腳本只動上述四處；換行（CRLF／LF）沿用原檔
 單元總覽由 build_unit_page.py、教科書由 build_textbook.py 自動帶連結，不用跑本腳本。
 """
 import html, json, re, sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import study_links
 
 REPO = Path(__file__).resolve().parent.parent
 KINDS = (("textbook", "教科書", "📗", "background:#e8f5e9;color:#2e7d32"),
@@ -25,7 +30,8 @@ BACK = ('<style>@media print{{#start-backlink{{display:none}}}}</style>'
 MOBILE = r"""<style id="mobile-css">/* 手機：導覽列改單列左右滑、寬表格與長算式自己捲動；限 screen，不影響列印（2026-12-23） */
 @media screen and (max-width:760px){nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch}nav a{flex:0 0 auto;white-space:nowrap}
 main table{display:block;overflow-x:auto;max-width:100%}.katex-display{max-width:100%}.fig{overflow-x:auto}.fig>svg{min-width:560px}
-main p,main li,summary{overflow-wrap:anywhere}.katex{position:relative}main div{min-width:0}}</style>"""
+main p,main li,summary{overflow-wrap:anywhere}.katex{position:relative}main div{min-width:0}
+main h2 .katex,main h3 .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}</style>"""
 
 
 def links(subj, u):
@@ -66,11 +72,12 @@ def main(subj, check):
             t = re.sub(r'<style id="mobile-css">.*?</style>', lambda m: MOBILE, t, count=1, flags=re.S)
         else:
             t = t.replace("</head>", MOBILE + "\n</head>", 1)
+        t, nid = study_links.link_ids(t, REPO / subj, ' class="qlink" target="_blank"')
         new = t.replace("\n", eol)
         if new != raw and not check:
             with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(new)
-        print(f"{p.name}：{len(ls)} 個連結" + ("（無變動）" if new == raw else "（待更新）" if check else "，已更新"))
+        print(f"{p.name}：{len(ls)} 個連結，新增題號連結 {nid}" + ("（無變動）" if new == raw else "（待更新）" if check else "，已更新"))
 
 
 if __name__ == "__main__":

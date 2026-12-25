@@ -28,6 +28,9 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE))
+import study_links
 TAG_CLASS = {"必背": "must", "別賭": "bet", "會給": "give"}
 MAX_CARDS, MAX_A, MAX_WHY = 20, 70, 150
 
@@ -65,6 +68,17 @@ def taxonomy(repo):
         if p.exists():
             return json.loads(p.read_text(encoding="utf-8"))
     sys.exit("找不到 syllabus_taxonomy.json")
+
+
+def nav_links(repo, unit, name, src):
+    """頁首互連：同單元的其他閃卡、單元總覽、講義、教科書（來源已在副標連結，不重複）；資料同起點頁"""
+    m = study_links.materials(repo, unit)
+    out = []
+    for k, t in (("flashcards", "🃏 閃卡"), ("textbook", "📗 教科書"), ("lecture", "📘 觀念講義"), ("unit", "🔍 單元總覽")):
+        for lab, f in m.get(k, []):
+            if f not in (f"{name}.html", src):
+                out.append(f'<a href="{escape(f)}">{t}{"：" + escape(lab) if lab else ""}</a>')
+    return f'<nav class="links">{"".join(out)}</nav>\n' if out else ""
 
 
 def build(data_file, check=False):
@@ -136,7 +150,7 @@ def build(data_file, check=False):
             if (repo / "start.html").exists() else "")
     html = template()
     for k, v in {"{{TITLE}}": escape(f"{title}｜{subj_name}"), "{{H1}}": escape(title), "{{SUB}}": sub,
-                 "{{BACK}}": back, "{{KEY}}": name,
+                 "{{BACK}}": back, "{{LINKS}}": nav_links(repo, unit, name, src["href"]), "{{KEY}}": name,
                  "{{GEN}}": f"由 scripts/build_flashcards.py 從 study/data/{data_file.name} 產生，勿手改",
                  "<!--CARDS-->": "\n".join(out)}.items():
         html = html.replace(k, v)

@@ -7,7 +7,8 @@
 資料來源
   study/data/unit-XX-Un-m.json   單元資料（人工／Claude 維護：考點群、逐題公式用途、公式卡、逐年備註、文字段落）
   raw/json/question_index.json   題目索引（題數、主副考點、排名、verified 一律由此計算）
-  解題過程影片/<題號>/video/*.mp4  有影片就在題目列加 🎬
+  study/data/start-links.json    解題影片（YouTube）→ 題目列 🎬；study/practice/ 有練習卷 PDF → 🖨️（2026-12-25 起，
+                                 原本掃本機 解題過程影片/，影片改放 YouTube 後標記全部消失）
 
 用法
   python scripts/build_unit_page.py SA-U2-3          # 單一單元
@@ -22,6 +23,10 @@
   * 資料檔 "showDesignMethod": true 時，題目列加註索引的 designMethod（LRFD／ASD／混合／概念題）
 """
 import argparse, collections, glob, html, json, os, re, sys, datetime
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import study_links
 
 # 2026-11-08 移到知識庫根目錄 scripts/（五科共用）。科目資料夾 ROOT 由 main 決定：
 #   在科目資料夾執行（cd SS && python ../scripts/build_unit_page.py SS-U1-1）→ 用目前資料夾；
@@ -108,13 +113,14 @@ def build(unit, check=False):
         return False
 
     # ---- 由索引計算的欄位 ----
-    vdir = os.path.join(ROOT, "解題過程影片")
+    videos = study_links.solution_videos(ROOT, unit)
     for q in D["Q"]:
         x = byid[q["id"]]
         q["pri"] = 1 if q["id"] in pri_ids else 0
         q["secCat"] = "" if q["pri"] else f"{x['primaryTopicId'].split('-',1)[1]} {x.get('primaryTopicName','')}".strip()
         q["ver"] = 1 if x.get("verificationStatus") == "verified" else 0
-        q["video"] = 1 if glob.glob(os.path.join(vdir, q["id"], "video", "*.mp4")) else 0
+        q["video"] = videos.get(q["id"], [])
+        q["pr"] = study_links.practice_pdf(ROOT, q["id"])
         if D.get("showDesignMethod"):
             q["dm"] = x.get("designMethod", "")
 
@@ -160,7 +166,7 @@ def build(unit, check=False):
         print(f"[{unit}] 模板有未替換的欄位：{sorted(set(left))}")
         return False
     msg = (f"[{unit}] OK  主 {len(pri_ids)}＋副 {len(sec_ids)}＝{len(D['Q'])} 題｜排名 #{rank}｜"
-           f"公式 {nF} 條｜影片 {sum(q['video'] for q in D['Q'])}｜已驗證 {nver}")
+           f"公式 {nF} 條｜影片 {sum(bool(q['video']) for q in D['Q'])}｜練習卷 {sum(bool(q['pr']) for q in D['Q'])}｜已驗證 {nver}")
     if check:
         print(msg + "（--check，未寫檔）")
         return True

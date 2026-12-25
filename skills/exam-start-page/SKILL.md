@@ -15,13 +15,13 @@ description: exam-wiki 五科（SS/SA/RC/SM/SD）「從這裡開始」起點頁 
 | 檔案 | 用途 |
 |---|---|
 | `scripts/parse_links.py` | 讀清單（純文字：段落標題＋「標題 網址」行），合併進 `start-links.json`，印出差異報告 |
-| `scripts/build_start.py` | 讀 `start-links.json`＋`raw/json/syllabus_taxonomy.json`（科目、單元名稱）＋`raw/json/question_index.json`（題數），寫出 `start.html`，並列出找不到的相對連結 |
+| `scripts/build_start.py` | 讀 `start-links.json`＋`raw/json/syllabus_taxonomy.json`（科目、單元名稱）＋`raw/json/question_index.json`（題數），寫出 `start.html`，並列出找不到的相對連結；題目有 `study/practice/` 練習卷 PDF 時自動加「🖨️ 練習卷」（匯入同夾的 `study_links.py`） |
 | `assets/start.css` | 樣式（順序：`XX/scripts/start.css` → 根目錄 `scripts/start.css` → 本檔） |
 | `references/format.md` | 清單格式、JSON 欄位、合併規則的完整說明。清單格式有疑問時讀它 |
 
 只用 Python 標準函式庫。知識庫在使用者電腦上，用 device_bash 在**知識庫根目錄**執行，以 `--repo XX` 指定科目資料夾。
 
-**腳本放哪裡：** structural-exam-wiki 根目錄 `scripts/`（`parse_links.py`、`build_start.py`、`start.css`）五科共用一份，科目資料夾不放副本（根目錄 CLAUDE.md 規則 11）。科目要自訂樣式時才放 `XX/scripts/start.css`。本 skill 的 `scripts/`、`assets/` 是同一份的備份，供知識庫以外的環境使用。
+**腳本放哪裡：** structural-exam-wiki 根目錄 `scripts/`（`parse_links.py`、`build_start.py`、`study_links.py`、`start.css`）五科共用一份，科目資料夾不放副本（根目錄 CLAUDE.md 規則 11）。科目要自訂樣式時才放 `XX/scripts/start.css`。本 skill 的 `scripts/`、`assets/` 是同一份的備份，供知識庫以外的環境使用。
 
 ## 流程
 
@@ -45,6 +45,10 @@ python3 scripts/parse_links.py XX/study/data/start-links.txt --repo XX --dry-run
 ```bash
 python3 scripts/parse_links.py XX/study/data/start-links.txt --repo XX
 python3 scripts/build_start.py --repo XX
+# 影片清單有變時，用到影片連結的頁面也要重跑：
+python3 scripts/build_unit_page.py --subject XX --all
+python3 scripts/render_problem_view.py --fix-ui XX
+(cd XX && python3 ../scripts/build_frequency.py)
 ```
 
 ### 3. 檢查

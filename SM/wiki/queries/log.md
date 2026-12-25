@@ -2641,3 +2641,10 @@ $P \to \infty$ 而溢出 925 處，改為只畫 $P \ge 0.45P_a$ 的視窗後解�
 ## [2026-12-23] AUDIT-RECHECK | SM-2023-3 落實檢查
 
 - 樁底 $N_q^*$ 62、$Q_p$ 1407.6 → 2313.0 kN 的勘誤已落實，下游無殘留，見 [[落實檢查-SM-2023-3-2026-12-23]]。解析未再改動；`verificationStatus` 未動，未 commit。
+
+## [2026-12-25] STUDY-REVIEW-2 | 套用五科共用教材腳本第二輪改善
+
+- **套用內容**（使用者決定四科都重建，做法與 SS 相同，見 `SS/wiki/queries/log.md` STUDY-REVIEW-2）：題號自動連結；單元總覽、起點頁、頻率熱圖、題目頁加解題影片與練習卷；題目頁 100 頁補手機、列印樣式與頁首工具列；閃卡加進度計數、標籤篩選、清除紀錄與教材連結。
+- **PDF**：教科書 8、講義 11、單元總覽 11 重印，頁數都不變。
+- **檢查**：390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`build_unit_page.py --check`、`build_flashcards.py --check` 通過。題解正本、`verificationStatus` 未動，未 commit。
+- **練習卷**：`study/practice/*.html` 是印 PDF 的中間檔，改列入 `.gitignore`，只有 PDF 進版控。

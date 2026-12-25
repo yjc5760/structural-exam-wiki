@@ -2099,3 +2099,15 @@ LATERAL-TORSIONAL-BUCKLING.md：`[[PLASTIC-MOMENT-MP]]` → `[塑性彎矩 Mp](P
   - SS-2025-3：殘留應力使非彈性 LTB 範圍「縮短」→「變寬」。
 - 下游：題目瀏覽頁 9 頁、textbook-SS-U1-4-concept、textbook／lecture／unit／flashcards-SS-U2-3 重產，4 份 PDF 重印，5 張 PNG 重出（含 SS-2004-1 圖 2、3 舊版）。
 - 新增 `verify_SS-2004-4.py`、`verify_SS-2006-2.py`、`verify_SS-2025-3.py`。`verificationStatus` 未動，未 commit。
+
+## [2026-12-25] STUDY-REVIEW-2 | study 第二輪檢視報告修正
+
+- **內容**：教科書 U2-3 第 8 章「RH≥90% 不銲」殘留改為現行條文（雨中不銲；表面受潮且相對溼度 >85% 先烘乾除溼；氣體遮護銲風速 >2 m/s 設防風）；`unit-SS-U2-2` 頁尾考卷數 24 → 25；`lecture-SS-U1-1`、`U1-2` 的年份與題數改為 2002–2026（U1-2 第 1 題涵蓋率重算為 19%，不是最高的一題，文字改正）；8 份閃卡日期改為最後修訂日。
+- **SS-2019-1**：§3 補「關鍵陷阱」五條，內容取自該頁既有論述，答案不變。SS-2006-1～5、2011-2～4、2014-2～4 的陷阱原本就寫在 §2 或「涉及陷阱」專節，正本不動，改由 `build_kb_index.py` 讀取；SS 102 題都進了陷阱字典。
+- **連結**：教科書、講義的純文字題號連到題目頁；單元總覽、起點頁、頻率熱圖、題目頁加解題影片與練習卷；頻率熱圖教材欄加教科書、閃卡。
+- **題目頁 102 頁**：四版內嵌樣式統一，補手機與列印樣式、頁首工具列。SS-2021-3 的條列恢復正常顯示。
+- **閃卡 10 份**：進度計數、標籤篩選、清除紀錄、完成提示、教材連結、列印樣式。
+- **講義 6 份**：共用樣式抽到 `study/assets/lecture.css`，抽出前後逐元素比對相同。
+- **PDF**：教科書 10、講義 6、單元總覽 7 重印，頁數都不變。
+- **不成立**：`start-links.txt` 與 `.json` 同步，`parse_links.py --dry-run` 無差異。全站深色模式不做（講義、教科書的圖顏色寫死，會看不清），閃卡維持深色。
+- **檢查**：`build_unit_page.py --check` 7/7、`build_flashcards.py --check` 無 ✗⚠、390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`xcheck.py SS` A=52、B=1、C=8（與修正前相同，皆在 archive）。`verificationStatus` 未動，未 commit。

@@ -30,6 +30,8 @@ v1.1（2026-10-08）相對 v1.0 的變更：
 
 v1.2（2026-10-29）：教材欄改偵測 unit-XX-Un-m.html（單元總覽，整合舊的命題分析＋給／背分界兩頁），
     子項名稱連結改指單元總覽；教材標籤由「命題分析／講義／給／背／記憶片」改為「單元總覽／講義／記憶片」。
+  2026-12-25：教材標籤加「教科書／閃卡」（分冊各一顆）；影片改讀 study/data/start-links.json 的 YouTube 連結。
+    匯入同資料夾的 study_links.py。
 """
 
 import argparse
@@ -39,6 +41,10 @@ import json
 import os
 import re
 import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import study_links
 
 MODULE_RE = re.compile(r"^([A-Z]{2})-(\d{4})-(\d+)$")
 
@@ -91,21 +97,21 @@ def rel(path, start):
 
 
 # ------------------------------------------------------------------ 教材偵測
+FULL = {"unit", "lecture", "textbook", "flashcards"}
+
+
 def scan_materials(study_dir, out_dir, tids):
     """掃描 study/，回傳 {子項id: {kind: 相對連結}}。不硬編任何清單。"""
     have = {t: {} for t in tids}
     for t in tids:
-        # 單元總覽 unit-XX-Un-m.html（2026-10-29 起取代 study-／formula-given- 兩頁）
-        for kind, fn in (("unit", f"unit-{t}.html"),
-                         ("lecture", f"lecture-{t}.html")):
-            p = os.path.join(study_dir, fn)
-            if os.path.exists(p):
-                have[t][kind] = rel(p, out_dir)
+        # 單元總覽、講義看檔案在不在；教科書、閃卡（可分冊）由 start-links.json 取標籤（2026-12-25 起）
+        for kind, v in study_links.materials(os.path.dirname(os.path.abspath(study_dir)), t).items():
+            have[t][kind] = [[lab, rel(os.path.join(study_dir, fn), out_dir)] for lab, fn in v]
         # 記憶片：study/ 或 study/decks/（檔名含中文主題，用 glob）
         deck = sorted(glob.glob(os.path.join(study_dir, f"{t}_*記憶片.pdf"))
                       + glob.glob(os.path.join(study_dir, "decks", f"{t}_*記憶片.pdf")))
         if deck:
-            have[t]["deck"] = rel(deck[0], out_dir)
+            have[t]["deck"] = [["", rel(deck[0], out_dir)]]
     return have
 
 
@@ -125,7 +131,7 @@ def scan_videos(video_dir, out_dir, tids, qids):
             continue
         href = rel(mp4s[0], out_dir)
         if d in qids:
-            q_v[d] = href
+            q_v[d] = [["本機檔", href]]
             continue
         # 最長前綴優先（避免 XX-U1-1 吃到 XX-U1-12）
         for t in sorted(tids, key=len, reverse=True):
@@ -180,7 +186,7 @@ def analyse(questions, items, unames, materials, topic_v, q_v, views):
         Q[mid] = {"y": y, "n": qno(mid), "p": pt, "s": secs,
                   "tags": (q.get("tags") or [])[:6],
                   "v": q.get("verificationStatus") == "verified",
-                  "view": mid in views, "vid": q_v.get(mid, "")}
+                  "view": mid in views, "vid": q_v.get(mid, [])}
 
     pri = collections.Counter(q.get("primaryTopicId") for q in questions)
     sec = collections.Counter(t for q in questions for t in (q.get("secondaryTopicIds") or []))
@@ -470,7 +476,7 @@ function qItem(m, role){
         + `<span style="color:#78909c;font-size:.9em">第 ${q.n} 題</span>`;
   if(role==='s'){ const pr = D.rows.find(r=>r.id===q.p); if(pr) h += `<span style="color:#78909c;font-size:.85em">主＝${pr.short}</span>`; }
   h += q.v ? '<span class="b b-v">✓ 已驗證</span>' : '<span class="b b-u">未驗證</span>';
-  if(q.vid) h += `<a class="b b-vid" href="${encodeURI(q.vid)}" target="_blank">🎬 解題影片</a>`;
+  h += q.vid.map(v=>`<a class="b b-vid" href="${encodeURI(v[1])}" target="_blank" rel="noopener" title="${esc(v[0])}">🎬 解題影片</a>`).join('');
   h += q.tags.map(t=>`<span class="b b-t">${esc(t)}</span>`).join('');
   if(!q.view) h += '<span style="font-size:.78em;color:#bdbdbd">（尚無 problems-view 頁）</span>';
   return h + '</li>';
@@ -489,11 +495,11 @@ function showCell(ri, yi){
     '<ul class="ql">' + c.p.map(m=>qItem(m,'p')).join('') + c.s.map(m=>qItem(m,'s')).join('') + '</ul>'
     + `<div class="hint" style="margin-top:6px">點左側子項名稱可看這個子項 ${YEARS.length} 年的全部題目</div>`);
 }
-const LBL = {unit:'單元總覽',lecture:'講義',deck:'記憶片'};
+const LBL = {unit:'單元總覽',lecture:'講義',textbook:'教科書',flashcards:'閃卡',deck:'記憶片'};
 function matTags(r){
-  return ['unit','lecture','deck'].map(m=> r.mat[m]
-     ? `<a class="tag t-y" href="${encodeURI(r.mat[m])}" target="_blank">${LBL[m]}</a>`
-     : `<span class="tag t-n">${LBL[m]}</span>`).join('');
+  return Object.keys(LBL).map(m=> r.mat[m]
+     ? r.mat[m].map((x,i,v)=>`<a class="tag t-y" href="${encodeURI(x[1])}" target="_blank" title="${LBL[m]}${x[0]?'：'+esc(x[0]):''}">${LBL[m]}${v.length>1?'①②③④⑤⑥'[i]:''}</a>`).join('')
+     : m==='deck' ? '' : `<span class="tag t-n">${LBL[m]}</span>`).join('');
 }
 function showRow(ri){
   SEL = {t:'r', ri};
@@ -551,7 +557,7 @@ function drawRank(){
     const w = r.p/maxA*150, w2 = r.s/maxA*150;
     const pos = Object.entries(r.pos).map(([k,v])=>`第${k}題×${v}`).join('、') || '—';
     const nm = r.mat.unit
-        ? `<a href="${encodeURI(r.mat.unit)}" target="_blank" style="color:var(--ac);text-decoration:none"><b>${r.short}</b> ${esc(r.name)}</a>`
+        ? `<a href="${encodeURI(r.mat.unit[0][1])}" target="_blank" style="color:var(--ac);text-decoration:none"><b>${r.short}</b> ${esc(r.name)}</a>`
         : `<b>${r.short}</b> ${esc(r.name)}`;
     const dr = DR[r.drift];
     const nv = r.vids.length + r.qvids;
@@ -655,14 +661,14 @@ def build_html(subject, subj_name, A, today, script_rel):
     # ---- 讀書順序表（全部由資料生成）----
     chain = lambda ids: " → ".join(by_id[i]["short"] for i in ids)
     n5 = min(5, len(ordered))
-    full5 = sum(1 for i in topN(n5) if len(by_id[i]["mat"]) == 3)
+    full5 = sum(1 for i in topN(n5) if FULL <= set(by_id[i]["mat"]))
     late3 = late_order[:3]
     late3_sum = sum(r["late"] for r in late3)
     read = ""
     if ordered:
         read += (f'<tr><td><b>時間充裕，要拿高分</b></td><td>{chain(topN(n5))}</td>'
                  f'<td>全期前 {n5} 名，合計 {sumN(n5)} 題、佔 {pct(sumN(n5), N)}%'
-                 f'{f"；其中 {full5} 個三種教材都已備齊" if full5 else ""}。</td></tr>\n')
+                 f'{f"；其中 {full5} 個的單元總覽、講義、教科書、閃卡都已備齊" if full5 else ""}。</td></tr>\n')
     if late3:
         read += (f'<tr><td><b>只剩一個月</b></td><td>'
                  + "、".join(f'{r["short"]}（後半 {r["late"]} 題）' for r in late3) + '</td>'
@@ -844,6 +850,12 @@ def main():
         print(f"⚠️  找不到 {a.study_dir}/，教材欄位會全部顯示為未製作。")
     materials = scan_materials(a.study_dir, out_dir, tids)
     topic_v, q_v = scan_videos(a.video_dir, out_dir, tids, qids)
+    # YouTube 影片（start-links.json）優先；本機影片夾只補清單上沒有的（2026-12-25 起）
+    root = os.path.dirname(os.path.abspath(a.study_dir))
+    q_v.update({k: v for k, v in study_links.solution_videos(root).items() if k in qids})
+    for t, v in study_links.unit_videos(root).items():
+        if v and t in topic_v:
+            topic_v[t] = [{"name": n, "title": n, "href": h} for n, h in v]
     pv = os.path.join(a.study_dir, "problems-view")
     views = {os.path.splitext(f)[0] for f in os.listdir(pv)} if os.path.isdir(pv) else set()
     A = analyse(qs, items, unames, materials, topic_v, q_v, views)
@@ -863,7 +875,7 @@ def main():
     print("副>主 的工具型子項：" + ("、".join(f"{r['short']}({r['p']}/{r['s']})" for r in tools) or "無"))
     print("0 題子項：" + ("、".join(r["short"] for r in A["rows"] if r["p"] == 0) or "無"))
     print("冷凍子項（後半期 0 題）：" + ("、".join(f"{r['short']}(最後 {r['last']})" for r in A["rows"] if r["drift"] == "frozen") or "無"))
-    print(f"教材齊全（三種都有）：{'、'.join(r['short'] for r in A['rows'] if len(r['mat']) == 3) or '無'}")
+    print(f"教材齊全（總覽、講義、教科書、閃卡都有）：{'、'.join(r['short'] for r in A['rows'] if FULL <= set(r['mat'])) or '無'}")
     print(f"影片：單元 {A['nTvid']} 支、題目 {A['nQvid']} 支｜problems-view 頁 {len(views & qids)} 題｜已驗證 {A['nVerified']} 題")
 
     for w in warns:

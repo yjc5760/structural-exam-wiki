@@ -16,6 +16,9 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE))
+import study_links
 
 
 def a(href, text, cls="", ext=None):
@@ -46,6 +49,9 @@ class Site:
         qs = json.loads((repo / "raw/json/question_index.json").read_text(encoding="utf-8"))["questions"]
         self.n_q = len(qs)
         self.per_unit = Counter(q.get("primaryTopicId") for q in qs)
+        self.primary = {}
+        for q in qs:
+            self.primary.setdefault(q.get("primaryTopicId"), []).append(q["moduleId"])
         self.units = self.cfg["units"]
         for u in self.units:
             u.setdefault("name", self.item_names.get(u["id"], u["id"]))
@@ -60,6 +66,11 @@ class Site:
             if not (self.repo / href).exists():
                 self.missing.append(href)
         return href
+
+    def practice(self, qid):
+        """練習卷 PDF（考卷原題＋作答紙）連結；沒有就空字串（2026-12-25 起）"""
+        f = study_links.practice_pdf(self.repo, qid)
+        return f' {a("study/" + f, "🖨️ 練習卷", "pr", ext=True)}' if f else ""
 
     def unit_block(self, i, u):
         c = self.check
@@ -102,11 +113,15 @@ class Site:
                 vids = [("觀念講義影片（動畫版）", vids[0][1])]
             vid_line = f"<li>{inline_links(vids)}</li>" if vids else ""
         if u["solutions"]:
-            sols = "".join(f'<li>{a(h, f"<span class=qid>{escape(q)}</span> {escape(t)}")}</li>'
+            sols = "".join(f'<li>{a(h, f"<span class=qid>{escape(q)}</span> {escape(t)}")}{self.practice(q)}</li>'
                            for q, t, h in u["solutions"])
         else:
-            sols = "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}</li>'
+            sols = "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}{self.practice(q)}</li>'
                            for q, t, h in u["practice"])
+        if u["solutions"] or u["practice"]:   # 沒有影片／精選題的練習卷另列，避免找不到
+            shown = {x[0] for x in u["solutions"] or u["practice"]}
+            rest = [q for q in self.primary.get(u["id"], []) if q not in shown and study_links.practice_pdf(self.repo, q)]
+            sols += "".join(f'<li><span class=qid>{escape(q)}</span>{self.practice(q)}</li>' for q in rest)
         nvid, nq = len(u["solutions"]), self.per_unit.get(u["id"], 0)
         bits = [f"歷屆 {nq} 題"] if nq else []
         if nvid:

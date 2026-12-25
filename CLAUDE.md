@@ -113,13 +113,14 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── xcheck.py               ← 跨檔一致性掃描（python scripts/xcheck.py XX）
 │   ├── extract_figure.py       ← 從考卷 PDF 擷取附圖
 │   ├── fetch_exams.py          ← 從考選部考畢試題查詢平臺下載新年度考卷（使用者在自己電腦執行）
-│   ├── render_problem_view.py  ← 題解 .md → study/problems-view/
+│   ├── study_links.py          ← 教材、解題影片、練習卷的對照（共用模組，其他產生器匯入；影片以 start-links.json 為準）
+│   ├── render_problem_view.py  ← 題解 .md → study/problems-view/（--fix-ui XX：全科補手機／列印樣式與頁首工具列）
 │   ├── build_unit_page.py ＋ unit_page_template.html ← 單元總覽
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
 │   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡
 │   ├── build_textbook.py       ← 教科書組裝（各 textbook-XX-Un-m/build.py 是薄殼，呼叫本檔）
-│   ├── add_material_links.py   ← 講義補教科書／閃卡連結與手機樣式（依 start-links.json）
+│   ├── add_material_links.py   ← 講義補教科書／閃卡連結、題號連結與手機樣式（依 start-links.json）
 │   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF、無損壓縮（需在有 playwright、pymupdf 的環境跑）
 │   ├── audit_classification.py ← 主副分類稽核
 │   ├── build_kb_index.py       ← 五科知識索引（kb/）＋題目瀏覽頁信任標章

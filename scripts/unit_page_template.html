@@ -136,8 +136,8 @@ body.recall .fc.rev .meta .katex{filter:none}
 .strat p{margin:0 0 6px;font-size:.9rem;color:#455a64}
 
 /* §3 question table */
-.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 64px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
-.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 64px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
+.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
+.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
 .qrow.sec{background:#fafafa;border-style:dashed;border-left-style:solid}
 .qrow .id a{font-weight:700;text-decoration:none}
 .qrow .id .sub{display:block;font-size:.72rem;color:var(--mut);font-weight:400}
@@ -151,7 +151,7 @@ body.recall .fc.rev .meta .katex{filter:none}
 .chip.give{color:var(--give);border-color:#bcdfc6;background:var(--give2)}
 .chip.hit{outline:2px solid #1565c0}
 .chips .none{font-size:.76rem;color:var(--mut)}
-.qrow .ico{font-size:.85rem;white-space:nowrap;text-align:right}
+.qrow .ico{font-size:.85rem;text-align:right}
 .qrow .ico a{text-decoration:none}
 .count{font-size:.82rem;color:var(--mut);margin:0 0 8px}
 @media(max-width:760px){
@@ -279,9 +279,9 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
   <div class="fg"><b>用到公式</b><select id="qfF"><option value="">（不限）</option></select></div>
 </div>
 <p class="count" id="qcount"></p>
-<div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">解析／影片</span></div>
+<div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片、✅ 已驗證。{{VER_NOTE}}</div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）、✅ 已驗證。{{VER_NOTE}}</div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -309,7 +309,7 @@ const CN=["","一","二","三","四","五","六"];
 const yr=id=>+id.split('-')[1], qn=id=>+id.split('-')[2];
 const lab=id=>yr(id)+'-'+qn(id);
 const pv=id=>'problems-view/'+id+'.html';
-const vid=id=>'../解題過程影片/'+id+'/video/'+id+'.mp4';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const QM={};Q.forEach(q=>QM[q.id]=q);
 F.forEach((f,i)=>{
   f.qs=Q.filter(q=>q.f.includes(i)).map(q=>q.id);
@@ -319,7 +319,9 @@ F.forEach((f,i)=>{
 });
 const isPri=id=>QM[id].pri;
 const LVN={must:'必背',half:'別賭',give:'通常會給'};
-function mathIn(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
+/* 文字裡的 <code>題號</code> 可點，開題目頁 */
+function idLinks(el){el.querySelectorAll('code').forEach(c=>{if(/^[A-Z]{2}-\d{4}-\d+$/.test(c.textContent)&&QM[c.textContent]&&!c.closest('a')){const a=document.createElement('a');a.href=pv(c.textContent);a.target='_blank';c.replaceWith(a);a.appendChild(c);}});}
+function mathIn(el){idLinks(el);if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
 function chip(i,qid){const f=F[i];const given=qid&&f.lv!=='give'&&f.ok.includes(yr(qid));
   return '<button class="chip '+(given?'gv':f.lv)+'" data-fi="'+i+'" title="'+f.nm+'（'+(given?'該年考卷有印':LVN[f.lv])+'）">'+f.sh+'</button>';}
 function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openCard(+c.dataset.fi));}
@@ -446,7 +448,7 @@ function renderQ(){
       '<span class="ty" style="background:'+TYC[q.ty]+'">'+q.ty+'</span>'+
       '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+'</span></span>'+
       '<span class="chips">'+chips+'</span>'+
-      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+(q.video?' <a href="'+vid(q.id)+'" target="_blank" title="解題影片">🎬</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
+      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
   bindChips(box);
 }
 

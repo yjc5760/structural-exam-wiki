@@ -2725,3 +2725,11 @@ $T = \tfrac12 \times 15.63 \times 22.5 \times 30 = 5{,}275.125 \to \mathbf{5{,}2
 - **索引**：RC-2003-3、2004-5、2020-1 標籤更正；20 題補 `codeClauses`。`verificationStatus` 未動（已修改的題目本來就是 unverified）。
 - **儀表板**：`index.html`「知識庫導覽」加上 `../kb/` 五個知識索引入口。
 - **驗證**：10 支 `verify_*.py` MISMATCHES: 0；`audit_classification.py RC RC` 0 筆；單元總覽、閃卡 `--check` 通過；教科書 `calcs.py` 全部通過。未 commit。
+
+## [2026-12-25] STUDY-REVIEW-2 | 套用五科共用教材腳本第二輪改善
+
+- **套用內容**（使用者決定四科都重建，做法與 SS 相同，見 `SS/wiki/queries/log.md` STUDY-REVIEW-2）：題號自動連結；單元總覽、起點頁、頻率熱圖、題目頁加解題影片與練習卷；題目頁 104 頁補手機、列印樣式與頁首工具列；閃卡加進度計數、標籤篩選、清除紀錄與教材連結。
+- **算式缺字**：教科書 U1-1、U1-2 有 14 處算式在「<」後緊接字母（如 $c<d'$），瀏覽器當成標籤而吃掉後文；由 `scripts/build_textbook.py` 統一處理。講義 U2-1 一處 `\）` 全形括號使算式沒渲染，已改正。數值與結論不變。
+- **PDF**：教科書 7、講義 7、單元總覽 7 重印，頁數都不變。
+- **檢查**：390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`build_unit_page.py --check`、`build_flashcards.py --check` 通過。題解正本、`verificationStatus` 未動，未 commit。
+- **練習卷**：`study/practice/*.html` 是印 PDF 的中間檔，改列入 `.gitignore`，只有 PDF 進版控。

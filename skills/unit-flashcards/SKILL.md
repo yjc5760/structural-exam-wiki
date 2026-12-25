@@ -23,7 +23,8 @@ XX/study/flashcards-<名稱>.html        ← 產出，勿手改（單頁自足�
 ```
 
 - `<名稱>` 跟來源教材同尾碼：來源是 `textbook-SS-U1-1-tension.html` → `flashcards-SS-U1-1-tension`；來源是 `lecture-RC-U1-2.html` → `flashcards-RC-U1-2`。
-- 腳本與樣板在知識庫根目錄 `scripts/`（`build_flashcards.py`、`flashcards_template.html`），五科共用一份，科目資料夾不放副本（CLAUDE.md 規則 11）。本 skill 的 `scripts/`、`assets/` 是同一份的備份；根目錄沒有時，從這裡複製過去再跑。
+- 腳本與樣板在知識庫根目錄 `scripts/`（`build_flashcards.py`、`flashcards_template.html`，並匯入同夾的 `study_links.py`），五科共用一份，科目資料夾不放副本（CLAUDE.md 規則 11）。本 skill 的 `scripts/`、`assets/` 是同一份的備份；根目錄沒有時，從這裡複製過去再跑。
+- 頁首會自動連到同單元的教科書、講義、單元總覽與其他閃卡；頁面有進度計數、依標籤篩選、只看還沒記住的、清除紀錄（2026-12-25 起），都由樣板提供，資料檔不用加欄位。
 - 只用 Python 標準函式庫。知識庫在使用者電腦上，用 device_bash 在**知識庫根目錄**執行。
 
 ## 流程

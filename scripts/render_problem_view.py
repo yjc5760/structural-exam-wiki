@@ -9,7 +9,7 @@
   - 清單前一行是普通文字時先補空行，否則 Python-Markdown 不認清單（2026-11-09 由 SA 的 md2view.py 併入）
   - 引言（> …）後緊接清單時也補空行，否則清單被吃進引言（2026-11-11 RC 搬入時加）
   - 正本有 **分析法：** 且頁首有 <p class="meta2">（SA 頁面）時，同步頁首的分析法欄位
-  - [[ID]] 轉為藍色徽章；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
+  - [[ID]] 轉為藍色徽章，同科有題目頁時可點（2026-12-25 起）；正本內的相對路徑（圖片 src 與連結 href）改指 ../../raw/solutions/<id>/
   - 頁面不存在時，以同目錄任一既有頁為版型，頁首（題號、年份、主副分類、單元／講義按鈕）依索引重設
   - 加 --fix-header：既有頁也依索引重設頁首（python scripts/render_problem_view.py --fix-header SA-2026-1 …）
   - 加 --fix-follow XX（科目代碼，不接題號）：該科全部頁面的「跟隨來源單元」腳本改認 textbook-／flashcards- 頁
@@ -17,11 +17,18 @@
     RC、SM 另把按鈕目標改成「來源單元真的有該頁才改」；新增單元總覽或講義後要再跑一次
   - 加 --fix-empty-nav XX：只補該科空的頁首按鈕列，不重渲染內文（2026-12-23 起）
   - 頁首按鈕列（SA .hbtns、RC .navbtns）沒有任何單元頁可連時，改放「從這裡開始」與「儀表板」兩顆（2026-12-23 起）
+  - 加 --fix-ui XX：該科全部頁面補手機／列印樣式與頁首工具列（從這裡開始、儀表板、練習卷 PDF、解題影片），
+    不重渲染內文，可重複執行（2026-12-25 起）。SS 另把歷來四版內嵌樣式與來源追蹤腳本統一成一版。
+    新增練習卷或解題影片（start-links.json）後要再跑一次；已有工具列的頁面，單題重渲染時會自動更新
   - 頁首的信任標章（<!--trust-->…<!--/trust-->）不在 <main> 內，重渲染會保留；狀態更新請跑 scripts/build_kb_index.py
 需要：pip install markdown
 """
 import html, json, posixpath, re, sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import study_links
 import markdown
 
 # 2026-11-08 移到知識庫根目錄 scripts/（五科共用）；科目資料夾依題號前兩碼決定
@@ -56,8 +63,15 @@ def pre(text):
     return "\n".join(out)
 
 
-BADGE = ('<span style="background:#e3f2fd;color:#1565c0;border-radius:8px;padding:1px 7px;'
-         'font-size:.88em;font-weight:600">{}</span>')
+BADGE = 'background:#e3f2fd;color:#1565c0;border-radius:8px;padding:1px 7px;font-size:.88em;font-weight:600'
+
+
+def badge(m):
+    """[[ID]] → 徽章；同科有該題目頁就做成連結"""
+    i = m.group(1)
+    if VIEW and re.fullmatch(r"[A-Z]{2}-\d{4}-\d+", i) and (VIEW / f"{i}.html").exists():
+        return f'<a href="../../study/problems-view/{i}.html" style="{BADGE};text-decoration:none">{i}</a>'
+    return f'<span style="{BADGE}">{html.escape(i)}</span>'
 
 
 def render_md(qid, text):
@@ -70,7 +84,7 @@ def render_md(qid, text):
 
     text = re.sub(r"\$\$.+?\$\$", keep, text, flags=re.S)
     text = re.sub(r"(?<![\\$])\$(?!\$)[^\n$]+?\$", keep, text)
-    text = re.sub(r"\[\[([^\]]+)\]\]", lambda m: BADGE.format(html.escape(m.group(1))), text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", badge, text)
     # Python-Markdown 會把「斜體內含粗體」拆壞（*a **b** c* → <em>a </em><em>b</em>…），
     # 故先把程式碼以外的 **粗體** 轉成 <strong>
     parts = re.split(r"(```.*?```|`[^`\n]+`)", text, flags=re.S)
@@ -242,7 +256,123 @@ def fix_follow(subj):
     print(f"{subj}：更新 {n} 頁" + (f"，{miss} 頁沒有來源追蹤腳本" if miss else ""))
 
 
+UI_CSS = """<style id="pv-ui">/* 題目頁共用：工具列、手機、列印（render_problem_view.py --fix-ui 產生，勿手改；2026-12-25） */
+.katex{position:relative}pre{overflow-x:auto}
+header .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+header .tools a{display:inline-block;font-size:.82em;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:14px;text-decoration:none}
+header .tools a:hover{background:rgba(255,255,255,.34)}
+@media screen and (max-width:760px){header{padding:16px 14px}main{padding:16px 12px 60px}
+main table{display:block;overflow-x:auto;max-width:100%}main th,main td{min-width:5em}
+main p,main li,main blockquote,summary{overflow-wrap:anywhere}main p{overflow-x:auto;overflow-y:hidden}
+main li .katex{display:inline-block;max-width:calc(100% - 1.2em);overflow-x:auto;overflow-y:hidden;vertical-align:middle}main li .katex-display>.katex{display:block}
+.katex-display{max-width:100%}details.prob{padding:10px 12px!important}
+header .quick,header .lect{margin-right:6px;margin-left:0!important}}
+@media print{@page{size:A4;margin:14mm 13mm}body{background:#fff;font-size:10.5pt;line-height:1.6}
+header{background:none!important;color:#000;padding:0 0 6px;border-bottom:2px solid #0d47a1}header h1{color:#0d47a1!important}
+header a:not(.trust),header .tools{display:none!important}main{max-width:none;padding:8px 0;border:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}h1,h2,h3,h4{break-after:avoid}tr,img,pre,blockquote{break-inside:avoid}
+pre{white-space:pre-wrap}.katex-display{overflow:visible}}
+</style>"""
+
+# SS 題目頁的內嵌樣式（四版合一：取最完整的一版加上 pre／blockquote；2026-12-25）
+SS_CSS = """<style>
+:root{--ac:#1565c0;--ac2:#e3f2fd;--bg:#f7f9fb;--card:#fff;--ink:#263238;--mut:#607d8b;--bd:#dfe6ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
+header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:22px 26px}
+header h1{color:#fff;margin:0;font-size:1.15em;letter-spacing:.3px}
+header .quick,header .lect{display:inline-block;margin-top:10px;font-size:.82em;padding:5px 14px;border-radius:16px;text-decoration:none}
+header .quick{color:#0d47a1;background:#e3f2fd;border:1px solid #90caf9}
+header .lect{margin-left:8px;color:#4a148c;background:#f3e5f5;border:1px solid #ce93d8}
+header .quick:hover,header .lect:hover{background:#fff}
+main{max-width:880px;margin:0 auto;padding:26px 22px 70px}
+h1,h2,h3{color:#0d47a1}
+h2{font-size:1.2em;border-left:6px solid var(--ac);padding-left:12px;margin:34px 0 14px}
+h3{font-size:1.05em;margin:22px 0 8px}
+p{margin:9px 0}
+hr{border:none;border-top:1px solid var(--bd);margin:22px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92em;background:#fff}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eceff1;font-weight:600} tbody tr:nth-child(even){background:#fafcfd}
+code{background:#eceff1;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#eceff1;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:.88em;line-height:1.5}
+pre code{background:none;padding:0}
+img{max-width:100%;display:block;margin:14px auto;border:1px solid var(--bd);border-radius:8px}
+blockquote{border-left:4px solid #ffcc80;background:#fff3e0;margin:14px 0;padding:10px 16px;border-radius:0 8px 8px 0}
+em{color:var(--mut)} strong{color:#1b2a33}
+.katex-display{margin:12px 0!important;overflow-x:auto;overflow-y:hidden}
+footer{text-align:center;color:var(--mut);font-size:.8em;padding:22px;border-top:1px solid var(--bd)}
+</style>"""
+
+
+def ss_follow():
+    """SS 來源追蹤腳本：只在來源單元有總覽／講義時改按鈕；沒有講義的單元（如 U2-2）把講義鈕收起來，避免單元與講義對不上"""
+    names = _load_meta()[1]
+    dump = lambda k: json.dumps({p.stem[len(k) + 1:]: names.get(p.stem[len(k) + 1:], "")  # noqa: E731
+                                 for p in sorted((ROOT / "study").glob(f"{k}-SS-U*.html"))}, ensure_ascii=False)
+    return f"""<script>
+/* 跟隨來源單元：若由 unit-/lecture-/textbook-/flashcards-SS-Un-m*.html 點入，
+   兩顆按鈕改指向「來源那個單元」；直接開檔或來源不明時，維持本題主分類單元。
+   來源單元沒有講義時收起講義鈕。（render_problem_view.py --fix-ui 產生） */
+(function(){{
+  var UN={dump("unit")},
+      LE={dump("lecture")};
+  var m=(document.referrer||'').match(/(?:unit|study|lecture|formula-given|textbook|flashcards)-(SS-U\\d-\\d)(?:-[a-z]+)?\\.html/);
+  if(!m||!(m[1] in UN))return;
+  var u=m[1],code=u.replace('SS-',''),q=document.querySelector('header .quick'),l=document.querySelector('header .lect');
+  if(q){{q.href='../unit-'+u+'.html';q.title=u+' '+UN[u]+' 單元總覽';q.textContent='\\uD83D\\uDD0D '+code+' 單元總覽';}}
+  if(l&&u in LE){{l.href='../lecture-'+u+'.html';l.title=u+' '+LE[u]+' 觀念講義';l.textContent='\\uD83D\\uDCDA '+code+' '+LE[u]+' 講義';}}
+  else if(l)l.style.display='none';
+}})();
+</script>"""
+
+
+def apply_ui(t, qid, videos, follow=None):
+    """補（或更新）頁首工具列與 UI_CSS；只動 <main> 以外的部分"""
+    i, j = t.index("<main>"), t.rindex("</main>")
+    head, mid, tail = t[:i], t[i:j], t[j:]
+    if follow:  # SS：樣式與腳本統一
+        head = re.sub(r"<style>.*?</style>", lambda m: SS_CSS, head, count=1, flags=re.S)
+        tail = re.sub(r"<script>.*?</script>", lambda m: follow, tail, count=1, flags=re.S)
+    head = re.sub(r'<style id="pv-ui">.*?</style>\n?', "", head, flags=re.S)
+    head = head.replace("</head>", UI_CSS + "\n</head>", 1)
+    b = []
+    if (ROOT / "start.html").exists() and "../../start.html" not in re.sub(r"<!--tools-->.*?<!--/tools-->", "", head, flags=re.S):
+        b += ['<a href="../../start.html">🧭 從這裡開始</a>', '<a href="../../index.html">🗂️ 儀表板</a>']
+    if study_links.practice_pdf(ROOT, qid):
+        b.append(f'<a href="../{study_links.practice_pdf(ROOT, qid)}" target="_blank" title="考卷原題＋作答紙，先自己寫再看解析">🖨️ 練習卷 PDF</a>')
+    v = videos.get(qid, [])
+    b += [f'<a href="{html.escape(u)}" target="_blank" rel="noopener" title="{html.escape(s)}">🎬 解題影片{" " + "①②③④⑤"[k] if len(v) > 1 else ""}</a>'
+          for k, (s, u) in enumerate(v)]
+    head = re.sub(r"<!--tools-->.*?<!--/tools-->\n?", "", head, flags=re.S)
+    if b:
+        head = head.replace("</header>", f'<!--tools--><div class="tools">{"".join(b)}</div><!--/tools-->\n</header>', 1)
+    return head + mid + tail
+
+
+def fix_ui(subj):
+    global ROOT
+    ROOT = REPO / subj
+    videos = study_links.solution_videos(ROOT)
+    follow = ss_follow() if subj == "SS" else None
+    n = 0
+    for p in sorted((ROOT / "study/problems-view").glob("*.html")):
+        raw = p.read_bytes().decode("utf-8")
+        new = apply_ui(raw.replace("\r\n", "\n"), p.stem, videos, follow)
+        if "\r\n" in raw:
+            new = new.replace("\n", "\r\n")
+        if new != raw:
+            p.write_bytes(new.encode("utf-8"))
+            n += 1
+    print(f"{subj}：更新題目頁 {n} 頁（影片 {len(videos)} 題）")
+
+
 def main(ids):
+    if "--fix-ui" in ids:
+        for s in [i for i in ids if not i.startswith("--")] or sys.exit("--fix-ui 後面要接科目代碼，例：--fix-ui SS"):
+            fix_ui(s)
+        return
     if "--fix-empty-nav" in ids:
         for s in [i for i in ids if not i.startswith("--")] or sys.exit("--fix-empty-nav 後面要接科目代碼，例：--fix-empty-nav RC"):
             fix_empty_nav(s)
@@ -291,7 +421,11 @@ def main(ids):
         if tpl != page or fix:
             # 新頁一律、既有頁加 --fix-header 時，頁首依索引重設（題號、年份、主副分類、單元／講義按鈕）
             new = sync_header(new, qid, rows, names, m.group(1) if m else None)
-        page.write_text(new, encoding="utf-8")
+        if 'id="pv-ui"' in new:  # 已套用工具列的頁面：依本題的練習卷與影片重設
+            new = apply_ui(new, qid, study_links.solution_videos(ROOT))
+        eol = "\r\n" if page.exists() and b"\r\n" in page.read_bytes()[:4096] else "\n"  # 沿用既有頁的換行
+        with open(page, "w", encoding="utf-8", newline=eol) as f:
+            f.write(new)
         print(f"{qid} → {page.relative_to(ROOT)}（{len(body):,} 字元）")
 
 

@@ -256,9 +256,18 @@ def parse_items(block, trap_mode=False):
 
 
 def extract_traps(md):
-    sec = section(md, r"^3[.\s]")
-    if not sec:
-        return []
+    """陷阱以 §3 為準；§3 沒寫時退而讀「涉及陷阱」專節，再讀 §2 的陷阱清單（舊格式題解把陷阱寫在那裡；2026-12-25 起）"""
+    own = section(md, r"^(?:[4-9]|\d\d)[.\s].*陷阱")
+    return (traps_in(section(md, r"^3[.\s]")) or pack(parse_items(own, trap_mode=True)) or
+            traps_in(section(md, r"^2[.\s]")))
+
+
+def pack(raw):
+    return [[t, b] for t, b in map(split_title, raw) if t]
+
+
+def traps_in(sec):
+    """段落裡有「陷阱／⚠／易錯」標記時，從標記處起抽條目"""
     lines = sec.split("\n")
     # 先找「像標題」的陷阱標記（粗體、⚠、小標題、清單、引言），找不到才退而求其次
     start = re.compile(r"^\s*(?:#{2,6}\s|>\s*|(?:[-*+]|\d+[.)、])\s+)?\s*(?:⚠️?\s*)?(?:\*\*)?[^\n]{0,20}?(?:陷阱|易錯|常見錯誤)")
@@ -268,7 +277,6 @@ def extract_traps(md):
     if idx is None:
         return []
     first = lines[idx]
-    out = []
     m = ITEM.match(first)
     if m and is_header(first):  # 「- **陷阱與常見錯誤：**」底下縮排子清單
         ind = len(m.group(1))
@@ -280,11 +288,7 @@ def extract_traps(md):
         raw = parse_items("\n".join(sub))
     else:
         raw = parse_items("\n".join(lines[idx:]), trap_mode=True)
-    for r in raw:
-        t, b = split_title(r)
-        if t:
-            out.append([t, b])
-    return out
+    return pack(raw)
 
 
 def extract_l3(md):
@@ -412,7 +416,7 @@ def collect():
             if md and not traps:
                 s3 = section(md, r"^3[.\s]")
                 problems.append(f"{qid}：§3 有「陷阱」字樣但格式抽不到" if re.search(r"陷阱|易錯|常見錯誤", s3)
-                                else f"{qid}：正本沒有陷阱段落（§3{'不存在' if not s3 else '未寫陷阱'}）")
+                                else f"{qid}：正本沒有陷阱段落（§3{'不存在' if not s3 else '未寫陷阱'}，§2 與陷阱專節也沒有）")
             if md and not l3:
                 problems.append(f"{qid}：L3 格式抽不到" if re.search(r"^#{3,4}\s*L3", md, re.M)
                                 else f"{qid}：正本沒有 L3 段落")
@@ -550,6 +554,7 @@ CSS = """:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7
 .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-size:.88rem}
 nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media (max-width:760px){table{display:block;overflow-x:auto;max-width:100%}}
 h1{font-size:1.35rem;margin:4px 0}.sub{color:var(--mut);font-size:.87rem;margin:2px 0 14px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 input[type=search]{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:var(--card);color:inherit}

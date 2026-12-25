@@ -218,3 +218,15 @@
 ## 2026-12-23 SD、SM study 檢視報告修正
 - 新增 `unit-SM-U1-2` 單元總覽；兩科講義、教科書補起點頁、教科書、閃卡連結與手機版面；51 份教材 PDF 重出（108.7 → 47.9 MB），79 份練習卷 PDF 壓縮（47.0 → 35.8 MiB）。細目見 `SM/wiki/queries/log.md`、`SD/wiki/queries/log.md` STUDY-FIX。
 - `kb/` 重產；`verificationStatus` 未動。未 commit。
+
+## 2026-12-25 五科共用教材腳本第二輪（SS/study 第二輪檢視報告）
+- 新增 `scripts/study_links.py`：教材、解題影片（`start-links.json` 為準）、練習卷 PDF、題號連結的共用對照，由下列產生器匯入。
+- `build_textbook.py`、`add_material_links.py`：本文純文字題號自動連到題目頁。`build_unit_page.py`＋樣板：影片改讀 `start-links.json`，加 🖨️ 練習卷。`build_frequency.py`：教材欄加教科書／閃卡，影片同上。`build_start.py`＋`start.css`：加練習卷連結。
+- `build_flashcards.py`＋樣板：進度計數、標籤篩選、清除紀錄、全部記住的提示、單元教材連結、列印樣式。
+- `render_problem_view.py`：新增 `--fix-ui XX`（手機／列印樣式、頁首工具列）；`[[題號]]` 徽章可點。
+- `build_kb_index.py`：§3 沒寫陷阱時，改讀「涉及陷阱」專節與 §2 的陷阱清單。陷阱字典 1840 條、491 題；SS 102 題全部有陷阱，SA-2016-3、SD-2004-5 一併受惠。信任標章不變，`kb/` 重產。
+- 五科都已套用；RC、SA、SD、SM 依使用者決定於同日重建並重印 91 份 PDF，細目見各科 log STUDY-REVIEW-2。
+- `build_textbook.py`：算式裡「<」後緊接字母時自動改成 `&lt;`，避免瀏覽器吃掉後文（RC、SA 共 16 處）。
+- `kb/trust.html` 表格、講義標題算式在手機上可左右捲動。
+- `.gitignore`：`*/study/practice/*.html`（練習卷 PDF 的中間檔，173 個、約 86 MB）不再進版控，PDF 照舊；使用者決定。
+- `skills/unit-flashcards`、`exam-start-page`、`subject-frequency-map`、`unit-overview`、`unit-lecture` 同步並重新打包 `.skill`。`verificationStatus` 未動。未 commit。

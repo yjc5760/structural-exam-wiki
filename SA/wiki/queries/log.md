@@ -2345,3 +2345,11 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 ## [2026-12-23] AUDIT | SA-2026-1～4 盲解比對
 
 - 4 題最終答案全部一致，不需勘誤，見 [[盲解比對-SA-2026-2026-12-23]]。帳本新增 4 筆；`verificationStatus` 未動，未 commit。
+
+## [2026-12-25] STUDY-REVIEW-2 | 套用五科共用教材腳本第二輪改善
+
+- **套用內容**（使用者決定四科都重建，做法與 SS 相同，見 `SS/wiki/queries/log.md` STUDY-REVIEW-2）：題號自動連結；單元總覽、起點頁、頻率熱圖、題目頁加解題影片與練習卷；題目頁 100 頁補手機、列印樣式與頁首工具列；閃卡加進度計數、標籤篩選、清除紀錄與教材連結。
+- **算式缺字**：教科書 U2-1 有 2 處算式在「<」後緊接字母，瀏覽器當成標籤而吃掉後文；由 `scripts/build_textbook.py` 統一處理，該冊 82 → 83 頁。數值與結論不變。講義 U2-4 標題長算式的手機超寬一併修正。
+- **PDF**：教科書 6、講義 6、單元總覽 7 重印。
+- **檢查**：390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`build_unit_page.py --check`、`build_flashcards.py --check` 通過。題解正本、`verificationStatus` 未動，未 commit。
+- **練習卷**：`study/practice/*.html` 是印 PDF 的中間檔，改列入 `.gitignore`，只有 PDF 進版控。

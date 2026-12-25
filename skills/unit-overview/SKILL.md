@@ -20,7 +20,8 @@ description: "exam-wiki 某子項的「單元總覽」unit-XX-Un-m.html（命題
 ```
 study/data/unit-XX-Un-m.json   ← 唯一要維護的檔
 raw/json/question_index.json   ← 題數、主副考點、排名、viz、verified 一律由此算
-解題過程影片/<題號>/video/*.mp4 ← 有影片就加 🎬
+study/data/start-links.json     ← 有解題影片就加 🎬（YouTube；2026-12-25 起）
+study/practice/XX-YYYY-N-practice.pdf ← 有練習卷就加 🖨️
    ↓ python scripts/build_unit_page.py XX-Un-m   （--all 全部；--check 只檢查）
 study/unit-XX-Un-m.html        ← 產出，勿手改
 ```
