@@ -8,12 +8,16 @@ lecture-RC-U4-1 觀念講義 —— 精準 SVG 圖解產生器
   RC-2011-5  → 圖 4（三斷面形心與 ep）
   RC-2004-5  → 圖 7（M–φ 三門檻）
   其餘（圖 6a、圖 8）為通用幾何，但曲線形狀用正確函數（拋物線、(L−x)²）。
-輸出：figs/<name>.svg（每張一檔，供注入 HTML）
+用法：python3 -B RC/study/figs-src/lecture-RC-U4-1/gen_figs.py（就地換掉頁面裡 <!--FIG:圖號--> 後的 <svg>）
+頁面上其他的圖不在這裡：解題流程圖是手寫 SVG（在頁面裡直接改），rc41-3-1、rc41-5-1 由根目錄
+scripts/fixes/lecture_added_figs_2026_12.py 產生。
 """
-import math, os, sys
+import math
+import os
+import sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "figs"
-os.makedirs(OUT, exist_ok=True)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from svglib import embed  # noqa: E402
 
 INK, MUT, AX = "#263238", "#607d8b", "#455a64"
 BLUE, BLUE2 = "#1565c0", "#0d47a1"
@@ -553,9 +557,8 @@ def fig8():
 
 
 FIGS = dict(fig0=fig0, fig1=fig1, fig2=fig2, fig4=fig4, fig6a=fig6a, fig6b=fig6b, fig7=fig7, fig8=fig8)
-for name, fn in FIGS.items():
-    s = fn()
-    open(os.path.join(OUT, f"{name}.svg"), "w", encoding="utf-8").write(s)
-    print("OK", name, len(s))
-print("e-limits:", {k: round(v, 2) for k, v in E_LIMITS.items()})
-print(f"RC-2014-4: S={S14:.0f}, r2={r2_14:.1f}, k={k14:.2f}, Md/Pi={Md/Pi14:.2f}, MT/Pe={MT/Pe14:.2f}")
+
+if __name__ == "__main__":
+    embed("RC-U4-1", {k: fn() for k, fn in FIGS.items()})
+    print("e-limits:", {k: round(v, 2) for k, v in E_LIMITS.items()})
+    print(f"RC-2014-4: S={S14:.0f}, r2={r2_14:.1f}, k={k14:.2f}, Md/Pi={Md/Pi14:.2f}, MT/Pe={MT/Pe14:.2f}")

@@ -87,10 +87,7 @@
 ---
 
 ## 五、下一步建議
-1. **RC 專屬項清理**：
-   - 修正重複 SVG `<marker id>`（`lecture-RC-U1-2`、`lecture-RC-U4-1` 的 `id="a2"` 箭頭衝突）。
-   - 補齊 `lecture-RC-U1-1` 題號連結、日期與 24 份文案同步。
-   - 抽出 `RC/study/assets/lecture.css`、套用 `scripts/svg_slim.py` 瘦身，並將 `RC/scripts/` 產圖腳本歸位至 `RC/study/figs-src/`。
+1. **RC 專屬項清理**：已於 2026-12-25 完成，細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。
 2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
 3. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
 4. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）

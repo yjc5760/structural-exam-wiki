@@ -71,19 +71,43 @@ _SKIP = re.compile(
 _ID = re.compile(r"(?<![A-Za-z0-9/_.-])([A-Z]{2}-\d{4}-\d+)(?![A-Za-z0-9/_-]|\.(?:html|md|pdf|svg|png))")
 
 
+# 省略科目代號的短題號（2007-3）：只在 SHORT_ID 列出的科目啟用；日期（2026-11-21、2026-11）、年份區間不算題號。
+# 緊接在他科題號後面的並列（SD-2010-1、2012-3）屬於他科，不連
+SHORT_ID = {"RC"}
+_SHORT = re.compile(r"(?<![A-Za-z0-9/_.–—~〜-])((?:19|20)\d{2}-\d{1,2})(?![A-Za-z0-9/_–—~〜-]|\.\d| ?月)")
+_CHAIN = re.compile(r"([A-Z]{2})-\d{4}-\d+(?:[ 、,，／/與和及]+\d{4}-\d+)*[ 、,，／/與和及]+$")
+
+
 def link_ids(html, root, attrs=""):
     """正文裡的純文字題號 → problems-view 連結；題目頁不存在就不連。回傳 (新 HTML, 連結數)。可重複執行"""
-    pv, n = Path(root) / "study/problems-view", [0]
+    root = Path(root).resolve()
+    pv, n, subj = root / "study/problems-view", [0], root.name
     have = {p.stem for p in pv.glob("*.html")}
 
-    def one(m):
-        if m.group(1) not in have:
-            return m.group(0)
+    def link(qid, text):
         n[0] += 1
-        return f'<a{attrs} href="problems-view/{m.group(1)}.html">{m.group(1)}</a>'
-    out, at = [], 0
+        return f'<a{attrs} href="problems-view/{qid}.html">{text}</a>'
+
+    def full(m):
+        return link(m.group(1), m.group(1)) if m.group(1) in have else m.group(0)
+
+    def short(m):
+        qid = f"{subj}-{m.group(1)}"
+        before = _CHAIN.search(re.sub(r"<[^>]+>", "", html[max(0, seg[0] + m.start() - 400):seg[0] + m.start()]))
+        if qid not in have or (before and before.group(1) != subj):
+            return m.group(0)
+        return link(qid, m.group(1))
+
+    def one(a, b):
+        t = html[a:b]
+        if subj in SHORT_ID:
+            seg[0] = a
+            t = _SHORT.sub(short, t)  # 完整題號的年份前面是「-」，不會被這條吃到
+        return _ID.sub(full, t)
+
+    seg, out, at = [0], [], 0
     for m in _SKIP.finditer(html):
-        out += [_ID.sub(one, html[at:m.start()]), m.group(0)]
+        out += [one(at, m.start()), m.group(0)]
         at = m.end()
-    out.append(_ID.sub(one, html[at:]))
+    out.append(one(at, len(html)))
     return "".join(out), n[0]

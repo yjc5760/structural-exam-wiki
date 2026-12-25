@@ -234,7 +234,8 @@ for id in $(cat /tmp/ids.txt); do grep -l -E '修正日期|勘誤|依最新規�
    腳本只替換標記後的 `<svg>…</svg>`，找不到或重複時直接報錯。
    重跑兩次結果應逐位元相同。
 8. **腳本存放**：`XX/study/figs-src/lecture-XX-Un-m/`（`gen_figs.py`＋必要的 `calcs.py`），
-   與講義一起版控。SA、SM、SD 已集中在此；其他科既有位置沿用即可。
+   與講義一起版控。RC、SA、SM、SD 已集中在此；SS 既有位置沿用即可。
+   直接改過頁面上的圖，要同步改腳本；重跑後比對圖中文字，避免舊腳本把已更正的內容蓋回去。
    同一頁多張圖的 `<marker id>` 要加各圖前綴，不可重複。
 9. **每張圖說寫出「這張圖攔的錯」**：除了說明圖在講什麼，點出讀者最容易畫錯／想錯的那一點。
 
@@ -464,7 +465,7 @@ footer{text-align:center;color:var(--mut);font-size:.83em;padding:26px;border-to
 
    教科書、閃卡連結、本文題號連結與手機版樣式不必手寫：跑 `python3 scripts/add_material_links.py XX`，
    會依 `start-links.json` 補上（檔案存在才加；可重複執行）。
-   SS、SA、SM、SD 講義的共用樣式各在 `XX/study/assets/lecture.css`（2026-12-25 起），新講義 `<link>` 它，
+   五科講義的共用樣式各在 `XX/study/assets/lecture.css`（2026-12-25 起），新講義 `<link>` 它，
    頁內 `<style>` 只寫該頁特有的規則；列印 PDF 時要連同這個檔一起帶到容器。
    內嵌 SVG 的曲線取樣點多時，跑 `python3 scripts/svg_slim.py <講義.html>` 縮小檔案（外觀不變，可重複執行）。
 

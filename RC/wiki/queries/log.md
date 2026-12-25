@@ -2733,3 +2733,14 @@ $T = \tfrac12 \times 15.63 \times 22.5 \times 30 = 5{,}275.125 \to \mathbf{5{,}2
 - **PDF**：教科書 7、講義 7、單元總覽 7 重印，頁數都不變。
 - **檢查**：390／1280 寬無溢出、KaTeX 錯誤 0、站內連結無斷鏈、`build_unit_page.py --check`、`build_flashcards.py --check` 通過。題解正本、`verificationStatus` 未動，未 commit。
 - **練習卷**：`study/practice/*.html` 是印 PDF 的中間檔，改列入 `.gitignore`，只有 PDF 進版控。
+
+## [2026-12-25] STUDY-REVIEW-3 | study/ 第三輪檢視報告：重複 ID、圖檔瘦身、腳本歸位、題號連結
+
+- **觸發**：使用者貼 RC/study 第三輪檢視報告並指示「幫我處理comments」；報告一、二、三類全做，逐項先核對現況。
+- **圖中數字更正**：`lecture-RC-U2-1` 間距區間圖的 RC-2020-2 標記原為 $V_s=1.42V_c$（舊解 $37.13/26.07$），更正為 $60.13/19.87=3.03V_c$，落在 $d/4$ 區，與內文、解析一致。
+- **箭頭重複 ID**：`lecture-RC-U4-1`、`U1-2` 每張圖的 id 改加圖號前綴；U4-1 流程圖箭頭因此由橘色恢復為設定的灰色。
+- **瘦身與共用樣式**：抽出 `study/assets/lecture.css`；7 份講義跑 `svg_slim.py`；7 冊教科書啟用 `slimSvg`。
+- **產圖腳本歸位**：`RC/scripts/gen_lecture_RC-*_figs.py`、`scripts/lecture-figs/` 移至 `study/figs-src/lecture-RC-*/`，補寫 U1-1（13 張，與原圖比對一致）。U2-1、U3-3 腳本落後頁面的內容（U2-1 流程圖的 $V_c$ 詳算式與 $\beta_s$、U3-3 的 $h=85$ 等）一併補回。
+- **連結**：省略「RC-」的題號（如 2007-3）在講義、教科書連到題目頁；3 頁題目頁的 7 個純文字徽章與 11 處反引號題號可點。題解正本未動。
+- **日期與文案**：`unit-RC-U3-2`、`U4-2` 改為 25 份考卷；六份單元總覽日期更新；講義頁尾更新知識庫名稱、停用頁名與腳本路徑。
+- **檢查**：改前改後逐圖比對文字與畫面；`build_unit_page.py --check`、`build_flashcards.py --check` 通過；`verificationStatus` 未動，未 commit。

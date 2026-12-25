@@ -242,7 +242,7 @@ Magnel 圖：把 4 個不等式寫成 1/P 對 e 的直線，可行區即容許�
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | **已改用共用格式**：`dashboard-data.js` 自 11-14 起為 `KB_*` 格式（`index.html` 讀 `KB_QUESTIONS`，保留 `RC_QUESTIONS` 相容），可直接執行 `python scripts/refresh_dashboard.py RC`（2026-11-15 三批收尾後已重跑）。`index.html` 2026-12-23 補上五科總覽、起點頁連結與七個子項的教材，仍是原 repo 改版樣式（單元教材區、熱圖導覽卡），要不要換成 `scripts/templates/dashboard-index.html` 待使用者決定 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-RC` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | **已建立**（2026-11-22）；教科書、單元總覽、講義、熱圖都有返回列 |
-| 一次性腳本 | 共用腳本在根目錄 `scripts/` | `scripts/gen_lecture_RC-*_figs.py`（講義附圖產生器）留在 RC；`scripts/apply_figs.py`（2026-10 把六題圖解插回正本，冪等）呼叫已不存在的 `scripts/gen_problems_view.py`，只留作紀錄、不要再跑 |
+| 一次性腳本 | 共用腳本在根目錄 `scripts/` | 講義附圖產生器 2026-12-25 移至 `study/figs-src/lecture-RC-*/gen_figs.py`（共用工具 `figs-src/svglib.py`）；`scripts/apply_figs.py`（2026-10 把六題圖解插回正本，冪等）呼叫已不存在的 `scripts/gen_problems_view.py`，只留作紀錄、不要再跑 |
 | 舊頁轉址 | 11-11 起不做 `study-`／`formula-given-` 轉址頁 | RC 在 10-31 已做了 10 頁轉址（各約 560 bytes），講義導覽仍連到它們，保留 |
 | 解題影片／記憶片 | — | `解題過程影片/` 為 gitignore 的本機資料夾，目前是空的；記憶片 PDF 與觀念簡報 11-06 已移出 repo（改由外部專案管理），單元總覽與熱圖不再列這兩類連結 |
 | `raw/exams/命題大綱.pdf` | 正本在根目錄 `命題大綱.pdf` | RC 原 repo 的副本，屬 raw 證據，保留不動 |

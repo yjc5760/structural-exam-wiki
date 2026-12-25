@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""lecture-RC-U4-2 圖解產生器：所有座標由 calcs.py 的數值換算，注入 study/lecture-RC-U4-2.html。
-用法（在 RC/ 下）：python3 scripts/lecture-figs/RC-U4-2/gen_figs.py study/lecture-RC-U4-2.html"""
+"""lecture-RC-U4-2 圖解產生器：所有座標由 calcs.py 的數值換算，就地換掉 study/lecture-RC-U4-2.html 裡 <!--FIG:圖號--> 後的 <svg>。
+用法：python3 -B RC/study/figs-src/lecture-RC-U4-2/gen_figs.py"""
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
@@ -387,8 +387,4 @@ def f8():
 FIGS = dict(f0=f0, f1=f1, f2=f2, f3=f3, f4=f4, f5=f5, f6=f6, f7=f7, f8=f8)
 
 if __name__ == "__main__":
-    path = sys.argv[1]
-    html = open(path, encoding="utf-8").read()
-    html = inject(html, {k: fn() for k, fn in FIGS.items()})
-    open(path, "w", encoding="utf-8").write(html)
-    print("injected", list(FIGS))
+    embed("RC-U4-2", {k: fn() for k, fn in FIGS.items()})

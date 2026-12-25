@@ -61,7 +61,7 @@ RC/
 ├── SUBJECT.md         ← RC 科目設定（子項表、設計法、標籤詞彙、解題邏輯、CHANGELOG、與根目錄規則的差異）
 ├── 檔案架構索引表.md · 知識庫使用說明書.md
 ├── start.html         ← 從這裡開始 · index.html ← 離線儀表板 · dashboard-data.js（題庫快照，`refresh_dashboard.py RC` 產生）
-├── scripts/           ← 只放 RC 專屬腳本（講義附圖 gen_lecture_*、apply_figs.py）；共用腳本在根目錄 scripts/
+├── scripts/           ← 只放 RC 專屬的一次性腳本（apply_figs.py、fixes/）；講義附圖腳本在 study/figs-src/lecture-RC-*/；共用腳本在根目錄 scripts/
 │
 ├── study/
 │   ├── unit-*.html    ← 單元總覽 + .pdf（unit-overview）

@@ -246,3 +246,8 @@
 - `render_problem_view.py`：概念代號對照表加入 SD 的 15 個；`--fix-ui` 會把既有頁面中純文字的題號、概念徽章換成連結（這次只對 SD 執行）。
 - `build_start.py`：單元同時有 `solutions`（影片）與 `practice`（精選題）時，把沒有影片的精選題接在影片後面；目前只影響 SD-U1-2。
 - `skills/unit-lecture`：附圖腳本位置與共用 `lecture.css` 的說明加入 SD，已重新打包 `.skill`；`skills/README.md` 的腳本路徑同步。SD 細目見 `SD/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。
+
+## 2026-12-25 共用腳本：RC 省略科目碼的題號連結、反引號題號（RC/study 第三輪檢視報告）
+- `study_links.py`：新增 `SHORT_ID`（目前只有 RC），本文「2007-3」這類省略科目碼的題號也連到題目頁；頁面不存在、年份區間、接在他科題號後的不連。其他四科輸出不變。
+- `render_problem_view.py`：概念代號對照表加入 RC 的 5 個；正本用反引號寫的題號，題目頁存在就做成徽章連結（`--fix-ui` 這次只對 RC 執行；其他科下次重產才會反映）。
+- `skills/unit-lecture`：附圖腳本位置與共用 `lecture.css` 的說明加入 RC，已重新打包 `.skill`。RC 細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。未 commit。

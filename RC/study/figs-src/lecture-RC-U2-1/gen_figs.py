@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""gen_lecture_RC-U2-1_figs.py — RC-U2-1 觀念講義的 9 張向量圖解。
+"""lecture-RC-U2-1 圖解產生器：幾何由公式與題目數值算出（莫爾圓、桁架、STM、RC-2020-2 剪力圖…），就地換掉頁面裡 <!--FIG:圖號--> 後的 <svg>。
+用法：python3 -B RC/study/figs-src/lecture-RC-U2-1/gen_figs.py
 
-所有幾何由公式與題目數值算出（莫爾圓、桁架、STM、RC-2020-2 剪力圖…），可重跑、可審核。
-用法：python3 gen_lecture_RC-U2-1_figs.py <lecture-RC-U2-1.html>
-      → 依序替換 HTML 中第 1..9 個 <div class="fig"> 內的 <svg>…</svg>。
-      之後再跑會找 <!--FIG:name--> 標記替換（第一次執行會加上標記）。
+頁面上其他的圖不在這裡：軸力修正（axial）與臨界斷面（critical）直接引用題解的圖（raw/solutions/RC-2010-3、RC-2020-2/figs/），
+rc21-7-1 由根目錄 scripts/fixes/lecture_added_figs_2026_12.py 產生。
 """
-import math, re, sys
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from svglib import embed  # noqa: E402
 
 # ───────────────────────── 基本繪圖工具 ─────────────────────────
 C = dict(ink="#263238", mut="#607d8b", grid="#cfd8dc", beam="#f5f7f8", edge="#546e7a",
@@ -251,41 +255,7 @@ def fig2():
            13, C["dblu"], "middle", True)
     return s.svg("45 度斜裂縫跨越箍筋數 n = d/s")
 
-# ───────────────────── 圖 3：§2.3 軸力修正 ─────────────────────
-def fig3():
-    s = Svg(900, 340)
-    X0, X1, Y0 = 110, 840, 286        # Nu/Ag = -35 → X0；+140 → X1
-    kx = (X1 - X0) / 175.0
-    ky = 105.0                        # Vc/Vc0 = 1 → 105 px
-    X = lambda n: X0 + (n + 35) * kx
-    Y = lambda r: Y0 - r * ky
-    s.rect(X0, Y(2.1), X(0) - X0, Y0 - Y(2.1), C["red2"], "none", 0)
-    s.rect(X(0), Y(2.1), X1 - X(0), Y0 - Y(2.1), C["grn2"], "none", 0)
-    for r in (0.5, 1.0, 1.5, 2.0):
-        s.line(X0, Y(r), X1, Y(r), "#b0bec5", 0.8, "3 4")
-        s.text(X0 - 8, Y(r) + 4, f"{r:.1f}", 11, C["mut"], "end")
-    for n in (-35, 0, 35, 70, 105, 140):
-        s.line(X(n), Y0, X(n), Y0 + 5, C["ink"], 1.2)
-        s.text(X(n), Y0 + 19, f"{n:+d}" if n else "0", 11, C["red"] if n < 0 else (C["grn"] if n > 0 else C["ink"]), "middle")
-    s.text(X0 - 8, Y0 + 4, "0", 11, C["mut"], "end")
-    s.line(X0, Y0, X1 + 14, Y0, C["ink"], 1.6)
-    s.line(X(0), Y0 + 8, X(0), Y(2.1) - 8, C["ink"], 1.6)
-    s.text(X1, Y0 + 38, "Nu / Ag（kgf/cm²，壓為正）", 12, C["ink"], "end")
-    s.text(X(0) - 8, Y(2.1) - 12, "Vc / Vc0", 12, C["ink"], "end")
-    s.text((X0 + X(0)) / 2, Y(1.9), "軸拉區", 12.5, C["red"], "middle", True)
-    s.text((X(0) + X1) / 2, Y(1.9) + 4, "軸壓區", 12.5, C["grn"], "middle", True)
-    s.line(X(-35), Y(0), X(0), Y(1), C["red"], 3.2)
-    s.line(X(0), Y(1), X(140), Y(2), C["grn"], 3.2)
-    s.text(X(-34), Y(1.45), "1 + Nu/(35Ag)", 11.5, C["red"], bold=True)
-    s.text(X(70), Y(1.5) - 12, "1 + Nu/(140Ag)", 11.5, C["grn"], "middle", True)
-    for n, col, anc, dx, dy in ((-12.5, C["red"], "start", 8, 22), (12.5, C["grn"], "start", 10, 22)):
-        r = 1 + n / (35 if n < 0 else 140)
-        s.circ(X(n), Y(r), 5.5, col, "#fff", 1.5)
-        s.text(X(n) + dx, Y(r) + dy, f"RC-2010-3：{n:+.1f} → {r:.3f}", 11, col, anc, True)
-    s.text(X(70), Y(0.62), "斜率比 = (1/35) ÷ (1/140) = 4", 13, C["dblu"], "middle", True)
-    s.text(X(70), Y(0.62) + 21, "同樣大小的 N/Ag，軸拉的傷害是軸壓幫助的 4 倍", 12, C["ink"], "middle")
-    s.text(X(70), Y(0.62) + 41, "N/Ag = −35 時 Vc 歸零；再拉也取 Vc = 0", 12, C["red"], "middle")
-    return s.svg("軸力對 Vc 的修正係數")
+
 
 # ───────────────────── 圖 4：§3.1 三個區間＋間距示意 ─────────────────────
 def fig4():
@@ -306,10 +276,10 @@ def fig4():
         s.text(X(r), 146, str(r), 11.5, C["ink"], "middle")
     s.text(X(2), 164, "2Vc = 1.06√f'c bw d", 11, C["org"], "middle", True)
     s.text(X(4), 164, "4Vc = 2.12√f'c bw d", 11, C["red"], "middle", True)
-    r20 = 37.13 / 26.07
+    r20 = 60.13 / 19.87          # RC-2020-2 解析：Vs = 60.13 tf、Vc = 19.87 tf → 超過 2Vc，用 d/4
     s.poly([(X(r20), 118), (X(r20) - 6, 108), (X(r20) + 6, 108)], C["blu"])
     s.text(X(r20), 184, f"RC-2020-2：Vs = {r20:.2f} Vc", 11, C["blu"], "middle", True)
-    s.line(X(r20), 130, X(r20), 172, C["blu"], 1, "3 3")
+    s.line(X(r20), 151, X(r20), 172, C["blu"], 1, "3 3")
     # 下方：兩種間距下，一條 45° 裂縫跨幾支（同比例）
     d = 104
     for j, (div, col, lab) in enumerate(((2, C["grn"], "s = d/2 → 跨 2 支"), (4, C["org"], "s = d/4 → 跨 4 支"))):
@@ -325,88 +295,11 @@ def fig4():
         s.line(c0, yb, c0 + d, yt, C["red"], 3)
         s.dim_h(c0, c0 + d, yb + 14, "d", C["ink"], 11, 5)
         s.text(x0 + 150, yt - 8, lab, 12.5, col, "middle", True)
-    s.text(450, 384, "推論：Vu,max = φ(Vc + 4Vc) = 5φVc（RC-2020-2：5 × 0.75 × 26.07 = 97.8 tf）",
+    s.text(450, 384, "推論：Vu,max = φ(Vc + 4Vc) = 5φVc（RC-2020-2：5 × 0.75 × 19.87 = 74.5 tf）",
            12.5, C["dblu"], "middle", True)
     return s.svg("Vs 的三個區間與箍筋間距")
 
-# ───────────────────── 圖 5：§4 臨界斷面（RC-2020-2 實際比例） ─────────────────────
-def fig5():
-    s = Svg(900, 420)
-    s.line(450, 14, 450, 408, C["grid"], 2, "6 5")
-    s.text(225, 26, "可以用 d 偏移（RC-2020-2 實際比例）", 14, C["grn"], "middle", True)
-    km = 75.0                         # 1 m = 75 px
-    xf, yt = 70, 92                   # 支承面 x、梁頂 y
-    h, d, Lh, wu = 0.90, 0.84, 4.0, 15.0
-    yb, ys = yt + h * km, yt + d * km
-    xm = xf + Lh * km
-    s.rect(xf - 0.30 * km, yb, 0.30 * km, 18, C["sup"], "none")
-    s.rect(xf - 0.30 * km, yt, xm - xf + 0.30 * km, h * km)
-    s.line(xf - 0.3 * km, ys, xm, ys, C["ink"], 2)
-    for j in range(9):
-        x = xf + 6 + j * (xm - xf - 12) / 8
-        s.arrow(x, yt - 24, x, yt - 2, C["edge"], 1.3, 6)
-    s.line(xf + 6, yt - 24, xm - 6, yt - 24, C["edge"], 1.3)
-    s.text(xm, yt - 30, "wu = 15 tf/m（作用於梁頂）", 11, C["mut"], "end")
-    s.text(xm + 4, yt + h * km / 2 + 4, "≈ 跨中", 10, C["mut"])
-    xd = xf + d * km
-    s.line(xf, ys, xd, yt, C["red"], 3)
-    s.text(xd + 6, yt + 16, "45° 斜裂縫", 11.5, C["red"], bold=True)
-    s.line(xd, yt - 4, xd, 330, C["blu"], 1.5, "6 4")
-    s.text(xd + 5, 326, "臨界斷面", 11, C["blu"], bold=True)
-    s.dim_v(xf - 0.3 * km - 6, yt, ys, "d", C["ink"], 11, 5)
-    s.dim_h(xf, xd, yb + 30, "d = 0.84 m", C["ink"], 11, 5)
-    # 剪力圖（1 tf = 1 px）
-    y0, kv = 312, 1.0
-    V = lambda x_m: wu * (Lh - x_m)
-    pts = [(xf, y0)] + [(xf + x * km, y0 - V(x) * kv) for x in (0, Lh)]
-    s.poly(pts, "#eceff1", C["edge"], 1.4)
-    s.poly([(xf, y0), (xf, y0 - V(0) * kv), (xd, y0 - V(d) * kv), (xd, y0)], "#bbdefb", C["blu"], 1.2)
-    s.line(xf, y0, xm + 10, y0, C["ink"], 1.2)
-    s.text(xf - 4, y0 - V(0) * kv + 4, "60", 11, C["ink"], "end", True)
-    s.text(xd + 6, y0 - V(d) * kv - 2, f"Vu,d = 60 − 15×0.84 = {V(d):.1f} tf", 11, C["blu"], bold=True)
-    s.text(xm - 4, y0 + 15, "V（tf）", 10.5, C["mut"], "end")
-    s.text(225, 360, "支承反力向上壓住端區；d 以內的剪力沿斜壓桿直入支承", 11.5, C["ink"], "middle")
-    s.text(225, 382, "藍色那段不必以 60 tf 設計 → 以 47.4 tf 設計（省 21%）", 12, C["grn"], "middle", True)
-    s.text(225, 402, "三條件 (a)(b)(c) 同時成立才可用（§4.1）", 11, C["mut"], "middle")
 
-    s.text(672, 26, "以下情況不可用（取支承面）", 14, C["red"], "middle", True)
-    tx = 668
-    # (a) 端部由拉力構件吊掛
-    s.rect(484, 44, 90, 12, C["sup"], "none")
-    s.line(500, 56, 500, 124, C["ink"], 3)
-    s.rect(492, 124, 16, 5, C["ink"], "none")
-    s.rect(492, 88, 150, 34)
-    s.arrow(522, 112, 522, 70, C["red"], 1.8, 7)
-    s.text(526, 80, "T", 11, C["red"], bold=True)
-    s.text(tx, 70, "(a) 端部由拉力構件支承（吊掛）", 12, C["red"], bold=True)
-    s.text(tx, 88, "反力不在端區產生壓力", 11, C["mut"])
-    s.text(tx, 105, "條件 (a) 不成立 → 取支承面", 11, C["mut"])
-    # (b) 倒 T 梁，載重作用在下翼
-    wx0, wx1, ty, fy0, fy1 = 548, 584, 160, 226, 250
-    s.poly([(wx0, ty), (wx1, ty), (wx1, fy0), (622, fy0), (622, fy1), (510, fy1), (510, fy0), (wx0, fy0)],
-           C["beam"], C["edge"], 1.6)
-    for xa in (522, 610):
-        s.arrow(xa, 190, xa, fy0 - 1, C["red"], 2, 8)
-    s.text(516, 186, "P", 11, C["red"], "end", True)
-    s.pl([(wx0 + 6, fy1 - 6), (wx0 + 6, ty + 6), (wx1 - 6, ty + 6), (wx1 - 6, fy1 - 6), (wx0 + 6, fy1 - 6)], C["grn"], 2)
-    s.arrow(566, 238, 566, 176, C["grn"], 1.6, 7, dash="4 3")
-    s.text(tx, 182, "(b) 載重作用在下翼（倒 T 梁托承）", 12, C["red"], bold=True)
-    s.text(tx, 200, "力要靠吊筋（綠）吊回腹板上方", 11, C["mut"])
-    s.text(tx, 217, "條件 (b) 不成立；RC-2020-2 載重在頂面 ✓", 11, C["mut"])
-    # (c) 集中載重在 d 以內
-    bx0, by0, H, dd = 506, 300, 52, 46
-    s.rect(486, by0 + H, 20, 14, C["sup"], "none")
-    s.rect(bx0, by0, 136, H)
-    xp = bx0 + 0.65 * dd
-    s.arrow(xp, by0 - 28, xp, by0 - 1, C["red"], 2.2, 8)
-    s.text(xp + 5, by0 - 12, "P", 11, C["red"], bold=True)
-    s.line(xp, by0 + 3, bx0 + 3, by0 + H - 3, C["red"], 2, "5 3")
-    s.line(bx0 + dd, by0 - 4, bx0 + dd, by0 + H + 4, C["blu"], 1.2, "4 3")
-    s.dim_h(bx0, xp, by0 + H + 22, "< d", C["ink"], 10.5, 4)
-    s.text(tx, 312, "(c) 支承面與 d 處之間有集中載重", 12, C["red"], bold=True)
-    s.text(tx, 330, "力經斜壓桿直入支承（紅虛線）", 11, C["mut"])
-    s.text(tx, 347, "不可折減，必要時改用 STM（§5）", 11, C["mut"])
-    return s.svg("臨界斷面可否取距支承面 d 處")
 
 # ───────────────────── 圖 6：§5 a/d 與 STM（計算曲線） ─────────────────────
 def fig6():
@@ -541,7 +434,7 @@ def fig8():
     A(M, 162, M, 190); lab(M + 8, 182, "否")
     dia(M, 232, 200, 42, "集中載重距支承 ≤ 2h\n或淨跨 ln ≤ 4h？")
     box(745, 232, 260, 104, [("D 區 → 壓拉桿模式 STM（§5）", True), ("建壓桿・拉桿・節點；驗 θ ≥ 25°", False),
-                            ("βs = 1.0／0.75／0.60", False), ("βn = 1.0（CCC）／0.80（CCT）", False),
+                            ("βs = 1.0／0.75／0.40", False), ("βn = 1.0（CCC）／0.80（CCT）", False),
                             ("各項取最小 → 判破壞模式", True)], C["grn2"], C["grn"], "#1b5e20")
     A(M + 200, 232, 615, 232); lab(M + 210, 224, "是")
     A(M, 274, M, 302); lab(M + 8, 294, "否")
@@ -553,8 +446,8 @@ def fig8():
     box(L, 434, 230, 48, [("Vu 取距支承面 d 處", True), ("反力壓住端區＋載重在頂面", False)], C["blu2"], C["blu"], C["dblu"])
     box(R, 434, 250, 48, [("Vu 取支承面", True), ("吊掛／下翼載重／d 內集中載重", False)], C["blu2"], C["blu"], C["dblu"])
     s.pl([(L, 458), (L, 476), (R, 476), (R, 458)], C["edge"], 1.6); A(M, 476, M, 494)
-    box(M, 540, 470, 92, [("算 Vc（四張臉擇一，§2）", True), ("簡化 0.53√f'c bw d ｜ 詳細式（上限 0.93√f'c bw d）", False),
-                         ("軸壓 ×(1 + Nu/140Ag)；軸拉 ×(1 + Nu/35Ag)", False), ("耐震塑鉸區 → Vc = 0", True)],
+    box(M, 540, 470, 92, [("算 Vc（四張臉擇一，§2）", True), ("0.53√f'c bw d ｜ 2.1ρw^(1/3)√f'c bw d 取大", False),
+                         ("軸力：括號內加 Nu/6Ag（壓正拉負）", False), ("耐震塑鉸區 → Vc = 0", True)],
         C["blu2"], C["blu"], C["dblu"])
     A(M, 586, M, 606)
     box(M, 626, 300, 40, [("Vs = Vu/φ − Vc", True)], C["blu2"], C["blu"], C["dblu"])
@@ -575,26 +468,8 @@ def fig8():
         C["pur2"], C["pur"], "#4a148c")
     return s.svg("RC 剪力題解題決策流程")
 
-FIGS = [("mohr", fig0), ("stages", fig1), ("truss", fig2), ("axial", fig3), ("zones", fig4),
-        ("critical", fig5), ("stm-ad", fig6), ("friction", fig7), ("flow", fig8)]
 
-def main(path):
-    html = open(path, encoding="utf-8").read()
-    if "<!--FIG:" in html:
-        for name, fn in FIGS:
-            html, n = re.subn(rf"<!--FIG:{name}-->.*?<!--/FIG:{name}-->",
-                              lambda m: f"<!--FIG:{name}-->\n{fn()}\n<!--/FIG:{name}-->", html, flags=re.S)
-            assert n == 1, name
-    else:
-        parts = re.split(r'(<div class="fig">\s*<svg\b.*?</svg>)', html, flags=re.S)
-        idx = 0
-        for i in range(1, len(parts), 2):
-            name, fn = FIGS[idx]; idx += 1
-            parts[i] = f'<div class="fig">\n<!--FIG:{name}-->\n{fn()}\n<!--/FIG:{name}-->'
-        assert idx == len(FIGS), idx
-        html = "".join(parts)
-    open(path, "w", encoding="utf-8", newline="\n").write(html)
-    print("ok", len(FIGS), "figs")
+FIGS = {"mohr": fig0, "stages": fig1, "truss": fig2, "zones": fig4, "stm-ad": fig6, "friction": fig7, "flow": fig8}
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    embed("RC-U2-1", {k: fn() for k, fn in FIGS.items()})

@@ -81,6 +81,9 @@ CONCEPTS = {
     "spectral_displacement": "譜位移", "base_isolation_principle": "隔震原理", "friction_pendulum_system": "摩擦單擺",
     "FPS_equivalent_stiffness": "FPS", "isolation_period": "隔震週期", "sliding_isolation": "滑動",
     "effective_lateral_stiffness": "等效勁度", "seismic_isolation_design": "隔震設計", "SD-C-011": "設計反應譜",
+    # RC（2026-12-25）
+    "RC-U4-equivalent-load-method": "等效載重", "RC-U4-secondary-moment": "二次彎矩", "RC-U4-pressure-line": "壓力線",
+    "RC-U4-concordant-tendon": "一致腱", "RC-U4-propped-cantilever-reactions": "二次反力",
 }
 
 
@@ -95,6 +98,15 @@ def badge(m):
     return f'<span style="{BADGE}">{html.escape(i)}</span>'
 
 
+# 正本用反引號寫的題號（`RC-2012-3`）：題目頁存在就同樣做成徽章連結，不存在就保留原樣（2026-12-25）
+CODE_ID = re.compile(r"(?<!`)`([A-Z]{2}-\d{4}-\d+)`(?!`)")
+CODE_ID_HTML = re.compile(r"<code>([A-Z]{2}-\d{4}-\d+)</code>")
+
+
+def code_badge(m):
+    return badge(m) if VIEW and (VIEW / f"{m.group(1)}.html").exists() else m.group(0)
+
+
 def render_md(qid, text):
     text = text.replace("\x00", "")
     store = []
@@ -106,6 +118,7 @@ def render_md(qid, text):
     text = re.sub(r"\$\$.+?\$\$", keep, text, flags=re.S)
     text = re.sub(r"(?<![\\$])\$(?!\$)[^\n$]+?\$", keep, text)
     text = re.sub(r"\[\[([^\]]+)\]\]", badge, text)
+    text = CODE_ID.sub(code_badge, text)
     # Python-Markdown 會把「斜體內含粗體」拆壞（*a **b** c* → <em>a </em><em>b</em>…），
     # 故先把程式碼以外的 **粗體** 轉成 <strong>
     parts = re.split(r"(```.*?```|`[^`\n]+`)", text, flags=re.S)
@@ -376,8 +389,8 @@ OLD_BADGE = re.compile(rf'<span style="{re.escape(BADGE)}">([^<]+)</span>')
 
 
 def refresh_badges(t):
-    """既有頁面裡還是純文字的徽章（題號、舊概念代號）換成連結；認不得的代號原樣保留"""
-    return OLD_BADGE.sub(badge, t)
+    """既有頁面裡還是純文字的徽章（題號、舊概念代號）與反引號題號換成連結；認不得的代號原樣保留"""
+    return CODE_ID_HTML.sub(code_badge, OLD_BADGE.sub(badge, t))
 
 
 def fix_ui(subj):

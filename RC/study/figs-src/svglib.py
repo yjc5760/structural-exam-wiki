@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
-"""RC 講義共用 SVG 小工具（lecture-figs/*/gen_figs.py 共用）。
+"""RC 觀念講義產圖腳本（figs-src/lecture-RC-*/gen_figs.py）的共用工具。
 
-座標一律由呼叫端以數值換算後傳入；本檔只負責輸出 SVG 元素。
-marker id 一律由呼叫端加圖號前綴（如 f3-arr），避免整頁 id 重複。
-注入：inject(html, {id: svg}) 只替換 <!--FIG:id--> 之後緊接的 <svg>…</svg>，
-找不到標記或標記重複即報錯；重跑結果逐位元相同。
+- embed(unit, {圖號: svg})：七份講義都用它把圖換進頁面；id 自動加圖號前綴、曲線自動瘦身。
+- 其餘是 SVG 元素（目前 U3-2、U4-2 使用）；座標一律由呼叫端以數值換算後傳入。
 """
+import os
 import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "scripts"))
+from svg_slim import slim_svg  # noqa: E402
 
 INK, MUT, AX = "#263238", "#607d8b", "#455a64"
 BLUE, BLUE2, BLUEL = "#1565c0", "#0d47a1", "#e3f2fd"
@@ -121,16 +125,24 @@ def stress_diag(x0, yt, yb, ft, fb, k, comp_right=True, lim=None):
     return out, xt, xb
 
 
-def inject(html, figs):
+def finish(s, fid):
+    """圖內每個 id 加上圖號前綴（同頁多張圖的箭頭、斜線樣式才不會互相套用），再刪掉曲線上多餘的取樣點"""
+    for i in sorted(set(re.findall(r'\sid="([^"]+)"', s))):
+        if not i.startswith(fid + "-"):
+            s = s.replace(f' id="{i}"', f' id="{fid}-{i}"').replace(f"url(#{i})", f"url(#{fid}-{i})")
+    return slim_svg(s)
+
+
+def embed(unit, figs):
+    """figs：{圖號: svg}，就地換進 study/lecture-<unit>.html 裡 <!--FIG:圖號--> 緊接的 <svg>；
+    標記找不到、重複或後面不是 <svg> 就停止、不寫檔。重跑結果逐位元相同。"""
+    path = os.path.normpath(os.path.join(HERE, "..", f"lecture-{unit}.html"))
+    html = open(path, encoding="utf-8", newline="").read()
     for fid, s in figs.items():
-        mark = f"<!--FIG:{fid}-->"
-        n = html.count(mark)
+        pat = re.compile(r"(<!--FIG:%s-->\s*)<svg\b.*?</svg>" % re.escape(fid), re.S)
+        n = len(pat.findall(html))
         if n != 1:
-            raise SystemExit(f"標記 {mark} 出現 {n} 次")
-        i = html.index(mark) + len(mark)
-        m = re.match(r"\s*<svg\b.*?</svg>", html[i:], flags=re.S)
-        if m:
-            html = html[:i] + "\n" + s + html[i + m.end():]
-        else:
-            html = html[:i] + "\n" + s + html[i:]
-    return html
+            raise SystemExit(f"FIG:{fid} 出現 {n} 次（應為 1）")
+        html = pat.sub(lambda m: m.group(1) + finish(s, fid), html)
+    open(path, "w", encoding="utf-8", newline="").write(html)
+    print(f"embedded {len(figs)} figs -> {path}")

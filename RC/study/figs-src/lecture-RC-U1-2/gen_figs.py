@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""lecture-RC-U1-2 講義的資料驅動 SVG 圖解產生器。
+"""lecture-RC-U1-2 圖解產生器：幾何由下面的斷面引擎（與講義 §1 同一套式子）或題目給定數值算出，就地換掉頁面裡 <!--FIG:圖號--> 後的 <svg>。
+用法：python3 -B RC/study/figs-src/lecture-RC-U1-2/gen_figs.py
 
-所有幾何都由 engine.py 的斷面引擎（與講義 §1 同一套式子）或題目給定數值算出，
-改任何一個輸入重跑，圖就跟著變。用法：
-    python3 scripts/gen_lecture_RC-U1-2_figs.py <輸出 json>
-輸出 {圖名: '<svg ...>...</svg>'}，由 apply 步驟換進講義對應的 <div class="fig">。
+頁面上其他的圖不在這裡：圖 0-1、1-1、1-2、5-1、6-1 與 §8 兩張流程圖是手寫 SVG（在頁面裡直接改），
+rc12-7-1 由根目錄 scripts/fixes/lecture_added_figs_2026_12.py 產生。
 """
-import json, math, sys, os
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from svglib import embed  # noqa: E402
 
 
 # ════ 斷面引擎（講義 §1 的同一套式子） ════
@@ -660,11 +664,4 @@ FIGS = dict(pm=fig_pm, fan=fig_fan, exa=fig_ex_a, mc=fig_mc, phi=fig_phi,
             fbd=fig_fbd, ss=fig_ss, ash=fig_ash, delta=fig_delta)
 
 if __name__ == '__main__':
-    out = {k: v() for k, v in FIGS.items()}
-    json.dump(out, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False)
-    # 每張另存一份獨立 svg 方便預覽
-    d = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'svg')
-    os.makedirs(d, exist_ok=True)
-    for k, v in out.items():
-        open(os.path.join(d, k + '.svg'), 'w', encoding='utf-8').write(v)
-    print('ok', list(out))
+    embed('RC-U1-2', {k: fn() for k, fn in FIGS.items()})

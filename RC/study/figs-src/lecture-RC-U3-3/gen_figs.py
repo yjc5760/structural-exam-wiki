@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
-"""
-gen_lecture_RC-U3-3_figs.py
-重繪 study/lecture-RC-U3-3.html 的 8 張向量圖解。
-所有幾何由題目數值計算（RC-2025-2、RC-2022-4、RC-2013-2），可重跑、可審核。
+"""lecture-RC-U3-3 圖解產生器：幾何由題目數值計算（RC-2025-2、RC-2022-4、RC-2013-2），就地換掉頁面裡 <!--FIG:圖號--> 後的 <svg>。
+用法：python3 -B RC/study/figs-src/lecture-RC-U3-3/gen_figs.py
 
-用法（於 repo 根目錄）：python scripts/gen_lecture_RC-U3-3_figs.py <原始講義.html> study/lecture-RC-U3-3.html
-注意：輸入須為「重繪前」版本（腳本依 .fig 順序整段替換 svg 與圖說，對已處理過的檔案重跑也安全，流程圖修正會自動跳過）。
-腳本依 <div class="fig"> 出現順序（0~7）替換其中的 <svg> 與 .cap。
+頁面上其他的圖不在這裡：§2 懸臂柱、§3 梁自由體直接引用題解的圖（raw/solutions/…/figs/），
+解題流程圖是手寫 SVG（在頁面裡直接改），rc33-7-1 由根目錄 scripts/fixes/lecture_added_figs_2026_12.py 產生。圖說一律在頁面裡改。
 """
-import math, re, sys
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from svglib import embed  # noqa: E402
 
 C = dict(ink="#263238", mut="#607d8b", line="#455a64", grid="#cfd8dc", bd="#90a4ae",
          blue="#1565c0", blue2="#bbdefb", blue3="#e3f2fd", red="#c62828", red2="#ffcdd2",
@@ -89,7 +91,7 @@ class SVG:
 # 題目數值（全部由原題資料算出，不手打結果）
 # ════════════════════════════════════════════════════════════════════
 # RC-2025-2 耐震梁
-ln, bw, h, dprime, wu, fc, fy = 9.0, 60.0, 76.0, 9.0, 2.0, 280.0, 4200.0
+ln, bw, h, dprime, wu, fc, fy = 9.0, 60.0, 85.0, 9.0, 2.0, 280.0, 4200.0
 Ab32 = 8.14
 d = h - dprime
 As_top, As_bot = 8 * Ab32, 6 * Ab32
@@ -212,17 +214,14 @@ def fig0():
     s.text(410, 92, "塑鉸", 11, C["mut"], anchor="start")
     s.line(380, 106, 404, 106, C["grid"], 1.6, dash="4 4")
     s.text(410, 110, "原位置", 11, C["mut"], anchor="start")
-    cap = ("兩張圖是同一棟建築的兩種命運，差別只在「哪裡先出鉸」（變形已放大示意）。"
-           "左圖側位移全集中在一樓，6 個鉸就成機構；右圖每層都分擔變形，要 15 個鉸 —— 這就是「強柱弱梁」值得用 6/5 去買的東西（§5）。"
-           "注意右圖<b>柱底仍然出鉸</b>：強柱弱梁救不了柱底，所以柱底一定要有密箍（§4）。")
-    return s.render(), cap
+    return s.render()
 
 
 # ════════════════════════════════════════════════════════════════════
 # 圖 1：φMn / Mn / Mpr（RC-2025-2 頂筋實際數值，比例尺正確）
 # ════════════════════════════════════════════════════════════════════
 def fig1():
-    s = SVG(900, 330, "g1")
+    s = SVG(960, 330, "g1")
     x0, sc = 250, 2.25  # px per tf·m
     s.text(40, 34, f"RC-2025-2 柱面負彎矩斷面（頂筋 8-D32，b = {bw:.0f}、d = {d:.0f} cm）的三個「彎矩強度」：", 13, C["line"], anchor="start")
     rows = [
@@ -241,11 +240,11 @@ def fig1():
         s.text(x0 + val * sc + 10, y + 34, note, 11, C["mut"], anchor="start")
     s.line(x0, 50, x0, 232, C["mut"], 1.4)
     # 刻度
-    for v in range(0, 201, 50):
+    for v in range(0, 251, 50):
         X = x0 + v * sc
         s.line(X, 232, X, 238, C["mut"], 1.2)
         s.text(X, 252, str(v), 10.5, C["mut"])
-    s.text(x0 + 200 * sc + 18, 252, "tf·m", 10.5, C["mut"], anchor="start")
+    s.text(x0 + 250 * sc + 17.5, 252, "tf·m", 10.5, C["mut"], anchor="start")
     # 比值帶
     xa, xb = x0 + phiMn_neg * sc, x0 + Mpr_neg * sc
     s.line(xa, 100, xa, 270, C["blue"], 1.2, dash="4 3")
@@ -253,11 +252,7 @@ def fig1():
     s.line(xa + 2, 268, xb - 2, 268, C["orange"], 2, arrow=True, arrow0=True)
     s.text((xa + xb) / 2, 290, f"M<tspan baseline-shift=\"sub\" font-size=\"9\">pr</tspan> / φM<tspan baseline-shift=\"sub\" font-size=\"9\">n</tspan> = {Mpr_neg/phiMn_neg:.2f}", 13.5, C["orange"], bold=True)
     s.text((xa + xb) / 2, 308, f"M<tspan baseline-shift=\"sub\" font-size=\"9\">pr</tspan> / M<tspan baseline-shift=\"sub\" font-size=\"9\">n</tspan> = {Mpr_neg/Mn_neg:.2f}（不是 1.25）", 11.5, C["mut"])
-    cap = (f"\\(\\phi M_n\\) 是「我保證至少有這麼強」（下限）；\\(M_{{pr}}\\) 是「它最多可能有這麼強」（上限）。"
-           f"剪力設計要問的是「塑鉸能把多大的力送進來」—— 那是<b>上限</b>問題，所以必須用 \\(M_{{pr}}\\)，而且不能再折減。"
-           f"本例若拿 \\(\\phi M_n={phiMn_neg:.1f}\\) 去推剪力，地震項只有真實值的 {phiMn_neg/Mpr_neg*100:.0f}%。"
-           f"另注意 \\(M_{{pr}}/M_n={Mpr_neg/Mn_neg:.2f}\\) 而非 1.25：鋼筋力放大 1.25 倍時壓力區深度 \\(a\\) 也跟著變大（{a_n_top:.1f} → {a_pr_top:.1f} cm），力臂變短。")
-    return s.render(), cap
+    return s.render()
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -350,86 +345,7 @@ def fig2():
     s.text(gx + phi_u * psc, base + 16, "φu", 10.5, C["red"])
     s.text(gx - 10, base + 36, f"θp = (φu−φy)·Lp = {theta_p:.5f} rad", 11.5, C["orange"], anchor="start", bold=True)
     s.text(gx - 10, base + 54, f"μ = δu/δy = {mu:.2f}  ≪  μφ = {mu_phi:.1f}", 12, C["blue"], anchor="start", bold=True)
-    cap = (f"左圖依 RC-2022-4 內插值按比例繪出：\\(\\mu_\\phi={mu_phi:.1f}\\) 是<b>斷面</b>能提供的曲率放大倍數。"
-           f"右圖把同一根柱的曲率分佈也按比例畫出：橘色塑性區只占柱長 {Lp:.3f}/{L} ≈ {Lp/L*100:.0f}%，其餘部分仍是彈性的，"
-           f"所以頂點位移只放大 \\(\\mu={mu:.2f}\\) 倍（撓度已放大示意，但 \\(\\delta_u/\\delta_y\\) 比例正確）。")
-    return s.render(), cap
-
-
-# ════════════════════════════════════════════════════════════════════
-# 圖 3：耐震梁自由體 + 剪力圖 + 彎矩圖（RC-2025-2）
-# ════════════════════════════════════════════════════════════════════
-def fig3():
-    s = SVG(900, 640, "g3")
-    xL, xR = 160, 740
-    sx = (xR - xL) / ln
-    yb, hb = 120, 40
-    s.text(450, 26, "梁自由體：側移向左（←），兩端塑鉸同時發展", 14.5, C["blue"], bold=True)
-    s.line(520, 46, 400, 46, C["red"], 2.8, arrow=True)
-    s.text(530, 51, "地震側移", 12, C["red"], anchor="start", bold=True)
-    # 柱與梁
-    s.rect(xL - 40, yb - 34, 40, hb + 68, C["concrete2"], C["line"], 1.8)
-    s.rect(xR, yb - 34, 40, hb + 68, C["concrete2"], C["line"], 1.8)
-    s.rect(xL, yb, xR - xL, hb, C["concrete"], C["line"], 1.8)
-    # 均佈載重
-    for i in range(11):
-        X = xL + 15 + i * (xR - xL - 30) / 10
-        s.line(X, yb - 34, X, yb - 3, C["line"], 1.6, arrow=True)
-    s.line(xL + 15, yb - 34, xR - 15, yb - 34, C["line"], 1.4)
-    s.text(xR - 15, yb - 42, f"wu = {wu:.0f} tf/m", 12, C["line"], anchor="end", bold=True)
-    # 塑鉸
-    s.hinge(xL + 14, yb + hb / 2, C["green"], 6)
-    s.hinge(xR - 14, yb + hb / 2, C["green"], 6)
-    # 端彎矩（作用於梁上，均為逆時針）
-    s.moment(xL + 2, yb + hb / 2, 34, -70, 70, C["red"])
-    s.moment(xR - 2, yb + hb / 2, 34, 110, 250, C["red"])
-    # 受拉側標示
-    s.line(xL + 4, yb + 5, xL + 70, yb + 5, C["red"], 3)
-    s.line(xR - 70, yb + hb - 5, xR - 4, yb + hb - 5, C["red"], 3)
-    s.text(xL + 46, yb + hb + 56, f"Mpr⁻ = {Mpr_neg:.1f} tf·m（頂筋受拉，逆時針）", 12, C["red"], anchor="start", bold=True)
-    s.text(xR - 46, yb + hb + 56, f"Mpr⁺ = {Mpr_pos:.1f} tf·m（底筋受拉，逆時針）", 12, C["red"], anchor="end", bold=True)
-    # 端剪力（柱給梁的力）
-    s.line(xL + 6, yb + hb + 46, xL + 6, yb + hb + 2, C["blue"], 2.6, arrow=True)
-    s.text(xL - 46, yb + hb + 64, f"{Ve_L:.2f} tf ↑", 12, C["blue"], anchor="start", bold=True)
-    s.line(xR - 6, yb + hb + 2, xR - 6, yb + hb + 46, C["blue"], 2.6, arrow=True)
-    s.text(xR + 46, yb + hb + 64, f"{Ve_R:.2f} tf ↓", 12, C["blue"], anchor="end", bold=True)
-    # ln
-    yl = 238
-    s.line(xL, yl, xR, yl, C["mut"], 1.2, arrow=True, arrow0=True)
-    s.text(450, yl - 6, f"ln = {ln:.0f} m（柱面到柱面）", 11.5, C["mut"])
-    # 剪力圖
-    y0v, sv = 362, 1.25
-    s.text(450, 274, "剪力圖 V(x)（單位 tf，依比例）", 13, C["blue"], bold=True)
-    s.line(xL, y0v, xR, y0v, C["line"], 1.4)
-    s.poly([(xL, y0v), (xL, y0v - Ve_L * sv), (xR, y0v - Ve_R * sv), (xR, y0v)], C["blue"], 2, fill=C["blue2"], close=True, op=0.7)
-    s.line(xL, y0v - V_seis * sv, xR, y0v - V_seis * sv, C["orange"], 1.6, dash="6 4")
-    s.text(xL - 6, y0v - Ve_L * sv + 4, f"{Ve_L:.2f}", 13, C["blue"], anchor="end", bold=True)
-    s.text(xR + 6, y0v - Ve_R * sv + 4, f"{Ve_R:.2f}", 13, C["blue"], anchor="start", bold=True)
-    s.text(450, y0v - V_seis * sv + 20, f"地震項 (Mpr⁻+Mpr⁺)/ln = {V_seis:.2f}（全跨定值）", 11.5, C["orange"], bold=True)
-    s.text(450, y0v + 18, f"重力項 ±wu·ln/2 = ±{V_grav:.2f}（線性）→ 左端兩項同號 = 控制端", 11.5, C["mut"])
-    # 彎矩圖（正彎矩向下畫，即畫在受拉側）
-    y0m, sm = 510, 0.38
-    s.text(450, 412, "彎矩圖 M(x)（tf·m，畫在受拉側；依比例）", 13, C["blue"], bold=True)
-    s.line(xL, y0m, xR, y0m, C["line"], 1.4)
-    pts = []
-    for k in range(61):
-        x = ln * k / 60
-        M = -Mpr_neg + Ve_L * x - wu * x ** 2 / 2
-        pts.append((xL + x * sx, y0m + M * sm))
-    s.poly([(xL, y0m)] + pts + [(xR, y0m)], C["purple"], 2.2, fill="#e1bee7", close=True, op=0.6)
-    s.line(xL, y0m - Mpr_neg * sm, xR, y0m + Mpr_pos * sm, C["orange"], 1.6, dash="6 4")
-    x0 = (Ve_L - math.sqrt(Ve_L ** 2 - 2 * wu * Mpr_neg)) / wu
-    s.circle(xL + x0 * sx, y0m, 3.5, C["purple"])
-    s.text(xL + x0 * sx + 6, y0m - 8, f"M = 0 @ x = {x0:.2f} m", 11, C["purple"], anchor="start")
-    s.text(xL - 6, y0m - Mpr_neg * sm + 4, f"−{Mpr_neg:.1f}", 12.5, C["purple"], anchor="end", bold=True)
-    s.text(xR + 6, y0m + Mpr_pos * sm + 4, f"+{Mpr_pos:.1f}", 12.5, C["purple"], anchor="start", bold=True)
-    s.text(xL + 40, y0m - Mpr_neg * sm + 6, "頂受拉", 11, C["mut"], anchor="start")
-    s.text(xR - 40, y0m + Mpr_pos * sm - 2, "底受拉", 11, C["mut"], anchor="end")
-    s.text(450, 624, "橘虛線 = 只有地震項（直線 → 斜率定值）；紫色 = 加上重力（拋物線 → 斜率線性變化）", 11.5, C["mut"])
-    cap = (f"側移向左時，兩端塑鉸彎矩作用在梁上<b>同為逆時針</b>：左端頂筋受拉（\\(M_{{pr}}^-\\)）、右端底筋受拉（\\(M_{{pr}}^+\\)）。"
-           f"地震項 \\(\\left(M_{{pr}}^-+M_{{pr}}^+\\right)/l_n\\) 是彎矩圖橘色直線的斜率 → 全跨定值；重力項 \\(\\pm w_u l_n/2\\) 是拋物線的斜率 → 線性。"
-           f"兩者<b>同號的那一端</b>（本圖為左端，{Ve_L:.2f} tf）就是控制端（這就是公式裡 \\(\\pm\\) 的意思）；側移反向時右端改為頂筋受拉，控制端也跟著換邊，數值相同。")
-    return s.render(), cap
+    return s.render()
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -526,10 +442,7 @@ def fig4():
     s.text(X2 + B * sc / 2, yt, f"拱跨 = 相鄰主筋間距 ≈ {bar_sp:.1f} cm → 失效區大幅縮小", 12, C["green"], bold=True)
     s.text(X2 + B * sc / 2, yt + 20, "hx 變小 → so 放寬；繫筋兩端 135°／90° 鉤交替", 11.5, C["line"])
     s.text(X2 + B * sc / 2, yt + 40, "切面 a–a 穿過 <tspan font-weight=\"700\" fill=\"#ef6c00\">2 + 3 = 5 腳</tspan>（RC-2013-2）", 12, C["line"])
-    cap = ("50×50 cm、16-D32、保護層 4 cm 依比例繪製；淡色區＝外拱以外、圍束到不了的混凝土（拱高取跨距 1/4 示意）。"
-           "繫筋一個動作帶來三個好處：①增加 \\(A_{sh}\\) 的腳數（切面 a–a 從 2 腳變 5 腳）、"
-           "②縮短外拱跨距（讓圍束真正到得了核心中央）、③把 \\(h_x\\) 變小，使 \\(s_o = 10 + (35-h_x)/3\\) 放寬。")
-    return s.render(), cap
+    return s.render()
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -573,10 +486,7 @@ def fig5():
     s.text(690, 340, "兩組必須互相平衡", 11.5, C["mut"], anchor="start")
     s.rect(150, 392, 600, 36, "#fff", C["blue"], 1.6, rx=8)
     s.text(450, 416, "Mnc,上 + Mnc,下  ≥  (6/5) × (Mnb,左 + Mnb,右)", 14.5, "#0d47a1", bold=True)
-    cap = ("節點是一個自由體：兩根梁送進來的彎矩（同向）必須由上下兩根柱（反向）承接。所以問題不是「這根柱比這根梁強嗎」，"
-           "而是「<b>柱能提供的總容量</b>是否超過<b>梁能送進來的總需求</b>」。"
-           "注意同一個節點左梁是頂筋受拉、右梁是底筋受拉；地震方向反轉時兩者互換 → \\(\\sum M_{nb}\\) 要<b>兩個方向各算一次</b>取大。")
-    return s.render(), cap
+    return s.render()
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -625,75 +535,10 @@ def fig6():
     s.rect(160, 400, 580, 58, "#fff", C["blue"], 1.6, rx=8)
     s.text(450, 424, "上半部 ΣFx = 0：Vjh = T_top + C_bot − Vcol", 14.5, "#0d47a1", bold=True)
     s.text(450, 446, "外接頭／角接頭只有一側有梁 → Vjh = T_top − Vcol", 12, C["mut"])
-    cap = ("切面以上：左梁頂筋拉力 \\(T_{top}\\) 把接頭往左拉，右梁頂部壓力 \\(C_{bot}\\)（大小等於右梁<b>底筋</b>拉力，故以 bot 標記）把接頭往左推 —— "
-           "<b>兩者同向，所以相加</b>；上柱剪力 \\(V_{col}\\) 方向相反，所以相減。"
-           "搞錯這個符號會讓答案差兩倍以上 —— 而且是最常見的錯誤。")
-    return s.render(), cap
+    return s.render()
 
 
-FIGS = [fig0, fig1, fig2, fig3, fig4, fig5, fig6]
-
-# 流程圖（圖 7）：沿用版面，只修內容與重疊
-FLOW_FIX = [
-    ('<text x="644" y="199" font-size="11.5" fill="#546e7a">是</text>',
-     '<text x="626" y="201" font-size="11.5" fill="#546e7a">是</text>'),
-    ('<text x="644" y="102" font-size="11.5" fill="#546e7a">是</text>',
-     '<text x="626" y="104" font-size="11.5" fill="#546e7a">是</text>'),
-    ('Vjh = T_top + T_bot − Vcol', 'Vjh = T_top + C_bot − Vcol'),
-    ('外／角接頭：只有 T_top', 'C_bot ＝ 另側梁底筋拉力；外／角接頭只有 T_top'),
-    ('bj = min(bc, bw + 0.5hc)', 'bj = min(bw + hc, bw + 2x) ≤ bc'),
-    ('γ = 5.3 / 4.0 / 3.2（kgf/cm²）', 'γ = 5.3 / 3.9 / 3.2（kgf/cm²）'),
-    ('MPa 制為 1.7 / 1.25 / 1.0', 'MPa 制為 1.7 / 1.2 / 1.0'),
-    ('密箍區長 = 2h；第一支 ≤ s/2', '密箍區長 = 2h；第一支距柱面 ≤ 5 cm'),
-    ('<text x="160" y="550" font-size="11" text-anchor="middle" fill="#e65100" font-weight="700">Vc 可以計入嗎？</text>',
-     '<text x="160" y="543" font-size="10.5" text-anchor="middle" fill="#e65100" font-weight="700">地震剪力 ≥ ½Ve ？</text>'
-     '<text x="160" y="559" font-size="9.5" text-anchor="middle" fill="#e65100">（且 Nu &lt; Agf\'c/20，梁幾乎必成立）</text>'),
-    ('<text x="100" y="584" font-size="10.5" text-anchor="middle" fill="#546e7a">不可</text>',
-     '<text x="100" y="584" font-size="10.5" text-anchor="middle" fill="#546e7a">是</text>'),
-    ('<text x="222" y="584" font-size="10.5" text-anchor="middle" fill="#546e7a">可</text>',
-     '<text x="222" y="584" font-size="10.5" text-anchor="middle" fill="#546e7a">否</text>'),
-    ('<text x="460" y="550" font-size="11" text-anchor="middle" fill="#e65100" font-weight="700">Nu &lt; Ag f\'c /20 ？</text>',
-     '<text x="460" y="543" font-size="10.5" text-anchor="middle" fill="#e65100" font-weight="700">Nu &lt; Ag f\'c /20 ？</text>'
-     '<text x="460" y="559" font-size="9.5" text-anchor="middle" fill="#e65100">（且地震剪力 ≥ ½，柱幾乎必成立）</text>'),
-]
-FLOW_CAP = ("五個判斷菱形。\\(V_c=0\\) 的兩個條件（地震剪力 ≥ 最大剪力的一半，<b>且</b> \\(N_u &lt; A_g f'_c/20\\)）對梁與柱<b>完全相同</b>，"
-            "差別只在哪一個是臨界：梁幾乎沒有軸力，所以看剪力比；柱的設計剪力本來就幾乎全由梁的 \\(M_{pr}\\) 而來，所以看軸壓"
-            "（常常是臨界，必須把 \\(A_g f'_c/20\\) 算出來）。")
-
-# 內文同步修正（與新圖一致）
-TEXT_FIX = [
-    ("6/5 = 1.2 只是<b>降低機率</b>而非絕對保證（見 §5.2）", "6/5 = 1.2 只是<b>降低機率</b>而非絕對保證（見 §5.1）"),
-    ("關鍵在於 \\(T_{top}\\) 與 \\(C_{bot}\\) 方向相同（一個往左拉、一個往右推，對切面而言是同向的水平推力），",
-     "關鍵在於 \\(T_{top}\\) 與 \\(C_{bot}\\) 方向相同（左梁頂筋往左拉、右梁頂部壓力往左推，作用在切面以上是同向的水平力），"),
-]
-
-
-def main(src, dst):
-    html = open(src, encoding="utf-8").read()
-    blocks = list(re.finditer(r'<div class="fig">\s*(<svg.*?</svg>)\s*<div class="cap">(.*?)</div>', html, flags=re.S))
-    assert len(blocks) == 8, len(blocks)
-    out, last = [], 0
-    for i, m in enumerate(blocks):
-        out.append(html[last:m.start(1)])
-        if i < 7:
-            svg, cap = FIGS[i]()
-        else:
-            svg = m.group(1)
-            for a, b in FLOW_FIX:
-                if a in svg:
-                    svg = svg.replace(a, b)
-                else:
-                    assert b in svg, a
-            cap = FLOW_CAP
-        out.append(svg + '\n<div class="cap">\n' + cap + '\n')
-        last = m.end(2)
-    out.append(html[last:])
-    html = "".join(out)
-    for a, b in TEXT_FIX:
-        if a in html:
-            html = html.replace(a, b)
-    open(dst, "w", encoding="utf-8", newline="").write(html)
-
+FIGS = dict(g0=fig0, g1=fig1, g2=fig2, g4=fig4, g5=fig5, g6=fig6)
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    embed("RC-U3-3", {k: fn() for k, fn in FIGS.items()})
