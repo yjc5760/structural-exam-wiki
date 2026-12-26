@@ -129,14 +129,14 @@ def fig2():
         cv.parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.1"/>'
                         % (L, Yp(d), W2-Rm, Yp(d), C["border"]))
         cv.text_px(L-10, Yp(d), "%d" % d, 12, C["muted"], anchor="end")
-    cv.text_px((L+W2-Rm)/2, Yp(0)+50, "黏土凝聚力 c (kPa)", 13.5, C["text"], weight="700")
-    cv.text_px(L-4, T-4, "所需入土深度 D (m)", 13, C["text"], anchor="start")
+    cv.text_px((L+W2-Rm)/2, Yp(0)+45, "黏土凝聚力 c (kPa)", 13.5, C["text"], weight="700")
+    cv.text_px(L-62, T-6, "所需入土深度 D (m)", 13, C["text"], anchor="start")
     pts = []
     cx = c0
     while cx <= c1 + 1e-9:
         pn = 4*cx - GSD*HH
         d = solve_D(pn, PA*LARM)
-        if d <= Dmax: pts.append((Xp(cx), Yp(d)))
+        if d <= 25.4: pts.append((Xp(cx), Yp(d)))
         cx += 0.02
     cv.parts.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="3.4" '
                     'stroke-linejoin="round"/>'
@@ -145,9 +145,9 @@ def fig2():
     cv.parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" '
                     'stroke-width="2.2" stroke-dasharray="7 5"/>'
                     % (Xp(C_CRIT), Yp(0), Xp(C_CRIT), T+10, C["member"]))
-    cv.text_px(Xp(C_CRIT)+10, T+26, "c = γ_s H/4 = %.1f kPa" % C_CRIT, 12.5, C["member"],
+    cv.text_px(Xp(41.75), T+26, "← 漸近線 c = γ_s H/4 = %.1f kPa" % C_CRIT, 12.5, C["member"],
                anchor="start", weight="700")
-    cv.text_px(Xp(C_CRIT)+10, T+45, "p_{net} = 0 ⇒ 任何 D 都不平衡", 11.5, C["muted"], anchor="start")
+    cv.text_px(Xp(41.75), T+47, "p_{net} = 0 ⇒ 任何 D 都不平衡", 11.5, C["muted"], anchor="start")
     for cx, tag in ((45.0, "題給 c = 45"), (42.0, ""), (43.0, "")):
         pn = 4*cx - GSD*HH; d = solve_D(pn, PA*LARM)
         cv.parts.append('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s" stroke="#FFFFFF" '
@@ -160,13 +160,13 @@ def fig2():
             cv.text_px(Xp(cx)+12, Yp(d)-14, "%s ⇒ D = %.2f m" % (tag, d), 13.5, C["load"],
                        anchor="start", weight="700")
         else:
-            cv.text_px(Xp(cx), Yp(d)-16, "%.2f" % d, 11.5, C["muted"])
+            cv.text_px(Xp(cx)+10, Yp(d)-9, "c = %g ⇒ %.2f m" % (cx, d), 11.5, C["muted"], anchor="start")
     cv.legend(W2-Rm+16, T+90, [(C["load"], "D(c) 由力矩平衡解出"),
                                (C["member"], "無解的邊界")], size=12)
     rows = ["c 只要降 10%（45 → 40.5 kPa），p_{net} 由 18 kPa 歸零，再深的版樁也救不回來",
             "——因為抗力與 D 成正比，而係數本身變成零。"]
     for i, t in enumerate(rows):
-        cv.text_px(W2/2, H2-64+i*25, t, 13 if i == 0 else 12.5,
+        cv.text_px(W2/2, H2-54+i*24, t, 13 if i == 0 else 12.5,
                    C["load"] if i == 0 else C["muted"], weight="700" if i == 0 else "400")
     cv.save(os.path.join(OUT, "SM-2005-1-fig-2-sensitivity.svg"))
 

@@ -19,7 +19,7 @@ REDO = (SV0, SV0+100, SV0+200)        # §4 Step 4 建議約 200／300／400（�
 
 W, H = 1000, 600
 xr, yr = (-15, 470), (-75, 230)
-L, R, T, B = 60, 40, 80, 40
+L, R, T, B = 80, 40, 80, 40
 sx = min((W-L-R)/(xr[1]-xr[0]), (H-T-B)/(yr[1]-yr[0]))
 cv = Canvas(W, H, sx=sx, ox=L-xr[0]*sx, oy=B-yr[0]*sx, bg="#FFFFFF")
 cv.panel(title="試驗壓密壓力全落在現地 σ'_{v0} 左側（過壓密段）",
@@ -32,11 +32,19 @@ cv.text_px(cv.X(0)+8, cv.Y(yr[1])+4, "τ (kPa)", 12.5, C["muted"], anchor="start
 t = math.tan(Rad(PHIP))
 cv.line((0, CP), (SC[-1], CP+SC[-1]*t), C["load"], 3.0)
 cv.line((SC[-1], CP+SC[-1]*t), (440, CP+440*t), C["load"], 2.2, dash="7 5")
-cv.text_px(cv.X(70), cv.Y(CP+70*t)-36, "試驗擬合 c' = 15、φ' = 25°", 13, C["load"], weight="700")
-cv.text_px(cv.X(212), cv.Y(CP+300*t)-30, "外插到設計應力範圍（無試驗依據）", 12, C["load"], anchor="start")
-cv.line((0, 0), (440, 440*t), C["member2"], 2.0, dash="3 4")
-cv.text_px(cv.X(440), cv.Y(440*t)+44, "NC 段包絡線應過原點（c' ≈ 0，示意）", 12, C["member2"], anchor="end")
-cv.text_px(cv.X(CP*0+4), cv.Y(CP)+2, "c' = 15", 12, C["load"], anchor="start", weight="700")
+cv.text_px(cv.X(14), cv.Y(112), "試驗擬合（OC 段）", 13, C["load"], anchor="start", weight="700")
+cv.text_px(cv.X(14), cv.Y(112)+19, "c' = 15、φ' = 25°", 13, C["load"], anchor="start", weight="700")
+cv.text_px(cv.X(462), cv.Y(CP+330*t)+44, "紅虛線：OC 段外插到設計應力範圍（無試驗依據）", 12, C["load"], anchor="end")
+# NC 段：過原點、較陡；示意取「與 OC 段在 σ'v0 相接」定斜率（題目未給）
+tn = (CP+SV0*t)/SV0                    # φ_NC ≈ 28.4°（示意）
+XN = min(440, (yr[1]-16)/tn)
+cv.line((0, 0), (SV0, SV0*tn), C["member2"], 1.8, dash="3 4")
+cv.line((SV0, SV0*tn), (XN, XN*tn), C["member2"], 3.0)
+cv.dot((SV0, SV0*tn), 5, fill=C["member2"])
+cv.text_px(cv.X(207), cv.Y(184), "NC 段包絡線（示意）", 12, C["member2"], anchor="start", weight="700")
+cv.text_px(cv.X(207), cv.Y(184)+18, "過原點、較陡", 12, C["member2"], anchor="start")
+cv.text_px(cv.X(207), cv.Y(184)+36, "與 OC 段在 σ'_{v0} 相接", 12, C["member2"], anchor="start")
+cv.text_px(cv.X(0)-6, cv.Y(CP), "c' = 15", 12, C["load"], anchor="end", weight="700")
 cv.line((SV0, -60), (SV0, yr[1]-10), C["deform"], 2.4)
 cv.text_px(cv.X(SV0)+6, cv.Y(yr[1]-24), "現地 σ'_{v0} = %.1f" % SV0, 13, C["deform"], anchor="start", weight="700")
 for i, (s, o) in enumerate(zip(SC, OCR)):

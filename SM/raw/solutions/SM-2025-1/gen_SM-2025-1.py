@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """SM-2025-1 圖解。所有數值取自 SM-2025-1.md §4。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 
-OUT = "/tmp/sd/out/SM-2025-1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 由 SM-2025-1 §4 解得 ────────────────────────────────
@@ -121,7 +122,7 @@ for tv, u, lab, col, lx, ly, ax in [
                lab, 13, col, anchor=ax, weight="700")
 
 cv.text_px(W / 2, 32, "圖 2　考卷給的兩條參考公式，各自負責哪一段", 17.5, C["text"], weight="700")
-cv.text_px(W / 2, 56, "縱軸 U 向上遞增（考卷圖為倒置座標，此處採一般數學慣例）", 12.5, C["muted"])
+cv.text_px(W / 2, 56, "縱軸 U 向上遞增（土力課本常採倒置座標，此處採一般數學慣例）", 12.5, C["muted"])
 cv.text_px(W / 2, H - 100, "T_v = π/4 · U²                 （U ≤ 60%）", 14.5,
            C["bmd"], weight="700")
 cv.text_px(W / 2, H - 74, "T_v = −0.933 · log(1−U) − 0.085   （U > 60%）", 14.5,

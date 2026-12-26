@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """SM-2020-3 圖解。數值取自 SM-2020-3.md §4（方法一與方法二）。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 from geo import tag_px, seg, curve, dot, vbar
 
-OUT = "/tmp/sd/out/SM-2020-3"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 由 SM-2020-3 §4 解得 ────────────────────────────────
@@ -44,8 +45,9 @@ for cx, col, (t, vol, e, gd, sub) in zip(CXS, COLS, DATA):
                 (vol - VS, "rgba(0,0,0,0.05)", col, "孔隙 V_v")],
                SCALE, t, sub, col)
     tops.append(top)
-    cv.text_px(cx, top - 20, "V = %.0f ml" % vol, 14, col, weight="700")
-    cv.text_px(cx, top - 42, "e = %.4f" % e, 13, col, weight="700")
+    lift = 44 if vol == VMIN else 20          # 最緊密柱的標籤要讓開「現地」那條水平虛線
+    cv.text_px(cx, top - lift, "V = %.0f ml" % vol, 14, col, weight="700")
+    cv.text_px(cx, top - lift - 22, "e = %.4f" % e, 13, col, weight="700")
     cv.text_px(cx, BASE + 70, "γ_d = %.2f kN/m³" % gd, 12.5, C["muted"])
 seg(cv, (CXS[0] - BW / 2 - 150, BASE - VS * SCALE), (CXS[2] + BW / 2 + 12, BASE - VS * SCALE),
     C["member"], 1.8, "6 4")
@@ -77,10 +79,10 @@ cv.text_px(W_ / 2, H_ - 122,
            "因為 V_s 固定，e = (V − V_s)/V_s 對 V 是線性的，兩種算法必然給同一個答案：",
            13, C["text"])
 cv.text_px(W_ / 2, H_ - 96,
-           "體積法　D_r = (V_max − V)/(V_max − V_min) = (640 − 500)/(640 − 440) = %.3f" % DR_V,
+           "體積法　D_r = (V_{max} − V)/(V_{max} − V_{min}) = (640 − 500)/(640 − 440) = %.3f" % DR_V,
            14, C["bmd"], weight="700")
 cv.text_px(W_ / 2, H_ - 70,
-           "孔隙比法　D_r = (e_max − e)/(e_max − e_min) = (%.4f − %.4f)/(%.4f − %.4f) = %.3f"
+           "孔隙比法　D_r = (e_{max} − e)/(e_{max} − e_{min}) = (%.4f − %.4f)/(%.4f − %.4f) = %.3f"
            % (EMAX, E, EMAX, EMIN, DR), 14, C["load"], weight="700")
 cv.text_px(W_ / 2, H_ - 42,
            "攔錯用：體積最大＝最疏鬆＝D_r 0%，體積最小＝最緊密＝D_r 100%——鬆緊一旦搞反，答案變 30%。",

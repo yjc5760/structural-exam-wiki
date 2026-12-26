@@ -83,7 +83,7 @@ def g2():
     lay = [(0, 2.1, "#fffdf5", ""), (2.1, 3.0, "#e1f5fe", ""), (3.0, 4.9, "#f3ece6", "")]
     Y = lambda z: top + z/zm*H
     for z0, z1, c, _ in lay: b.append(R(20, Y(z0), 130, Y(z1) - Y(z0), {"#fffdf5": SAND, "#e1f5fe": "#cfe8f3", "#f3ece6": CLAY}[c], "#8d6e63", .8))
-    for z, t_ in ((1.05, "乾砂 γ_{d} 17.33"), (2.55, "毛細 S = 50%"), (3.95, "飽和黏土 17.65")): b.append(T(85, Y(z) + 4, t_, 11.5, INK))
+    for z, t_ in ((1.05, "乾砂 γ_{d} 17.33"), (2.55, "毛細 S = 50%"), (3.95, "飽和黏土 17.66")): b.append(T(85, Y(z) + 4, t_, 11.5, INK))
     for z, n in ((0, "A"), (2.1, "B"), (3.0, "C"), (4.9, "D")): b.append(T(160, Y(z) + 4, n, 12.5, PUR, "start", 700))
     b.append(T(85, Y(3.0) - 6, "▽", 12, BLU))
     X, _ = profile(b, 200, 170, top, H, zm, 100, lay, [([(s[0], 0), (s[1], 2.1), (s[2], 3), (s[3], 4.9)], INK, 2.6, None)], "σ (kPa)", (0, 50, 100))

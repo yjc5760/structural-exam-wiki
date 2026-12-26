@@ -12,13 +12,13 @@
 
 ## 核心公式
 
-正常壓密：$S_c = \dfrac{C_c H}{1+e_0}\log\dfrac{p_0'+\Delta p}{p_0'}$
+正常壓密：$S_c = \dfrac{C_c H}{1+e_0}\log_{10}\dfrac{p_0'+\Delta p}{p_0'}$
 
-過壓密（$p_0'+\Delta p \le p_c'$）：$S_c = \dfrac{C_r H}{1+e_0}\log\dfrac{p_0'+\Delta p}{p_0'}$
+過壓密（$p_0'+\Delta p \le p_c'$）：$S_c = \dfrac{C_r H}{1+e_0}\log_{10}\dfrac{p_0'+\Delta p}{p_0'}$
 
-過壓密跨越 $p_c'$：$S_c = \dfrac{C_r H}{1+e_0}\log\dfrac{p_c'}{p_0'} + \dfrac{C_c H}{1+e_0}\log\dfrac{p_0'+\Delta p}{p_c'}$
+過壓密跨越 $p_c'$：$S_c = \dfrac{C_r H}{1+e_0}\log_{10}\dfrac{p_c'}{p_0'} + \dfrac{C_c H}{1+e_0}\log_{10}\dfrac{p_0'+\Delta p}{p_c'}$
 
-時間關係：$T_v = C_v t / H_{dr}^2$，$U<60\%$ 時 $T_v=\frac{\pi}{4}\left(\frac{U}{100}\right)^2$；$U\ge60\%$ 時 $T_v = 1.781-0.933\log_{10}(100-U)$（兩式的 $U$ 都代**百分數**，如 50、90）。
+時間關係：$T_v = C_v t / H_{dr}^2$，$U<60\%$ 時 $T_v=\frac{\pi}{4}\left(\frac{U}{100}\right)^2$；$U\ge60\%$ 時 $T_v = 1.781-0.933\log_{10}(100-U)$（兩式的 $U$ 都代**百分數**，如 50、90）。排水路徑 $H_{dr}$：單向排水 $=H$（全厚），雙向排水 $=H/2$。任意時刻沉陷量 $S_t = U\cdot S_c$（$U$ 代小數）；沉陷公式的 $H$ 一律用全厚，與 $H_{dr}$ 無關。
 
 ## 步驟摘要
 

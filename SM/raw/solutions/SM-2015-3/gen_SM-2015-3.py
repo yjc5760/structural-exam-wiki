@@ -34,7 +34,7 @@ NC   = 5*(1+0.2*BW/LW)*(1+0.2*H/BW)            # 6.84
 NCAP = 7.5*(1+0.2*BW/LW)
 FS   = NC*CU/GH                                # 1.4978
 # 對照
-CBAR_DAS = (GS*KS*HS**2*math.tan(R(PHIS)) + (H-HS)*0.75*2*CU)/H
+CBAR_DAS = (GS*KS*HS**2*math.tan(R(PHIS)) + (H-HS)*0.75*2*CU)/(2*H)   # Peck 原式，分母 2H、n'=0.75 → 19.86
 N_DAS    = GH/CBAR_DAS
 PA_M04   = GH - 0.4*4*CBAR
 
@@ -121,8 +121,8 @@ PW2, PH2 = 720, 660
 
 
 def panel_profile():
-    xmin, xmax, ymin, ymax = -2.6, 10.4, -4.6, 9.6
-    L, Rm, T, Bm = 34, 34, 62, 96
+    xmin, xmax, ymin, ymax = -2.6, 10.4, -5.0, 9.0
+    L, Rm, T, Bm = 34, 34, 62, 150
     sx = min((PW2-L-Rm)/(xmax-xmin), (PH2-T-Bm)/(ymax-ymin))
     cv = Canvas(PW2, PH2, sx=sx, ox=L-xmin*sx, oy=Bm-ymin*sx, bg="#FFFFFF")
     cv.panel(title="等值參數怎麼來的", sub="砂土的摩擦抗力先換算成等值凝聚力，再與黏土加權")
@@ -134,13 +134,13 @@ def panel_profile():
     cv.text_px(cv.X(5.0), cv.Y(Yz(1.4)), "砂土　H_s = %g m、γ_s = %g、φ_s = %g°"
                % (HS, GS, PHIS), 12.5, C["accent"], weight="700")
     cv.text_px(cv.X(5.0), cv.Y(Yz(2.2)),
-               "C_us = ½γ_s·H_s·K_s·tanφ_s = %.2f kN/m²" % CUS, 12, C["muted"])
+               "C_{us} = ½γ_s·H_s·K_s·tanφ_s = %.2f kN/m²" % CUS, 12, C["muted"])
     cv.text_px(cv.X(5.0), cv.Y(Yz(5.4)), "黏土　γ_c = %g、C_u = %g kN/m²" % (GC, CU),
                12.5, C["member"], weight="700")
     cv.text_px(cv.X(5.0), cv.Y(Yz(9.6)), "開挖面 z = %g m（下方仍為黏土）" % H, 12,
                C["load"], weight="700")
     cv.dim((-1.55, Yz(H)), (-1.55, Yz(0)), "H = 8 m", off=0, color=C["dim"], size=12.5,
-           label_off=-14)
+           label_off=-26)
     cv.dim((-0.7, Yz(HS)), (-0.7, Yz(0)), "3 m", off=0, color=C["dim"], size=11.5,
            label_off=-12)
     rows = ["γ_{av} = (%g×%g + %g×%g)/8 = %.3f kN/m³　⇒　γ_{av}H = %.1f kN/m²"
@@ -149,9 +149,9 @@ def panel_profile():
             "N = γ_{av}H / C_{av} = %.1f / %.2f = %.2f ＞ 4 ⇒ 軟弱至中度黏土" % (GH, CBAR, NST),
             "p_a = max(γ_{av}H − 4C_{av}, 0.3γ_{av}H) = max(%.1f, %.1f) = %.1f kN/m²" % (PA1, PA2, PA)]
     for i, t in enumerate(rows):
-        cv.text_px(PW2/2, PH2-116+i*24, t, 12.5,
+        cv.text_px(PW2/2, PH2-112+i*23, t, 12.5,
                    C["load"] if i >= 2 else C["muted"], weight="700" if i >= 2 else "400")
-    cv.text_px(PW2/2, PH2-18, "（若改用 Das 的 Peck 原式，C_{av} = %.2f、N = %.2f ≤ 4 會判成堅硬黏土，見 §5）"
+    cv.text_px(PW2/2, PH2-18, "（對照：Peck 原式取 n′ = 0.75，C_{av} = %.2f、N = %.2f，仍 ＞ 4，分類不變，見 §5）"
                % (CBAR_DAS, N_DAS), 11.5, C["muted"])
     return cv
 
@@ -183,11 +183,11 @@ def panel_heave():
         cv.rect_px(x0, y-16, bw*val/peak, 32, col, 8)
         cv.text_px(x0+bw*val/peak-12, y, "%.1f" % val, 13, "#FFFFFF", anchor="end", weight="700")
         cv.text_px(x0+bw+14, y, "kN/m²", 11.5, C["muted"], anchor="start")
-    cv.text_px(40, y0+152, "FS = %.3f" % FS, 20, C["deform"], anchor="start", weight="700")
-    cv.text_px(190, y0+154, "（≥ 1.5，坑底不會隆起）", 12.5, C["muted"], anchor="start")
+    cv.text_px(40, y0+152, "FS = %.3f ≈ %.2f" % (FS, FS), 20, C["deform"], anchor="start", weight="700")
+    cv.text_px(262, y0+154, "（約等於 1.5，剛好達到門檻）", 12.5, C["muted"], anchor="start")
     note = ["這個 FS 反過來鎖定第一部分的 m 係數：",
             "Peck 的 m = 0.4 只用在「坑底軟弱正常壓密黏土、深厚、抗隆起偏低」的情況。",
-            "本題 FS = %.2f ≥ 1.5，不屬該情形，故 m = 1.0。" % FS,
+            "本題 FS ≈ %.2f，不屬該情形，故 m = 1.0。" % FS,
             "若誤取 m = 0.4：p_a = %.1f − 0.4×%.1f = %.1f kN/m²，是本解的 %.2f 倍。"
             % (GH, 4*CBAR, PA_M04, PA_M04/PA)]
     for i, t in enumerate(note):

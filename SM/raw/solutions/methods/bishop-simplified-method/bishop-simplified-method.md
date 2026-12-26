@@ -12,18 +12,20 @@
 
 ## 核心公式
 
-$$FS = \dfrac{\sum \dfrac{1}{m_\alpha}\left[c'b_i + (W_i - u_i b_i)\tan\phi'\right]}{\sum W_i \sin\alpha_i}$$
+$$FS = \dfrac{\sum \dfrac{1}{m_{\alpha i}}\left[c'b_i + (W_i - u_i b_i)\tan\phi'\right]}{\sum W_i \sin\alpha_i}$$
 
-其中 $m_\alpha = \cos\alpha_i\left(1+\dfrac{\tan\alpha_i\tan\phi'}{FS}\right)$，$b_i$ 為切片寬度。
+其中 $m_{\alpha i} = \cos\alpha_i\left(1+\dfrac{\tan\alpha_i\tan\phi'}{FS}\right)$，$b_i$ 為切片寬度。$\alpha_i$ 為切片底面傾角：底面順著滑動方向往下傾為**正**（坡頂側），坡趾附近底面反翹為**負**，$\sum W_i\sin\alpha_i$ 與 $m_{\alpha i}$ 都要帶正負號。
 
 ## 步驟摘要
 
 1. 切片劃分與重量、孔隙水壓計算步驟同 [[fellenius-method]]。
-2. 由於 $m_\alpha$ 本身含 $FS$，需先假設一個初始 $FS$（可用 Fellenius 法結果作為起始值）。
-3. 代入公式計算新的 $FS$，再代回 $m_\alpha$ 重新計算，反覆疊代直到前後兩次 $FS$ 收斂（通常差異 <0.001 即可）。
+2. 由於 $m_{\alpha i}$ 本身含 $FS$，需先假設一個初始 $FS$（可用 Fellenius 法結果作為起始值）。
+3. 代入公式計算新的 $FS$，再代回 $m_{\alpha i}$ 重新計算，反覆疊代直到前後兩次 $FS$ 收斂（通常差異 <0.001 即可）。
 4. 對每一組假設的滑動面重複疊代求 $FS$，再搜尋所有滑動面中的最小值，即為臨界安全係數。
-5. 疊代若不收斂（常發生於 $\alpha_i$ 過大或 $FS$ 初始值差異過大），應檢查切片幾何或改用更保守的初始 $FS$ 重新疊代。
+5. 每次疊代都檢查 $m_{\alpha i}$。$\alpha_i>0$ 時 $m_{\alpha i}$ 恆為正，不會發散；會出問題的是**坡趾處負傾角絕對值過大**的切片，$m_{\alpha i}\to0$ 或變負，使該片底面正向力與 $FS$ 失真（例：$\phi'=30^\circ$、$\alpha_i=-55^\circ$、$FS=0.7$ 時 $m_{\alpha i}=-0.102$）。
+   - $\alpha_i<0$ 時初始 $FS$ 取得愈小，$m_{\alpha i}$ 愈小，疊代愈容易發散；應改用**較大**的初始 $FS$ 重新疊代。
+   - 初始值只影響疊代過程，不影響收斂值。收斂後仍有 $m_{\alpha i}<0.2$ 時，表示這個滑動面不適合用本法：檢查坡趾幾何（滑動面出口是否太陡），或改用 Spencer、Morgenstern–Price 法。
 
 ## 常見陷阱
 
-疊代未收斂就直接採用初始假設值當作最終 FS；孔隙水壓修正與總應力法/有效應力法混用不一致；忘記對每個假設滑動面都重新疊代，直接套用同一組 $m_\alpha$。
+疊代未收斂就直接採用初始假設值當作最終 FS；孔隙水壓修正與總應力法/有效應力法混用不一致；忘記對每個假設滑動面都重新疊代，直接套用同一組 $m_{\alpha i}$；坡趾負傾角切片的 $\alpha_i$ 漏掉負號。

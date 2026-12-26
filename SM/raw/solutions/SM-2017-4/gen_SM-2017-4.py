@@ -8,11 +8,13 @@ from structdraw import Canvas, C, compose
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "figs")
 
 # ── 鑽探柱狀（深度上界, 下界, 分類, γt tf/m³, N）──────────
+# 表 4-1：S-1～S-10。同層多個試樣時，γt 取平均供覆土壓力計算，LOG_TXT 照表列出個別值。
 LAYERS = [(0.00, 1.24, "ML",    1.82, 1),
-          (1.24, 3.42, "ML-CL", 1.74, 2),
-          (3.42, 7.85, "ML",    1.82, 3),
+          (1.24, 3.42, "ML-CL", 1.74, 1),
+          (3.42, 7.85, "ML",    1.82, (2+3+3)/3.0),
           (7.85, 10.32, "CL",   1.86, 4),
-          (10.32, 16.50, "SM",  1.95, (14+12+14)/3.0)]
+          (10.32, 15.00, "SM",  (2.05+2.13)/2, (14+12+14)/3.0)]   # SM 在開挖面以下，γt 不進入計算
+LOG_TXT = [("1.82", "1"), ("1.74", "1"), ("1.81～1.83", "2、3、3"), ("1.86", "4"), ("2.05～2.13", "14、12、14、14")]
 GW = 1.0                    # γw tf/m³
 H_EXC = 8.0                 # 開挖深度
 D_TIP = 14.0                # 版樁底
@@ -105,19 +107,18 @@ def _lab(cv, x, y, txt, size, col, anchor="start", weight="700"):
 
 
 def _wt(cv, x, y, col):
-    cv.polygon([(x-0.34, y), (x+0.34, y), (x, y-0.55)], "none", col, 2.0)
-    cv.line((x-0.24, y-0.78), (x+0.24, y-0.78), col, 1.7)
+    cv.polygon([(x-0.30, y+0.46), (x+0.30, y+0.46), (x, y)], "none", col, 2.0)     # ▽ 尖端落在水面線上
 
 
 # ══════════════════════════════════════════════════════════
 # 圖一：剖面與三個檢核面
 # ══════════════════════════════════════════════════════════
 def fig1():
-    W1, H1, ZT = 1420, 820, 16.6
+    W1, H1, ZT = 1420, 780, 15.0
     cv = Canvas(W1, H1, sx=38.0, ox=700, oy=68, bg=C["panel"])
     cv.panel()
     Yz = lambda z: (ZT - z)
-    XLOG, XL, XR = -16.4, -11.4, 13.4     # 柱狀圖欄 / 地層左緣 / 右緣
+    XLOG, XL, XR = -17.0, -11.4, 13.4     # 柱狀圖欄 / 地層左緣 / 右緣
 
     LC = {"ML": "rgba(180,83,9,0.13)", "ML-CL": "rgba(180,83,9,0.20)",
           "CL": "rgba(46,125,111,0.20)", "SM": "rgba(124,58,237,0.14)"}
@@ -135,36 +136,36 @@ def fig1():
 
     # ── 柱狀圖欄（左側獨立欄位，不與剖面重疊）──
     _seg(cv, cv.X(XL), cv.Y(Yz(0)), cv.X(XL), cv.Y(Yz(ZT)), C["border"], 1.4)
-    for a_, b_, cls, g, n in LAYERS:
+    for (a_, b_, cls, g, n), (tg, tn_) in zip(LAYERS, LOG_TXT):
         b2 = min(b_, ZT)
         ym = cv.Y(Yz((a_+b2)/2))
         cv.text_px(cv.X(XLOG)+6, ym-9, "%s　GL−%.2f ~ −%.2f" % (cls, a_, b2), 11.5,
                    C["text"], anchor="start", weight="700")
         cv.text_px(cv.X(XLOG)+6, ym+10,
-                   "γ_t = %.2f　N = %s" % (g, ("%.3f（S-7/8/9 平均）" % n) if cls == "SM" else "%g" % n),
+                   "γ_t = %s　N = %s" % (tg, tn_),
                    11.5, C["muted"], anchor="start")
 
     # 水位
     _wt(cv, -8.2, Yz(WT_D), C["deform"])
     cv.line((XL, Yz(WT_D)), (0, Yz(WT_D)), C["deform"], 1.8, dash="7 5")
-    cv.text_px(cv.X(-7.6), cv.Y(Yz(WT_D))-16, "設計水位 GL−%.1f m" % WT_D, 12,
+    cv.text_px(cv.X(-7.6), cv.Y(Yz(WT_D))-14, "設計水位 GL−%.1f m" % WT_D, 12,
                C["deform"], anchor="start", weight="700")
     cv.line((XL, Yz(WT_M)), (0, Yz(WT_M)), C["muted"], 1.5, dash="4 5")
-    cv.text_px(cv.X(XL)+8, cv.Y(Yz(WT_M))-9, "（鑽探實測水位 GL−%.2f m）" % WT_M, 11,
+    cv.text_px(cv.X(-9.6), cv.Y(Yz(WT_M))-10, "（鑽探實測水位 GL−%.2f m）" % WT_M, 11,
                C["muted"], anchor="start")
 
     # 地表超載
     for k in range(5):
         x = -8.6 + k*1.9
         cv.arrow((x, Yz(-1.05)), (x, Yz(-0.12)), C["load"], 2.0, 8)
-    cv.text_px(cv.X(-4.9), cv.Y(Yz(0))-34, "q = %.1f tf/m²" % Q, 12, C["load"],
-               anchor="start", weight="700")
+    cv.text_px(cv.X(-4.8), cv.Y(Yz(0))-54, "q = %.1f tf/m²" % Q, 12, C["load"],
+               anchor="middle", weight="700")
 
     # ── (二) 管湧：最高流線 ──
     cv.arrow((-0.45, Yz(WT_D)), (-0.45, Yz(D_TIP-0.3)), C["load"], 2.6, 9)
     cv.line((-0.45, Yz(D_TIP-0.3)), (0.45, Yz(D_TIP-0.3)), C["load"], 2.6)
     cv.arrow((0.45, Yz(D_TIP-0.3)), (0.45, Yz(H_EXC+0.2)), C["load"], 2.6, 9)
-    cv.text_px(cv.X(-0.72), cv.Y(Yz(2.4)), "D_{out} = %.1f m" % P_OUT, 11.5,
+    cv.text_px(cv.X(-0.95), cv.Y(Yz(2.4)), "D_{out} = %.1f m" % P_OUT, 11.5,
                C["load"], anchor="end", weight="700")
     cv.text_px(cv.X(0.72), cv.Y(Yz(12.6)), "D_{in} = %.1f m" % P_IN, 11.5,
                C["load"], anchor="start", weight="700")
@@ -180,15 +181,15 @@ def fig1():
         x = 0.9 + k*1.7
         cv.arrow((x, Yz(Z_CLSM+1.0)), (x, Yz(Z_CLSM+0.10)), C["load"], 2.0, 8)
     cv.line((0.06, Yz(Z_CLSM)), (XR, Yz(Z_CLSM)), C["load"], 2.2, dash="8 5")
-    cv.text_px(cv.X(6.8), cv.Y(Yz(Z_CLSM))+18,
+    cv.text_px(cv.X(XR)-24, cv.Y(Yz(Z_CLSM))+40,
                "受壓面 GL−%.2f m（CL / SM 交界）" % Z_CLSM, 12, C["load"],
-               anchor="start", weight="700")
+               anchor="end", weight="700")
 
     # ── (四) 隆起破壞面：以最下階支撐為圓心、半徑 X = ℓ + D 的圓弧（2026-11-15 勘誤）──
     cv.poly(arc_pts(Yz), C["accent"], 2.8, dash="9 6")
     cv.line((0, Yz(Z_STRUT)), (-X_ARC, Yz(Z_STRUT)), C["accent"], 1.4, dash="3 4")
     _dot(cv, cv.X(0), cv.Y(Yz(Z_STRUT)), 5, C["accent"])
-    cv.text_px(cv.X(-0.3), cv.Y(Yz(Z_STRUT))+20, "圓心＝最下階支撐 GL−%.1f m" % Z_STRUT, 11.5,
+    cv.text_px(cv.X(-0.95), cv.Y(Yz(Z_STRUT))+18, "圓心＝最下階支撐 GL−%.1f m" % Z_STRUT, 11.5,
                C["accent"], anchor="end", weight="700")
     cv.text_px(cv.X(-7.0), cv.Y(Yz(Z_STRUT))-9, "X = ℓ + D = %.1f m" % X_ARC, 11.5,
                C["accent"], anchor="middle", weight="700")

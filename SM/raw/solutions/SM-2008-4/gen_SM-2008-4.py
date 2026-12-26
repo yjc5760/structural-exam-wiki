@@ -64,9 +64,9 @@ def fig_problem():
     cv.arrow((9.4, 4.4), (5.9, 5.1), C["muted"], 1.4, 7)
     cv.arrow((-2.4, 4.2), (-4.0, 4.2), C["load"], 2.6, 9)
     cv.math_px(cv.X(-2.2), cv.Y(4.2), "K_{h}W", 13, C["load"], anchor="start", weight="700")
-    cv.text_px(cv.X(-3.2), cv.Y(3.4), "Kh = 0.2（取向坡外）", 11.5, C["load"])
+    cv.text_px(cv.X(-4.3), cv.Y(3.4), "Kh = 0.2（取向坡外）", 11.5, C["load"], anchor="start")
     # 7.5 m（#1）
-    xd = -4.8
+    xd = -5.4
     cv.dim((xd, 0), (xd, H_B), "7.5 m", 0, C["dim"], 12.5, label_off=-26)
     cv.line((xd - 0.3, H_B), (B[0], H_B), C["dim"], 0.9, dash="2 3")
     return cv
@@ -80,8 +80,8 @@ compose([fig_problem()],
 
 # ═══ fig-2-forces：解題圖解（階段 E，2026-11-15）══════════════════════
 # 數值取自解析 §4 Step 1–6（盲解一致，2026-11-15）。
-W_ = 503.24; FH = 100.65; TD = 400.58; NN = 320.81; CL = 126.10; NTAN = 170.58; FS1 = 0.74; P_ANC = 346.09; T_ANC = 692.18
-L_AC = 12.610
+W_ = 503.27; FH = 100.65; TD = 400.61; NN = 320.83; CL = 126.11; NTAN = 170.59; FS1 = 0.74; P_ANC = 346.10; T_ANC = 692.20
+L_AC = 12.611
 def fig_forces():
     W, H = 1040, 470
     cv = Canvas(W, H, bg="#FFFFFF", **fit(W, H, (-9.0, C_[0] + 14.0), (-2.6, C_[1] + 3.5), 30, 30, 20, 20))
@@ -95,7 +95,7 @@ def fig_forces():
     cv.arrow(G, (G[0], G[1] - W_ * k), C["text"], 3.0)
     cv.text_px(cv.X(G[0]) + 6, cv.Y(G[1] - W_ * k) + 4, "W = %.1f" % W_, 12, C["text"], anchor="start", weight="700")
     cv.arrow(G, (G[0] - FH * k, G[1]), C["load"], 3.0)
-    cv.text_px(cv.X(G[0] - FH * k) - 6, cv.Y(G[1]) - 12, "KhW = %.1f（向坡外）" % FH, 12, C["load"], anchor="end", weight="700")
+    cv.text_px(cv.X(1.4), cv.Y(G[1]), "KhW = %.1f（向坡外）" % FH, 12, C["load"], anchor="end", weight="700")
     # AC 上的分量：畫在 AC 外側（平行偏移），驅動與抗滑分開兩條
     def on_ac(s, off):
         return (A[0] + (C_[0] - A[0]) * s - nn[0] * off, A[1] + (C_[1] - A[1]) * s - nn[1] * off)
@@ -108,7 +108,7 @@ def fig_forces():
     b0 = on_ac(0.22, 2.2)
     b1 = (b0[0] + up[0] * R_ * k, b0[1] + up[1] * R_ * k)
     cv.arrow(b0, b1, C["bmd"], 3.2)
-    cv.text_px(cv.X(b0[0]) - 8, cv.Y(b0[1]) + 10, "抗滑 = cL + N tan28° = %.1f + %.1f = %.1f" % (CL, NTAN, R_), 12, C["bmd"], anchor="end", weight="700")
+    cv.text_px(cv.X(b0[0]) - 8, cv.Y(b0[1]) + 24, "抗滑 = cL + N tan28° = %.1f + %.1f = %.1f" % (CL, NTAN, R_), 12, C["bmd"], anchor="end", weight="700")
     p0 = on_ac(0.62, 0)
     q = (p0[0] - nn[0] * NN * k, p0[1] - nn[1] * NN * k)
     cv.arrow(q, p0, C["deform"], 3.2)
@@ -121,7 +121,7 @@ def fig_forces():
     cv.text_px(cv.X(h0[0] - d[0] * 3.0) - 6, cv.Y(h0[1] - d[1] * 3.0) - 10, "㈡ 地錨 T/2 = %.1f kN/m（垂直 AC）" % P_ANC, 12, C["accent"], anchor="end", weight="700")
     cv.text_px(cv.X(A[0] - 0.4), cv.Y(A[1] + 0.4), "A", 14, C["text"], weight="700", anchor="end")
     cv.text_px(cv.X(B[0] - 0.3), cv.Y(B[1] + 0.4), "B", 14, C["text"], weight="700", anchor="end")
-    cv.text_px(cv.X(C_[0]), cv.Y(C_[1] - 0.7), "C", 14, C["text"], weight="700", anchor="start")
+    cv.text_px(cv.X(C_[0]), cv.Y(C_[1] + 0.5), "C", 14, C["text"], weight="700", anchor="middle")
     cv.text_px(cv.X(C_[0] + 1.5), cv.Y(C_[1] + 2.4), "㈠ FS = %.1f / %.1f = %.2f" % (R_, TD, FS1), 13.5, C["text"], anchor="start", weight="700")
     cv.text_px(cv.X(C_[0] + 1.5), cv.Y(C_[1] + 1.4), "㈡ 1.2 × %.1f = %.1f + (T/2) tan28°" % (TD, R_), 12.5, C["text"], anchor="start")
     cv.text_px(cv.X(C_[0] + 1.5), cv.Y(C_[1] + 0.5), "→ T = %.0f kN／支（間距 2 m）" % T_ANC, 12.5, C["accent"], anchor="start", weight="700")

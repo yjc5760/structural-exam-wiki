@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """SM-2022-1 圖解。數值取自 SM-2022-1.md §4(二) 計算表格。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 from geo import tag_px
 
-OUT = "/tmp/sd/out/SM-2022-1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 由 SM-2022-1 §4(二) 計算表格 ────────────────────────
@@ -150,23 +151,38 @@ seg((PXn(0), PYn(0)), (PXn(0), PYn(1)), C["muted"], 1.9)
 cv.text_px((PXn(0) + PXn(1)) / 2, PYn(0) + 34, "含水量 ω  →", 13.5, C["text"])
 cv.text_px(PXn(0) - 56, (PYn(0) + PYn(1)) / 2, "γ_d  ↑", 13.5, C["text"])
 
-def bell(x0, y0, amp, wid):
-    return [(PXn(x), PYn(y0 + amp * math.exp(-((x - x0) / wid) ** 2)))
-            for x in [i / 300 for i in range(301)]]
-
-STD = (0.60, 0.10, 0.46, 0.22)      # 標準夯實（示意）
-MOD = (0.42, 0.10, 0.68, 0.20)      # 改良夯實（示意）：左移＋上移
-curve(bell(*STD), C["bmd"], 3.6)
-curve(bell(*MOD), C["load"], 3.6, "10 6")
+# 示意模型：γ_d/γ_w = G_s/(1 + ωG_s/S)，S(ω) = S_max·[1 − exp(−(ω/a)³)]。
+# 能量大 → a 小 → 同一含水量下飽和度較高；濕側兩條都趨近 S = S_max，貼著 ZAV 收斂而不交叉。
+GS_, SMAX = 2.70, 0.93
+W0, W1 = 0.055, 0.265               # 橫軸含水量範圍（只供繪圖，不標數值）
+G0, G1 = 1.30, 2.08                 # 縱軸 γ_d/γ_w 範圍（同上）
+nx = lambda w: (w - W0) / (W1 - W0)
+ny = lambda g: (g - G0) / (G1 - G0)
+gd = lambda w, a: GS_ / (1 + w * GS_ / (SMAX * (1 - math.exp(-(w / a) ** 3))))
+zav = lambda w: GS_ / (1 + w * GS_)
+ws = [W0 + (W1 - W0) * i / 600 for i in range(601)]
+AS, AM = 0.130, 0.098               # 標準／改良
+def comp(a):
+    pts = [(PXn(nx(w)), PYn(ny(gd(w, a)))) for w in ws if 0 <= ny(gd(w, a)) <= 1]
+    wp = max(ws, key=lambda w: gd(w, a))
+    return pts, nx(wp), ny(gd(wp, a))
+pS, xS, yS = comp(AS)
+pM, xM, yM = comp(AM)
+assert all(gd(w, AM) > gd(w, AS) for w in ws)      # 全程不交叉
+curve([(PXn(nx(w)), PYn(ny(zav(w)))) for w in ws if 0 <= ny(zav(w)) <= 1], C["muted"], 2.0, "2 4")
+cv.text_px(PXn(0.60), PYn(0.80), "零空氣孔隙線 ZAV（S = 100%）", 12.5, C["muted"], anchor="start")
+curve(pS, C["bmd"], 3.6)
+curve(pM, C["load"], 3.6, "10 6")
+STD = (xS, 0.0, yS, 0); MOD = (xM, 0.0, yM, 0)
 for (x0, y0, amp, wid), col, lab, ax, dxp in [
-        (STD, C["bmd"], "標準夯實（能量小）", "start", 20),
+        (STD, C["bmd"], "標準夯實（能量小）", "middle", 0),
         (MOD, C["load"], "改良夯實（能量大）", "end", -20)]:
     px, py = PXn(x0), PYn(y0 + amp)
     cv.parts.append('<circle cx="%.2f" cy="%.2f" r="7.0" fill="%s" stroke="#FFFFFF" '
                     'stroke-width="2.4"/>' % (px, py, col))
     seg((px, py), (px, PYn(0)), col, 1.4, "3 4")
     seg((PXn(0), py), (px, py), col, 1.4, "3 4")
-    tag_px(cv, px + dxp, py - (46 if col == C["load"] else 24), lab, 13, col, anchor=ax)
+    tag_px(cv, px + dxp, py + (-20 if col == C["load"] else 40), lab, 13, col, anchor=ax)
 # 移動方向箭頭
 cv.parts.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="3.2" '
                 'stroke-linecap="round"/>' % (PXn(STD[0]) - 8, PYn(STD[1] + STD[2]) - 8,
@@ -176,9 +192,9 @@ cv.parts.append('<polygon points="%s" fill="%s"/>' % (
         PXn(MOD[0]) + 6, PYn(MOD[1] + MOD[2]) + 4,
         PXn(MOD[0]) + 26, PYn(MOD[1] + MOD[2]) + 10,
         PXn(MOD[0]) + 18, PYn(MOD[1] + MOD[2]) + 26), C["accent"]))
-tag_px(cv, (PXn(STD[0]) + PXn(MOD[0])) / 2 - 30,
-       (PYn(STD[1] + STD[2]) + PYn(MOD[1] + MOD[2])) / 2 - 34,
-       "能量↑ ⇒ 曲線往「左上」移", 13.5, C["accent"])
+cv.text_px(PXn(0.60), PYn(0.92), "能量↑ ⇒ 峰值往「左上」移", 13.5,
+           C["accent"], anchor="start", weight="700")
+cv.text_px(PXn(1) - 4, PYn(0.16), "濕側：兩線沿 ZAV 收斂，不交叉", 12, C["muted"], anchor="end")
 # OMC / γdmax 的位移方向
 cv.parts.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="2.4"/>'
                 % (PXn(STD[0]), PYn(0) - 14, PXn(MOD[0]) + 10, PYn(0) - 14, C["muted"]))
@@ -189,7 +205,7 @@ cv.parts.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" strok
 cv.text_px(PXn(0) + 66, (PYn(STD[1] + STD[2]) + PYn(MOD[1] + MOD[2])) / 2,
            "γ_{d,max} 增加", 12.5, C["muted"])
 
-cv.text_px(W / 2, 32, "圖 3　夯實能量增加，曲線往左上移", 17.5, C["text"], weight="700")
+cv.text_px(W / 2, 32, "圖 3　夯實能量增加，曲線的峰值往左上移", 17.5, C["text"], weight="700")
 cv.text_px(W / 2, 58, "本圖為趨勢示意，兩軸皆無因次、不含數值——考題只問方向", 12.5, C["muted"])
 cv.text_px(W / 2, H - 96, "E = W · h · N · L / V", 15.5, C["text"], weight="700")
 cv.text_px(W / 2, H - 72,
@@ -198,7 +214,7 @@ cv.text_px(W / 2, H - 44,
            "攔錯用：方向只有一種——OMC 往左（減少）、γ_{d,max} 往上（增加）。", 13,
            C["accent"], weight="700")
 cv.text_px(W / 2, H - 20,
-           "物理原因：能量大時，較低含水量即可克服土粒間摩擦而重排；記成「右下移」是最常見的失分。",
+           "濕側土已近飽和，多給的能量擠不出水，所以兩線靠攏；能量大時，較低含水量即可克服土粒間摩擦而重排。",
            12.5, C["muted"])
 cv.save(OUT + "/SM-2022-1-fig-3-energy-shift.svg")
 

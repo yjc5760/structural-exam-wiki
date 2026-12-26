@@ -4,11 +4,12 @@
 但所有判準（C_u、C_c 的界限、A 線與 U 線公式）皆為 USCS／ASTM D2487 之規範值；
 圖上標示的 D_10／D_30／D_{60} 與 C_u／C_c 一律由所繪曲線本身反算，不是手打。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 from geo import tag_px, seg, curve, dot, hmonotone
 
-OUT = "/tmp/sd/out/SM-2023-1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 自訂示範級配（非考題數據）──────────────────────────
@@ -152,10 +153,14 @@ curve(cv, [(QX(ll), QY(A_LINE(ll))) for ll in [l / 2 for l in range(40, 201)]
 curve(cv, [(QX(ll), QY(U_LINE(ll))) for ll in [l / 2 for l in range(16, 201)]
            if 0 <= U_LINE(ll) <= 60], C["member"], 2.4, "8 5")
 seg(cv, (QX(50), QY(0)), (QX(50), QY(60)), C["muted"], 2.0, "6 5")
-cv.text_px(QX(50), QY(58) - 4, "LL = 50", 12, C["muted"], weight="700")
-for pi in (4, 7):
-    seg(cv, (QX(0), QY(pi)), (QX(A_LINE and (pi / 0.73 + 20)), QY(pi)), C["muted"], 1.4, "3 4")
-cv.text_px(QX(29), QY(5.5), "CL-ML", 11.5, C["muted"], weight="700")
+cv.text_px(QX(50), QY(60) - 12, "LL = 50", 12, C["muted"], weight="700")
+# CL-ML 區：PI = 4～7 且介於 U 線與 A 線之間（ASTM D2487）
+xU = lambda pi: pi / 0.90 + 8
+xA = lambda pi: pi / 0.73 + 20
+cv.parts.append('<polygon points="%s" fill="rgba(180,83,9,0.28)" stroke="%s" stroke-width="1.4" '
+                'stroke-dasharray="3 3"/>' % (" ".join("%.1f,%.1f" % (QX(x), QY(p)) for x, p in
+                ((xU(4), 4), (xA(4), 4), (xA(7), 7), (xU(7), 7))), C["accent"]))
+cv.text_px(QX((xU(5.5) + xA(5.5)) / 2), QY(5.5), "CL-ML", 11, C["accent"], weight="700")
 tag_px(cv, QX(72), QY(A_LINE(72)) + 26, "A 線　PI = 0.73(LL − 20)", 13, C["load"])
 tag_px(cv, QX(40), QY(U_LINE(40)) - 22, "U 線　PI = 0.9(LL − 8)（上界）", 12.5, C["member"])
 for ll_, pi_, lab in ((33, 13, "CL"), (74, 44, "CH"), (42, 4.5, "ML"), (74, 16, "MH")):
@@ -166,9 +171,9 @@ tag_px(cv, QX(LL) + 16, QY(PI), "示範點 (LL = %g, PI = %g) ⇒ CL" % (LL, PI)
 
 cv.text_px(W_ / 2, 34, "圖 2　塑性指數是「一條軸上的一段」，塑性圖是它的分類用途", 17.5,
            C["text"], weight="700")
-cv.text_px(W_ / 2, 60, "⚠ SL / PL / LL 為自訂示範值；A 線與 U 線為 USCS（ASTM D2487）規範式",
+cv.text_px(W_ / 2, 60, "⚠ SL / PL / LL 為自訂示範值；A 線與 U 線為 USCS（ASTM D2487）規範式；橘色區 CL-ML 為 PI = 4～7",
            12.5, C["muted"])
-cv.text_px(W_ / 2, 296, "（三）～（四）塑性圖：同一個 PI，落在 A 線上下代表完全不同的土", 15,
+cv.text_px(W_ / 2, 296, "（一）續　塑性圖：同一個 PI，落在 A 線上下代表完全不同的土", 15,
            C["text"], weight="700")
 cv.text_px(W_ / 2, H_ - 148,
            "示範點 (LL = 45, PI = 23)：A 線在此為 0.73×(45−20) = 18.25，點在其上；"
@@ -182,7 +187,7 @@ cv.text_px(W_ / 2, H_ - 96,
 cv.text_px(W_ / 2, H_ - 68,
            "U 線是經驗上界：任何試驗點落在 U 線之上，代表試驗有誤，應重做。", 12.5, C["muted"])
 cv.text_px(W_ / 2, H_ - 42,
-           "（五）壓縮指數 C_c 與本圖的曲率係數 C_c 同符號但意義完全不同——"
+           "另：（五）壓縮指數 C_c 與圖 1 的曲率係數 C_c 同符號但意義完全不同——"
            "前者是 e–log p′ 的斜率，", 12.5, C["muted"])
 cv.text_px(W_ / 2, H_ - 18,
            "圖解見 SM-2003-2 圖 3；作答時可把曲率係數寫成 C_z 以免混淆。", 12.5, C["muted"])

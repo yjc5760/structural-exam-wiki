@@ -71,7 +71,8 @@ DH, D = 3.5, 6.0
 I = DH / (DH + 2 * D)                              # 0.2258
 KA1 = round(math.tan(math.radians(45 - 13)) ** 2, 3)  # φ 26°，0.390（與 §4 同取三位）
 KA2, KP2 = 1 / 3, 3.0
-GA1 = 18.8 - GW + I * GW; GA2 = 19.6 - GW + I * GW; GP2 = 19.6 - GW - I * GW
+IGW = round(I * GW, 3)                             # 2.215，與 §4 同取三位
+GA1 = 18.8 - GW + IGW; GA2 = 19.6 - GW + IGW; GP2 = 19.6 - GW - IGW
 s05 = 16.0 * 0.5; s4 = s05 + 3.5 * GA1; s10 = s4 + 6.0 * GA2
 PA = [(0, 0), (0.5, KA1 * s05), (4.0, KA1 * s4), (4.0, KA2 * s4), (10.0, KA2 * s10)]
 PP10 = KP2 * 6.0 * GP2
@@ -96,35 +97,35 @@ def fig_pressure():
     out = []
     for kind in ("earth", "water"):
         sx = 50.0
-        cv = Canvas(W2, H2, sx=sx, ox=(300 if kind == "earth" else 400), oy=80, bg=C["panel"])
+        cv = Canvas(W2, H2, sx=sx, ox=(300 if kind == "earth" else 240), oy=80, bg=C["panel"])   # 與考卷同向：開挖側在左、背填側在右
         Yz = lambda z: 10.4 - z
         if kind == "earth":
-            cv.panel("(a) 土壓力圖（有效應力 × K）", sub="主動畫在牆左、被動畫在牆右；水壓另畫")
+            cv.panel("(a) 土壓力圖（有效應力 × K）", sub="主動畫在背填側（右）、被動畫在開挖側（左）；水壓另畫")
             S = 3.6 / PP10 * 1.0        # kPa → m（被動 136 kPa 約 3.6 m）
             S = 3.8 / 136.35
-            cv.polygon([(-p * S * 4, Yz(z)) for z, p in PA] + [(0, Yz(10)), (0, Yz(0))],
+            cv.polygon([(p * S * 4, Yz(z)) for z, p in PA] + [(0, Yz(10)), (0, Yz(0))],
                        "rgba(220,38,38,0.20)", C["load"], 2.2)
-            cv.polygon([(0, Yz(4)), (PP10 * S, Yz(10)), (0, Yz(10))], "rgba(37,99,235,0.18)", C["deform"], 2.2)
-            for z, p, dy in ((0.5, PA[1][1], -2), (4.0, PA[2][1], -8), (4.0, PA[3][1], 14), (10.0, PA[4][1], 4)):
-                cv.text_px(cv.X(-p * S * 4) - 6, cv.Y(Yz(z)) + dy, "%.2f" % p, 11.5, C["load"], anchor="end", weight="700")
-            cv.text_px(cv.X(PP10 * S) + 6, cv.Y(Yz(10)) + 4, "%.2f" % PP10, 11.5, C["deform"], anchor="start", weight="700")
-            cv.text_px(cv.X(-1.9), cv.Y(Yz(2.2)), "主動（×4 放大）", 12, C["load"], anchor="middle", weight="700")
-            cv.text_px(cv.X(1.3), cv.Y(Yz(8.4)), "被動", 12, C["deform"], anchor="middle", weight="700")
-            cv.text_px(cv.X(1.3), cv.Y(Yz(8.4)) + 17, "γ' − iγw = %.3f" % GP2, 11, C["muted"], anchor="middle")
+            cv.polygon([(0, Yz(4)), (-PP10 * S, Yz(10)), (0, Yz(10))], "rgba(37,99,235,0.18)", C["deform"], 2.2)
+            for z, p, dy in ((0.5, PA[1][1], -11), (4.0, PA[2][1], -8), (4.0, PA[3][1], 12), (10.0, PA[4][1], 4)):
+                cv.text_px(cv.X(p * S * 4) + (18 if dy == 12 else 6), cv.Y(Yz(z)) + dy, "%.2f" % p, 11.5, C["load"], anchor="start", weight="700")
+            cv.text_px(cv.X(-PP10 * S) - 4, cv.Y(Yz(10)) + 14, "%.2f" % PP10, 11.5, C["deform"], anchor="start", weight="700")
+            cv.text_px(cv.X(2.6), cv.Y(Yz(2.2)), "主動（×4 放大）", 12, C["load"], anchor="middle", weight="700")
+            cv.text_px(cv.X(-1.3), cv.Y(Yz(8.6)), "被動", 12, C["deform"], anchor="middle", weight="700")
+            cv.text_px(cv.X(-1.3), cv.Y(Yz(8.6)) + 17, "γ' − iγw = %.3f" % GP2, 11, C["muted"], anchor="middle")
         else:
             cv.panel("(b) 淨水壓力圖（u_A − u_P）", sub="沿壁線性水頭損失：開挖面最大、版樁底 O 為 0")
             S = 3.2 / UN4
-            cv.polygon([(0, Yz(0.5)), (-UN4 * S, Yz(4)), (0, Yz(10))], "rgba(14,116,144,0.20)", C["deform"], 2.2)
-            cv.text_px(cv.X(-UN4 * S) - 6, cv.Y(Yz(4)) + 4, "%.2f kPa" % UN4, 12, C["deform"], anchor="end", weight="700")
-            cv.text_px(cv.X(-2.5), cv.Y(Yz(8.7)), "i = ΔH/(H_w + 2D)", 11.5, C["muted"], anchor="middle")
-            cv.text_px(cv.X(-2.5), cv.Y(Yz(8.7)) + 17, "= 3.5/15.5 = %.4f" % I, 11.5, C["muted"], anchor="middle")
+            cv.polygon([(0, Yz(0.5)), (UN4 * S, Yz(4)), (0, Yz(10))], "rgba(14,116,144,0.20)", C["deform"], 2.2)
+            cv.text_px(cv.X(UN4 * S) + 6, cv.Y(Yz(4)) + 4, "%.2f kPa" % UN4, 12, C["deform"], anchor="start", weight="700")
+            cv.text_px(cv.X(2.8), cv.Y(Yz(8.7)), "i = ΔH/(H_w + 2D)", 11.5, C["muted"], anchor="middle")
+            cv.text_px(cv.X(2.8), cv.Y(Yz(8.7)) + 17, "= 3.5/15.5 = %.4f" % I, 11.5, C["muted"], anchor="middle")
         # 牆、地面、水位
         cv.line((0, Yz(0)), (0, Yz(10)), C["member"], 4.5)
-        cv.line((-4.4, Yz(0)), (0, Yz(0)), C["member"], 1.4)
-        cv.line((0, Yz(4)), (4.4 if kind == "earth" else 1.8, Yz(4)), C["member"], 1.4)
-        cv.line((-4.4, Yz(0.5)), (0, Yz(0.5)), C["deform"], 1.2, dash="6 4")
-        cv.text_px(cv.X(-4.3), cv.Y(Yz(0.5)) - 6, "背側水位 0.5 m", 10.5, C["deform"], anchor="start")
-        cv.text_px(cv.X(0.2), cv.Y(Yz(4)) - 6, "開挖面＝坑內水位 4 m", 10.5, C["muted"], anchor="start")
+        cv.line((4.4, Yz(0)), (0, Yz(0)), C["member"], 1.4)
+        cv.line((0, Yz(4)), (-4.4, Yz(4)), C["member"], 1.4)
+        cv.line((4.4, Yz(0.5)), (0, Yz(0.5)), C["deform"], 1.2, dash="6 4")
+        cv.text_px(cv.X(4.3), cv.Y(Yz(0.5)) + 12, "背側水位 0.5 m", 10.5, C["deform"], anchor="end")
+        cv.text_px(cv.X(-0.2), cv.Y(Yz(4)) - 9, "開挖面＝坑內水位 4 m", 10.5, C["muted"], anchor="end")
         cv.dot((0, Yz(10)), 5, fill=C["member"])
         cv.text_px(cv.X(0) + 8, cv.Y(Yz(10)) + 18, "O（z = 10 m）", 11.5, C["member"], anchor="start", weight="700")
         out.append(cv)

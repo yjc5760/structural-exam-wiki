@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-26（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正；2026-12-26 補充 SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正同步）
+> 更新時間：2026-12-26（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正；2026-12-26 補充 SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正同步，以及 SM 全科 100 題＋8 份 `methods/` 題解稽核處理）
 
 ---
 
@@ -103,6 +103,10 @@
 - **ERROR 修正**：`SA-2008-2` 更正 8 個端剪力數值（`5.368 / 4.632 / 4.445 / 2.755 kN`），`SA/wiki/queries/audit-ledger-SA.json` 狀態設為 `fixed`（待複驗）。
 - **ISSUE 與圖檔修正（8 題）**：`SA-2009-3`、`SA-2014-3`、`SA-2026-3` 改用 `beamfig.frame_figure` 重繪（補入 `SA-2009-3`、`SA-2011-2`、`SA-2026-3` 之 `figs/_lib/beamfig.py`）；`SA-2007-1`、`SA-2013-1`、`SA-2014-1` 清除草稿獨白；`SA-2013-3`、`SA-2025-3` 修正完成。
 - **MINOR 與下游同步**：24 題 MINOR、4 份 `methods/`（`compatibility`、`matrix-displacement`、`moment-distribution`、`slope-deflection`）及額外順手修補（`SA-2008-3`、`SA-2012-1`、`SA-2014-1` §5、`SA-2016-1` 積分上下限）全數落地，並同步重建受影響 `SA/study/problems-view/*.html`、講義／教材／單元總覽 HTML＋PDF、`SA/dashboard-data.js`、`SA/study/frequency-SA.html`、`SA/SUBJECT.md`、`SA/raw/json/question_index.json` 與 `kb/`（細目見 `SA/wiki/queries/log.md`）。
+
+### 2. SM 全科 100 題＋8 份 `methods/` 題解稽核處理（`ERRATA-AUDIT`）
+- 1 ERROR（`pile-capacity-method` 負摩擦力）、4 份 methods ISSUE、16 題 ISSUE 與 MINOR 全數處理；最終答案都不變，只有 `SM-2008-4`、`SM-2020-1` 的捨入更新。
+- 重繪與補圖、6 支 `verify_SM-*.py`、題目頁、講義 U1-4／U3-3、教科書 U3-3、單元總覽 U1-5／U3-3、`SM/dashboard-data.js` 與 `kb/` 同步（細目見 `SM/wiki/queries/log.md`）。
 
 ---
 

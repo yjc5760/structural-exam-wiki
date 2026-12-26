@@ -115,7 +115,7 @@ FR  = CA * B + SV * round(math.tan(math.radians(DEL)), 4)      # 374.73（§4 ta
 
 def fig_fbd():
     W, Hp = 1300, 780
-    XL, XR = -2.2, 11.6
+    XL, XR = -3.0, 11.6
     cv = Canvas(W, Hp, bg="#FFFFFF", **fit(W, Hp, (XL, XR), (-2.4, HV + 1.2), 40, 40, 40, 40))
     top = T_BASE + H_STEM
     # 土塊（踵上，虛擬背內）
@@ -130,9 +130,9 @@ def fig_fbd():
     cv.line((-1.2, D_F), (L_TOE - 0.02, D_F), C["member"], 1.8)
     # 虛擬背
     cv.line((B, 0), (B, HV), C["accent"], 2.2, dash="8 5")
-    cv.text_px(cv.X(B) + 6, cv.Y(HV) - 16, "虛擬背（過踵端鉛直面）", 12, C["accent"], anchor="start", weight="700")
+    cv.text_px(cv.X(B) - 16, cv.Y(HV) - 44, "虛擬背（過踵端鉛直面）", 12, C["accent"], anchor="start", weight="700")
     cv.dim((B + 2.4, 0), (B + 2.4, HV), "H' = %.3f m" % HV, 0, C["accent"], 12.5, label_off=46)
-    cv.text_px(cv.X(B + 2.9), cv.Y(HV * 0.62), "H' = 0.96 + 7.5 + 3.5·tan12°", 12, C["accent"], anchor="start")
+    cv.text_px(cv.X(B + 2.55), cv.Y(HV * 0.62), "H' = 0.96 + 7.5 + 3.5·tan12°", 12, C["accent"], anchor="start")
     # 土壓分布：沿虛擬背三角形、平行地表
     s = 0.034
     ux, uy = _ca, math.sin(math.radians(ALPHA))
@@ -143,7 +143,7 @@ def fig_fbd():
         y = HV * (1 - k / 7)
         pp = KA * G1 * (HV - y)
         cv.arrow((xo + s * pp * ux, y + s * pp * uy), (xo + 0.05 * ux, y + 0.05 * uy), C["load"], 1.1, 6)
-    cv.text_px(cv.X(xo + s * pb * ux) + 6, cv.Y(s * pb * uy) + 2, "Ka·γ1·H' = %.1f kPa" % pb, 11.5, C["load"], anchor="start")
+    cv.text_px(cv.X(xo + 0.2), cv.Y(-0.3), "底部 Ka·γ1·H' = %.1f kPa" % pb, 11.5, C["load"], anchor="start")
     L = 2.9
     cv.arrow((B + L * ux, HV / 3 + L * uy), (B + 0.04, HV / 3), C["load"], 3.6, 13)
     tag_px(cv, cv.X(B + 2.9), cv.Y(HV / 3 + 0.9), "Pa = %.2f kN/m（平行地表 12°，@ H'/3 = %.3f m）" % (PA, HV / 3), 12, C["load"], anchor="start")

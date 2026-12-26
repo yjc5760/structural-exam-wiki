@@ -110,8 +110,8 @@ r2 = lambda x: float(Decimal(repr(x)).quantize(Decimal("0.01"), ROUND_HALF_UP)) 
 G_D = r2(2.65 / (1 + 0.5) * GW)                    # 17.33
 G_M = r2((2.65 + S_CAP * 0.5) / (1 + 0.5) * GW)    # 18.97
 E3 = 0.42 * 2.71
-G_SAT = 17.65                                      # §4 取 17.65（精算 17.655，差異可忽略）
-S_B = r2(G_D * H1); S_C = r2(S_B + r2(G_M * H2)); S_D = r2(S_C + r2(G_SAT * H3))   # 36.39、53.46、87.00
+G_SAT = 17.66                                      # §4 取 17.66（精算 17.655）
+S_B = r2(G_D * H1); S_C = r2(S_B + r2(G_M * H2)); S_D = r2(S_C + r2(G_SAT * H3))   # 36.39、53.46、87.01
 U_B = r2(-S_CAP * GW * H2)                          # −4.41（B 毛細區側）
 U_D = r2(GW * H3)                                   # 18.64
 

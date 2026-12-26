@@ -19,7 +19,7 @@ SU     = 30.0     # 基礎黏土不排水剪力強度
 GAM_C  = 23.5     # 混凝土單位重
 
 # ── L2（§4）──────────────────────────────────────────────
-RUN    = B - B_TOE - B_TOP            # 牆身斜面水平投影 = 3.0（尺寸鏈閉合的關鍵）
+RUN    = B - B_TOE - B_TOP            # 牆身斜面水平投影 = 3.0（由讀定的 B 推得，考卷未標）
 H_STEM = H - T_BASE                   # 牆身高 = 6.0
 KA     = math.tan(Rad(45 - PHI/2))**2 # 1/3
 SIG_A  = KA*GAM_S*H                   # 牆底處主動土壓力 39.667
@@ -59,7 +59,7 @@ def fig1():
     sx = min((PW-L-R)/(xmax-xmin), (PH-T-Bm)/(ymax-ymin))
     cv = Canvas(PW, PH, sx=sx, ox=L-xmin*sx, oy=Bm-ymin*sx, bg="#FFFFFF")
     cv.panel(title="考卷附圖的向量重繪：尺寸線到底量到哪裡",
-             sub="四個標註量必須彼此閉合，這是判別讀法對錯的唯一依據")
+             sub="判別依據是尺寸線兩端箭頭的落點；考卷附圖垂直方向未按比例，量坡度無效")
     ground(cv, xmin+0.35, xmax-0.35)
     cv.polygon(WALL, "rgba(148,163,184,0.30)", C["member"], 2.6)
     cv.text_px(cv.X(9.9), cv.Y(H*0.80), "砂土", 14, C["accent"], weight="700")
@@ -67,13 +67,14 @@ def fig1():
     cv.text_px(cv.X(9.9), cv.Y(H*0.80)+40, "φ' = %g°" % PHI, 12, C["muted"])
     cv.text_px(cv.X(9.9), cv.Y(-1.35), "黏土", 13.5, C["member"], weight="700")
     cv.text_px(cv.X(9.9), cv.Y(-1.35)+20, "S_u = %g kPa" % SU, 12.5, C["muted"])
-    cv.text_px(cv.X(5.85), cv.Y(H*0.30), "混凝土", 13, C["muted"], weight="700", anchor="end")
-    cv.text_px(cv.X(5.85), cv.Y(H*0.30)+19, "γ = %g kN/m³" % GAM_C, 11.5, C["muted"],
-               anchor="end")
+    cv.text_px(cv.X(B-0.12), cv.Y(H*0.62), "混凝土", 12.5, C["muted"], weight="700", anchor="end")
+    cv.text_px(cv.X(B-0.12), cv.Y(H*0.62)+18, "γ = %g" % GAM_C, 11, C["muted"], anchor="end")
+    cv.text_px(cv.X(B-0.12), cv.Y(H*0.62)+34, "kN/m³", 11, C["muted"], anchor="end")
 
     # ── 考卷上實際標註的四個量（紅＝關鍵、灰＝次要）──
     cv.dim((-1.95, 0), (-1.95, H), "7 m", off=0, color=C["load"], size=14, label_off=-17)
-    cv.text_px(cv.X(-1.95)-19, cv.Y(H/2.0)+21, "牆頂→底版底面", 11.5, C["load"])
+    cv.text_px(cv.X(-1.95)-12, cv.Y(H/2.0)+24, "牆頂→", 11.5, C["load"], anchor="end")
+    cv.text_px(cv.X(-1.95)-12, cv.Y(H/2.0)+41, "底版底面", 11.5, C["load"], anchor="end")
     cv.dim((0, -2.45), (B, -2.45), "6 m", off=0, color=C["load"], size=14, label_off=16)
     cv.text_px(cv.X(B/2.0), cv.Y(-2.45)+34, "底版左緣→牆背面", 11.5, C["load"])
     cv.dim((-0.62, 0), (-0.62, T_BASE), "1 m", off=0, color=C["dim"], size=12, label_off=-13)
@@ -81,7 +82,7 @@ def fig1():
            size=12, label_off=-13)
     cv.dim((B-B_TOP, H+0.58), (B, H+0.58), "2 m", off=0, color=C["dim"], size=12, label_off=-13)
 
-    # ── 圖上沒有標、由尺寸鏈導出的兩個量（accent 色）──
+    # ── 圖上沒有標、由上列尺寸推得的兩個量（accent 色）──
     cv.line((B_TOE, T_BASE), (B_TOE, -1.35), C["accent"], 1.3, dash="5 4")
     cv.line((B-B_TOP, H), (B-B_TOP, -1.35), C["accent"], 1.3, dash="5 4")
     cv.dim((B_TOE, -1.15), (B-B_TOP, -1.15), "3 m", off=0,
@@ -94,14 +95,14 @@ def fig1():
     cv.text_px(cv.X(B+0.90)+17, cv.Y((T_BASE+H)/2.0)+20, "牆身（導出）", 11.5,
                C["accent"], anchor="start")
 
-    rows = [("尺寸鏈閉合檢核（正確讀法）",
-             "趾部 1 ＋ 斜面投影 3 ＋ 牆頂 2 ＝ 底寬 6 ✓　　牆身 6 ＋ 底版 1 ＝ 總高 7 ✓",
+    rows = [("正確讀法：追箭頭落點",
+             "7 m 下箭頭在底版「底面」→ H = 7；6 m 左箭頭在底版「左緣」→ B = 6",
              C["member"]),
             ("若把 6 m 讀成「牆身底寬」（B = 7）",
-             "斜面投影須為 7 − 1 − 2 ＝ 4 m，斜率變 4 : 6，與圖上 1 : 2 的斜面不符 ×",
+             "把 6 m 的左箭頭看成停在牆身；但它落在底版左緣（趾尖）×",
              C["load"]),
             ("若把 7 m 讀成「牆身高」（H = 8）",
-             "牆身須為 7 m，斜面變 3 : 7，同樣與圖形矛盾 ×", C["load"])]
+             "把 7 m 的下箭頭看成停在底版頂面；但它落在底版底面 ×", C["load"])]
     for i, (a, b, col) in enumerate(rows):
         y = PH - 100 + i*26
         cv.text_px(26, y, a, 12.5, col, anchor="start", weight="700")
@@ -134,8 +135,8 @@ def panel_fbd():
     cv.text_px(cv.X(13.5), cv.Y(YA)+76, "σ_A = K_A·γ·H = %.2f kN/m²" % SIG_A,
                12.5, C["load"], anchor="end")
     cv.arrow((B+SIG_A*ps+1.3, YA), (B+0.15, YA), C["load"], 4.2, 13)
-    cv.text_px(cv.X(13.5), cv.Y(YA)+34, "P_A = ½·K_A·γ·H² = %.2f kN/m" % PA,
-               13.5, C["load"], anchor="end", weight="700")
+    cv.text_px(cv.X(13.1), cv.Y(YA)+34, "P_A = ½·K_A·γ·H² = %.2f kN/m" % PA,
+               12.5, C["load"], anchor="end", weight="700")
     cv.text_px(cv.X(13.5), cv.Y(YA)+55, "作用點 H/3 = %.3f m" % YA,
                12, C["muted"], anchor="end")
 
@@ -166,7 +167,7 @@ def panel_fbd():
 
 def panel_bars():
     cv = Canvas(PW, PH, sx=1, bg="#FFFFFF")
-    cv.panel(title="兩種讀圖結果的差距", sub="數字都「看起來合理」，只有尺寸鏈能分辨")
+    cv.panel(title="兩種讀圖結果的差距", sub="尺寸都加得起來、數字都「看起來合理」，只有追箭頭落點能分辨")
     rows = [("正確讀法　H = 7 m、B = 6 m", PA, R_SLIDE, FS, True),
             ("誤讀　H = 8 m、B = 7 m", PA_BAD, R_BAD, FS_BAD, False)]
     peak = max(max(r[1], r[2]) for r in rows)

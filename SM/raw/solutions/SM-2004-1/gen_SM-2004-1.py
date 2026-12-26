@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """SM-2004-1 圖解。數值取自 SM-2004-1.md §4／§5。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 from geo import tag_px, seg, curve, dot, vbar
 
-OUT = "/tmp/sd/out/SM-2004-1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 由 SM-2004-1 §4 解得 ────────────────────────────────
@@ -81,7 +82,7 @@ cv.text_px(W_ / 2, H_ - 122,
            "空氣由 {:.1f} cm³ 減為 {:.1f} cm³（少了一半），飽和度才從 {:.1f}% 升到 95%。"
            .format(VA0, VA1, S0 * 100), 13.5, C["text"], weight="700")
 cv.text_px(W_ / 2, H_ - 96,
-           "但總體積只縮 {:.2f}%（944 → {:.1f} cm³）——因為原本空氣本來就只佔 {:.1f}%。"
+           "但總體積只縮 {:.2f}%（944 → {:.1f} cm³）——因為空氣本來就只佔 {:.1f}%。"
            .format(SHRINK * 100, V1, VA0 / V0 * 100), 13, C["muted"])
 cv.text_px(W_ / 2, H_ - 66,
            "攔錯用：「含水量不改變」是題目明講的條件，所以 V_w 那一格不能動；", 13,

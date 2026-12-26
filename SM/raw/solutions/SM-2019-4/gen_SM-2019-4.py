@@ -17,7 +17,8 @@ ZT = 2*C_/GAM*math.tan(R(45 + PHI/2))
 
 A = (0.0, 0.0)
 E = (-H*math.tan(R(TH)), H)
-D = (E[0] + ZT*math.tan(R(TH)), E[1] - ZT)
+_d = ZT/(1 + math.tan(R(TH))*math.tan(R(AL)))     # D 在牆背與「地表下移 Z_t」線的交點（該處地表比 E 高）
+D = (E[0] + _d*math.tan(R(TH)), E[1] - _d)
 L_AD = math.hypot(D[0]-A[0], D[1]-A[1])          # 牆面有效接觸長度
 
 
@@ -98,7 +99,7 @@ def fig1():
     cv.line(E, (A[0]-2.95, E[1]), C["dim"], 1.0, dash="3 3")
     cv.dim((FF[0]+0.55, FF[1]), (FF[0]+0.55, BB[1]), "Z_t", off=0, color=C["load"],
            size=14, label_off=13)
-    cv.text_px(cv.X((A[0]+BB[0])/2.0)+16, cv.Y((A[1]+BB[1])/2.0)+20,
+    cv.text_px(cv.X((A[0]+BB[0])/2.0)+58, cv.Y((A[1]+BB[1])/2.0)+20,
                "AB：c 作用面", 12.5, C["accent"], weight="700")
     cv.text_px(cv.X((A[0]+D[0])/2.0)-13, cv.Y((A[1]+D[1])/2.0), "AD：c_a 作用面",
                12.5, C["accent"], anchor="end", weight="700")
@@ -140,7 +141,7 @@ def fig2():
     cv.panel(title="力多邊形：五力首尾相連必須閉合",
              sub="W、C、C_a 大小方向已知先畫；R、P 只知方向，由兩條射線的交點定出")
     cv.polygon(pts[:-1] + [pts[-1]], "rgba(148,163,184,0.10)", "none")
-    OFFS = {"W": 0.155, "C": 0.13, "C_a": 0.42, "R": 0.135, "P": 0.10}
+    OFFS = {"W": 0.155, "C": -0.15, "C_a": -0.17, "R": 0.135, "P": 0.10}
     for i, (lab, m, a, col) in enumerate(seq):
         p0, p1 = pts[i], pts[i+1]
         cv.arrow(p0, p1, col, 3.6 if lab in ("R", "P") else 3.0, 11)

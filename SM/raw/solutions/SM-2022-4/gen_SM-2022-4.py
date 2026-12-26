@@ -54,113 +54,105 @@ DL = L3 + L4                           # 7.1244
 # ══════════════════════════════════════════════════════════
 # 圖一：淨壓力分布（A-C-D-E-F-G-B）
 # ══════════════════════════════════════════════════════════
+# E 以下：先朝開挖側增加到 F，再反向經過零到樁底 G（力與力矩平衡推得，即考卷四次式的來源）
+P5 = SV9*KP + GP*L3*DK                 # 472.77
+P3E = RATE*L4                          # 242.81（若一路增加到樁底的值）
+P4G = P5 + RATE*L4                     # 715.58（樁底、填土側）
+L5 = (P3E*L4 - 2*PT)/(P3E + P4G)       # 1.3476（反向段高度）
+ZF = L4 - L5                           # F 在 E 下方 5.104 m
+PF = RATE*ZF                           # 192.1
+
+
 def fig1():
-    W1, H1 = 1240, 820
-    PSC = 0.075                        # 1 kPa = 0.075 繪圖公尺（等向縮放必需）
-    Pq = lambda q: q*PSC
+    W1, H1 = 1240, 860
+    PSU, PSL = 0.075, 0.0125           # 壓力縮尺（m/kPa）：E 以上放大 6 倍，E 處為零故可換縮尺
     ZTOT = L1 + L2 + DL
-    cv = Canvas(W1, H1, sx=40.0, ox=320, oy=100, bg=C["panel"])
+    ZE = L1 + L2 + L3
+    cv = Canvas(W1, H1, sx=42.0, ox=560, oy=110, bg=C["panel"])
     Yz = lambda z: (ZTOT - z)          # 深度 → 模型 y（向上為正）
     cv.panel()
-
-    XG, XR = -6.4, 19.6
-    # 土層底色（牆左側為原地層；右側 z<9 已開挖）
-    cv.polygon([(XG, Yz(0)), (XR, Yz(0)), (XR, Yz(L1)), (XG, Yz(L1))],
-               "rgba(180,83,9,0.10)")
-    cv.polygon([(XG, Yz(L1)), (XR, Yz(L1)), (XR, Yz(L1+L2)), (XG, Yz(L1+L2))],
-               "rgba(29,78,216,0.07)")
+    XG, XR = -13.0, 15.6
+    # 右側為填土、左側為開挖（與考卷附圖同向）
+    cv.polygon([(0, Yz(0)), (XR, Yz(0)), (XR, Yz(L1)), (0, Yz(L1))], "rgba(180,83,9,0.10)")
+    cv.polygon([(0, Yz(L1)), (XR, Yz(L1)), (XR, Yz(L1+L2)), (0, Yz(L1+L2))], "rgba(29,78,216,0.07)")
+    cv.polygon([(XG, Yz(L1)), (0, Yz(L1)), (0, Yz(L1+L2)), (XG, Yz(L1+L2))], "rgba(29,78,216,0.10)")
     cv.polygon([(XG, Yz(L1+L2)), (XR, Yz(L1+L2)), (XR, Yz(ZTOT)), (XG, Yz(ZTOT))],
                "rgba(107,118,132,0.12)")
-    for z in (0, L1, L1+L2):
-        cv.line((XG, Yz(z)), (XR, Yz(z)), C["muted"], 1.6)
-
-    # 開挖（牆右側、開挖面以上挖除）
-    cv.polygon([(0.05, Yz(L1+L2)), (XR, Yz(L1+L2)), (XR, Yz(0)), (0.05, Yz(0))],
-               "#FFFFFF", "none")
-    cv.polygon([(0.05, Yz(L1+L2)), (XR, Yz(L1+L2)), (XR, Yz(L1)), (0.05, Yz(L1))],
-               "rgba(29,78,216,0.10)")
-    cv.line((0.05, Yz(L1+L2)), (XR, Yz(L1+L2)), C["member"], 2.6)
-
-    # 鋼板樁
-    cv.line((0, Yz(0)), (0, Yz(ZTOT)), C["member"], 5.4)
-
-    # 水位符號（兩側同高，皆在 z = 3 m）
-    for xw in (-4.6, 3.0):
+    cv.line((0, Yz(0)), (XR, Yz(0)), C["member"], 2.2)
+    cv.line((XG, Yz(L1)), (XR, Yz(L1)), C["deform"], 1.4, dash="7 4")
+    cv.line((0, Yz(L1+L2)), (XR, Yz(L1+L2)), C["muted"], 1.2, dash="4 4")
+    cv.line((XG, Yz(L1+L2)), (0, Yz(L1+L2)), C["member"], 2.6)
+    for xw in (-6.0, 10.0):
         yw = Yz(L1)
-        cv.polygon([(xw-0.30, yw), (xw+0.30, yw), (xw, yw-0.46)], "none", C["deform"], 2.0)
-        cv.line((xw-0.21, yw-0.64), (xw+0.21, yw-0.64), C["deform"], 1.7)
-    cv.text_px(cv.X(3.0)+22, cv.Y(Yz(L1))-4, "兩側水位同高 ⇒ 靜水壓抵銷", 12,
-               C["deform"], anchor="start", weight="700")
+        cv.polygon([(xw-0.30, yw+0.46), (xw+0.30, yw+0.46), (xw, yw)], "none", C["deform"], 2.0)
+    cv.text_px(cv.X(-5.4), cv.Y(Yz(L1))-14, "兩側水位同高 ⇒ 靜水壓抵銷", 12, C["deform"],
+               anchor="start", weight="700")
+    cv.line((0, Yz(0)), (0, Yz(ZTOT)), C["member"], 5.4)      # 鋼板樁
 
-    # ── 主動側（左）：A(0) – C – D – E ──
-    cv.polygon([(0, Yz(0)), (-Pq(PA2), Yz(L1)), (-Pq(PA3), Yz(L1+L2)),
-                (0, Yz(L1+L2+L3))], "rgba(192,57,43,0.24)", C["load"], 2.4)
+    # ── E 以上：淨主動（填土側，推向開挖側）──
+    cv.polygon([(0, Yz(0)), (PA2*PSU, Yz(L1)), (PA3*PSU, Yz(L1+L2)), (0, Yz(ZE))],
+               "rgba(192,57,43,0.24)", C["load"], 2.4)
     for k in range(7):
         z = (L1+L2)*(k+0.5)/7.0
-        q = PA2*z/L1 if z <= L1 else PA2 + (PA3-PA2)*(z-L1)/L2
-        cv.arrow((-Pq(q), Yz(z)), (-0.04, Yz(z)), C["load"], 1.5, 6)
+        q_ = PA2*z/L1 if z <= L1 else PA2 + (PA3-PA2)*(z-L1)/L2
+        cv.arrow((q_*PSU, Yz(z)), (0.06, Yz(z)), C["load"], 1.5, 6)
+    # ── E–F–H：淨被動（開挖側，推向填土側）；H–G：反向（填土側，推向開挖側）──
+    zF, zH = ZE + ZF, ZE + ZF + L5*PF/(PF + P4G)
+    cv.polygon([(0, Yz(ZE)), (-PF*PSL, Yz(zF)), (0, Yz(zH))], "rgba(29,78,216,0.22)", C["deform"], 2.4)
+    cv.polygon([(0, Yz(zH)), (P4G*PSL, Yz(ZTOT)), (0, Yz(ZTOT))], "rgba(192,57,43,0.24)", C["load"], 2.4)
+    for k in range(4):
+        z = ZE + ZF*(k+0.9)/4.0
+        cv.arrow((-RATE*(z-ZE)*PSL, Yz(z)), (-0.06, Yz(z)), C["deform"], 1.5, 6)
+    for t in (0.45, 0.8):
+        z = zH + (ZTOT-zH)*t
+        cv.arrow((P4G*PSL*t, Yz(z)), (0.06, Yz(z)), C["load"], 1.5, 6)
+    cv.line((-PF*PSL, Yz(zF)), (-P3E*PSL, Yz(ZTOT)), C["deform"], 1.3, dash="4 4")
+    cv.text_px(cv.X(-P3E*PSL)-8, cv.Y(Yz(ZTOT))-8, "若不反向會到 %.1f kPa（錯）" % P3E, 11, C["muted"], anchor="end")
 
-    # ── 淨被動側（右）：E 之下線性增加，斜率 γ′(Kp−Ka) ──
-    pb = RATE*L4
-    cv.polygon([(0, Yz(L1+L2+L3)), (Pq(pb), Yz(ZTOT)), (0, Yz(ZTOT))],
-               "rgba(29,78,216,0.22)", C["deform"], 2.4)
-    for k in range(5):
-        z = (L1+L2+L3) + L4*(k+0.6)/5.0
-        cv.arrow((Pq(RATE*(z-L1-L2-L3)), Yz(z)), (0.04, Yz(z)), C["deform"], 1.5, 6)
-
-    # 節點
     def node(x, z, lab, col, dx=0, dy=0, an="start"):
         cv.dot((x, Yz(z)), 4.8, fill=col)
         cv.text_px(cv.X(x)+dx, cv.Y(Yz(z))+dy, lab, 12.5, col, anchor=an, weight="700")
-    node(0, 0, "A", C["load"], -12, -8, "end")
-    node(-Pq(PA2), L1, "C　p_{a2} = %.3f kPa" % PA2, C["load"], -12, -8, "end")
-    node(-Pq(PA3), L1+L2, "D　p_{a3} = %.3f kPa" % PA3, C["load"], -12, 16, "end")
-    node(0, L1+L2+L3, "E", C["accent"], -14, 12, "end")
-    node(Pq(pb), ZTOT, "F　%.1f kPa" % pb, C["deform"], 12, 0, "start")
-
-    # E 點與 L3
-    cv.text_px(cv.X(0.7), cv.Y(Yz(L1+L2+L3))-4,
-               "E：淨壓力 = 0，L_3 = p_{a3} / [γ′(K_p − K_a)] = %.4f m" % L3,
+    node(0, 0, "A", C["load"], 10, -12)
+    node(PA2*PSU, L1, "C　p_{a2} = %.3f kPa" % PA2, C["load"], 12, 16)
+    node(PA3*PSU, L1+L2, "D　p_{a3} = %.3f kPa" % PA3, C["load"], 12, -12)
+    node(0, ZE, "E", C["accent"], -12, 4, "end")
+    node(-PF*PSL, zF, "F　%.1f kPa（E 下 %.3f m）" % (PF, ZF), C["deform"], -12, 0, "end")
+    node(P4G*PSL, ZTOT, "G　p_4 = %.1f kPa" % P4G, C["load"], 10, -4)
+    cv.text_px(cv.X(0), cv.Y(Yz(ZTOT))+18, "B（樁底）", 12, C["member"], weight="700")
+    cv.text_px(cv.X(1.0), cv.Y(Yz(ZE))+8, "E：淨壓力 = 0，L_3 = p_{a3}/[γ′(K_p − K_a)] = %.4f m" % L3,
                12.5, C["accent"], anchor="start", weight="700")
-    cv.line((0.35, Yz(L1+L2)), (0.35, Yz(L1+L2+L3)), C["accent"], 2.4)
+    cv.text_px(cv.X(5.0), cv.Y(Yz(zH))+2, "淨壓力反向段高 L_5 = %.3f m" % L5, 12, C["muted"], anchor="start")
 
-    # 合力 P 與力臂 z_c（對 E 取）
-    zbar_depth = (L1+L2+L3) - ZB
-    cv.dot((-Pq(PA3*0.52), Yz(zbar_depth)), 6.6, fill=C["load"])
-    cv.text_px(cv.X(-2.35), cv.Y(Yz(zbar_depth))-10,
-               "P = %.3f kN/m" % PT, 13.5, C["load"], anchor="end", weight="700")
-    cv.text_px(cv.X(-2.35), cv.Y(Yz(zbar_depth))+11,
-               "z_c = %.4f m（距 E）" % ZB, 12, C["muted"], anchor="end")
-    cv.line((-2.30, Yz(zbar_depth)), (-Pq(PA3*0.52)-0.06, Yz(zbar_depth)),
-            C["load"], 1.3, dash="4 3")
-    cv.line((-Pq(PA3*0.52), Yz(zbar_depth)), (-Pq(PA3*0.52), Yz(L1+L2+L3)),
-            C["load"], 1.5, dash="5 4")
+    # 合力 P 與力臂（對 E 取）
+    zb = ZE - ZB
+    qx = (PA2 + (PA3-PA2)*(zb-L1)/L2)*PSU
+    cv.arrow((qx+2.4, Yz(zb)), (qx+0.1, Yz(zb)), C["load"], 4.0, 12)
+    cv.text_px(cv.X(qx+2.6), cv.Y(Yz(zb))-9, "P = %.3f kN/m" % PT, 13.5, C["load"], anchor="start", weight="700")
+    cv.text_px(cv.X(qx+2.6), cv.Y(Yz(zb))+12, "作用點距 E：z_c = %.4f m" % ZB, 12, C["muted"], anchor="start")
 
-    # 深度尺寸鏈
-    cv.dim((XG+0.45, Yz(0)), (XG+0.45, Yz(L1)), "L1 = 3 m", off=0)
-    cv.dim((XG+0.45, Yz(L1)), (XG+0.45, Yz(L1+L2)), "L2 = 6 m", off=0)
-    cv.dim((XG+0.45, Yz(L1+L2)), (XG+0.45, Yz(ZTOT)), "DL = 7.12 m", off=0)
+    xd = XR - 0.5
+    cv.dim((xd, Yz(0)), (xd, Yz(L1)), "L1 = 3 m", off=0, label_off=38, size=13)
+    cv.dim((xd, Yz(L1)), (xd, Yz(L1+L2)), "L2 = 6 m", off=0, label_off=38, size=13)
+    cv.dim((xd, Yz(L1+L2)), (xd, Yz(ZTOT)), "DL = 7.12 m", off=0, label_off=48, size=13)
 
-    # 參數說明（放在開挖側空白處）
-    tx = 6.6
-    cv.text_px(cv.X(tx), cv.Y(Yz(1.0)), "砂土：γ = 16.5 kN/m³、φ = 38°", 13,
-               C["accent"], anchor="start", weight="700")
-    cv.text_px(cv.X(tx), cv.Y(Yz(1.0))+22,
-               "K_a = tan²(45° − φ/2) = %.4f" % KA, 12, C["muted"], anchor="start")
-    cv.text_px(cv.X(tx), cv.Y(Yz(1.0))+42,
-               "K_p = tan²(45° + φ/2) = %.4f" % KP, 12, C["muted"], anchor="start")
-    cv.text_px(cv.X(tx), cv.Y(Yz(1.0))+62,
-               "K_p − K_a = %.4f" % DK, 12, C["muted"], anchor="start")
-    cv.text_px(cv.X(tx), cv.Y(Yz(4.6)), "水面下：γ_{sat} = 19.3 ⇒ γ′ = %.2f kN/m³" % GP,
-               13, C["deform"], anchor="start", weight="700")
-    cv.text_px(cv.X(tx), cv.Y(Yz(4.6))+22,
-               "淨壓力變化率 γ′(K_p − K_a) = %.3f kPa/m" % RATE, 12,
-               C["muted"], anchor="start")
-    cv.text_px(cv.X(tx), cv.Y(Yz(7.4)), "開挖面（坑內）", 12.5, C["member"],
-               anchor="start", weight="700")
-    cv.text_px(cv.X(tx), cv.Y(Yz(11.6)), "壓力縮尺：1 kPa = %.3f m（與深度同一比例）" % PSC,
-               11.5, C["muted"], anchor="start")
-
+    # 參數說明（開挖側上方空白處）
+    tx = -12.6
+    for i, (t, col, w) in enumerate([
+            ("砂土：γ = 16.5、γ_{sat} = 19.3 kN/m³、φ′ = 38°", C["accent"], "700"),
+            ("K_a = %.4f　K_p = %.4f　K_p − K_a = %.4f" % (KA, KP, DK), C["muted"], "400")]):
+        cv.text_px(cv.X(tx), cv.Y(Yz(0.6))+i*21, t, 12.5, col, anchor="start", weight=w)
+    for i, (t, col, w) in enumerate([
+            ("水面下：γ′ = 19.3 − 9.81 = %.2f kN/m³" % GP, C["deform"], "700"),
+            ("淨壓力變化率 γ′(K_p − K_a) = %.3f kPa/m" % RATE, C["muted"], "400"),
+            ("p_4 = p_5 + γ′(K_p − K_a)L_4 = %.1f + %.1f = %.1f kPa" % (P5, P3E, P4G), C["muted"], "400")]):
+        cv.text_px(cv.X(tx), cv.Y(Yz(4.6))+i*21, t, 12.5, col, anchor="start", weight=w)
+    cv.text_px(cv.X(tx), cv.Y(Yz(L1+L2))-14, "開挖側（坑內開挖面）", 12.5, C["member"], anchor="start", weight="700")
+    cv.text_px(cv.X(7.0), cv.Y(Yz(0))-14, "填土側", 12.5, C["member"], anchor="start", weight="700")
+    cv.text_px(cv.X(tx), cv.Y(Yz(L1+L2+1.2)), "壓力縮尺：E 以上放大 6 倍", 11.5, C["muted"], anchor="start")
+    # 平衡自我檢查
+    fx = PT - 0.5*P3E*L4 + 0.5*(P3E + P4G)*L5
+    mb = PT*(L4 + ZB) - 0.5*P3E*L4*L4/3 + 0.5*(P3E + P4G)*L5*L5/3
+    assert abs(fx) < 0.05 and abs(mb) < 0.5, (fx, mb)
     return cv
 
 
@@ -342,8 +334,8 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     c1 = fig1()
     compose([c1], title="SM-2022-4　懸臂式鋼板樁：淨土壓力分布與零淨壓力點",
-            sub="γ = 16.5、γ_sat = 19.3、φ = 38°；L1 = 3 m、L2 = 6 m",
-            note="陷阱：零淨壓力點 E 不在開挖面上，而在其下 %.4f m；合力 P 與力臂 z_c 都要對 E 取。" % L3,
+            sub="γ = 16.5、γsat = 19.3、φ = 38°；L1 = 3 m、L2 = 6 m",
+            note="陷阱：零淨壓力點 E 不在開挖面上，而在其下 %.4f m；合力 P 與力臂都要對 E 取。" % L3,
             path=os.path.join(OUT, "SM-2022-4-fig-1-net-pressure.svg"))
     compose(fig2(), title="SM-2022-4　四次式求根與設計貫入深度",
             sub="f(L4) = L4⁴ + A1·L4³ − A2·L4² − A3·L4 − A4 = 0，只取正實根",

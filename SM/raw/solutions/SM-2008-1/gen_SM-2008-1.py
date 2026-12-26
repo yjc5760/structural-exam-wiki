@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """SM-2008-1 圖解。數值取自 SM-2008-1.md §4 與 §5 之可行性檢核。"""
 import sys, math, os
-sys.path.insert(0, "/tmp/sd")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))          # SM/raw/solutions/geo.py
 from geo import *
 from geo import tag_px, seg, curve, dot, vbar
 
-OUT = "/tmp/sd/out/SM-2008-1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figs")
 os.makedirs(OUT, exist_ok=True)
 
 # ── 由 SM-2008-1 §4／§5 解得 ────────────────────────────
@@ -124,7 +125,7 @@ for y in [17, 18, 19, 20, 21, 22]:
 seg(cv, (PX(XL), PY(YL)), (PX(XR), PY(YL)), C["muted"], 1.9)
 seg(cv, (PX(XL), PY(YL)), (PX(XL), PY(YH)), C["muted"], 1.9)
 cv.text_px((PX(XL) + PX(XR)) / 2, PY(YL) + 44, "含水量 ω（%）", 13.5, C["text"])
-cv.text_px(PX(XL) - 84, (PY(YL) + PY(YH)) / 2, "乾單位重 γ_d（kN/m³）", 13.5, C["text"])
+cv.text_px(PX(XL) - 78, (PY(YL) + PY(YH)) / 2, "乾單位重 γ_d（kN/m³）", 13.5, C["text"])
 
 ws = [XL + i * (XR - XL) / 300 for i in range(301)]
 LEG = []
@@ -156,7 +157,7 @@ tag_px(cv, PX(WC_) - 16, PY(ZAV(GSMIX, WC_)) + 22,
 
 cv.text_px(W_ / 2, 32, "圖 2　目標點落在零空氣孔隙線的上方——這個夯實狀態做不出來", 17.5,
            C["text"], weight="700")
-cv.text_px(W_ / 2, 58, "三條線皆由 γ_d,ZAV = G_s γ_w /(1 + ωG_s) 算出，只有 G_s 不同", 12.5, C["muted"])
+cv.text_px(W_ / 2, 58, "三條線皆由 γ_{d,ZAV} = G_s γ_w /(1 + ωG_s) 算出，取 γ_w = 9.81 kN/m³，只有 G_s 不同", 12.5, C["muted"])
 cv.text_px(W_ / 2, H_ - 170,
            "ω = 12% 時：G_s = 2.65 → {:.2f}　｜　G_{{s,mix}} = {:.4f} → {:.2f}　｜　G_s = 2.70 → {:.2f}"
            .format(ZAV(GSA, WC_), GSMIX, ZAV(GSMIX, WC_), ZAV(GSB, WC_)), 13, C["text"], weight="700")

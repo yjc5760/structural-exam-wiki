@@ -14,9 +14,9 @@ close(gc, 18.89, 0.01); close(gs, 20.67, 0.02)
 N['09_3'] = dict(s=(56.67, 98.01, 139.35), u=(39.24, 58.86, 78.48), e=(17.43, 39.15, 60.87))
 # ---- SM-2020-1 毛細
 gd = 2.65/1.5*GW; gm = (2.65 + .25)/1.5*GW; e3 = .42*2.71; g3 = (2.71 + e3)/(1 + e3)*GW
-gd, gm, g3 = round(gd, 2), round(gm, 2), 17.65; sB = round(2.1*gd, 2); sC = sB + .9*gm; sD = sC + 1.9*g3
-N['20_1'] = dict(g=(gd, gm, g3), s=(0, sB, sC, sD), uB=-.5*GW*.9, uD=1.9*GW)
-close(sB + 4.41, 40.80, 0.02); close(sC, 53.46, 0.02); close(sD - 1.9*GW, 68.36, 0.03)
+gd, gm, g3 = round(gd, 2), round(gm, 2), 17.66; sB = round(2.1*gd, 2); sC = round(sB + .9*gm, 2); sD = round(sC + 1.9*g3, 2)
+N['20_1'] = dict(g=(gd, gm, g3), s=(0, sB, sC, sD), uB=-.5*GW*.9, uD=round(1.9*GW, 2))
+close(sB + 4.41, 40.80, 0.02); close(sC, 53.46, 0.02); close(sD - 1.9*GW, 68.37, 0.03)
 # ---- SM-2026-3 水位升到地表
 e = .24*2.68/.7; gt = (2.68 + .7*e)/(1 + e)*GW; gsat = (2.68 + e)/(1 + e)*GW
 N['26_3'] = dict(s=(2*gt, 2*gsat), u=(0, 2*GW), e=(2*gt, 2*gsat - 2*GW))

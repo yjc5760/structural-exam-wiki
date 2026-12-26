@@ -90,6 +90,7 @@ E_   = B_BOT / 2 - XB                          # 0.794
 QMAX, QMIN = SV / B_BOT * (1 + 6 * E_ / B_BOT), SV / B_BOT * (1 - 6 * E_ / B_BOT)   # 339.0 / 8.2
 BP   = B_BOT - 2 * E_                          # 3.412
 TH   = math.degrees(math.atan(PAH / SV))       # 13.53
+QU   = 642.2                                   # §4（二）q_u（傾斜因數四位數續算；全精度 642.4）
 THP  = math.degrees(math.atan(KH / (1 - KV)))  # 8.97
 KAE  = _ka(THP)                                # 0.5414
 PAE  = 0.5 * G_S * H ** 2 * (1 - KV) * KAE     # 296.26
@@ -133,6 +134,7 @@ def fig_static():
     cv.dot((XB, 0), 5.0, fill="#FFFFFF", stroke=C["accent"], w=2.6)
     tag_px(cv, cv.X(B_BOT) + 10, cv.Y(-0.85), "x̄ = %.3f m，e = %.3f m（小於 B/6）" % (XB, E_), 12, C["accent"], anchor="start")
     tag_px(cv, cv.X(B_BOT) + 10, cv.Y(-1.5), "B' = %.3f m，θ = %.2f°（傾斜因數）" % (BP, TH), 12, C["accent"], anchor="start")
+    tag_px(cv, cv.X(B_BOT) + 10, cv.Y(-2.15), "q' = ΣV/B' = %.1f kPa，FSbc = %.1f/%.1f = %.2f" % (SV / BP, QU, SV / BP, QU / (SV / BP)), 12, C["accent"], anchor="start")
     cv.dim((0, -sq * QMAX - 0.35), (B_BOT, -sq * QMAX - 0.35), "B = 5.0 m", 0, C["dim"], 12, label_off=14)
     tag_px(cv, cv.X(-0.4), cv.Y(6.6), "ΣV = %.2f" % SV, 11.5, C["text"], anchor="end")
     tag_px(cv, cv.X(-0.4), cv.Y(6.0), "ΣMR = %.1f" % MR, 11.5, C["text"], anchor="end")
@@ -164,7 +166,7 @@ def fig_mo():
 
 compose([fig_static(), fig_mo()], cols=2,
         title="SM-2016-4 重力式擋土牆自由體圖與 M–O 合力位置",
-        sub="FS傾倒 = %.2f、FS滑動 = %.2f；qmax = %.1f kPa；Pae = %.2f kN/m @ %.2f m" % (
-            MR / MO, (15 * B_BOT + SV * math.tan(_r(18))) / PAH, QMAX, PAE, ZB),
+        sub="FS傾倒 = %.2f、FS滑動 = %.2f、FS承載 = %.2f；qmax = %.1f kPa；Pae = %.2f kN/m @ %.2f m" % (
+            MR / MO, (15 * B_BOT + SV * math.tan(_r(18))) / PAH, QU / (SV / BP), QMAX, PAE, ZB),
         note="攔錯用：β 是牆背與水平面夾角（斜牆背使 Ka 變大）；Pa 與牆背法線夾 δB、與水平夾 29.04°；Pav 力臂取牆背上 H/3 處；ΔPae 作用高 0.6H。",
         path=os.path.join(OUT, "SM-2016-4-fig-2-fbd.svg"))

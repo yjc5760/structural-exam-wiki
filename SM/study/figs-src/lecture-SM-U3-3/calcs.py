@@ -35,9 +35,9 @@ def fs08(kh, P=0.0):
     Td = W8*math.sin(d(40)) + kh*W8*math.cos(d(40)); Nn = W8*math.cos(d(40)) - kh*W8*math.sin(d(40))
     return (10*LAC + (Nn + P)*t(28))/Td, Td, Nn
 FS8, Td8, N8 = fs08(0.2)
-close(W8, 503.24, 0.05); close(FS8, 0.7406, 1e-3)
+close(W8, 503.27, 0.05); close(FS8, 0.7406, 1e-3)
 P = (1.2*Td8 - 10*LAC - N8*t(28))/t(28)
-close(P, 346.09, 0.2); close(2*P, 692.18, 0.4)
+close(P, 346.10, 0.2); close(2*P, 692.20, 0.4)
 N['08'] = dict(LAC=LAC, W=W8, Td=Td8, N=N8, FS=FS8, FS_static=fs08(0)[0], P=P, T=2*P)
 # anchor inclined: optimal angle reduces driving too (for comparison only)
 # anchor inclined at angle psi from normal toward up-slope: N += P cos psi, Td -= P sin psi
