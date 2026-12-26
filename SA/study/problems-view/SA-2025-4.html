@@ -417,7 +417,7 @@ $$ \boxed{ \theta_{yb} = \frac{3}{2L} \left( \frac{\omega L^4}{6EI} \right) = \f
 <p><img alt="SA-2025-4 節點 b 的三條平衡方程：ΣMx 由 ab 扭轉加 bc 彎曲、ΣMy 只剩 ab 彎曲、ΣFz 由 ab 剪力" src="../../raw/solutions/SA-2025-4/figs/SA-2025-4-fig-3-node-b.svg" /></p>
 <p><em>圖 3　節點 $b$ 三條平衡方程的勁度來源，逐條標明「哪一根桿、以哪一種行為」提供。這張圖攔兩個最常見的失分：$J$ 沒換成 $2I$（實心圓桿 $J = I_x + I_y$），以及誤以為 $bc$ 桿有扭轉——$\theta_{yb} = \theta_{yc}$ 使它沿自身軸線的相對扭角為零。</em></p>
 <p><strong>Step 4: 計算支承反力</strong><br />
-求 $a$ 點之支承反力（固定端，對應 $ab$ 桿端點力）：</p>
+求 $a$ 點之支承反力（固定端，對應 $ab$ 桿端點力）。以下先列<strong>量值</strong>，力矩方向列在後面：</p>
 <ul>
 <li>
 <p><strong>垂直反力 $R_{za}$</strong>：<br />
@@ -425,14 +425,42 @@ $$ \boxed{ \theta_{yb} = \frac{3}{2L} \left( \frac{\omega L^4}{6EI} \right) = \f
 </li>
 <li>
 <p><strong>繞 $x$ 軸反彎矩 $M_{xa}$</strong>（扭矩）：<br />
-  $M_{xa} = \frac{GJ}{L}\theta_{xb} = \frac{2GI}{L} \frac{\omega L^3}{24I(E+G)} = \frac{\omega L^2 G}{12(E+G)}$</p>
+  $|M_{xa}| = \frac{GJ}{L}\theta_{xb} = \frac{2GI}{L} \frac{\omega L^3}{24I(E+G)} = \frac{\omega L^2 G}{12(E+G)}$</p>
 </li>
 <li>
 <p><strong>繞 $y$ 軸反彎矩 $M_{ya}$</strong>（彎矩）：<br />
-  固端彎矩為 $M_{ya} = \frac{6EI}{L^2} w_b - \frac{2EI}{L} \theta_{yb} = \frac{6EI}{L^2} (\frac{\omega L^4}{6EI}) - \frac{2EI}{L} (\frac{\omega L^3}{4EI}) = \omega L^2 - \frac{\omega L^2}{2} = \frac{\omega L^2}{2}$</p>
+  勁度列為 $M_{ya} = \frac{2EI}{L}\theta_{yb} - \frac{6EI}{L^2} w_b$，結果為負；量值 $|M_{ya}| = \frac{6EI}{L^2} w_b - \frac{2EI}{L} \theta_{yb} = \frac{6EI}{L^2} (\frac{\omega L^4}{6EI}) - \frac{2EI}{L} (\frac{\omega L^3}{4EI}) = \omega L^2 - \frac{\omega L^2}{2} = \frac{\omega L^2}{2}$</p>
 </li>
 </ul>
-<p>由對稱性，$d$ 點支承反力量值與 $a$ 點相同（方向依坐標系對稱對應）。</p>
+<p>由對稱性，$d$ 點支承反力量值與 $a$ 點相同。支承對結構的反力矩方向（右手定則）：</p>
+<table>
+<thead>
+<tr>
+<th>反力矩</th>
+<th>本解座標 $a$</th>
+<th>本解座標 $d$</th>
+<th>考卷座標 $a$</th>
+<th>考卷座標 $d$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>彎矩 $\omega L^2/2$</td>
+<td>$M_y$：$-$</td>
+<td>$M_y$：$-$</td>
+<td>$M_x$：$+$</td>
+<td>$M_x$：$+$</td>
+</tr>
+<tr>
+<td>扭矩 $\omega L^2 G/[12(E+G)]$</td>
+<td>$M_x$：$-$</td>
+<td>$M_x$：$+$</td>
+<td>$M_y$：$+$</td>
+<td>$M_y$：$-$</td>
+</tr>
+</tbody>
+</table>
+<p>檢核：全部載重 $\omega L$ 對 $a$–$d$ 線的力矩為 $\omega L^2$，由兩端彎矩 $2 \times \omega L^2/2$ 平衡 ✓；兩端扭矩大小相等、方向相反，合計為零 ✓</p>
 <h2>5. 關鍵爭議點與進階探討 (Critical Issues &amp; Advanced Discussion)</h2>
 <ul>
 <li>若考場上未察覺 $w$ 與 $\theta_y$ 可解耦，可直接寫出完整的 $3 \times 3$ 勁度矩陣，聯立求解亦會得到完全相同的結果。</li>
@@ -443,7 +471,8 @@ $$ \boxed{ \theta_{yb} = \frac{3}{2L} \left( \frac{\omega L^4}{6EI} \right) = \f
 <hr />
 <p><em>圖解補繪：2026-08-16（向量圖，腳本 <code>gen_SA-2025-4.py</code>，可重跑；四張圖的符號式取自 §4，並在腳本中以一組具體數值逐條 assert）</em></p>
 <p><em>修正日期：2026-11-05（§1 改為指向題目正本並放重繪附圖（figs/SA-2025-4-fig-1-problem.svg）、加常見誤讀；原 §1 解析自繪圖移至「判讀圖解（解析自繪）」；本解記號加註本解座標與考卷座標的對照（數值不動）；圖由 gen_SA-2025-4_problem.py 產生，可重跑）</em></p>
-<p><em>修正日期：2026-11-14（格式整理：副分類行格式統一。解題內容與答案不變）</em></p></main>
+<p><em>修正日期：2026-11-14（格式整理：副分類行格式統一。解題內容與答案不變）</em></p>
+<p><em>修正日期：2026-12-26（Step 4 支承反力矩註明所列為量值，補上本解座標與考卷座標下的方向。數值與答案不變）</em></p></main>
 <footer>來源：raw/solutions/SA-2025-4/SA-2025-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 
 <script>

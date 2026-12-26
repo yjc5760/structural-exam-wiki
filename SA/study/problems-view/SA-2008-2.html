@@ -56,7 +56,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </style>
 </head><body>
 <header>
-<h1>SA-2008-2　靜不定結構之傾角變位法</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SA-2008-2" title="盲解 2026-11-04：一致" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#1d4ed8;border:1.5px solid #1d4ed8;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🔵 盲解一致</a><!--/trust-->
+<h1>SA-2008-2　靜不定結構之傾角變位法</h1><!--trust--><a class="trust" href="../../../kb/trust.html#SA-2008-2" title="盲解 2026-11-04：一致；勘誤 2026-12-26；之後又修改 2026-12-26（頁尾未註明答案不變）" style="display:inline-block;margin:0 8px;padding:1px 9px;border-radius:10px;background:#fff;color:#c2410c;border:1.5px solid #c2410c;font-size:.78rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap">🟠 盲解後有修改</a><!--/trust-->
 <p class="meta2">主分類 <b>SA-U2-3</b> 靜不定結構之傾角變位法 ｜ 2008 年（民國 97） ｜ 傾角變位法</p>
 <div class="hbtns"><a class="b-study" href="../unit-SA-U2-3.html">🧭 U2-3 單元總覽</a><a class="b-lect" href="../lecture-SA-U2-3.html">📚 U2-3 靜不定結構之傾角變位法 講義</a></div>
 <!--tools--><div class="tools"><a href="../../start.html">🧭 從這裡開始</a><a href="../../index.html">🗂️ 儀表板</a></div><!--/tools-->
@@ -242,7 +242,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <li>固端彎矩 (FEM)：集中載重 $M^F = \pm \frac{PL}{8}$，均佈載重 $M^F = \pm \frac{wL^2}{12}$</li>
 <li>傾角變位方程式：$M_{ij} = \frac{2EI}{L} (2\theta_i + \theta_j) + M^F_{ij}$</li>
 <li>節點平衡方程式：$\Sigma M_{node} = \sum M_{ij} = 0$</li>
-<li>跨端剪力：$V_i = V_{0,i} + \frac{M_{ij} + M_{ji}}{L}$ ($V_{0,i}$ 為簡支梁剪力)</li>
+<li>跨端剪力（端彎矩順時針為正，兩端皆取支承對梁的向上力）：左端 $V_{left} = V_0 - \frac{M_{left} + M_{right}}{L}$、右端 $V_{right} = V_0 + \frac{M_{left} + M_{right}}{L}$ ($V_0$ 為簡支梁剪力)</li>
 </ul>
 <h3>L1：題目直接給定</h3>
 <table>
@@ -351,30 +351,34 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <li>$M_{HF} = -M_{AC} = \mathbf{\frac{453}{55} \approx 8.236\text{ kN-m}}$</li>
 </ul>
 <h3>步驟 5：跨端剪力計算</h3>
-<p>以各跨自由體圖與 $\Sigma M = 0$ 計算各端剪力 $V = V_0 + \frac{M_{left} + M_{right}}{L}$：</p>
+<p>以各跨自由體圖計算，下列各值都是<strong>作用在梁端的向上力</strong>（剪力圖上左端為正、右端為負）。對右端取矩，端彎矩合起來為順時針時，左端向上力要減少：<br />
+$$V_{left} = V_0 - \frac{M_{left} + M_{right}}{L}, \qquad V_{right} = V_0 + \frac{M_{left} + M_{right}}{L}$$</p>
 <ul>
 <li>
 <p><strong>AC 跨</strong>：$V_0 = 5\text{ kN}$<br />
-  $V_A = 5 + \frac{-453/55 + 663/110}{6} = \mathbf{\frac{1019}{220} \approx 4.632\text{ kN}}$<br />
-  $V_{C,left} = 10 - V_A = \mathbf{\frac{1181}{220} \approx 5.368\text{ kN}}$</p>
+  $V_A = 5 - \frac{-453/55 + 663/110}{6} = \mathbf{\frac{1181}{220} \approx 5.368\text{ kN}}$<br />
+  $V_{C,left} = 10 - V_A = \mathbf{\frac{1019}{220} \approx 4.632\text{ kN}}$</p>
 </li>
 <li>
 <p><strong>CD 跨</strong>：$V_0 = \frac{1.2 \times 6}{2} = 3.6\text{ kN}$<br />
-  $V_{C,right} = 3.6 + \frac{-663/110 + 21/22}{6} = \mathbf{\frac{303}{110} \approx 2.755\text{ kN}}$<br />
-  $V_{D,left} = 7.2 - V_{C,right} = \mathbf{\frac{489}{110} \approx 4.445\text{ kN}}$</p>
+  $V_{C,right} = 3.6 - \frac{-663/110 + 21/22}{6} = \mathbf{\frac{489}{110} \approx 4.445\text{ kN}}$<br />
+  $V_{D,left} = 7.2 - V_{C,right} = \mathbf{\frac{303}{110} \approx 2.755\text{ kN}}$</p>
 </li>
 <li>
 <p><strong>DE 跨</strong>：$V_0 = 0$<br />
-  $V_{D,right} = 0 + \frac{-21/22 + 21/22}{6} = \mathbf{0\text{ kN}}$<br />
+  $V_{D,right} = 0 - \frac{-21/22 + 21/22}{6} = \mathbf{0\text{ kN}}$<br />
   $V_{E,left} = 0 - 0 = \mathbf{0\text{ kN}}$</p>
 </li>
 <li>
 <p><strong>EF 跨與 FH 跨</strong>：<br />
   依據對稱性，剪力圖呈反對稱分佈：<br />
-  $V_{E,right} = V_{D,left} = \mathbf{\frac{489}{110} \approx 4.445\text{ kN}}$<br />
-  $V_{F,left} = V_{C,right} = \mathbf{\frac{303}{110} \approx 2.755\text{ kN}}$<br />
-  $V_{F,right} = V_{C,left} = \mathbf{\frac{1181}{220} \approx 5.368\text{ kN}}$<br />
-  $V_{H} = V_A = \mathbf{\frac{1019}{220} \approx 4.632\text{ kN}}$</p>
+  $V_{E,right} = V_{D,left} = \mathbf{\frac{303}{110} \approx 2.755\text{ kN}}$<br />
+  $V_{F,left} = V_{C,right} = \mathbf{\frac{489}{110} \approx 4.445\text{ kN}}$<br />
+  $V_{F,right} = V_{C,left} = \mathbf{\frac{1019}{220} \approx 4.632\text{ kN}}$<br />
+  $V_{H} = V_A = \mathbf{\frac{1181}{220} \approx 5.368\text{ kN}}$</p>
+</li>
+<li>
+<p><strong>檢核</strong>：固定端 A 的彎矩（8.236）大於 C 端（6.027），所以 $V_A &gt; 5\text{ kN}$ ✓；跨中彎矩 $-8.236 + 5.368 \times 3 = 7.87\text{ kN-m}$，與圖 2 相同 ✓；反力合計 $2(5.368 + 9.077 + 2.755) = 34.4 = 2(10 + 7.2)$ ✓</p>
 </li>
 </ul>
 <h2>5. 關鍵爭議點與進階探討 (Critical Issues &amp; Advanced Discussion)</h2>
@@ -383,10 +387,11 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <ul>
 <li><strong>對稱性的強大優勢</strong>：本題如果不使用對稱性，須解 $4 \times 4$ 矩陣，在沒有計算機輔助的考場上幾乎不可能精準算對。利用對稱性條件 $\theta_C = -\theta_F, \theta_D = -\theta_E$，方程式瞬間降階為 $2 \times 2$，極大降低了計算難度與犯錯機率。</li>
 <li><strong>無載重跨 (DE 跨) 的零剪力特徵</strong>：計算顯示 DE 跨的剪力處處為零（$V_{D,right} = V_{E,left} = 0$）。這是因為 DE 跨的兩端彎矩 $M_{DE}$ 與 $M_{ED}$ 數值互為相反數（大小相等、符號相反），且本身無外加載重。這意味著 DE 跨全段處於<strong>純彎矩 (Pure Bending)</strong> 狀態，無任何剪力存在，是非常優美的力學現象，可用作防呆檢查。</li>
-<li><strong>彎矩圖與剪力圖的繪製</strong>：由求得的端彎矩與剪力，可輕易繪製圖形。AC 跨與 FH 跨由於受集中力作用，彎矩圖呈三角形折線變化；CD 跨與 EF 跨受均佈載重，彎矩圖為二次拋物線；DE 跨則為水平直線（純彎矩），彎矩恆為 $0.955\text{ kN-m}$，剪力恆為零。</li>
+<li><strong>彎矩圖與剪力圖的繪製</strong>：由求得的端彎矩與剪力，可輕易繪製圖形。AC 跨與 FH 跨由於受集中力作用，彎矩圖呈三角形折線變化；CD 跨與 EF 跨受均佈載重，彎矩圖為二次拋物線；DE 跨則為水平直線（純彎矩），彎矩恆為 $-0.955\text{ kN-m}$（上緣受拉），剪力恆為零。</li>
 </ul>
 <p><em>修正日期：2026-11-04（§1 改為指向題目正本並放重繪附圖（figs/SA-2008-2-fig-1-problem.svg）、加常見誤讀；§5 補解題圖解 figs/SA-2008-2-fig-2-vm.svg；圖由 gen_SA-2008-2.py 產生，可重跑）</em></p>
-<p><em>修正日期：2026-11-14（格式整理：YAML frontmatter 改為標準標頭（主分類、副分類、分析法、標籤）。解題內容與答案不變）</em></p></main>
+<p><em>修正日期：2026-11-14（格式整理：YAML frontmatter 改為標準標頭（主分類、副分類、分析法、標籤）。解題內容與答案不變）</em></p>
+<p><em>修正日期：2026-12-26（<strong>最終答案更正</strong>：§3.5 與步驟 5 的左端剪力式誤寫成 $V_0 + (M_{left}+M_{right})/L$，應為減號，使四個有載重跨的 8 個端剪力左右對調；$V_A$、$V_H$ 4.632 → 5.368，$V_{C,left}$、$V_{F,right}$ 5.368 → 4.632，$V_{C,right}$、$V_{F,left}$ 2.755 → 4.445，$V_{D,left}$、$V_{E,right}$ 4.445 → 2.755 kN；補檢核；§5 DE 跨彎矩補負號。端彎矩與圖 2 原本就正確。驗證：勁度法重算端剪力一致；來源：使用者提供的稽核報告）</em></p></main>
 <footer>來源：raw/solutions/SA-2008-2/SA-2008-2.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）</footer>
 
 <script>

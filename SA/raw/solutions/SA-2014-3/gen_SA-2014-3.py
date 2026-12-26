@@ -51,15 +51,20 @@ def _solve():
 
 def fig2_solution():
     from beamfig import frame_figure
+    from frameviz import member_moment
     f = _solve()
     sol = dict(nodes={n: f.N[n] for n in "ABCDE"}, supports=[("A", "fixed"), ("C", "fixed"), ("E", "fixed")])
-    L = [("AB", 0.0, 34, 22), ("AB", 1.0, -30, -14), ("BC", 0.0, 30, 16), ("BC", 1.0, -30, 0),
-         ("BD", 0.0, 46, 26), ("BD", 1.0, 0, 20), ("DE", 1.0, 18, 18)]
+    L = [("AB", 0.0, -28, 14), ("BC", 1.0, -30, 0), ("BD", 1.0, 0, -12), ("DE", 1.0, 18, 18)]
+    def node_b(_a, b):          # B 點三桿彎矩不同：標出桿名，文字放在各自的彎矩圖旁
+        for name, xi, tag, px, py, anc in (("AB", 1.0, "BA", 0.10, 0.14, "start"), ("BC", 0.0, "BC", 0.19, -0.33, "start"),
+                                           ("BD", 0.0, "BD", -0.05, -0.27, "end")):
+            m = next(mm for mm in f.M if mm["name"] == name)
+            b.text((px * 8.0, py * 8.0), f"{tag} {abs(member_moment(f, m, xi)):.2f}", 14, C["bmd"], anchor=anc, weight="700")
     return frame_figure(f, sol, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg",
         "圖 2　SA-2014-3 變形形狀與彎矩圖（單位 kN-m）",
         "B 右移 Δ；D 沿垂直 DE 方向移動，上移 √3Δ",
         "下柱 C 端逆時針、上柱 A 端順時針", L, fmt="{:.2f}", W=560, H=520,
-        notes=("", "D 點 BD、DE 兩端彎矩相等 48.21"))
+        notes=("", "BA、BC、BD＝各桿的 B 端；D 點 BD、DE 兩端相等 48.21"), extra=node_b)
 
 FIGURES.append((fig2_solution, "D 點位移方向畫錯（只水平移動、或向下）；八個桿端彎矩正負整組相反"))
 

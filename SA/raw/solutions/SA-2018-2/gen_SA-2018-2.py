@@ -114,7 +114,7 @@ def fig3_deflected_bmd():
     a.math((0.22, 1.12), "u", 15, C["accent"], "start", dx=6, dy=4, weight="700")
     a.text_px(PW/2, 545, "u = −PL³/48EI（向左）", 13, C["deform"], weight="700")
     a.text_px(PW/2, 570, "θB = −θC = −PL²/24EI（B 順時針、C 逆時針）", 13, C["deform"], weight="700")
-    a.text_px(PW/2, 595, "M_AB+M_BA=0 → 柱剪力為零（單曲率）", 12, C["deform"], weight="700")
+    a.text_px(PW/2, 595, "M_{AB}+M_{BA}=0 → 柱剪力為零（單曲率）", 12, C["deform"], weight="700")
 
     b = Canvas(PW, PH, sx=170, ox=126, oy=144)
     b.panel("彎矩圖（繪於受拉側）", "柱、梁端全為 PL/24；梁中點 5PL/24")
@@ -138,10 +138,10 @@ def fig3_deflected_bmd():
     b.math_px(b.X(0) + 4, b.Y(1 + Me) - 4, "PL/24", 11.5, C["bmd"], "start", weight="700")
     b.math_px(b.X(1) - 4, b.Y(1 + Me) - 4, "PL/24", 11.5, C["bmd"], "end", weight="700")
     b.math_px(b.X(0.5), b.Y(1 - Mm) + 22, "5PL/24", 12.5, C["bmd"], weight="700")
-    b.text_px(PW/2, 545, "節點平衡：M_BA+M_BC=0 ✓　M_CB+M_CD=0 ✓", 12, C["bmd"], weight="700")
+    b.text_px(PW/2, 545, "節點平衡：M_{BA}+M_{BC}=0 ✓　M_{CB}+M_{CD}=0 ✓", 12, C["bmd"], weight="700")
     b.text_px(PW/2, 570, "梁中點 M = PL/4 − PL/24 = 5PL/24", 12.5, C["bmd"], weight="700")
 
-    compose([a, b], title="解出 u, θ_{B}, θ_{C} 之後：變形形狀與彎矩圖互相檢核",
+    compose([a, b], title="解出 u、θB、θC 之後：變形形狀與彎矩圖互相檢核",
             note="兩張圖若對不上（例如柱有剪力、梁端彎矩不等），前面矩陣必有錯",
             path=f"{OUT}/{TAG}-fig-3-deflected-bmd.svg")
     return f"{OUT}/{TAG}-fig-3-deflected-bmd.svg"

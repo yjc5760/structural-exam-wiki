@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-25（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正）
+> 更新時間：2026-12-26（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正；2026-12-26 補充 SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正同步）
 
 ---
 
@@ -96,8 +96,19 @@
 
 ---
 
-## 五、下一步建議
-1. **RC 專屬項清理**：已於 2026-12-25 完成，細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。
-2. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
-3. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
-4. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）
+## 五、2026-12-26 工作完成概況
+
+### 1. SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正（`ERRATA-AUDIT`～`ERRATA-AUDIT-5`）
+- **全科盲解稽核**：完成 `SA-2002-1`～`SA-2026-4` 共 100 題與 5 份 `methods/` 唯讀雙階段稽核（最終統計：1 ERROR、8 ISSUE、24 MINOR、67 PASS；`methods/` 3 MINOR、2 PASS）。
+- **ERROR 修正**：`SA-2008-2` 更正 8 個端剪力數值（`5.368 / 4.632 / 4.445 / 2.755 kN`），`SA/wiki/queries/audit-ledger-SA.json` 狀態設為 `fixed`（待複驗）。
+- **ISSUE 與圖檔修正（8 題）**：`SA-2009-3`、`SA-2014-3`、`SA-2026-3` 改用 `beamfig.frame_figure` 重繪（補入 `SA-2009-3`、`SA-2011-2`、`SA-2026-3` 之 `figs/_lib/beamfig.py`）；`SA-2007-1`、`SA-2013-1`、`SA-2014-1` 清除草稿獨白；`SA-2013-3`、`SA-2025-3` 修正完成。
+- **MINOR 與下游同步**：24 題 MINOR、4 份 `methods/`（`compatibility`、`matrix-displacement`、`moment-distribution`、`slope-deflection`）及額外順手修補（`SA-2008-3`、`SA-2012-1`、`SA-2014-1` §5、`SA-2016-1` 積分上下限）全數落地，並同步重建受影響 `SA/study/problems-view/*.html`、講義／教材／單元總覽 HTML＋PDF、`SA/dashboard-data.js`、`SA/study/frequency-SA.html`、`SA/SUBJECT.md`、`SA/raw/json/question_index.json` 與 `kb/`（細目見 `SA/wiki/queries/log.md`）。
+
+---
+
+## 六、下一步建議
+1. **複驗 `SA-2008-2`**：依 `SA/wiki/queries/audit-ledger-SA.json` 目前為 `fixed`，複驗端剪力修正後可更新狀態。
+2. **RC 專屬項清理**：已於 2026-12-25 完成，細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。
+3. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
+4. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
+5. **細節複核**：`SS-2026-2` 分群歸類、`concept_vocabulary.json` 與 `cross_subject_links.json` 複審。（`SM-2026-4` §5 規範條號已於 2026-12-22 對照 112 年版原文補上。）

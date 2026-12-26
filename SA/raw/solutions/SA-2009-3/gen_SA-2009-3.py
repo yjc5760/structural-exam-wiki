@@ -7,7 +7,8 @@ import sys, os
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_HERE, "figs", "_lib"))
 from structdraw import C
-from frameviz import problem_figure, solution_figure, build_frame, end_moments
+from frameviz import problem_figure, build_frame, end_moments, member_moment
+from beamfig import frame_figure
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_HERE, "figs")
 TAG = "SA-2009-3"
 
@@ -31,9 +32,16 @@ def fig1_problem():
 def fig2_solution():
     f = build_frame(SPEC); M = end_moments(f)
     assert abs(100 / f.d["a"][0] * L**3 - 240 / 13) < 1e-3 and abs(M["eb"][0] + 275) < 1e-3
-    return solution_figure(f, SPEC, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg", 0.00045, 0.011,
+    def ends(_a, b):            # 標出桿端代號（be＝柱 be 的 b 端），文字放在各自的彎矩圖旁；座標單位 m
+        for name, xi, tag, x, y, anc in (
+                ("ab", 1.0, "ba", 9.6, 11.7, "end"), ("bc", 0.0, "bc", 9.6, 8.3, "end"), ("eb", 1.0, "be", 11.9, 7.4, "start"),
+                ("bc", 1.0, "cb", 20.0, 12.5, "middle"), ("cd", 0.0, "cd", 23.6, 8.4, "start"), ("fc", 1.0, "cf", 21.9, 7.0, "start"),
+                ("eb", 0.0, "eb", 7.2, 1.3, "end"), ("fc", 0.0, "fc", 17.2, 1.3, "end")):
+            m = next(mm for mm in f.M if mm["name"] == name)
+            b.text((x, y), f"{tag} {abs(member_moment(f, m, xi)):.0f}", 14, C["bmd"], anchor=anc, weight="700")
+    return frame_figure(f, SPEC, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg",
         "SA-2009-3　π 型構架側推（P = 100 kN、L = 10 m）", "b、c 同向轉動；兩柱雙曲率",
-        "單位 kN·m", munit="", fmt="{:.0f}", W=620, H=440,
+        "單位 kN·m；標註為桿端：be＝柱 be 的 b 端", [], W=620, H=440, dfrac=0.081, mfrac=0.10, extra=ends,
         notes=("", "每柱剪力 (275+225)/10 = 50 kN，合計 100 kN ✓"))
 
 FIGURES = [(fig1_problem, "a、d 支承讀成鉸支（會多一個水平束制、側移變零）"),

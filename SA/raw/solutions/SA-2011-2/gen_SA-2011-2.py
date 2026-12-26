@@ -7,7 +7,8 @@ import sys, os
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_HERE, "figs", "_lib"))
 from structdraw import C
-from frameviz import problem_figure, solution_figure, build_frame, end_moments
+from frameviz import problem_figure, build_frame, end_moments
+from beamfig import frame_figure
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_HERE, "figs")
 TAG = "SA-2011-2"
 
@@ -33,9 +34,11 @@ def fig1_problem():
 def fig2_solution():
     f = build_frame(SPEC); M = end_moments(f)
     assert abs(M["AB"][0] + 436/15) < 1e-3 and abs(M["BC"][1] - 16.40) < 1e-3
-    return solution_figure(f, SPEC, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg", 300, 0.028,
-        "SA-2011-2　無側移剛架（D、E 鉸支）", "C 節點轉角很小；柱 CE 單曲率",
-        "單位 kN·m", munit="", fmt="{:.2f}", W=600, H=440,
+    labels = [("AB", 0.0, 26, -14), ("AB", 1.0, 0, 18), ("BC", 1.0, -24, -12), ("CG", 0.0, 26, -12),
+              ("EC", 1.0, 26, 22), ("CG", 1.0, 0, 18)]                # (桿件, 位置, dx, dy)；C 點左右分開標
+    return frame_figure(f, SPEC, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg",
+        "SA-2011-2　無水平側移、B 點下陷的剛架（D、E 鉸支）", "B 垂直下陷；C 節點轉角很小；柱 CE 單曲率",
+        "單位 kN·m", labels, fmt="{:.2f}", W=600, H=440, dfrac=0.09, mfrac=0.09,
         notes=("", "C 節點：16.40 − 12.70 − 3.70 = 0 ✓"))
 
 FIGURES = [(fig1_problem, "AB 慣性矩（2EI）、16 kN 作用點、D／E 支承誤讀"),

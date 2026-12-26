@@ -35,11 +35,11 @@ def fig2_solution():
     assert abs(M["AB"][0] + 21) < 1e-3 and abs(M["AB"][1] + 18) < 1e-3 and abs(M["BC"][0] - 18) < 1e-3
     return solution_figure(f, SPEC, f"{OUT}/{TAG}-fig-2-deflected-bmd.svg", 0.012, 0.075,
         "SA-2002-4　側推門型剛架：柱雙曲率、梁反對稱", "B、C 同向順時針轉 9/EI，側移 144/EI",
-        "柱底迎風側（左）受拉、柱頂內側受拉", munit="", fmt="{:.0f}",
+        "柱底迎風側（左）、柱頂背風側（右）受拉", munit="", fmt="{:.0f}",
         notes=("", "每柱剪力 (21+18)/6 = 6.5 kN，合計 13 kN ✓"))
 
 FIGURES = [(fig1_problem, "A、D 支承誤讀、I／2I 標反"),
-           (fig2_solution, "受拉側畫反（柱底畫成內側受拉、梁 B 端畫成上側受拉）")]
+           (fig2_solution, "受拉側畫反（柱底畫成右側受拉、梁 B 端畫成上側受拉）")]
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
