@@ -38,7 +38,7 @@ def fig1():
     cv.text_px(P(5.15, 0.45)[0], H - P(5.15, 0.45)[1], f"E_{{so}} = {ESO:g} F_{{y}}δ_{{y}}", 12.5, C["bmd"], anchor="start")
     cv.text_px(W/2, 24, f"BRB 彈性—完全塑性遲滯迴圈（μ = δ_{{max}}/δ_{{y}} = {MU:g}）", 14.5, C["text"], weight="700")
     cv.text_px(W/2, H - 46, f"ξ_{{eq}} = W_{{D}}/(4πE_{{so}}) = W_{{D}}/(2πK_{{eff}}δ_{{max}}^{{2}}) = {XI:.3f}  （= 2(μ−1)/(πμ)）", 13.5, C["text"])
-    cv.text_px(W/2, H - 22, f"誤用初始勁度：W_{{D}}/(4πK_{{e}}δ_{{max}}^{{2}}) = {XI_OLD:.3f}（本庫舊版 §3.5 的式子，低估 10 倍）", 12.5, C["load"])
+    cv.text_px(W/2, H - 22, f"誤用初始勁度：W_{{D}}/(4πK_{{e}}δ_{{max}}^{{2}}) = {XI_OLD:.3f}（K_{{e}} 高估 μ 倍、又漏 E_{{so}} 的 ½；只誤用 K_{{e}} 時為 {2*XI_OLD:.3f}）", 12.5, C["load"])
     return cv.save(f"{OUT}/{TAG}-fig-1-hysteresis.svg")
 FIGURES = [(fig1, "等效阻尼比用割線勁度 K_eff，不是初始勁度 K_e")]
 if __name__ == "__main__":

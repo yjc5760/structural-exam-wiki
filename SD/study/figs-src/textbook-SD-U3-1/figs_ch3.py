@@ -48,7 +48,7 @@ def fig3_2():
     o += T(x0 + z / 2, y0 + h + 70, '閉合箍 *s* ≤ min(*d*/4, 6*d*_{b}, 15 cm)', 14, COMP, 'middle', 'bold')
     o += T(x0 + z / 2, y0 + h + 92, '第一支距柱面 ≤ 5 cm', 14, COMP, 'middle')
     o += T(450, y0 + h + 70, '塑鉸區外 *s* ≤ *d*/2', 14, AC, 'middle', 'bold')
-    o += T(450, y0 - 12, 'ρ ≤ 0.025；上下各至少 2 根連續筋', 14, KEY, 'middle', 'bold')
+    o += T(450, y0 - 12, 'ρ ≤ (*f*′_{c} + 100)/(4*f*_{y}) 且 ≤ 0.025；上下各至少 2 根連續筋', 14, KEY, 'middle', 'bold')
     return svg(W, H, o, '箍筋區')
 
 

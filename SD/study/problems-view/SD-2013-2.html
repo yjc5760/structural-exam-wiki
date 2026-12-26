@@ -252,7 +252,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p><strong>核心觀念：</strong></p>
 <ul>
 <li>這是一道 RC 特殊抗彎矩構架（韌性構架）梁的耐震設計題，依現行台灣《混凝土結構設計規範》（112 年版，第十八章）</li>
-<li>題(一)重點：算出需求 As 後要<strong>選實際鋼筋</strong>，並檢核韌性梁的撓曲規定（柱面正彎矩強度 ≥ ½ 負彎矩強度、任一斷面強度 ≥ ¼ 柱面最大強度、上下各至少 2 根連續筋、ρ ≤ 0.025）</li>
+<li>題(一)重點：算出需求 As 後要<strong>選實際鋼筋</strong>，並檢核韌性梁的撓曲規定（柱面正彎矩強度 ≥ ½ 負彎矩強度、任一斷面強度 ≥ ¼ 柱面最大強度、上下各至少 2 根連續筋、ρ ≤ min[(f'c+100)/(4fy), 0.025]）</li>
 <li>題(二)重點：以<strong>容量設計</strong>推算剪力——梁端機率彎矩強度 $M_{pr}$ 要用<strong>實際配置的鋼筋</strong>計算，再加重力剪力；地震剪力過半時塑鉸區 $V_c=0$</li>
 </ul>
 <p><strong>出題者意圖：</strong><br />
@@ -375,7 +375,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td>As,max（耐震）</td>
-<td>0.025×b×d = 53 cm²</td>
+<td>ρmax = min[(280+100)/(4×4200), 0.025] = 0.0226；×b×d = 47.95 cm²</td>
 <td></td>
 </tr>
 <tr>
@@ -413,7 +413,8 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <hr />
 <h4>Step 1：最小、最大鋼筋量</h4>
 <p>$$A_{s,\min} = \max\!\left(\frac{14}{f_y},\; \frac{0.8\sqrt{f_c'}}{f_y}\right) \times b \times d = \max(0.00333,\; 0.00319) \times 2120 = 7.07 \text{ cm}^2$$</p>
-<p>$$A_{s,\max} = 0.025\,b\,d = 53 \text{ cm}^2 \quad\text{（韌性梁，第 18.3.3.1 節）}$$</p>
+<p>$$\rho_{\max} = \min\!\left(\frac{f_c'+100}{4f_y},\; 0.025\right) = \min\!\left(\frac{280+100}{4\times4200},\; 0.025\right) = 0.0226 \quad\text{（韌性梁，第 18.3.3.1 節）}$$</p>
+<p>$$A_{s,\max} = 0.0226 \times 2120 = 47.95 \text{ cm}^2$$</p>
 <hr />
 <h4>Step 2：各斷面需求 As</h4>
 <p>以 A 端負彎矩為例（$M_u$ = 40 Tf-m = 4,000,000 kgf-cm）：</p>
@@ -517,7 +518,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <ul>
 <li>εt 皆 ≥ 0.005，張力控制，φ = 0.90 ✓</li>
 <li>B 端頂 6-D25 單層淨距（保護層 4 cm、D13 箍筋）：$(40 - 8 - 2.54 - 6\times2.54)/5 = 2.84$ cm ≥ max(2.5 cm, $d_b$) ✓</li>
-<li>ρ（B 端頂）= 30.40/(40×53) = 0.0143 ≤ 0.025 ✓；各斷面 As ≥ 7.07 cm² ✓</li>
+<li>ρ（B 端頂）= 30.40/(40×53) = 0.0143 ≤ 0.0226 ✓；各斷面 As ≥ 7.07 cm² ✓</li>
 </ul>
 <hr />
 <h4>Step 4：韌性梁撓曲規定（第 18.3.3 節）</h4>
@@ -776,6 +777,7 @@ $$V_c = 0.53\sqrt{f'_c}\,b\,d = 0.53 \times 16.73 \times 40 \times 53 = 18.80 \t
 <p><em>修正日期：2026-11-16（§1 改為指向題目正本，重繪附圖 figs/SD-2013-2-fig-1-problem.svg）</em><br />
 <em>修正日期：2026-11-16（勘誤：改依現行台灣規範（混凝土結構設計規範 112 年版第十八章、第 5.3 節）；題(一) 補選筋（A 頂 5-D25、B 頂 6-D25、底 3-D25 全長）與 φMn、韌性梁正負強度比例檢核；題(二) M_pr 改以實配鋼筋計（54.17/28.83/64.57/34.93 → 61.20/71.21/38.95 Tf-m），設計剪力 29.44（取 d 處 26.98）→ 32.06 Tf（柱面），塑鉸區間距上限改為 min(d/4, 15 cm, 6db)，箍筋 D13@13 → D13@12；2h 外改取 2h 處剪力並計 Vc，D13@26 → @25；舊解答案降為 §5.4 對照；驗證：scripts/fixes/2026-11-16_verify_SD-2013-2.py 疊代法與二次式兩路徑、對 A 端取彎矩交叉驗算 V_e，MISMATCHES: 0）</em><br />
 <em>修正日期：2026-11-16（非勘誤）圖解補繪：figs/SD-2013-2-fig-2-shear.svg（剪力包絡與箍筋強度，§4 題(二) Step 5）</em></p>
+<p><em>修正日期：2026-12-26（勘誤：韌性梁最大鋼筋比補上 18.3.3.1 節的 (f'c+100)/(4fy)＝0.0226，A_s,max 由 53 改為 47.95 cm²；6-D25＝30.40 cm² 仍符合；配筋答案不變；依 SD 題解稽核）</em></p>
 </main>
 <footer>來源：raw/solutions/SD-2013-2/SD-2013-2.md（唯讀證據，本頁僅為渲染層）｜exam-wiki-SD</footer>
 <script>

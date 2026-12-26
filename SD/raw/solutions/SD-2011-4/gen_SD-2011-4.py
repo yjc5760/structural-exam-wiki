@@ -54,10 +54,11 @@ B1_20 = 1.50           # 同卷第一題表：ξ = 20% → B_1 = 1.50
 T_LOW_FIX, T_LOW_ISO   = 0.5, 2.5    # 一般中低層建築（示範取值）
 T_TALL_FIX, T_TALL_ISO = 3.0, 4.0    # 高聳建築（示範取值，落在解析所述 2–4 s）
 
-# 圖 4（四）：傾覆檢核（規範豎向分配 F_x ∝ w_x h_x，均勻質量 → 合力高度 2H/3）
-HBAR_OVER_H = 2 / 3
+# 圖 4（四）：傾覆檢核（隔震建築豎向分配式 (9-9)：F_x ∝ W_x·u_x；上部結構近似剛體平移、
+#          u_x 各層相近 → 均勻質量時 F_x 近似均勻，合力高度 ≈ H/2）
+HBAR_OVER_H = 1 / 2
 CS_LIST = (0.10, 0.15, 0.20)          # 隔震後上部結構設計係數（示範區間）
-HB_RANGE = (1.0, 8.0)
+HB_RANGE = (1.0, 12.0)
 
 
 # ══════════════════════════════════════════════════════════
@@ -345,21 +346,21 @@ def fig4_overturn():
     PW, PH = 470, 500
     # (a) 自由體圖
     a = Canvas(PW, PH)
-    a.panel("(a) 隔震層以上自由體", "規範豎向分配 F_x ∝ w_x h_x，均勻質量")
+    a.panel("(a) 隔震層以上自由體", "規範式 (9-9) F_{x} ∝ W_{x}u_{x}；剛體平移 → 近似均勻")
     bx0, bw, by0, bh = 150, 110, 170, 250
     a.polygon([(bx0, by0), (bx0 + bw, by0), (bx0 + bw, by0 + bh), (bx0, by0 + bh)],
               "#E9EDF3", C["member"], 2.4)
     nfl = 8
     for i in range(1, nfl):
         a.line((bx0, by0 + bh * i / nfl), (bx0 + bw, by0 + bh * i / nfl), C["member2"], 1)
-    for i in range(1, nfl + 1):                      # 倒三角形慣性力
+    for i in range(1, nfl + 1):                      # 近似均勻慣性力（u_x 各層相近）
         hy = by0 + bh * i / nfl
-        ln = 70 * i / nfl
+        ln = 48
         a.arrow((bx0 - 12 - ln, hy), (bx0 - 12, hy), C["load"], 1.8, 7)
     hbar = by0 + HBAR_OVER_H * bh
     a.line((bx0 - 10, hbar), (bx0 + bw + 70, hbar), C["accent"], 1.4, dash="5 4")
     a.text_px(a.X(bx0 + bw + 8), a.Y(hbar) - 14, "合力 V 作用高度", 12.5, C["accent"], "start", weight="700")
-    a.math_px(a.X(bx0 + bw + 8), a.Y(hbar) + 12, "h_{V} = 2H/3", 13.5, C["accent"], "start", weight="700")
+    a.math_px(a.X(bx0 + bw + 8), a.Y(hbar) + 12, "h_{V} ≈ H/2", 13.5, C["accent"], "start", weight="700")
     a.arrow((bx0 + bw / 2, by0 + bh / 2), (bx0 + bw / 2, by0 + bh / 2 - 60), C["member"], 3, 11)
     a.math((bx0 + bw / 2, by0 + bh / 2 - 60), "W", 15, C["member"], dx=14, dy=4, weight="700")
     # 支承與反力
@@ -378,7 +379,7 @@ def fig4_overturn():
 
     # (b) 比值曲線
     b = Canvas(PW, PH)
-    b.panel("(b) 傾覆比 V·h_{V} / (W·B/2) = C_{s}·(4/3)·H/B", "大於 1 → 受拉側支承淨拉力")
+    b.panel("(b) 傾覆比 V·h_{V} / (W·B/2) ≈ C_{s}·H/B", "大於 1 → 受拉側支承淨拉力")
     L, R, Bm, T = 70, 30, 110, 90
     hmin, hmax = HB_RANGE; rmax = 1.8
     X = lambda r: L + (r - hmin) / (hmax - hmin) * (PW - L - R)
@@ -396,7 +397,7 @@ def fig4_overturn():
     b.math_px(b.X(X((hmin + hmax) / 2)), b.Y(Y(0)) + 40, "H/B", 14, C["muted"])
     cols = (C["deform"], C["bmd"], C["sfd"])
     for cs, col in zip(CS_LIST, cols):
-        k = cs * 2 * HBAR_OVER_H         # 比值 = C_s·2h̄/B = C_s·(4/3)·(H/B)
+        k = cs * 2 * HBAR_OVER_H         # 比值 = C_s·2h̄/B = C_s·(H/B)
         pts = [(X(r), Y(min(k * r, rmax))) for r in np.linspace(hmin, hmax, 60) if k * r <= rmax]
         b.poly(pts, col, 2.8)
         r1 = 1 / k
@@ -409,7 +410,7 @@ def fig4_overturn():
     b.text_px(PW / 2, PH - 44, f"比值不必「遠大於 1」；H/B 約 {r_lo:.1f}–{r_hi:.1f} 即越線", 13, C["text"], weight="700")
     b.text_px(PW / 2, PH - 22, "（○ 為各 C_s 開始出現拉力的 H/B）", 12, C["muted"])
     path = f"{OUT}/{TAG}-fig-4-overturn.svg"
-    compose([a, b], title="圖 4　高聳細長建築的傾覆：地震力合力作用在 2H/3 高度，不在 H",
+    compose([a, b], title="圖 4　高聳細長建築的傾覆：隔震後慣性力近似均勻，合力約在 H/2",
             sub="剛體上部結構對受壓側支承取矩；W 為隔震層以上重量，Cs 為隔震後上部結構設計係數（示範區間）",
             note="橡膠支承抗拉能力遠低於抗壓；一旦淨拉力出現，支承即有拉裂或拔離的風險。",
             path=path)

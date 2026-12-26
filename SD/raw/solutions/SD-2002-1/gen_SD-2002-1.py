@@ -48,8 +48,8 @@ SW = 0.72                # 樓版半寬
 
 
 def _structure(cv, th=0.0, u2=0.0, color=C["member"], w=MW, dash=None):
-    """th：基座（＝樓版）轉角，逆時針正；u2：樓版質心水平位移。皆為繪圖量。"""
-    c, s = math.cos(th), math.sin(th)
+    """th：基座（＝樓版）轉角，順時針正（與 u2 向右同向，Δ = u2 − L·θ1）；u2：樓版質心水平位移。皆為繪圖量。"""
+    c, s = math.cos(th), -math.sin(th)
     R = lambda p: (p[0] * c - p[1] * s, p[0] * s + p[1] * c)
     cv.polygon([R((-HW, 0)), R((HW, 0)), R((HW, -HB)), R((-HW, -HB))],
                "rgba(0,0,0,0.05)", color, 2.4 if dash is None else 1.5)
@@ -72,8 +72,8 @@ def fig1_dof():
     _structure(cv, 0, 0, C["ghost"], 3.0, dash="6 5")
     _structure(cv, TH, U2, C["deform"])
 
-    cv.moment_arrow((0, -HB / 2), r=30, ccw=True, color=C["bmd"], w=2.6,
-                    span=250, start=110)
+    cv.moment_arrow((0, -HB / 2), r=30, ccw=False, color=C["bmd"], w=2.6,
+                    span=250, start=70)
     cv.dot((0, -HB / 2), 5.0, fill=C["bmd"])
     cv.math_px(cv.X(0) - 52, cv.Y(-HB / 2) + 46, "k_{θ}", 17, C["bmd"],
                "start", weight="700")
@@ -87,7 +87,7 @@ def fig1_dof():
     cv.line((rig, HC), (rig, HC + 0.46), C["accent"], 1.3, dash="4 4")
     cv.arrow((rig, HC + 0.30), (U2, HC + 0.30), C["bmd"], 2.8, 10)
     cv.line((0, HC), (0, HC + 0.46), C["ghost"], 1.3, dash="4 4")
-    cv.math_px(cv.X(rig / 2) - 6, cv.Y(HC + 0.30) + 20, "Lθ_{1}", 15, C["accent"], "end", weight="700")
+    cv.math_px(cv.X(0) - 10, cv.Y(HC + 0.30), "Lθ_{1}", 15, C["accent"], "end", weight="700")
     cv.math_px(cv.X((rig + U2) / 2), cv.Y(HC + 0.30) - 20,
                "Δ = u_{2} - Lθ_{1}", 15, C["bmd"], weight="700")
     cv.arrow((0, HC - 0.34), (U2, HC - 0.34), C["load"], 3.2, 11)
@@ -126,7 +126,7 @@ def _mode_panel(i):
     _structure(cv, TH_M, u2, C["deform"])
 
     cv.line((rig, HC - 0.55), (rig, HC + 0.30), C["accent"], 1.7, dash="5 4")
-    cv.math_px(cv.X(rig) + 8, cv.Y(HC + 0.30) + 4, "剛體隨動位置 Lθ_{1}", 12.5,
+    cv.text_px(cv.X(rig) + 8, cv.Y(HC + 0.30) + 4, "剛體隨動位置 Lθ_{1}", 12.5,
                C["accent"], "start", weight="700")
 
     # 判準：樓版位移與剛體隨動量的比值 r = u2/(L θ1)
