@@ -102,7 +102,7 @@ description: "exam-wiki 五科題庫的總控流程：一批題目依序定題�
 """列出一批題目目前在題庫流程的哪個階段（唯讀）
   python pipeline_status.py <repo根目錄> <科目> --unit XX-Un-m [--years 2002-2013]
 判定（啟發式，結果有疑時以實際檔案為準）：
-  A  題目正本 raw/solutions/<id>/<id>-problem.md 存在且判讀狀態含「已確認」；附圖重繪：figs/ 下有 <id>-fig-*-problem.svg
+  A  題目正本 raw/solutions/<id>/<id>-problem.md 存在且判讀狀態含「已確認」；附圖重繪：figs/ 下有 <id>-fig-*-problem.svg（考卷無附圖者免）
   B  wiki/queries/audit-ledger-XX.json 有該題
   C  ledger 結果為一致（不需勘誤），或 fixed >= date
   D  不需勘誤，或 recheck.date >= fixed 且 recheck.result == 落實
@@ -146,9 +146,10 @@ for x in Q:
     rc = e.get("recheck") or {}
     landed = bool(e) and (not need_fix or (fixed and rc.get("date", "") >= (e.get("fixed") or "") and rc.get("result") == "落實"))
     ver = x.get("verificationStatus") == "verified"
-    A = pstat == "已確認" and redraw
+    nofig = bool(re.search(r"\| 附圖 \| 無", ptxt))   # 考卷無附圖：不需重繪
+    A = pstat == "已確認" and (redraw or nofig)
     stage = next((s for s, ok in [("A", A), ("B", bool(e)), ("C", fixed), ("D", landed), ("E", diag), ("F", ver)] if not ok), "完成")
-    rows.append((qid, pstat, "✓" if redraw else "—", res or "—", "✓" if fixed else "—",
+    rows.append((qid, pstat, "✓" if redraw else ("無圖" if nofig else "—"), res or "—", "✓" if fixed else "—",
                  "✓" if landed else "—", "✓" if diag else "—", "✓" if ver else "—", stage))
 
 print(f"{S} {a.unit} {a.years or ''}：{len(rows)} 題")

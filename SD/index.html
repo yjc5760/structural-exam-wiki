@@ -252,6 +252,7 @@
 </div>
 
 <script src="dashboard-data.js" charset="utf-8"></script>
+<script src="study/assets/dash.js"></script>
 <script>/* 相容 scripts/refresh_dashboard.py 產生的 KB_* 變數；舊版 SD_* 檔仍可讀 */if(window.KB_QUESTIONS){window.SD_QUESTIONS=window.KB_QUESTIONS;window.SD_TOPICS=window.KB_TOPICS;window.SD_UNITS=window.KB_UNITS;}</script>
 <script>
 (function(){
@@ -267,9 +268,8 @@
   const unitOf=t=>t.split('-')[0];
   // 題型＝索引 designMethod 四值（動力分析／規範計算／概念題／混合），直接使用，不再由文字推測
   const categorizeMethod = m => m||'';
-  const PKEY='sdwiki-progress';
-  let prog={}; try{prog=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
-  const saveProg=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prog))}catch(e){}};
+  // 進度讀寫在 study/assets/dash.js（正本 scripts/dash_store.js）；備份與匯入在 start.html#backup
+  let prog=DB.load('SD');
 
   // ---- 統計卡 ----
   function renderStats(){
@@ -279,7 +279,7 @@
       <div class="stat"><div class="n">${Q.length}</div><div class="l">已收錄題目（目前全部待驗算 ⚠️）</div></div>
       <div class="stat"><div class="n">${Math.min(...years)}–${Math.max(...years)}</div><div class="l">收錄年份（共 ${years.length} 年）</div></div>
       <div class="stat"><div class="n">${Q.filter(q=>categorizeMethod(q.method)==='概念題').length} / ${Q.filter(q=>categorizeMethod(q.method)!=='概念題').length}</div><div class="l">概念題 / 其他題型 題數</div></div>
-      <div class="stat"><div class="n">${done} / ${Q.length}</div><div class="l">已練習${rev?`（另有 ${rev} 題需複習）`:''}
+      <div class="stat"><div class="n">${done} / ${Q.length}</div><div class="l">已練習${rev?`（另有 ${rev} 題需複習）`:''}｜<a href="start.html#backup">💾 備份</a>
         <div class="progressbar"><div class="done" style="width:${done/Q.length*100}%"></div><div class="review" style="width:${rev/Q.length*100}%"></div></div></div></div>`;
   }
 
@@ -338,7 +338,7 @@
   });
   // 進度切換只更新該張卡片（不重繪整個清單，保留捲動位置）
   function cycleProg(pr){
-    const id=pr.dataset.id;prog[id]=((prog[id]||0)+1)%3;if(!prog[id])delete prog[id];saveProg();renderStats();
+    const id=pr.dataset.id;prog[id]=((prog[id]||0)+1)%3;DB.set(id,prog[id]);if(!prog[id])delete prog[id];renderStats();
     if(fProg.value!==''){render();return;}
     const p=prog[id]||0;pr.className='prog s'+p;pr.textContent=p===1?'✅ 已練習':p===2?'🔁 需複習':'⬜ 未練習';
   }
@@ -346,6 +346,10 @@
     const pr=e.target.closest('.prog');
     if(pr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cycleProg(pr);}
   });
+  // 匯入進度後按上一頁回來，或在另一個分頁改過：重讀紀錄
+  const reProg=()=>{prog=DB.load('SD');renderStats();render();};
+  addEventListener('pageshow',e=>{if(e.persisted)reProg();});
+  addEventListener('storage',e=>{if(!e.key||e.key.endsWith('wiki-progress'))reProg();});
   let tmr=0;
   qIn.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(render,150);});
   [fYear,fUnit,fTopic,fMethod,fProg,sortSel].forEach(el=>el.addEventListener('change',render));

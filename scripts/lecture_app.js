@@ -175,14 +175,14 @@ if(qSec){
 /* ---------- 精選題打卡與計時 ---------- */
 var ST=['⬜ 未寫','⚠️ 卡關待重練','✅ 獨立寫對'],stars=[],xBar;
 function drawStars(){
-  stars.forEach(function(x){var g=LC.x(x.id);x.b.textContent=ST[g];x.b.setAttribute('data-g',g);x.b.setAttribute('aria-label',x.id+' 目前：'+ST[g].slice(2)+'，按一下切換')});
-  if(xBar){var s=LC.stat(D.u,[],D.x);xBar.innerHTML='<b>打卡</b>　獨立寫對 '+s.xok+'／'+s.xn+(s.xbad?'｜卡關待重練 '+s.xbad:'')+'　<small>點狀態切換：未寫 → 卡關 → 寫對；⏱ 是一題 25 分鐘的考場計時</small>'}
+  stars.forEach(function(x){var g=LC.x(x.id);x.b.textContent=RP.label(x.id,ST);x.b.setAttribute('data-g',g);x.b.setAttribute('aria-label',x.id+' 目前：'+x.b.textContent.replace(/^\S+\s*/,'')+'，按一下打卡')});
+  if(xBar){var s=LC.stat(D.u,[],D.x);xBar.innerHTML='<b>打卡</b>　獨立寫對 '+s.xok+'／'+s.xn+(s.xbad?'｜卡關待重練 '+s.xbad:'')+'　<small>寫完點狀態打卡；寫錯的題選原因，3 天後排回來重寫（<a href="../start.html#redo">今天該重寫的題</a>）；⏱ 是一題 25 分鐘的考場計時</small>'}
   badge();
 }
 A('a.pdfbtn[href^="practice/"]',main).forEach(function(p){
   var m=/([A-Z]{2}-\d{4}-\d+)-practice/.exec(p.getAttribute('href'));if(!m||D.x.indexOf(m[1])<0)return;
   var w=el('span','lx xt'),last=p;while(last.nextElementSibling&&last.nextElementSibling.classList.contains('vidbtn'))last=last.nextElementSibling;
-  var b=btn('xs','',function(){LC.x(m[1],(LC.x(m[1])+1)%3);drawStars()});w.appendChild(b);
+  var b=btn('xs','',function(){RP.open(b,m[1],drawStars)});w.appendChild(b);
   w.appendChild(btn('xc','⏱ 25 分',function(){timer(m[1],25)},'印好練習卷後按下，開始計時'));
   last.parentNode.insertBefore(w,last.nextSibling);stars.push({id:m[1],b:b,el:w});
 });

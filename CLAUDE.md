@@ -118,6 +118,8 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── render_problem_view.py  ← 題解 .md → study/problems-view/（--fix-ui XX：全科補手機／列印樣式與頁首工具列）
 │   ├── build_unit_page.py ＋ unit_page_template.html ← 單元總覽
 │   ├── unit_store.js           ← 公式默寫紀錄讀寫（嵌進單元總覽與起點頁，唯一正本）；考題打卡共用 lecture_store.js
+│   ├── redo_pick.js            ← 考題打卡選單（寫對／寫錯原因），講義、單元總覽、熱圖、起點頁共用；錯題重寫的排程規則在 lecture_store.js
+│   ├── dash_store.js           ← 題庫儀表板「已練習／需複習」讀寫（同步成各科 study/assets/dash.js，也嵌進起點頁備份）
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
 │   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡與全科混考頁

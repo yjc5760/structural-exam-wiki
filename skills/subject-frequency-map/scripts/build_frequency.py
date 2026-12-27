@@ -54,7 +54,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import study_links
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STORES = ("lecture_store.js", "unit_store.js", "flashcards_store.js")   # 進度讀寫的唯一正本，只嵌入、不另寫
+STORES = ("lecture_store.js", "redo_pick.js", "unit_store.js", "flashcards_store.js")   # 進度讀寫的唯一正本，只嵌入、不另寫
 
 MODULE_RE = re.compile(r"^([A-Z]{2})-(\d{4})-(\d+)$")
 
@@ -154,7 +154,7 @@ def scan_videos(video_dir, out_dir, tids, qids):
 
 # ------------------------------------------------------------------ 進度、配分、考卷原檔、分類軸
 def store_js():
-    """三份進度讀寫程式；缺任何一份就回空字串，頁面改為不顯示打卡與盲點雷達"""
+    """進度讀寫程式與打卡選單；缺任何一份就回空字串，頁面改為不顯示打卡與盲點雷達"""
     ps = [os.path.join(HERE, n) for n in STORES]
     if not all(os.path.exists(p) for p in ps):
         return ""
@@ -642,7 +642,7 @@ function bindHeat(){
 }
 
 const TICK = ['⬜ 未寫','⚠️ 卡關','✅ 寫對'];
-function setTick(b){ const g = LC.x(b.dataset.q); b.textContent = TICK[g]; b.dataset.g = g; b.setAttribute('aria-label', b.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換'); }
+function setTick(b){ const g = LC.x(b.dataset.q); b.textContent = RP.label(b.dataset.q, TICK); b.dataset.g = g; b.setAttribute('aria-label', b.dataset.q+' 目前：'+b.textContent.replace(/^\S+\s*/,'')+'，按一下打卡'); }
 function qItem(m, role){
   const q = D.Q[m];
   const idh = q.view ? `<a class="qid" href="problems-view/${m}.html" target="_blank">${m}</a>` : `<span class="qid">${m}</span>`;
@@ -669,7 +669,7 @@ function openDetail(title, body){
   if($('detail').style.display!=='block') RET = scrollY;
   $('detail').innerHTML = `<h4><span>${title}</span><button class="x" onclick="closeDetail()" aria-label="關閉">✕</button></h4>${body}`;
   $('detail').style.display = 'block';
-  $('detail').querySelectorAll('.tk').forEach(b=>{ setTick(b); b.onclick = ()=>{ LC.x(b.dataset.q, (LC.x(b.dataset.q)+1)%3); setTick(b); refresh(); }; });
+  $('detail').querySelectorAll('.tk').forEach(b=>{ setTick(b); b.onclick = ()=>RP.open(b, b.dataset.q, ()=>{ setTick(b); refresh(); }); });
   markSel();
   $('detail').scrollIntoView({behavior:'smooth', block:'nearest'});
 }

@@ -135,10 +135,18 @@
 ### 9. 五科出題頻率熱圖升級（`FREQ-REVIEW`，2026-12-27，commit `c2f1efb`）
 - 只改 `scripts/build_frequency.py`（v1.3）後五科重產：點年份看整份考卷、覆蓋率模擬器、盲點雷達、目前空窗、熱度排序、設計法走向、手機版面。「熱門」「熟度」「久未出」的定義見 `skills/subject-frequency-map/SKILL.md`。
 
-### 10. 五科橘色標章複驗（`AUDIT-RECHECK`，2026-12-27，未 commit）
+### 10. 五科橘色標章複驗（`AUDIT-RECHECK`，2026-12-27，commit `df3c0c3`）
 - 完成五科共 **75 題**橘標複驗（RC 36、SA 1 `SA-2008-2`、SD 3、SM 11、SS 24），均由題目正本與考卷原圖重新盲解比對，最終答案全部一致；產出 10 份 `盲解比對/盲解紀錄-XX-橘標複驗-2026-12-27.md`。
 - 說明文字勘誤（答案不變）：RC 4 題（`2007-4`、`2008-4`、`2012-4`、`2014-2`）、SD 2 題（`2004-1`、`2011-4`）＋`lecture-SD-U3-2`（HTML／PDF）、SS 4 題（`2005-1`、`2009-1`、`2014-2`、`2017-1`）＋題目正本 2 題（`2005-3`、`2015-1`）。
 - 同步重渲染受影響 `problems-view/*.html`、更新五科 `audit-ledger-*.json`（舊紀錄移入 `history`）、五科 `wiki/queries/log.md` 與 `kb/` 全站索引。
+
+### 11. 四個 skill 同步過時內容（`SKILL-SYNC`，2026-12-27，未 commit）
+- `exam-solve`、`exam-errata`、`exam-wiki-audit`、`exam-wiki-pipeline` 同步規範代碼、SD `analysisMethod` 對照與無圖題判定，並重新打包 4 個 `.skill`（細目見根目錄 `CHANGELOG.md` 同日條目）。
+
+### 12. 錯題重寫排程與儀表板紀錄備份（`REDO`，2026-12-27，未 commit）
+- 考題打卡改為選單並記寫錯原因；3 天後排回五科 `start.html#redo` 重寫，寫對再隔 14 天確認一次。規則只在 `scripts/lecture_store.js`，選單只在 `scripts/redo_pick.js`。
+- 題庫儀表板紀錄改由 `scripts/dash_store.js` 讀寫，併入起點頁進度備份。改這三支後要對五科重跑 `add_material_links.py`、`build_unit_page.py --all`、`build_frequency.py`、`build_start.py`。
+- 依考試日期排每日任務尚未做（使用者未決定），可直接讀 `LC.redo()`。
 
 ---
 

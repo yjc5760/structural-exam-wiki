@@ -355,7 +355,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <p class="count" id="qcount"></p>
 <div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">題號下的打卡按一下切換：未寫 → 卡關 → 獨立寫對，和觀念講義的精選題共用同一份紀錄。</span></div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">寫完按題號下的打卡：寫對，或選寫錯的原因，3 天後會排進<a href="../start.html#redo">今天該重寫的題目</a>。和觀念講義的精選題共用同一份紀錄。</span></div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -378,27 +378,51 @@ SA-U3-2 單元總覽｜由 <code>scripts/build_unit_page.py</code> 從 <code>stu
 /* 講義進度的唯一讀寫處：併入各科 study/assets/lecture.js（add_material_links.py），也嵌進起點頁（build_start.py）；勿在別處另寫一份。
    localStorage「ew_lec_v1」＝{v:1, u:{單元:{s,p,t}}, q:{單元:{自測代碼:{g,t}}}, x:{題號:{g,t}}}
    u 上次讀到：s 節 id、p 全頁百分比；q 自我檢測：g 1 卡住 2 講得出來；x 精選題：g 1 卡關 2 寫對；t 最後更新（分）。
-   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。 */
+   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。
+   錯題重寫（2026-12-27 起）：寫錯過的題多記 r 原因（WHY 的索引，0 沒選）、b 重寫寫對次數、d 下次重寫日（1970 起的本地日數，0 不再排）、w 寫錯次數。
+   寫錯 → IV[0] 天後重寫 → 到期寫對 → IV[1] 天後再確認一次 → 到期又寫對就不再排；任何一次又寫錯就從頭排。
+   沒到期就按寫對：狀態照改，但仍會在原定日期排回來（剛看過解答寫對的不算）。沒有這四欄的舊「卡關」紀錄，讀取時由打卡日推算。 */
 var LC=(function(){
-var K='ew_lec_v1',B=36;
+var K='ew_lec_v1',B=36,IV=[3,14],WHY=['沒選原因','觀念不懂','公式忘了','計算錯誤','時間不夠','看錯題意'];
 function now(){return Math.floor(Date.now()/6e4)}
+/* 分 → 本地日數；不給就是今天 */
+function day(m){var d=m===undefined?new Date():new Date(m*6e4);return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
 function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!o||typeof o!=='object')o={};o.v=1;['u','q','x'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
 function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
 function set(m,k,g){if(g)m[k]={g:g,t:now()};else delete m[k]}
 function pos(u,s,p){var o=load();if(s===undefined)return o.u[u]||null;o.u[u]={s:s,p:p,t:now()};put(o)}
 function q(u,k,g){var o=load(),m=o.q[u]||(o.q[u]={});if(g===undefined)return m[k]?m[k].g:0;set(m,k,g);put(o)}
-function x(id,g){var o=load();if(g===undefined)return o.x[id]?o.x[id].g:0;set(o.x,id,g);put(o)}
+/* 補上舊「卡關」紀錄缺的重寫欄位（只在讀取時算，不寫回） */
+function full(r){return r&&r.g===1&&!r.w?{g:1,t:r.t,r:0,b:0,d:day(r.t||0)+IV[0],w:1}:r}
+/* x(題號) 讀狀態；x(題號,0) 清除、x(題號,1,原因) 寫錯、x(題號,2) 寫對 */
+function x(id,g,why){
+  var o=load(),r=full(o.x[id]),t=day();if(g===undefined)return r?r.g:0;
+  if(!g)delete o.x[id];
+  else if(g===1){
+    if(r&&r.g===1&&day(r.t)===t&&r.d>t)r={g:1,t:now(),r:why||0,b:0,d:r.d,w:r.w};   /* 同一天改原因，不多算一次 */
+    else r={g:1,t:now(),r:why||0,b:0,d:t+IV[0],w:(r&&r.w||0)+1};
+    o.x[id]=r}
+  else if(!r||!r.w)o.x[id]={g:2,t:now()};
+  else{if(r.d&&r.d<=t){r.b++;r.d=r.b<IV.length?t+IV[r.b]:0}r.g=2;r.t=now();o.x[id]=r}
+  put(o)}
+/* 一題的重寫排程；沒寫錯過回 null。left 還有幾天（≤0 到期），d 為 0 表示已排完 */
+function plan(id){var r=full(load().x[id]);return r&&r.w?{id:id,g:r.g,r:r.r||0,b:r.b||0,d:r.d||0,w:r.w,t:r.t,left:r.d?r.d-day():null}:null}
+/* 所有還在排程中的題，先到期的在前；給科目代碼就只回該科。日後排每日任務也讀這裡 */
+function redo(subj){return Object.keys(load().x).filter(function(i){return !subj||i.slice(0,3)===subj+'-'}).map(plan)
+  .filter(function(p){return p&&p.d}).sort(function(a,b){return a.d-b.d||b.w-a.w||(a.id<b.id?-1:1)})}
+/* 復原用：raw(題號) 取出原紀錄，raw(題號,原紀錄) 放回 */
+function raw(id,r){var o=load();if(arguments.length<2)return o.x[id]||null;if(r)o.x[id]=r;else delete o.x[id];put(o)}
 /* 單元小計。keys 自測代碼、ids 精選題號 */
 function stat(u,keys,ids){var o=load(),m=o.q[u]||{},r={pos:o.u[u]||null,qn:keys.length,qok:0,qbad:0,xn:ids.length,xok:0,xbad:0};
   keys.forEach(function(k){if(m[k]){if(m[k].g===2)r.qok++;else r.qbad++}});
   ids.forEach(function(i){if(o.x[i]){if(o.x[i].g===2)r.xok++;else r.xbad++}});return r}
 function clear(u,ids){var o=load();delete o.u[u];delete o.q[u];ids.forEach(function(i){delete o.x[i]});put(o)}
-/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出 */
+/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出；寫錯過的題是 x.題號.g.t.r.b.d.w */
 function dump(){var o=load(),a=[],n36=function(v){return (v||0).toString(B)};
   Object.keys(o.u).sort().forEach(function(u){var r=o.u[u];a.push(['u',u,r.s,n36(r.p),n36(r.t)].join('.'))});
   Object.keys(o.q).sort().forEach(function(u){Object.keys(o.q[u]).forEach(function(k){var r=o.q[u][k];a.push(['q',u,k,n36(r.g),n36(r.t)].join('.'))})});
-  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].join('.'))});
+  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].concat(r.w?[n36(r.r),n36(r.b),n36(r.d),n36(r.w)]:[]).join('.'))});
   return {code:['EWLC1'].concat(a,n36(a.length)).join('|'),n:a.length}}
 /* 匯入是合併：同一項留時間較新的；格式或筆數不對就整份不收 */
 function restore(s){
@@ -410,9 +434,11 @@ function restore(s){
     if(m){got.push(['u',m[1],{s:m[2],p:Math.min(100,parseInt(m[3],B)),t:parseInt(m[4],B)}]);continue}
     m=/^q\.([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
     if(m){got.push(['q',m[2],{g:+m[3],t:parseInt(m[4],B)},m[1]]);continue}
-    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})(?:\.([0-5])\.([0-2])\.([0-9a-z]{1,8})\.([0-9a-z]{1,3}))?$/.exec(p[i]);
     if(!m)return bad;
-    got.push(['x',m[1],{g:+m[2],t:parseInt(m[3],B)}]);
+    var r={g:+m[2],t:parseInt(m[3],B)};
+    if(m[7]&&parseInt(m[7],B)){r.r=+m[4];r.b=+m[5];r.d=Math.min(parseInt(m[6],B),day()+IV[1]);r.w=parseInt(m[7],B)}
+    got.push(['x',m[1],r]);
   }
   if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
   var o=load(),ch=0;
@@ -420,7 +446,47 @@ function restore(s){
   if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
   return {n:got.length,ch:ch};
 }
-return {pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+return {WHY:WHY,day:day,plan:plan,redo:redo,raw:raw,pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+})();
+/* 考題打卡選單的唯一正本（2026-12-27）：講義、單元總覽、出題頻率熱圖、起點頁都用這一份；要接在 lecture_store.js（LC）後面。
+   RP.open(按鈕, 題號, 完成後呼叫) 開選單：寫對，或寫錯並選原因；RP.label(題號, [未寫, 卡關, 寫對]) 回傳按鈕文字（含下次重寫日）。
+   用選單而不是「點一下換下一個狀態」：循環切換時，要標寫對得先經過卡關，會誤排進重寫清單。 */
+var RP=(function(){
+var box=null,from=null;
+function date(d){var x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()}
+function label(id,T){var g=LC.x(id),p=LC.plan(id);if(!p||!p.d)return T[g];
+  if(p.left<=0)return '🔁 今天該重寫';
+  return g===1?'⚠️ '+(p.r?LC.WHY[p.r]:T[1].replace(/^\S+\s*/,''))+'・'+date(p.d)+' 重寫':T[2]+'・'+date(p.d)+' 再寫'}
+function css(){if(document.getElementById('rp-css'))return;var s=document.createElement('style');s.id='rp-css';
+  s.textContent='.rp{position:absolute;z-index:9999;width:270px;max-width:calc(100vw - 16px);box-sizing:border-box;background:#fff;color:#263238;border:1px solid #b0bec5;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:12px;font:14px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;text-align:left}'
+  +'.rp p{margin:0 0 6px;font-size:13px;color:#455a64}.rp p.h{font-weight:700;font-size:14px;color:#263238}.rp div{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}'
+  +'.rp button{font:600 13px/1.5 inherit;font-family:inherit;cursor:pointer;border:1px solid #cfd8dc;background:#f5f7f8;color:#37474f;border-radius:8px;padding:6px 10px;margin:0}.rp button:hover{background:#e3e9ec}'
+  +'.rp button.ok{flex:1;background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20}.rp button.no{background:#fff3e0;border-color:#ffb74d;color:#8a3000}.rp button[aria-pressed=true]{outline:2px solid #1565c0}'
+  +'.rp button.cl{background:none;border:0;padding:0;color:#546e7a;text-decoration:underline}.rp :focus-visible{outline:3px solid #ffb300;outline-offset:1px}@media print{.rp{display:none!important}}';
+  document.head.appendChild(s)}
+function shut(back){if(!box)return;box.remove();box=null;var f=from;from=null;if(back&&f&&f.isConnected)f.focus()}
+function open(btn,id,done){
+  var again=from===btn;shut();if(again)return;css();from=btn;
+  var g=LC.x(id),p=LC.plan(id);box=document.createElement('div');box.className='rp';box.setAttribute('role','dialog');box.setAttribute('aria-label',id+' 打卡');
+  function add(tag,cls,t,par,fn){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;if(fn){e.type='button';e.onclick=fn}(par||box).appendChild(e);return e}
+  function pick(g,why){return function(){LC.x(id,g,why);shut(true);done&&done()}}
+  add('p','h',id+' 寫得怎樣？');
+  if(p)add('p','','寫錯過 '+p.w+' 次'+(p.d?p.left<=0?'，今天該重寫':'，'+date(p.d)+' 排回來重寫':'，重寫都過關了'));
+  add('button','ok','✅ 自己寫對',add('div','',''),pick(2)).setAttribute('aria-pressed',g===2);
+  add('p','','寫錯或寫不完，主要卡在哪裡？');
+  var d=add('div','','');
+  LC.WHY.forEach(function(w,i){if(i)add('button','no',w,d,pick(1,i)).setAttribute('aria-pressed',g===1&&p.r===i)});
+  if(g)add('button','cl','清除這題的紀錄',null,pick(0));
+  document.body.appendChild(box);
+  /* absolute 的基準是 body 或整頁，量一次差多少再擺 */
+  var b=btn.getBoundingClientRect();box.style.left='0px';box.style.top='0px';var o=box.getBoundingClientRect(),w=document.documentElement.clientWidth;
+  var y=b.bottom+6;if(y+o.height>innerHeight&&b.top-6-o.height>0)y=b.top-6-o.height;
+  box.style.left=(Math.max(8,Math.min(b.left,w-o.width-8))-o.left)+'px';box.style.top=(y-o.top)+'px';
+  box.querySelector('button').focus({preventScroll:true});
+}
+document.addEventListener('keydown',function(e){if(box&&e.key==='Escape'){e.stopPropagation();shut(true)}},true);
+document.addEventListener('click',function(e){if(box&&!box.contains(e.target)&&!(from&&from.contains(e.target)))shut()},true);
+return {open:open,label:label,date:date};
 })();
 /* 單元總覽公式默寫紀錄的唯一讀寫處：嵌進單元總覽（build_unit_page.py）與起點頁（build_start.py）；勿在別處另寫一份。
    localStorage「ew_un_v1」＝{v:1, f:{單元:{公式代碼:{g,t}}}}：g 1 寫錯待重背 2 默寫正確；t 最後更新（分）。
@@ -669,11 +735,11 @@ function renderQ(){
       '<span class="chips">'+chips+'</span>'+
       '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+'</span></div>';}).join('')||'<p class="lead">沒有符合的題目。</p>';
   bindChips(box);
-  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{const id=b.closest('.qrow').dataset.q;LC.x(id,(LC.x(id)+1)%3);ticks();});
+  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>RP.open(b,b.closest('.qrow').dataset.q,ticks));
   ticks();
 }
 function ticks(){
-  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=TICK[g];b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換');});
+  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=RP.label(r.dataset.q,TICK);b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+b.textContent.replace(/^\S+\s*/,'')+'，按一下打卡');});
   war();
 }
 

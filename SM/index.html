@@ -252,6 +252,7 @@
 </div>
 
 <script src="dashboard-data.js"></script>
+<script src="study/assets/dash.js"></script>
 <script>/* 相容 scripts/refresh_dashboard.py 產生的 KB_* 變數；舊版 SM_* 檔仍可讀 */if(window.KB_QUESTIONS){window.SM_QUESTIONS=window.KB_QUESTIONS;window.SM_TOPICS=window.KB_TOPICS;window.SM_UNITS=window.KB_UNITS;}</script>
 <script>
 (function(){
@@ -265,9 +266,8 @@
   const tname=t=>TOPICS[t]||t;
   const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const unitOf=t=>{const p=t.split('-');return p.slice(0,p.length-1).join('-')};
-  const PKEY='rcwiki-progress';  // 沿用既有鍵名以保留已記錄的練習進度（題號帶科目前綴，不會與他科衝突）
-  let prog={}; try{prog=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
-  const saveProg=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prog))}catch(e){}};
+  // 進度讀寫在 study/assets/dash.js（正本 scripts/dash_store.js）；備份與匯入在 start.html#backup
+  let prog=DB.load('SM');
 
   // ---- 統計卡 ----
   function renderStats(){
@@ -277,7 +277,7 @@
       <div class="stat"><div class="n">${Q.length}</div><div class="l">已收錄題目（全部待重新驗算 ⚠️）</div></div>
       <div class="stat"><div class="n">${Math.min(...years)}–${Math.max(...years)}</div><div class="l">收錄年份（共 ${years.length} 年）</div></div>
       <div class="stat"><div class="n">${Q.filter(q=>q.method==='有效應力法').length} / ${Q.filter(q=>q.method==='總應力法').length}</div><div class="l">有效應力法 / 總應力法 題數</div></div>
-      <div class="stat"><div class="n">${done} / ${Q.length}</div><div class="l">已練習${rev?`（另有 ${rev} 題需複習）`:''}
+      <div class="stat"><div class="n">${done} / ${Q.length}</div><div class="l">已練習${rev?`（另有 ${rev} 題需複習）`:''}｜<a href="start.html#backup">💾 備份</a>
         <div class="progressbar"><div class="done" style="width:${done/Q.length*100}%"></div><div class="review" style="width:${rev/Q.length*100}%"></div></div></div></div>`;
   }
 
@@ -339,7 +339,7 @@
   });
   // 進度切換只更新該張卡片（不重繪整個清單，保留捲動位置）
   function cycleProg(pr){
-    const id=pr.dataset.id;prog[id]=((prog[id]||0)+1)%3;if(!prog[id])delete prog[id];saveProg();renderStats();
+    const id=pr.dataset.id;prog[id]=((prog[id]||0)+1)%3;DB.set(id,prog[id]);if(!prog[id])delete prog[id];renderStats();
     if(fProg.value!==''){render();return;}
     const p=prog[id]||0;pr.className='prog s'+p;pr.textContent=p===1?'✅ 已練習':p===2?'🔁 需複習':'⬜ 未練習';
   }
@@ -347,6 +347,10 @@
     const pr=e.target.closest('.prog');
     if(pr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cycleProg(pr);}
   });
+  // 匯入進度後按上一頁回來，或在另一個分頁改過：重讀紀錄
+  const reProg=()=>{prog=DB.load('SM');renderStats();render();};
+  addEventListener('pageshow',e=>{if(e.persisted)reProg();});
+  addEventListener('storage',e=>{if(!e.key||e.key.endsWith('wiki-progress'))reProg();});
   let tmr=0;
   qIn.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(render,150);});
   [fYear,fUnit,fTopic,fMethod,fProg,sortSel].forEach(el=>el.addEventListener('change',render));

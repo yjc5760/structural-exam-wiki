@@ -210,7 +210,7 @@ description: "結構技師考試知識庫（SS/RC/SA/SD/SM）的解題流程：�
 | `tags` | ✅ | 至少 3 個具體考點 |
 | `problemStatus` | ✅ | 建立題目正本時 `draft`；使用者確認判讀後 `confirmed` |
 | `verificationStatus` | ❌ | 新題一律 `unverified`；只有使用者驗算後明說，才改成 `verified` |
-| `codeClauses` | 選填 | 主線用到、**已對照規範原文**的條文（`TW-SS@99:F2.1`，代碼表見 `CLAUDE-SPEC.md` §2.1）；沒查原文不填 |
+| `codeClauses` | 選填 | 主線用到、**已對照規範原文**的條文（如 `TW-SS-LRFD@99:7.2.2`、`TW-RC@112:18.6.5`；鋼結構極限、容許、施工三本分別用 `TW-SS-LRFD`、`TW-SS-ASD`、`TW-SS-CONST`，不可混寫；代碼表見 `CLAUDE-SPEC.md` §2.1）；沒查原文不填。新標的條文要在 `clause_texts/` 有原文（格式見同節「條文原文檔」） |
 
 `tags` 優先沿用根目錄 `concept_vocabulary.json` 已有的寫法；新的同義寫法補進字典的 `synonyms`。
 | `hasHandwritten` | ❌ | 使用者放入 hand PNG 後才改 |

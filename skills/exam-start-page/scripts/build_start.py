@@ -77,7 +77,8 @@ class Site:
 
     @staticmethod
     def mark(qid):
-        return f'<small class="xq" data-q="{escape(qid)}"></small>'
+        """打卡按鈕，文字由頁尾 JS 填（RP.label）；沒有 JS 就不顯示"""
+        return f'<button type="button" class="xq" data-q="{escape(qid)}"></button>'
 
     def lecture_line(self, u):
         """觀念講義＋考前急救版；.lcp 由頁尾 JS 依瀏覽器紀錄填「上次讀到／自測／精選題」"""
@@ -149,7 +150,7 @@ class Site:
         if u["solutions"] or u["practice"]:   # 沒有影片／精選題的練習卷另列，避免找不到
             shown = {x[0] for x in u["solutions"] + u["practice"]}
             rest = [q for q in self.primary.get(u["id"], []) if q not in shown and study_links.practice_pdf(self.repo, q)]
-            sols += "".join(f'<li><span class=qid>{escape(q)}</span>{self.practice(q)}</li>' for q in rest)
+            sols += "".join(f'<li><span class=qid>{escape(q)}</span>{self.practice(q)}{self.mark(q)}</li>' for q in rest)
         nvid, nq = len(u["solutions"]), self.per_unit.get(u["id"], 0)
         bits = [f"歷屆 {nq} 題"] if nq else []
         if nvid:
@@ -284,7 +285,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
         n = len({q for m in M.values() for q in m["x"]})
         tip = (f'\n  <div class="tip" style="margin-bottom:12px"><b>講義與精選題</b>　<span id="lcsum">{len(M)} 份講義，精選 {n} 題。'
                "在講義裡打卡後，這裡會列出還沒寫和卡關的題</span></div>")
-        js = ("<script>\n" + store.read_text(encoding="utf-8").strip() + "\n(function(){\nvar M=" + study_links.js(M) + r""";
+        js = ("<script>\n" + store.read_text(encoding="utf-8").strip() + "\n" + self.store_js("redo_pick.js") + "\n(function(){\nvar M=" + study_links.js(M) + r""";
 function draw(){
   var X={},tot=0,ok=0,bad=0,any=false,next='';
   Object.keys(M).forEach(function(u){var m=M[u],s=LC.stat(u,m.q,m.x),t=[];
@@ -294,14 +295,75 @@ function draw(){
     if(t.length)any=true;m.x.forEach(function(q){X[q]=LC.x(q)});
     var e=document.querySelector('.lcp[data-u="'+u+'"]');if(e)e.textContent=t.length?'　'+t.join('｜'):''});
   Object.keys(X).forEach(function(q){tot++;if(X[q]===2)ok++;if(X[q]===1)bad++});
-  document.querySelectorAll('.xq').forEach(function(e){var g=LC.x(e.getAttribute('data-q'));e.textContent=g?(g===2?' ✅ 寫對':' ⚠️ 卡關'):''});
+  document.querySelectorAll('.xq').forEach(function(e){var q=e.getAttribute('data-q');e.textContent=RP.label(q,['⬜ 打卡','⚠️ 卡關','✅ 寫對']);
+    e.setAttribute('data-g',LC.x(q));e.setAttribute('aria-label',q+' '+e.textContent.replace(/^\S+\s*/,'')+'，按一下打卡')});
   if(any)document.getElementById('lcsum').textContent='精選 '+tot+' 題：寫對 '+ok+'、卡關待重練 '+bad+'、未寫 '+(tot-ok-bad);
 }
 draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xq');if(b)RP.open(b,b.getAttribute('data-q'),function(){dispatchEvent(new Event('storage'))})});
 })();
 </script>
 """)
         return tip, js
+
+    # ---------- 今天該重寫的題目（2026-12-27 起） ----------
+    def redo(self):
+        """回傳 (區塊, 頁尾 JS)。排程規則在 lecture_store.js（LC.plan／LC.redo），這裡只負責列出；要接在 lectures() 的 JS 後面"""
+        Q = {}
+        for uid, ids in self.primary.items():
+            u = next((x for x in self.units if x["id"] == uid), {})
+            for q in ids:
+                pv = f"study/problems-view/{q}.html"
+                Q[q] = [uid, study_links.practice_pdf(self.repo, q), 1 if (self.repo / pv).exists() else 0]
+        U = {uid: [self.item_names.get(uid, uid)] for uid in self.primary}
+        for u in self.units:
+            if u["id"] in U:
+                U[u["id"]] += [u.get("lecture", ""), u.get("overview", ""), u["flashcards"][0][1] if u["flashcards"] else ""]
+        sec = """
+<section id="redo">
+  <h2>今天該重寫的題目</h2>
+  <p class="sub">寫錯的題選好原因，3 天後排回這裡重寫；寫對了，隔 14 天再確認一次就過關。</p>
+  <div id="rdbox"><p class="tip">這份清單需要瀏覽器的 JavaScript。</p></div>
+  <p id="rdmsg" role="status"></p>
+</section>
+"""
+        js = ("<script>\n(function(){\nvar S=" + study_links.js(self.subj) + ",Q=" + study_links.js(Q) + ",U=" + study_links.js(U) + r""";
+var box=document.getElementById('rdbox'),msg=document.getElementById('rdmsg'),all=false,TOP=5;
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function a(u,t){return '<a href="'+h(u)+'" target="_blank">'+t+'</a>'}
+/* 依寫錯原因給一個重寫前的動作；單元沒有那種教材就往下找 */
+function tip(r,u,q){var lec=u[1]||u[2],ov=u[2]||u[1],fc=u[3]||ov;
+  return r===1?(lec?'重寫前先讀 '+a(lec,u[1]?'觀念講義':'單元總覽'):''):r===2?(fc?'重寫前先背 '+a(fc,u[3]?'閃卡':'單元總覽的必背公式'):''):
+    r===3?'這次每一步都寫出單位，算完代回檢查':r===4?'這次計時 25 分鐘，寫不完就停筆':r===5?'動筆前先圈出題目給的條件和要求的答案':''}
+function row(p){var q=Q[p.id],u=U[q[0]],pv='study/problems-view/'+p.id+'.html',t=tip(p.r,u,q);
+  return '<li><div class="rdm"><b class="qid">'+p.id+'</b> <span>'+h(u[0])+'</span><small>'+(p.g===2?'✅ 上次寫對，再確認一次':'⚠️ '+LC.WHY[p.r])+'｜寫錯過 '+p.w+' 次｜'+(p.left<0?'已過 '+-p.left+' 天':'今天到期')+'</small>'+
+    (t?'<small>'+t+'</small>':'')+'</div><div class="rda">'+(q[1]?a('study/'+q[1],'🖨️ 練習卷'):q[2]?a(pv,'📄 看題目（解析在下方，先別捲）'):'')+(q[1]&&q[2]?a(pv,'📄 寫完看解析'):'')+
+    '<button type="button" class="btn primary" data-q="'+p.id+'">寫完打卡</button></div></li>'}
+function draw(){
+  var L=LC.redo(S).filter(function(p){return Q[p.id]}),due=L.filter(function(p){return p.left<=0}),next=L.filter(function(p){return p.left>0}),H='',o={},W={},any=0;
+  if(due.length){H='<ul class="rd">'+(all?due:due.slice(0,TOP)).map(row).join('')+'</ul>';
+    if(due.length>TOP)H+='<p><button type="button" class="btn ghost" id="rdall">'+(all?'只看前 '+TOP+' 題':'還有 '+(due.length-TOP)+' 題到期，全部列出')+'</button></p>'}
+  else H='<p class="tip">'+(next.length?'今天沒有要重寫的題目。下一題是 '+RP.date(next[0].d)+' 的 '+next[0].id+'。':
+    '目前沒有排定重寫的題目。寫完考題後，在<a href="#units">下方解題清單</a>、觀念講義、單元總覽或出題頻率熱圖按「打卡」；寫錯的題會自動排進來。')+'</p>';
+  if(next.length)H+='<details><summary>之後排定的 '+next.length+' 題</summary><ul>'+next.map(function(p){return '<li>'+RP.date(p.d)+'　'+(Q[p.id][2]?a('study/problems-view/'+p.id+'.html',p.id):p.id)+' '+h(U[Q[p.id][0]][0])+'（'+(p.g===2?'再確認一次':LC.WHY[p.r])+'）</li>'}).join('')+'</ul></details>';
+  Object.keys(Q).forEach(function(i){var p=LC.plan(i);if(p&&p.r){W[p.r]=(W[p.r]||0)+1;any++}});
+  if(any)H+='<p class="rds">寫錯原因統計：'+Object.keys(W).sort(function(x,y){return W[y]-W[x]}).map(function(k){return LC.WHY[k]+' '+W[k]+' 題'}).join('、')+'</p>';
+  LC.redo().forEach(function(p){var s=p.id.slice(0,2);if(s!==S&&p.left<=0)o[s]=(o[s]||0)+1});
+  if(Object.keys(o).length)H+='<p class="rds">其他科今天：'+Object.keys(o).sort().map(function(s){return '<a href="../'+s+'/start.html#redo">'+s+' '+o[s]+' 題</a>'}).join('、')+'</p>';
+  if(box._h!==H){box._h=H;box.innerHTML=H}
+}
+function again(){dispatchEvent(new Event('storage'))}
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.id==='rdall'){all=!all;draw();return}
+  var q=b.getAttribute('data-q'),old=LC.raw(q);
+  RP.open(b,q,function(){again();var p=LC.plan(q);
+    msg.textContent=q+(!LC.x(q)?' 的紀錄已清除。':p&&p.d?' 已記錄，'+RP.date(p.d)+' 再寫一次。':' 過關了，不再排重寫。');
+    var u=document.createElement('button');u.type='button';u.className='xq';u.textContent='復原';u.onclick=function(e){e.stopPropagation();LC.raw(q,old);msg.textContent='已復原 '+q+'。';again()};msg.appendChild(u);u.focus()})});
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);addEventListener('focus',draw);
+})();
+</script>
+""")
+        return sec, js
 
     # ---------- 單元總覽進度與全部進度的備份 ----------
     def store_js(self, name):
@@ -314,12 +376,12 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
         if not M or not store:
             return "", ""
         box = """
-  <details class="tip" id="backup" style="margin-top:14px"><summary><b>💾 進度備份／換裝置</b>（閃卡、講義、教科書、單元總覽一次帶走，五科一起）</summary>
+  <details class="tip" id="backup" style="margin-top:14px"><summary><b>💾 進度備份／換裝置</b>（閃卡、考題打卡與錯題、講義、教科書、單元總覽、題庫儀表板一次帶走，五科一起）</summary>
     <p>進度只存在這個瀏覽器。換裝置或清除瀏覽資料前，按「複製全部進度碼」存起來；到新裝置的這一頁貼上再按「匯入」。匯入是合併，同一項留較新的紀錄。各頁自己匯出的進度碼也可以貼在這裡。</p>
     <textarea id="bkcode" rows="4" style="width:100%" aria-label="進度碼" placeholder="把進度碼貼在這裡，再按「匯入」"></textarea>
     <p><button type="button" id="bkout">複製全部進度碼</button> <button type="button" id="bkfile">下載成檔案</button> <button type="button" id="bkin">匯入</button> <span id="bkmsg" role="status"></span></p>
   </details>"""
-        js = ("<script>\n" + store + "\n(function(){\nvar M=" + study_links.js(M) + r""";
+        js = ("<script>\n" + store + "\n" + self.store_js("dash_store.js") + "\n(function(){\nvar M=" + study_links.js(M) + r""";
 function draw(){document.querySelectorAll('.unp').forEach(function(e){
   var m=M[e.getAttribute('data-u')];if(!m)return;var a=UN.stat(e.getAttribute('data-u'),m.f),t=[],x=typeof LC==='undefined'?null:LC.stat('',[],m.x);
   if(a.ok+a.bad)t.push('必背熟練 '+a.ok+'/'+a.n+(a.bad?'，待重背 '+a.bad:''));
@@ -327,7 +389,7 @@ function draw(){document.querySelectorAll('.unp').forEach(function(e){
   e.textContent=t.length?'　'+t.join('｜'):''})}
 draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 /* 總進度碼：EWALL1~份數~各頁的進度碼… 每一份由自己的 store 檢查 */
-var S={EWFC2:['閃卡',window.FC],EWLC1:['講義與考題打卡',window.LC],EWTB1:['教科書',window.TB],EWUN1:['公式默寫',window.UN]},$=function(i){return document.getElementById(i)};
+var S={EWFC2:['閃卡',window.FC],EWLC1:['講義與考題打卡',window.LC],EWTB1:['教科書',window.TB],EWUN1:['公式默寫',window.UN],EWDB1:['題庫儀表板',window.DB]},$=function(i){return document.getElementById(i)};
 function msg(t){$('bkmsg').textContent=t}
 function all(){var a=[],n=0;Object.keys(S).forEach(function(k){if(!S[k][1])return;var d=S[k][1].dump();if(d.n){a.push(d.code);n+=d.n}});
   return n?{code:['EWALL1',a.length].concat(a).join('~'),n:n}:null}
@@ -409,6 +471,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
   <div class="tip"><b>跨單元主題影片</b>　{inline_links(topics)}</div>""" if topics else "")
         fc_tip, fc_js = self.flashcards()
         lc_tip, lc_js = self.lectures()
+        rd_sec, rd_js = self.redo() if lc_js else ("", "")
         bk_box, bk_js = self.overviews()
         fb = a(feedback, "回報") if feedback else "回報"
         gc = g.get("goatcounter", "")
@@ -434,14 +497,23 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 .feat{{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px}}
 .feat b{{display:block;font-size:16px;margin-bottom:2px}}
 .feat p{{margin:0;color:var(--muted);font-size:14px;line-height:1.6}}
-.fcp,.xq{{color:var(--muted);white-space:nowrap}}
+.fcp{{color:var(--muted);white-space:nowrap}}
+.xq{{font:500 12px/1.5 inherit;font-family:inherit;cursor:pointer;margin-left:6px;padding:1px 8px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);white-space:nowrap}}
+.xq:empty{{display:none}}.xq:hover,.xq[data-g="1"]{{color:var(--accent);border-color:var(--accent)}}
+#redo{{padding-top:0}}#redo .sub{{margin-bottom:14px}}#redo summary{{cursor:pointer}}
+.rd{{list-style:none;padding:0;margin:0 0 12px}}
+.rd li{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:8px}}
+.rdm{{flex:1 1 300px}}.rdm small{{display:block;color:var(--muted);font-size:14px}}
+.rda{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px}}
+.rda .btn,#rdall{{font-family:inherit;cursor:pointer;padding:7px 14px;font-size:14px}}#rdall{{background:none}}
+.rds,#rdmsg{{color:var(--muted);font-size:15px;margin:8px 0 0}}
 .lcp,.tbp,.unp{{color:var(--muted)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <b>exam-wiki-{S}</b>
-  <nav>{a('#path','路徑',ext=False)}{a('#units','單元',ext=False)}{a('#plan','進度表',ext=False)}{a(wiki,'題庫儀表板',ext=False)}</nav>
+  <nav>{a('#redo','今天重寫',ext=False) if rd_sec else ''}{a('#path','路徑',ext=False)}{a('#units','單元',ext=False)}{a('#plan','進度表',ext=False)}{a(wiki,'題庫儀表板',ext=False)}</nav>
 </div></header>
 
 <main class="wrap">
@@ -452,7 +524,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
   <div class="cta">{cta}</div>
   <div class="stats">{stats_html}</div>
 </div>
-
+{rd_sec}
 <section id="what">
   <h2>這個知識庫能做什麼</h2>
   <p class="sub">所有教材都從考古題出發，考什麼就讀什麼。</p>
@@ -472,7 +544,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
     <li style="--c:var(--d2)"><div class="n">STEP 2</div><h3>懂原理</h3><p>讀觀念講義，或看講義影片，選一種就好。第一次接觸、覺得抽象，先看動畫版；想知道公式怎麼來，讀教科書。</p><span class="t">每單元 2–3 小時</span></li>
     <li style="--c:var(--d6)"><div class="n">STEP 3</div><h3>試一題</h3><p>還沒準備好也先寫一題。寫不出來沒關係，卡過一次，後面看講義和解答時才知道自己在找什麼。</p><span class="t">30 分鐘</span></li>
     <li style="--c:var(--d3)"><div class="n">STEP 4</div><h3>記公式</h3><p>懂了原理再背。用公式記憶影片，配合單元總覽的「必須自己背」清單；有閃卡的單元，翻閃卡自我測驗。</p><span class="t">每單元約 1 小時</span></li>
-    <li style="--c:var(--d4)"><div class="n">STEP 5</div><h3>練題目</h3><p>列印考題限時自己寫，只看考卷會給的公式。寫完或卡住 5 分鐘以上，才看解題影片。</p><span class="t">每題 30–40 分鐘</span></li>
+    <li style="--c:var(--d4)"><div class="n">STEP 5</div><h3>練題目</h3><p>列印考題限時自己寫，只看考卷會給的公式。寫完或卡住 5 分鐘以上，才看解題影片。寫錯就打卡選原因，過幾天會排回來重寫。</p><span class="t">每題 30–40 分鐘</span></li>
     <li style="--c:var(--d5)"><div class="n">STEP 6</div><h3>問到懂</h3><p>讓 AI 改你的手寫解答、指出盲點；還是不懂就丟進 NotebookLM 追問，直到能自己講給別人聽。</p><span class="t">隨時</span></li>
   </ol>
   <div class="tip">
@@ -526,7 +598,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   ['w8','w12'].forEach(id => document.getElementById(id).hidden = id !== b.dataset.t);
 }}));
 </script>
-{lc_js}{self.textbooks()}{fc_js}{bk_js}{gc_html}
+{lc_js}{rd_js}{self.textbooks()}{fc_js}{bk_js}{gc_html}
 </body>
 </html>
 """

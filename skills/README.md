@@ -118,7 +118,7 @@
 - 全內嵌 SVG 圖解，**一律由程式依範例數值繪製**（腳本存 `study/figs-src/lecture-XX-Un-m/`，可重跑）+ 本機 KaTeX（`study/assets/katex/`，離線可讀）
 - 兩種模式：新建講義／改版既有講義（Step 10：截圖盤點 → 勘誤對帳 → 重繪 → PDF 重出 → log）
 - 精選題附覆蓋率分析，並**誠實列出未涵蓋的考點群**
-- 閱讀功能（目錄、⚡急救版、範例遮罩、自測打卡、計時、點圖放大）由 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 提供，跑 `add_material_links.py XX` 即帶入，不必寫在頁面裡
+- 閱讀功能（目錄、⚡急救版、範例遮罩、自測打卡、計時、點圖放大）由 `scripts/lecture.css`、`lecture_store.js`、`redo_pick.js`、`lecture_app.js` 提供，跑 `add_material_links.py XX` 即帶入，不必寫在頁面裡
 - PDF 走 MathJax→SVG + WeasyPrint（沙盒無 Chromium，此為唯一可行路徑）
 
 **跨科目：** 六科（SS/RC/SA/SD/SM/MM）結構相同，同一份 skill 通用。

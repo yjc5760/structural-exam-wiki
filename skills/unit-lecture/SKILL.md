@@ -374,6 +374,7 @@ cp /tmp/v/node_modules/katex/dist/fonts/*.woff2 $D/fonts/     # 只複製 woff2�
 |------|------|--------|
 | `scripts/lecture.css` | 版面、方塊配色、手機版、閱讀介面、列印規則 | `XX/study/assets/lecture.css` |
 | `scripts/lecture_store.js` | 進度讀寫（localStorage `ew_lec_v1`、進度碼），起點頁也用同一份 | `XX/study/assets/lecture.js`（前半） |
+| `scripts/redo_pick.js` | 精選題打卡選單：寫對，或寫錯選原因（排程規則在 `lecture_store.js`） | `XX/study/assets/lecture.js`（中段） |
 | `scripts/lecture_app.js` | 目錄、§ 連結、急救版、範例遮罩、自測與精選題打卡、計時、表格篩選、點圖放大 | `XX/study/assets/lecture.js`（後半） |
 
 - 要改樣式或功能只改 `scripts/` 的正本，再對五科各跑一次 `python3 scripts/add_material_links.py XX`；不要改 `study/assets/` 的副本。

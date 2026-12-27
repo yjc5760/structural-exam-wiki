@@ -12,7 +12,8 @@
 - 本文的純文字題號（XX-YYYY-N）加上題目頁連結；指向舊閱讀器 ../index.html#md=raw/solutions/… 的改連題目頁
 - 自我檢測每題 <details> 加 data-k 代碼（瀏覽器進度的鍵）。只補沒有的：題目改字時代碼不動，既有紀錄才留得住
 - head 放 lecture.css、lecture.js 與本頁資料 <script id="lec-data">
-- 共用檔同步：scripts/lecture.css、scripts/lecture_store.js＋lecture_app.js → XX/study/assets/lecture.css、lecture.js
+- 共用檔同步：scripts/lecture.css、scripts/lecture_store.js＋redo_pick.js＋lecture_app.js → XX/study/assets/lecture.css、lecture.js；
+  scripts/dash_store.js → XX/study/assets/dash.js（題庫儀表板 XX/index.html 載入）
   （只改 scripts/ 的正本；§x.y 可點、目錄、急救版、打卡、計時、點圖放大都在 lecture.js，本文 HTML 不必為它們改寫）
 - 講義本文是手工維護的 HTML，本腳本只動上述各處；換行（CRLF／LF）沿用原檔
 單元總覽由 build_unit_page.py、教科書由 build_textbook.py 自動帶連結，不用跑本腳本。
@@ -31,7 +32,8 @@ BACK = ('<style>@media print{{#start-backlink{{display:none}}}}</style>'
         '<div id="start-backlink" style="font:14px/1.6 \'Noto Sans TC\',system-ui,sans-serif;padding:8px 16px;background:#2f4a5e;color:#fff">'
         '<a href="../start.html" style="color:#fff;text-decoration:none">← 從這裡開始（{} 學習路徑）</a></div>')
 
-SHARED = {"lecture.css": ("lecture.css",), "lecture.js": ("lecture_store.js", "lecture_app.js")}
+SHARED = {"lecture.css": ("lecture.css",), "lecture.js": ("lecture_store.js", "redo_pick.js", "lecture_app.js"),
+          "dash.js": ("dash_store.js",)}
 CSS_LINK, JS_TAG = '<link rel="stylesheet" href="assets/lecture.css">', '<script src="assets/lecture.js"></script>'
 MARKS = {"SS": ["LRFD", "ASD"], "RC": ["USD", "WSD"]}  # 考點表可依設計法篩選的科目
 

@@ -15,7 +15,7 @@ description: exam-wiki 五科（SS/SA/RC/SM/SD）「從這裡開始」起點頁 
 | 檔案 | 用途 |
 |---|---|
 | `scripts/parse_links.py` | 讀清單（純文字：段落標題＋「標題 網址」行），合併進 `start-links.json`，印出差異報告 |
-| `scripts/build_start.py` | 讀 `start-links.json`＋`raw/json/syllabus_taxonomy.json`（科目、單元名稱）＋`raw/json/question_index.json`（題數），寫出 `start.html`，並列出找不到的相對連結；題目有 `study/practice/` 練習卷 PDF 時自動加「🖨️ 練習卷」（匯入同夾的 `study_links.py`）；有閃卡、講義時顯示瀏覽器進度與「⚡ 考前急救版」連結（嵌入同夾的 `flashcards_store.js`、`lecture_store.js`、`textbook_store.js`，後兩者的說明見 `unit-lecture`、`unit-textbook`）；教科書另有「🧩 重建卡」「🙈 重推」入口；單元總覽顯示必背熟練與近 6 年寫對題數（嵌入 `unit_store.js`），單元區最下方的「💾 進度備份」一次匯出、匯入四種進度 |
+| `scripts/build_start.py` | 讀 `start-links.json`＋`raw/json/syllabus_taxonomy.json`（科目、單元名稱）＋`raw/json/question_index.json`（題數），寫出 `start.html`，並列出找不到的相對連結；題目有 `study/practice/` 練習卷 PDF 時自動加「🖨️ 練習卷」（匯入同夾的 `study_links.py`）；有閃卡、講義時顯示瀏覽器進度與「⚡ 考前急救版」連結（嵌入同夾的 `flashcards_store.js`、`lecture_store.js`、`textbook_store.js`，後兩者的說明見 `unit-lecture`、`unit-textbook`）；教科書另有「🧩 重建卡」「🙈 重推」入口；單元總覽顯示必背熟練與近 6 年寫對題數（嵌入 `unit_store.js`），頁首下方的「今天該重寫的題目」依錯題排程列出到期題（排程在 `lecture_store.js` 的 `LC.redo`，打卡選單是 `redo_pick.js`），各單元題目可直接打卡；單元區最下方的「💾 進度備份」一次匯出、匯入五種進度，含題庫儀表板（`dash_store.js`） |
 | `assets/start.css` | 樣式（順序：`XX/scripts/start.css` → 根目錄 `scripts/start.css` → 本檔） |
 | `references/format.md` | 清單格式、JSON 欄位、合併規則的完整說明。清單格式有疑問時讀它 |
 

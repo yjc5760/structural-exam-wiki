@@ -24,7 +24,7 @@ description: "為六科考試知識庫（exam-wiki-SS/RC/SA/SD/SM/MM）產生「
 
 1. 根目錄那份存在且檔頭是 `v1.3` 以上 → 直接用，不要覆蓋，也**不要**在科目資料夾另放一份。
 2. 不存在（知識庫以外的環境）→ 把本 skill 的 `scripts/` **整個資料夾**複製過去用。它要和 `study_links.py`、
-   三支進度讀寫程式（`lecture_store.js`、`unit_store.js`、`flashcards_store.js`）、`flashcards_legacy.json`、`subject_profiles.json` 放在一起。
+   三支進度讀寫程式（`lecture_store.js`、`unit_store.js`、`flashcards_store.js`）、打卡選單 `redo_pick.js`、`flashcards_legacy.json`、`subject_profiles.json` 放在一起。
 
 ---
 

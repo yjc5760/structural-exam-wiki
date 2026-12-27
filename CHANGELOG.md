@@ -306,3 +306,17 @@
 - 進度只讀寫既有的 `ew_lec_v1`、`ew_un_v1`、`ew_fc_v2`，沒有新增儲存鍵；模擬器的勾選寫在網址。
 - 與報告不同：「常考久未出」不寫成回鍋警戒，五科回測 60 次，隔年出現 37%，同一批子項平常 40%；命中率不換算成預估分數，改列命中題的實際配分並註明是上限；熱圖不做深色模式。
 - `skills/subject-frequency-map` 同步，拿掉附錄裡的程式碼全文並重新打包。未 commit。
+
+## 2026-12-27 四個 skill 同步過時內容（使用者同意；SKILL-SYNC）
+- `exam-solve`：`codeClauses` 範例的舊代碼 `TW-SS@99:F2.1` 改為 `TW-SS-LRFD@99:7.2.2`，寫明鋼結構三本規範分開標；並註明新標條文要在 `clause_texts/` 有原文。`exam-errata` 補同樣兩點。
+- `exam-wiki-audit`：內附的 `audit_classification.py` 改為與 `scripts/` 正本相同。舊副本不認得 SD 的 `analysisMethod`，會誤報 63 題。另更正兩處舊說明：五科題解都可依規則 1 勘誤（原寫 SD 唯讀）；電腦沒連線時改抓 `structural-exam-wiki`（原寫各科舊 repo）。
+- `exam-wiki-pipeline`：內附的 `pipeline_status.py` 補上「考卷無附圖不需重繪」，與 `audit-tools/` 判定一致；舊副本會把無圖題卡在階段 A。
+- 四個 `.skill` 重新打包，流程不變。未 commit。
+
+## 2026-12-27 錯題重寫排程與儀表板紀錄備份（使用者同意優化清單第 3 項；REDO）
+- 考題打卡改成選單：寫對，或寫錯並選原因（觀念不懂、公式忘了、計算錯誤、時間不夠、看錯題意）。講義、單元總覽、熱圖、起點頁共用 `scripts/redo_pick.js`。原本「點一下換下一個狀態」要標寫對得先經過卡關，會誤排，所以拿掉。
+- 排程寫在 `scripts/lecture_store.js`：寫錯 3 天後重寫，到期寫對再隔 14 天確認一次，又對就不再排；又寫錯從頭排；沒到期就按寫對不算過關。沿用 `ew_lec_v1`，寫錯過的題多記 `r`／`b`／`d`／`w`；舊的「卡關」紀錄由打卡日推算，不必搬移，舊進度碼仍可匯入。
+- 五科 `start.html` 新增「今天該重寫的題目」（`#redo`）：到期題、寫錯原因、重寫前建議、練習卷、打卡與復原、之後排定的題、其他科今天的題數；各單元解題清單可直接打卡。日後做每日任務排程時讀 `LC.redo()`。
+- 五科 `XX/index.html` 的「已練習／需複習」改由 `scripts/dash_store.js`（同步成 `study/assets/dash.js`）讀寫，儲存鍵不變，另記更新時間 `ew_db_t_v1`；起點頁「💾 進度備份」一併匯出、匯入。意思與考題打卡不同，仍不合併。
+- 重產五科 `start.html`、`frequency-XX.html`、39 頁單元總覽與 `study/assets/lecture.js`。列印內容不變，PDF 不必重印。
+- `skills/exam-start-page`、`subject-frequency-map`、`unit-overview`、`unit-lecture` 同步並重新打包。未 commit。

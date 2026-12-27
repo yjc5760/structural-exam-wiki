@@ -206,7 +206,7 @@ def build(unit, check=False):
     rep["TB_NAV"], rep["TB_BTN"] = material_links(unit, subj)
     rep["VID_BTN"] = video_buttons(unit)
     rep["STORE"] = "\n".join(open(os.path.join(os.path.dirname(TPL), s), encoding="utf-8").read().strip()
-                             for s in ("lecture_store.js", "unit_store.js"))
+                             for s in ("lecture_store.js", "redo_pick.js", "unit_store.js"))
     rep["BACKUP"] = ('<a href="../start.html#backup">💾 備份進度</a>'
                      if os.path.exists(os.path.join(ROOT, "start.html")) else "")
     js = {k: D[k] for k in ("Q", "F", "clusters", "MXR", "mxCols")}
