@@ -1,6 +1,6 @@
 # 交接與進度備忘（handoff.md）
 
-> 更新時間：2026-12-26（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正；2026-12-26 補充 SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正同步，以及 SM 全科 100 題＋8 份 `methods/` 題解稽核處理與 SD 全科 103 題題解稽核及覆核修正）
+> 更新時間：2026-12-27（原 2026-12-05 21:58；2026-12-23 更新「三」的待補項目與「四」；2026-12-25 補充五科共用腳本第二輪升級、SA 第二輪與 SM／SD／RC 第三輪 `study/` 專屬優化、SM 補齊 8 份練習卷及 SA／SM 排版修正；2026-12-26 補充 SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正同步，以及 SM 全科 100 題＋8 份 `methods/` 題解稽核處理與 SD 全科 103 題題解稽核及覆核修正；2026-12-27 補充五科教材五大升級已提交 `fa7bac3`～`c2f1efb`，以及五科橘色標章複驗 `AUDIT-RECHECK` 75 題）
 
 ---
 
@@ -96,7 +96,7 @@
 
 ---
 
-## 五、2026-12-26 工作完成概況
+## 五、2026-12-26～2026-12-27 工作完成概況
 
 ### 1. SA 全科 100 題＋5 份 `methods/` 題解稽核與全數修正（`ERRATA-AUDIT`～`ERRATA-AUDIT-5`）
 - **全科盲解稽核**：完成 `SA-2002-1`～`SA-2026-4` 共 100 題與 5 份 `methods/` 唯讀雙階段稽核（最終統計：1 ERROR、8 ISSUE、24 MINOR、67 PASS；`methods/` 3 MINOR、2 PASS）。
@@ -117,25 +117,33 @@
 - 逐項核對後改 65 題題解；答案改變的主要是 `RC-2002-3`、`RC-2003-4`、`RC-2016-1`、`RC-2018-4`、`RC-2024-2`（改剪力控制 7.37 tf/m）、`RC-2025-2`（5 腳 D13@15）。`RC-2023-2` 退回 `unverified`，RC 目前 verified 0 題。
 - 新增 21 支 `verify_RC-*.py`、題目頁 65 頁、講義 U1-1／U1-2／U3-2／U3-3、教科書與單元總覽 U1-1／U2-1／U3-2／U3-3、閃卡 U3-2／U3-3 與 `kb/` 同步（細目見 `RC/wiki/queries/log.md`）。
 
-### 5. 五科閃卡複習功能升級（`FLASHCARD-REVIEW`，2026-12-27，未 commit）
+### 5. 五科閃卡複習功能升級（`FLASHCARD-REVIEW`，2026-12-27，commit `fa7bac3`）
 - 38 份 619 張：題號連結、忘了／猶豫／秒答間隔複習、清單速覽、默寫卷列印、手機操作列、深淺色、進度碼；新增五份 `flashcards-XX-review.html` 全科混考頁，`start.html` 顯示已熟與到期。
 - 新增 `scripts/flashcards_store.js`、`scripts/flashcards_legacy.json`（凍結，不可更新）；資料檔加 `sec`、`hint`。題目改字要加 `"id"` 保留進度，規則見 `skills/unit-flashcards/SKILL.md`。
 
-### 6. 五科觀念講義閱讀功能升級（`LECTURE-REVIEW`，2026-12-27，未 commit）
+### 6. 五科觀念講義閱讀功能升級（`LECTURE-REVIEW`，2026-12-27，commit `fa7bac3`）
 - 37 份講義：目錄與進度、`§x.y` 可點、⚡ 急救版、範例遮罩、自測與精選題打卡、25 分鐘計時、考點表篩選、點圖放大、進度碼；影片連結補到導覽列與精選題；`start.html` 顯示講義進度。不做深色模式。PDF 不必重印。
 - 樣式與功能只改 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js`，再跑 `add_material_links.py XX` 同步五科。自我檢測題目改字要保留 `data-k`，規則見 `skills/unit-lecture/SKILL.md`。
 
-### 7. 五科教科書閱讀功能升級（`TEXTBOOK-REVIEW`，2026-12-27，未 commit）
+### 7. 五科教科書閱讀功能升級（`TEXTBOOK-REVIEW`，2026-12-27，commit `ccce3da`）
 - 38 冊：推導遮罩、種子小抄、重建卡總覽與重推道場、自評與讀完標記、章節連結、字級、點圖放大、影片連結、進度碼；`start.html` 顯示各冊進度。不做深色模式。PDF 不必重印。
 - 樣式與功能只改 `scripts/textbook.css`、`textbook_store.js`、`textbook_app.js`，任一冊重跑 `build.py` 會同步該科。題目改字要保留 `data-k`，規則見 `skills/unit-textbook/SKILL.md`。
 
-### 8. 五科出題頻率熱圖升級（`FREQ-REVIEW`，2026-12-27，未 commit）
+### 8. 五科單元總覽功能升級（`UNIT-REVIEW`，2026-12-27，commit `ee68d91`／`c2f1efb`）
+- 39 頁加入公式卡投報率標籤與排序、默寫標記與洗牌、考題總表新→舊與實戰快篩／三態打卡、頁首戰況與「⚡ 考前急救」、「↩ 回到」鈕、可點 SVG 年度圖與 39 份 PDF 重印、公式卡連結教科書章節（`tb` 欄位 713 條）與指定閃卡，並於起點頁提供全進度備份碼；新增 `scripts/unit_store.js`（`ew_un_v1`）。
+
+### 9. 五科出題頻率熱圖升級（`FREQ-REVIEW`，2026-12-27，commit `c2f1efb`）
 - 只改 `scripts/build_frequency.py`（v1.3）後五科重產：點年份看整份考卷、覆蓋率模擬器、盲點雷達、目前空窗、熱度排序、設計法走向、手機版面。「熱門」「熟度」「久未出」的定義見 `skills/subject-frequency-map/SKILL.md`。
+
+### 10. 五科橘色標章複驗（`AUDIT-RECHECK`，2026-12-27，未 commit）
+- 完成五科共 **75 題**橘標複驗（RC 36、SA 1 `SA-2008-2`、SD 3、SM 11、SS 24），均由題目正本與考卷原圖重新盲解比對，最終答案全部一致；產出 10 份 `盲解比對/盲解紀錄-XX-橘標複驗-2026-12-27.md`。
+- 說明文字勘誤（答案不變）：RC 4 題（`2007-4`、`2008-4`、`2012-4`、`2014-2`）、SD 2 題（`2004-1`、`2011-4`）＋`lecture-SD-U3-2`（HTML／PDF）、SS 4 題（`2005-1`、`2009-1`、`2014-2`、`2017-1`）＋題目正本 2 題（`2005-3`、`2015-1`）。
+- 同步重渲染受影響 `problems-view/*.html`、更新五科 `audit-ledger-*.json`（舊紀錄移入 `history`）、五科 `wiki/queries/log.md` 與 `kb/` 全站索引。
 
 ---
 
 ## 六、下一步建議
-1. **複驗 `SA-2008-2`**：依 `SA/wiki/queries/audit-ledger-SA.json` 目前為 `fixed`，複驗端剪力修正後可更新狀態。
+1. **複驗 `SA-2008-2`**：已於 2026-12-27 `AUDIT-RECHECK` 複驗完成（最終答案一致，詳見 `SA/wiki/queries/盲解比對-SA-橘標複驗-2026-12-27.md`）。
 2. **RC 專屬項清理**：已於 2026-12-25 完成，細目見 `RC/wiki/queries/log.md` STUDY-REVIEW-3。
 3. **人工驗算 115 年新題**：逐題確認 `RC/SA/SD/SM/SS-2026-1～4`（共 20 題）後，將 `verificationStatus` 改為 `verified`。
 4. **信任標章**：8 題落實檢查與 8 題盲解比對已於 2026-12-23 完成，最終答案全部不變；內文勘誤的新舊值見 `SS/wiki/queries/落實檢查-SS-剩餘7題-2026-12-23.md` 與 `盲解比對-SS-2026-2026-12-23.md`。
