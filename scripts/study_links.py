@@ -166,6 +166,18 @@ def lecture_meta(root):
     return out
 
 
+# ---------- 教科書進度（2026-12-27 起；build_textbook 產生、build_start 讀） ----------
+def textbook_meta(root):
+    """{冊: {"n": {章 id: 短名}, "q": [蓋住重推代碼]}}，冊＝檔名去掉 textbook- 與 .html；供起點頁顯示進度"""
+    out = {}
+    for p in sorted((Path(root) / "study").glob("textbook-*.html")):
+        t = p.read_text(encoding="utf-8")
+        m = re.search(r'<script type="application/json" id="tb-data">(.*?)</script>', t, re.S)
+        if m:
+            out[p.stem[9:]] = {"n": json.loads(m.group(1))["n"], "q": re.findall(r'<details[^>]* data-k="([^"]+)"', t)}
+    return out
+
+
 def js(obj):
     """嵌進 <script> 的 JSON"""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

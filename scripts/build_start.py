@@ -59,6 +59,7 @@ class Site:
                 u.setdefault(k, [])
         self.g = self.cfg["global"]
         self.missing = []
+        self.tb = study_links.textbook_meta(repo)   # 教科書各冊的章名與「蓋住重推」代碼（2026-12-27 起）
         self.lec = study_links.lecture_meta(repo)   # 講義的自我檢測代碼與精選題（2026-12-27 起）
 
     # ---------- 檢查相對連結是否存在 ----------
@@ -87,6 +88,14 @@ class Site:
         return (f"<li>{a(h, '觀念講義（網頁）')} ・ {a(h + '#quick', '⚡ 考前急救版')}"
                 f'<small class="lcp" data-u="{u["id"]}"></small></li>')
 
+    def textbook_line(self, t, h):
+        """教科書一冊＋兩個考前視圖；.tbp 由頁尾 JS 依瀏覽器紀錄填「上次讀到／已讀／重推」"""
+        x, b = a(h, "教科書" if t == "教科書" else "教科書：" + escape(t)), Path(h).stem[9:]
+        if b not in self.tb:
+            return f"<li>{x}</li>"
+        return (f"<li>{x} ・ {a(h + '#cards', '🧩 重建卡')} ・ {a(h + '#dojo', '🙈 重推')}"
+                f'<small class="tbp" data-b="{escape(b)}"></small></li>')
+
     def unit_block(self, i, u):
         c = self.check
         for k in ("overview", "lecture"):
@@ -100,8 +109,7 @@ class Site:
         else:
             c(vh)
             vh_line = li(vh, '影片講義（圖文）')
-        tb = "".join(f"<li>{a(c(h), '教科書' if t == '教科書' else '教科書：' + escape(t))}</li>"
-                     for t, h in u["textbook"])
+        tb = "".join(self.textbook_line(t, c(h)) for t, h in u["textbook"])
         fc = u["flashcards"]
         for _, h in fc:
             c(h)
@@ -294,6 +302,24 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 """)
         return tip, js
 
+    # ---------- 教科書進度 ----------
+    def textbooks(self):
+        """頁尾 JS；進度讀寫共用 textbook_store.js。沒有教科書就空字串"""
+        store = next((p for p in (HERE / "textbook_store.js", HERE.parent / "assets/textbook_store.js") if p.exists()), None)
+        if not self.tb or not store:
+            return ""
+        return ("<script>\n" + store.read_text(encoding="utf-8").strip() + "\n(function(){\nvar M=" + study_links.js(self.tb) + r""";
+function draw(){document.querySelectorAll('.tbp').forEach(function(e){
+  var b=e.getAttribute('data-b'),m=M[b];if(!m)return;var s=TB.stat(b,Object.keys(m.n),m.q),t=[];
+  if(s.pos&&m.n[s.pos.c])t.push('上次讀到「'+m.n[s.pos.c]+'」');
+  if(s.cok)t.push('已讀 '+s.cok+'/'+s.cn+' 章');
+  if(s.qok+s.qbad)t.push('重推過關 '+s.qok+'/'+s.qn+(s.qbad?'，卡住 '+s.qbad:''));
+  e.textContent=t.length?'　'+t.join('｜'):''})}
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
+})();
+</script>
+""")
+
     # ---------- 整頁 ----------
     def build(self):
         g, S, N = self.g, self.subj, self.subj_name
@@ -352,7 +378,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 .feat b{{display:block;font-size:16px;margin-bottom:2px}}
 .feat p{{margin:0;color:var(--muted);font-size:14px;line-height:1.6}}
 .fcp,.xq{{color:var(--muted);white-space:nowrap}}
-.lcp{{color:var(--muted)}}
+.lcp,.tbp{{color:var(--muted)}}
 </style>
 </head>
 <body>
@@ -443,7 +469,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   ['w8','w12'].forEach(id => document.getElementById(id).hidden = id !== b.dataset.t);
 }}));
 </script>
-{lc_js}{fc_js}{gc_html}
+{lc_js}{self.textbooks()}{fc_js}{gc_html}
 </body>
 </html>
 """

@@ -121,7 +121,8 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
 │   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡與全科混考頁
 │   ├── flashcards_store.js     ← 閃卡進度讀寫（嵌進閃卡頁與起點頁，唯一正本）；flashcards_legacy.json 是舊紀錄換算用的凍結卡序，不可更新
-│   ├── build_textbook.py       ← 教科書組裝（各 textbook-XX-Un-m/build.py 是薄殼，呼叫本檔）
+│   ├── build_textbook.py       ← 教科書組裝（各 textbook-XX-Un-m/build.py 是薄殼，呼叫本檔）；並把下面三個正本同步到各科 study/assets/
+│   ├── textbook.css ＋ textbook_store.js ＋ textbook_app.js ← 教科書共用樣式、進度讀寫、閱讀功能的唯一正本（不改 study/assets/ 的副本）
 │   ├── add_material_links.py   ← 講義補教材／影片連結、題號連結，並把下面三個正本同步到各科 study/assets/（依 start-links.json）
 │   ├── lecture.css ＋ lecture_store.js ＋ lecture_app.js ← 講義共用樣式、進度讀寫、閱讀功能的唯一正本（不改 study/assets/ 的副本）
 │   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF、無損壓縮（需在有 playwright、pymupdf 的環境跑）

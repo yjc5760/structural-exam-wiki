@@ -2439,3 +2439,9 @@ PDF 文字層檢查無殘留 LaTeX、無 emoji 豆腐方框。
 - 5 個 `#md=archive/wiki/diagnosis/…` 診斷頁連結不是題號、仍可用，保留。
 - 共用樣式與功能改以 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 為正本，由 `add_material_links.py` 同步到 `study/assets/`；`start.html` 顯示各講義進度與急救版入口。
 - 驗證：6 份以瀏覽器開啟無錯誤、無公式錯誤、無橫向溢出；新舊 HTML 重印比對，頁數與文字相同，現有 PDF 不必重印。未 commit。
+
+## [2026-12-27] TEXTBOOK-REVIEW | 6 冊教科書閱讀功能升級
+- 起因：使用者貼上教科書檢視報告，三批建議逐項核對後處理（深色模式比照講義的決定，不做）。
+- 頁面：推導遮罩、種子／示範小抄、重建卡總覽與重推道場（可只列印目前視圖）、自評與讀完標記、目錄與閱讀進度、「第 N 章」連結、字級、點圖放大、接續上次、進度碼；導覽列補解說影片與公式記憶片。進度只存在瀏覽器（`ew_tb_v1`）。
+- 樣式與功能以 `scripts/textbook.css`、`textbook_store.js`、`textbook_app.js` 為正本，由 `build_textbook.py` 同步到 `study/assets/`；`start.html` 顯示各冊進度與兩個考前視圖入口。
+- 驗證：6 冊以瀏覽器開啟無程式錯誤、無公式錯誤、無橫向溢出；新舊 HTML 重印比對頁數相同，現有 PDF 不必重印。未 commit。

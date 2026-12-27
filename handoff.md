@@ -125,6 +125,10 @@
 - 37 份講義：目錄與進度、`§x.y` 可點、⚡ 急救版、範例遮罩、自測與精選題打卡、25 分鐘計時、考點表篩選、點圖放大、進度碼；影片連結補到導覽列與精選題；`start.html` 顯示講義進度。不做深色模式。PDF 不必重印。
 - 樣式與功能只改 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js`，再跑 `add_material_links.py XX` 同步五科。自我檢測題目改字要保留 `data-k`，規則見 `skills/unit-lecture/SKILL.md`。
 
+### 7. 五科教科書閱讀功能升級（`TEXTBOOK-REVIEW`，2026-12-27，未 commit）
+- 38 冊：推導遮罩、種子小抄、重建卡總覽與重推道場、自評與讀完標記、章節連結、字級、點圖放大、影片連結、進度碼；`start.html` 顯示各冊進度。不做深色模式。PDF 不必重印。
+- 樣式與功能只改 `scripts/textbook.css`、`textbook_store.js`、`textbook_app.js`，任一冊重跑 `build.py` 會同步該科。題目改字要保留 `data-k`，規則見 `skills/unit-textbook/SKILL.md`。
+
 ---
 
 ## 六、下一步建議

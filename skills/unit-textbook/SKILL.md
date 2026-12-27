@@ -103,7 +103,8 @@ python3 <skill>/scripts/new_unit.py XX-Un-m                 # 單冊
 python3 <skill>/scripts/new_unit.py XX-Un-m --volumes a,b   # 分冊（key 用英文）
 ```
 產生 `study/figs-src/textbook-XX-Un-m/`：`lib.py`、`plot.py`、`build.py`、`render_check.py`、`textbook.json`、`calcs.py`、`ch0.html`、`figs_ch0.py`。
-`build.py` 只是薄殼：版面、CSS、手機排版、導覽列都在根目錄 `scripts/build_textbook.py`（五科共用），要改版面改那一份；PDF 與閃卡連結依檔案是否存在自動加。
+`build.py` 只是薄殼：組裝與導覽列在根目錄 `scripts/build_textbook.py`，樣式與閱讀功能的正本是 `scripts/textbook.css`、`textbook_store.js`、`textbook_app.js`（五科共用），組裝時同步到 `study/assets/`，不要改副本；PDF、閃卡、影片連結自動加（影片取自 `study/data/start-links.json`）。
+分冊的單元在 `textbook.json` 每冊加 `"videos": "關鍵字"`（如 `"拉力"`），影片標題含這個字的才掛到該冊；對不到任何一冊的影片，組裝時會列出。
 然後編輯 `textbook.json`（`meta`、各冊 `title`／`h1`／`sub`／`theme`／`chapters`）。
 圖的曲線取樣點多、HTML 偏大時，加 `"slimSvg": true`，組裝時會用 `scripts/svg_slim.py` 刪掉多餘的點（外觀不變）。
 
@@ -145,6 +146,21 @@ python3 XX/study/figs-src/textbook-XX-Un-m/build.py all        # 第一次出 PD
 **自動檢查抓不到「文字壓到曲線」**，所以每張 `fig_NN.png` 仍要目視。完整清單見 `references/checklist.md`。
 
 PDF 用 `print_pdf.py`（不用 `render_check.py --pdf`：它吃系統的 CFF 中文字型，檔案大好幾倍）；需要 Playwright、pymupdf、pikepdf、fonttools，在雲端環境跑。使用者電腦沒有時：把 `study/assets/katex/`、HTML 與工作資料夾 stage 到雲端渲染，再把 PDF commit 回 `study/`。
+
+### 閱讀功能靠哪些標記（2026-12-27 起）
+
+頁面的推導遮罩、小抄、三種視圖、進度、點圖放大都由 `textbook.js` 在載入後加上，寫章節時只要維持這些標記：
+
+| 功能 | 靠什麼 |
+|---|---|
+| 🧪 遮住推導 | `.derive` 直屬的 `<p>` 用 `<span class="st">①</span>` 標步驟；第一步寫「從哪顆種子出發」，它是唯一不遮的一步 |
+| 🌱 小抄 | 第 0 章 `h3`：標題以「N 顆種子」結尾、含「小卡／數字卡／要約定／要硬背／符號約定」、含「貫穿」。組裝時自動標 `data-cs`；下冊自動附上冊的內容 |
+| 🧩 重建卡總覽 | 各章 `.rebuild`；最後一章 `h3` 標題含「種子／流程／公式卡／數字卡」的小節 |
+| 🙈 重推道場、自評 | `<details><summary>`，題目寫完整。答案類摺疊（「答案…」「㈠…」）的題目要放在它前面的 `.box`。標題以「想知道」「參考」開頭的不算題目 |
+| 章節連結 | 內文寫「第 3 章」「第 2～5 章」會自動連；指別的單元要寫「U1-1 教科書第 4 章」；規範的章寫「規範第 18 章」就不會誤連 |
+
+**題目改字要保留讀者的紀錄**：每題的 `data-k` 由題目文字算出，改字後組裝會印出「代碼不見了」和舊代碼；仍是同一題時，在 `chN.html` 的 `<details>` 加 `data-k="舊代碼"`。
+進度存在瀏覽器 `ew_tb_v1`，只由 `textbook_store.js` 讀寫。教科書不做深色模式（圖的顏色固定）。
 
 ## Step 7　交付
 

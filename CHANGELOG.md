@@ -283,3 +283,12 @@
 - `RC-U1-1` 35 個指向舊閱讀器 `#md=` 的題號改連題目頁。`build_start.py`、`study_links.py`：起點頁顯示每份講義的進度與急救版入口。
 - 講義不做深色模式（使用者決定）。內容文字與 PDF 不變，不必重印。
 - `skills/unit-lecture`、`exam-start-page`、`unit-flashcards` 同步並重新打包。未 commit。
+
+## 2026-12-27 五科教科書閱讀功能升級（使用者貼上檢視報告；TEXTBOOK-REVIEW）
+- 38 冊加入：🧪 推導遮罩（只留第一步，逐步揭露）、🌱 種子／示範小抄側窗、精讀／🧩 重建卡總覽／🙈 重推道場三種視圖（可只列印目前視圖）、每題自評、章節讀完標記、目錄與閱讀進度、字級、點圖放大、接續上次、進度碼。
+- 導覽列補上解說影片與公式記憶片（讀 `start-links.json`；SS 四個分冊單元在 `textbook.json` 加 `"videos"` 關鍵字）。正文「第 N 章」約 1,370 處自動連結，含跨冊與他單元；規範的章不連。
+- 樣式由 `build_textbook.py` 抽出為 `scripts/textbook.css`，新增 `textbook_store.js`、`textbook_app.js`，三者為唯一正本，組裝時同步到各科 `study/assets/`。進度存 localStorage `ew_tb_v1`，與閃卡、講義分開。
+- `build_textbook.py`：正文沒變時頁首日期沿用舊檔；題目代碼消失時提醒。`build_start.py`、`study_links.py`：起點頁顯示每冊進度與兩個考前視圖入口。
+- 教科書比照講義不做深色模式。正文與 PDF 不變，不必重印。
+- 順修 `scripts/lecture.css`：手機上講義的「🔍 放大」按鈕原本落在畫面外。
+- `skills/unit-textbook`、`exam-start-page` 同步並重新打包。未 commit。
