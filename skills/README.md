@@ -52,7 +52,7 @@
 
 ### `exam-errata.skill`
 
-**功能：** 解析勘誤與重新驗算——考卷轉圖目視判讀、程式獨立重算（MISMATCHES: 0）、修正正本、同步全部下游、狀態退回 unverified、寫 log；附 xcheck 分診
+**功能：** 解析勘誤與重新驗算——考卷轉圖目視判讀、程式獨立重算（MISMATCHES: 0）、修正正本、同步全部下游、狀態退回 unverified、寫 log；附 xcheck 分診（題解與 study/ 教材的數值一致性）
 
 **觸發語句：** 「勘誤 SS-2013-2」「這題解析有錯」「重新驗算」「批次勘誤 SS-U1-3」「跑 xcheck」
 

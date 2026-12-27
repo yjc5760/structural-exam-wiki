@@ -145,7 +145,9 @@ python3 XX/study/figs-src/textbook-XX-Un-m/build.py all        # 第一次出 PD
 `render_check.py` 回報：KaTeX 錯誤數（須 0）、逐張圖截圖、SVG 文字超出畫布／互相重疊（須 0）。
 **自動檢查抓不到「文字壓到曲線」**，所以每張 `fig_NN.png` 仍要目視。完整清單見 `references/checklist.md`。
 
-PDF 用 `print_pdf.py`（不用 `render_check.py --pdf`：它吃系統的 CFF 中文字型，檔案大好幾倍）；需要 Playwright、pymupdf、pikepdf、fonttools，在雲端環境跑。使用者電腦沒有時：把 `study/assets/katex/`、HTML 與工作資料夾 stage 到雲端渲染，再把 PDF commit 回 `study/`。
+**改版時先判斷要不要印**（`CLAUDE.md` 規則 15）：新書一定要印；改版只有內容有錯、PDF 壞掉或使用者要求才立刻重印，其餘在根目錄 `PDF待重印.md` 記一行，累積後一次印。
+
+PDF 用 `print_pdf.py`（不用 `render_check.py --pdf`：它吃系統的 CFF 中文字型，檔案大好幾倍）；需要 Playwright、pymupdf、pikepdf、fonttools，在雲端環境跑。使用者電腦沒有時：把 `study/assets/katex/`、HTML、舊 PDF 與工作資料夾 stage 到雲端渲染，再把 PDF 存回 `study/`；標「未變，保留舊檔」的不必存回。
 
 ### 閱讀功能靠哪些標記（2026-12-27 起）
 

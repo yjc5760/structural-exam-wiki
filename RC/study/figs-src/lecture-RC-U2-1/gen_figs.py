@@ -446,7 +446,7 @@ def fig8():
     box(L, 434, 230, 48, [("Vu 取距支承面 d 處", True), ("反力壓住端區＋載重在頂面", False)], C["blu2"], C["blu"], C["dblu"])
     box(R, 434, 250, 48, [("Vu 取支承面", True), ("吊掛／下翼載重／d 內集中載重", False)], C["blu2"], C["blu"], C["dblu"])
     s.pl([(L, 458), (L, 476), (R, 476), (R, 458)], C["edge"], 1.6); A(M, 476, M, 494)
-    box(M, 540, 470, 92, [("算 Vc（四張臉擇一，§2）", True), ("0.53√f'c bw d ｜ 2.1ρw^(1/3)√f'c bw d 取大", False),
+    box(M, 540, 470, 92, [("算 Vc（四張臉擇一，§2）", True), ("0.53√f'c bw d ｜ 2.12ρw^(1/3)√f'c bw d 取大", False),
                          ("軸力：括號內加 Nu/6Ag（壓正拉負）", False), ("耐震塑鉸區 → Vc = 0", True)],
         C["blu2"], C["blu"], C["dblu"])
     A(M, 586, M, 606)

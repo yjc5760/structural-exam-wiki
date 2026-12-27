@@ -52,7 +52,7 @@ def main(apply):
     for p in files:
         if p.suffix.lower() in TEXT:
             t = p.read_text(encoding="utf-8", errors="ignore")
-            names.update(re.findall(r"[^\s\"'()<>/\\=#?]+\.(?:png|jpe?g|svg|pptx)", t, re.I))
+            names.update(re.findall(r"(?<![^\s\"'()<>/\\=#?])[^\s\"'()<>/\\=#?]+\.(?:png|jpe?g|svg|pptx)", t, re.I))
             linked.update(re.findall(r"practice/([^\s\"'()<>/\\=#?]+\.html)", t, re.I))
     names = {n.lower() for n in names}
     for p in files:

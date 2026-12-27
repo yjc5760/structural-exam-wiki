@@ -140,13 +140,21 @@
 - 說明文字勘誤（答案不變）：RC 4 題（`2007-4`、`2008-4`、`2012-4`、`2014-2`）、SD 2 題（`2004-1`、`2011-4`）＋`lecture-SD-U3-2`（HTML／PDF）、SS 4 題（`2005-1`、`2009-1`、`2014-2`、`2017-1`）＋題目正本 2 題（`2005-3`、`2015-1`）。
 - 同步重渲染受影響 `problems-view/*.html`、更新五科 `audit-ledger-*.json`（舊紀錄移入 `history`）、五科 `wiki/queries/log.md` 與 `kb/` 全站索引。
 
-### 11. 四個 skill 同步過時內容（`SKILL-SYNC`，2026-12-27，未 commit）
+### 11. 四個 skill 同步過時內容（`SKILL-SYNC`，2026-12-27，commit `184d3bf`）
 - `exam-solve`、`exam-errata`、`exam-wiki-audit`、`exam-wiki-pipeline` 同步規範代碼、SD `analysisMethod` 對照與無圖題判定，並重新打包 4 個 `.skill`（細目見根目錄 `CHANGELOG.md` 同日條目）。
 
-### 12. 錯題重寫排程與儀表板紀錄備份（`REDO`，2026-12-27，未 commit）
+### 12. 錯題重寫排程與儀表板紀錄備份（`REDO`，2026-12-27，commit `184d3bf`）
 - 考題打卡改為選單並記寫錯原因；3 天後排回五科 `start.html#redo` 重寫，寫對再隔 14 天確認一次。規則只在 `scripts/lecture_store.js`，選單只在 `scripts/redo_pick.js`。
 - 題庫儀表板紀錄改由 `scripts/dash_store.js` 讀寫，併入起點頁進度備份。改這三支後要對五科重跑 `add_material_links.py`、`build_unit_page.py --all`、`build_frequency.py`、`build_start.py`。
 - 依考試日期排每日任務尚未做（使用者未決定），可直接讀 `LC.redo()`。
+
+### 13. 教材 PDF 累積後一次重印（`PDF-BATCH`，2026-12-27，未 commit）
+- `CLAUDE.md` 新增規則 15 與根目錄 `PDF待重印.md`（內容有錯才立刻重印，其餘累積後一次印）；`scripts/print_pdf.py` 支援文字／連結／畫面一致時保留舊檔（`--force` 強制重寫）。
+- `.work/` 被 RC 引用的 21 個檔移存 `RC/scripts/fixes/work-2026-11/`；`unit-lecture`、`unit-overview`、`unit-textbook`、`exam-errata`、`exam-wiki-pipeline` 同步並重打包。
+
+### 14. 題解與教材一致性掃描改版與部署前自動檢查（`XCHECK`，2026-12-27，未 commit）
+- `scripts/xcheck.py` 改比對現行 `study/` 與 `methods/`，新增 `scripts/xcheck_ignore.json`（21 筆核對豁免）；修正 5 處教材不一致（RC 表列 `2.1`→`2.12`、RC-U3-3 `a` `12.6`→`12.2`、SS-2005-1 塊剪 `100.2`→`98.8`、SM-2020-2 `1363.88`→`1363.75`、SS-2009-3 `Ix` 尾數說明）與 SD 3 題星號顯示，重印 5 份 PDF（其餘 2 份記 `PDF待重印.md`）。
+- 新增 `scripts/check_site.py` 並接入 `.github/workflows/deploy-pages.yml` 部署前檢查；加速 `scripts/prune_deploy.py`；同步 `kb/` 與 `skills/exam-errata`。
 
 ---
 

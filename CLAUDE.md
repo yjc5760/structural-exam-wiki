@@ -104,6 +104,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 ├── concept_vocabulary.json  ← 受控概念字典：同義標籤歸併、上位概念（只供搜尋與反查，不改 tags）
 ├── cross_subject_links.json ← 跨科脈絡：只記單元對單元，題目層關聯由腳本自動算
 ├── clause_texts/            ← 規範條文原文（標題、本文、公式、頁碼），供條文反查；格式見 CLAUDE-SPEC「條文原文檔」
+├── PDF待重印.md             ← 改了但還沒重印的教材 PDF 清單（規則 15）
 ├── kb/                      ← 五科知識索引頁（只由 scripts/build_kb_index.py 產生，不手改）
 ├── 命題大綱.pdf              ← 考選部命題大綱原件
 ├── scripts/                 ← 五科共用腳本（各科資料夾不再放副本）
@@ -111,7 +112,8 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── scaffold_subject.py     ← 建立新科目骨架（不覆蓋既有檔）
 │   ├── refresh_dashboard.py    ← 「更新儀表板資料」
 │   ├── sync_taxonomy.py        ← 命題大綱正本 → 各科副本
-│   ├── xcheck.py               ← 跨檔一致性掃描（python scripts/xcheck.py XX）
+│   ├── xcheck.py ＋ xcheck_ignore.json ← 題解與 study/ 教材的數值一致性掃描（python scripts/xcheck.py XX 或 all）；已核對沒問題的項目記在 .json
+│   ├── check_site.py           ← 網站部署前檢查（斷鏈、空頁、JSON／JavaScript 語法會擋；頁面漏更新、教材與題解不一致只提醒）
 │   ├── extract_figure.py       ← 從考卷 PDF 擷取附圖
 │   ├── fetch_exams.py          ← 從考選部考畢試題查詢平臺下載新年度考卷（使用者在自己電腦執行）
 │   ├── study_links.py          ← 教材、解題影片、練習卷的對照（共用模組，其他產生器匯入；影片以 start-links.json 為準）
@@ -128,7 +130,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── textbook.css ＋ textbook_store.js ＋ textbook_app.js ← 教科書共用樣式、進度讀寫、閱讀功能的唯一正本（不改 study/assets/ 的副本）
 │   ├── add_material_links.py   ← 講義補教材／影片連結、題號連結，並把下面三個正本同步到各科 study/assets/（依 start-links.json）
 │   ├── lecture.css ＋ lecture_store.js ＋ lecture_app.js ← 講義共用樣式、進度讀寫、閱讀功能的唯一正本（不改 study/assets/ 的副本）
-│   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF、無損壓縮（需在有 playwright、pymupdf 的環境跑）
+│   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF（內容與舊檔相同就不換檔）、無損壓縮（需在有 playwright、pymupdf 的環境跑）
 │   ├── audit_classification.py ← 主副分類稽核
 │   ├── build_kb_index.py       ← 五科知識索引（kb/）＋題目瀏覽頁信任標章
 │   └── templates/dashboard-index.html ← 五科共用儀表板樣板
@@ -241,7 +243,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
    > ② **數值獨立重算**：每個數字以程式重算，並做量綱檢查與雙路徑交叉驗算，不可憑印象改；
    >    驗算腳本存為該題資料夾的 `verify_XX-YYYY-N.py`（可重跑、最後印 `MISMATCHES: n`，2026-11-28 起），不再用完即丟；
    > ③ **同步全部下游**：`study/problems-view/`（`scripts/render_problem_view.py`）、該題 `figs/`（重跑 `gen_XX-YYYY-N.py`）、
-   >    `raw/json/question_index.json`（tags）、`dashboard-data.js`、`study/` 講義與 `study/data/unit-*.json`（重跑 `scripts/build_unit_page.py`），必要時重出 PDF，
+   >    `raw/json/question_index.json`（tags）、`dashboard-data.js`、`study/` 講義與 `study/data/unit-*.json`（重跑 `scripts/build_unit_page.py`），PDF 依規則 15（內容有錯立刻重印，其餘記進 `PDF待重印.md`），
    >    最後重跑 `python scripts/build_kb_index.py`（kb/ 與信任標章）；
    > ④ 在該科 `wiki/queries/log.md` 記錄**改了什麼、為什麼錯、怎麼驗證的**，並在 .md 頁尾加「修正日期」。
    >
@@ -279,3 +281,9 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
     信任狀態由 audit-ledger 與 `verificationStatus` 推得，不另存欄位。同義標籤補進 `concept_vocabulary.json`（不回頭改舊 tags）；
     跨科脈絡只寫在 `cross_subject_links.json`（單元層），不寫進題解或分類；規範條文代碼寫在 `question_index.json` 的 `codeClauses`，
     **只填對照過規範原文的條號**，勘誤或依現行規範改寫解析時順手補（SS、RC、SD、SM 已於 2026-12-25 整批核對回填一次）
+15. **教材 PDF 累積後一次重印**（2026-12-27 起；適用 `study/` 的 lecture-／textbook-／unit- PDF）：每次重印，git 都會永久多存一份完整 PDF，所以改完 HTML **預設不重印**，改在根目錄 `PDF待重印.md` 記一行。
+    - **立刻重印（只印受影響的那幾份）**：PDF 上有會讓人學錯的內容（答案、公式、數值、單位、規範條文、圖畫錯）；新教材還沒有 PDF；PDF 打不開、缺字、缺圖或版面壞掉；使用者要求，或說要印出來讀。
+    - **記進清單，之後一起印**：補充段落、文字潤飾、新增圖或例題、題數與年份統計、樣式改版。
+    - **不必印也不必記**：只影響螢幕的改動（導覽列、連結、互動功能、進度、頁首日期），印出來沒有差別。
+    - **整批重印的時機**：使用者說「重印 PDF」，或清單累積到約 20 份、且教材近期沒有要再改時，提議一次印完。同一輪工作不論改幾次，都等全部改完才印一次。印完把該列從清單刪除。
+    - 用 `scripts/print_pdf.py` 印，舊 PDF 要放在 HTML 旁邊；標「未變，保留舊檔」的不必存回。交付訊息寫明哪些 PDF 已重印、哪些記在清單。

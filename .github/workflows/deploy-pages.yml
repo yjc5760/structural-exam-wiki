@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      skip_checks:
+        description: 略過檢查（檢查誤報、又急著上線時才勾）
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,12 +26,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       
+      # 部署前檢查：斷鏈、空頁、JSON／JavaScript 語法、合併衝突標記會擋下部署；頁面漏更新、教材與題解不一致只提醒
+      # 誤報卡住時：GitHub → Actions → Deploy static content to Pages → Run workflow，勾選「略過檢查」
+      - name: Install packages for page freshness check
+        if: ${{ !inputs.skip_checks }}
+        continue-on-error: true
+        run: python3 -m pip install --quiet --break-system-packages markdown numpy scipy contourpy sympy
+
+      - name: Check site
+        if: ${{ !inputs.skip_checks }}
+        run: |
+          python3 scripts/check_site.py
+          cp scripts/check_site.py "$RUNNER_TEMP/check_site.py"
+
       - name: Remove large exports folder to stay under 1GB Pages limit
         run: rm -rf exports/
 
       # 只刪 CI 副本裡網站用不到的檔（工具資料夾、.py、raw/solutions 未被引用的 PNG／SVG／PPTX），repo 不動
       - name: Prune files the site never links to
         run: python3 scripts/prune_deploy.py --apply
+
+      # 瘦身後再查一次斷鏈，確認沒有刪到頁面還在用的檔
+      - name: Check links after pruning
+        if: ${{ !inputs.skip_checks }}
+        run: python3 "$RUNNER_TEMP/check_site.py" --tree .
         
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -3,7 +3,7 @@
 執行 python3 calcs.py 印出全部數值，內文的數字一律抄這裡的輸出。
 
 規範：建築物混凝土結構設計規範（112 年版，土木 401-112；ACI 318-19 世代），kgf/cm² 制。
-  Vc（Av ≥ Av,min）＝ max{0.53√f'c + Nu/6Ag , 2.1ρw^(1/3)√f'c + Nu/6Ag}·bw·d ≤ 1.33√f'c·bw·d，Nu/6Ag ≤ 0.05f'c，Vc ≥ 0
+  Vc（Av ≥ Av,min）＝ max{0.53√f'c + Nu/6Ag , 2.12ρw^(1/3)√f'c + Nu/6Ag}·bw·d ≤ 1.33√f'c·bw·d，Nu/6Ag ≤ 0.05f'c，Vc ≥ 0
   Vs ≤ 2.12√f'c·bw·d；Vs > 1.06√f'c·bw·d 時間距減半；Av,min = max(0.2√f'c, 3.5)·bw·s/fyt
   扭力：Tth = 0.265√f'c·Acp²/pcp（= Tcr/4）；Tcr = 1.06√f'c·Acp²/pcp
 例題數據取自勘誤後題解（raw/solutions/RC-YYYY-N/RC-YYYY-N.md）。
@@ -30,7 +30,7 @@ def vc_rho(fc, bw, d, rho, Nu=0.0, Ag=None):
     ax = 0.0 if not Nu else Nu / (6 * Ag)
     if ax > 0:
         ax = min(ax, 0.05 * fc)
-    return max(0.0, (2.1 * rho ** (1 / 3) * sq(fc) + ax) * bw * d)
+    return max(0.0, (2.12 * rho ** (1 / 3) * sq(fc) + ax) * bw * d)
 
 
 def vc_cap(fc, bw, d):
@@ -127,7 +127,7 @@ def p2014_3():
     P['rho'] = P['As'] / (P['bw'] * P['d'])
     P['rho13'] = P['rho'] ** (1 / 3)
     P['ka'] = 0.53 * sq(P['fc'])
-    P['kb'] = 2.1 * P['rho13'] * sq(P['fc'])
+    P['kb'] = 2.12 * P['rho13'] * sq(P['fc'])
     P['cap'] = vc_cap(P['fc'], P['bw'], P['d'])
     P['ax'] = P['Nu'] / (6 * P['Ag'])
     P['Vu'] = P['wu'] * 10 * (P['half'] - P['d'])
@@ -353,7 +353,7 @@ def quiz():
     Q['ch1_ratio_053_16'] = 0.53 / unit_check() * 0.53 / 0.53 * (unit_check() / (1 / 6))  # 0.53 ÷ 1/6
     Q['ch1_fc_double_gain'] = math.sqrt(420 / 210) - 1
     Q['ch2_Q2_Vc'] = vc_simple(280, 30, 50, -20000, 30 * 55)
-    Q['ch2_rho_cross'] = (0.53 / 2.1) ** 3
+    Q['ch2_rho_cross'] = (0.53 / 2.12) ** 3
     Q['ch3_Q2_Vs'] = 2 * AB['D13'] * 4200 * 50 / 15
     Q['ch3_Q3_2Vc'] = 1.06 * sq(350) * 30 * 55
     Q['avmin_cross_fc'] = (3.5 / 0.2) ** 2

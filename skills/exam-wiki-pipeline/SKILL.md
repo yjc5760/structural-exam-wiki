@@ -74,8 +74,9 @@ description: "exam-wiki 五科題庫的總控流程：一批題目依序定題�
 - 圖中數值一律取自已驗證的解析正本；畫完目視檢查受拉側、反曲點位置、側移方向與正本文字一致。
 
 ### F 收尾
-- 一次重建：`study/problems-view/`（該批題目）、單元總覽（`build_unit_page.py` 該子項）、引用這批題目的講義與 PDF、頻率熱圖與儀表板（有異動才重跑）。
-- 檢查：KaTeX 錯誤 0、PDF 頁數與版面合理。
+- 一次重建：`study/problems-view/`（該批題目）、單元總覽（`build_unit_page.py` 該子項）、引用這批題目的講義、頻率熱圖與儀表板（有異動才重跑）。
+- PDF 整批只印一次，而且只印內容有錯的那幾份；其餘在根目錄 `PDF待重印.md` 記一行（`CLAUDE.md` 規則 15）。
+- 檢查：KaTeX 錯誤 0；有重印的 PDF 頁數與版面合理。
 - 更新 `wiki/queries/log.md` 一筆批次摘要；影響答案者在 `XX/SUBJECT.md` §9 CHANGELOG 加一列（影響多科或根目錄者改記根目錄 `CHANGELOG.md`）。
 - **關卡二**：列出這批每題的最終狀態（一致／已勘誤落實／圖解已補）與複核重點，請使用者人工複核後說「將 XX-YYYY-N 的 verificationStatus 改為 verified」；本 skill 不自行改 verified。
 

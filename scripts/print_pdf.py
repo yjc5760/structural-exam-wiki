@@ -13,10 +13,14 @@
   - 列印後自動跑 compress_pdf.py 的無損壓縮與驗證
   - KaTeX 沒渲染完、有 .katex-error、圖片載不到，或 PDF 仍用到 CFF 中文字型都會回報
     （描邊文字與表情符號本來就會是 Type 3，不必處理）
+  - 目的地已有 PDF 且內容完全相同（每頁文字、連結、畫面）時保留舊檔，不寫新檔。
+    PDF 每次列印的位元組都不同，照寫會讓 git 多存一份一樣的內容（2026-12-27）
 
 用法（需要 playwright、pymupdf、pikepdf、fonttools，以及 Chrome）：
   python3 scripts/print_pdf.py SS/study/unit-SS-U1-1.html [更多.html …]   # PDF 存在同一資料夾
-  選項：--out 資料夾（另存他處）  --jobs 3
+  選項：--out 資料夾（另存他處）  --jobs 3  --force（內容相同也重寫）
+  在雲端印時，把舊 PDF 放在 HTML 旁邊一起帶過去，才比對得到；只把沒標「未變」的存回。
+什麼時候印：平常改版先記在根目錄 PDF待重印.md，累積後一次印（CLAUDE.md 規則 15）。
 HTML 旁要有 assets/katex/。第一次執行會下載字型並轉成靜態檔，存在 ~/.local/share/fonts/exam-wiki/。
 """
 import argparse
@@ -102,8 +106,26 @@ def fontnames(data):
     return "".join(d.xref_get_key(x, "FontName")[1] for x in range(1, d.xref_length())).encode()
 
 
+def same(old, new):
+    """兩份 PDF 的頁數、每頁尺寸、文字、連結與 100 dpi 畫面都相同才回傳 True。"""
+    import pymupdf
+    try:
+        a, b = (pymupdf.open(stream=x, filetype="pdf") for x in (old, new))
+        if a.page_count != b.page_count:
+            return False
+        for p, q in zip(a, b):
+            if p.rect != q.rect or p.get_text() != q.get_text():
+                return False
+            u, v = ([(l["kind"], l.get("uri"), l.get("page"), l.get("nameddest"), str(l["from"])) for l in r.get_links()] for r in (p, q))
+            if u != v or p.get_pixmap(dpi=100).samples != q.get_pixmap(dpi=100).samples:
+                return False
+        return True
+    except Exception:  # noqa: BLE001 舊檔壞掉或讀不了就當作不同，照常寫新檔
+        return False
+
+
 def one(job):
-    src, dst = job
+    src, dst, force = job
     from playwright.sync_api import sync_playwright
     import compress_pdf
     kind = src.name.split("-")[0]
@@ -154,8 +176,10 @@ def one(job):
         small = data
     if b"CJK" in fontnames(small):
         notes.append("仍有文字退回 Noto CJK（CFF）字型，檔案會偏大")
-    dst.write_bytes(small)
     info = f"縮小長算式 {shrunk}" if shrunk else ""
+    if not force and dst.exists() and same(dst.read_bytes(), small):
+        return dst, dst.stat().st_size, (info + "  未變，保留舊檔").strip(), notes
+    dst.write_bytes(small)
     return dst, len(small), info, notes
 
 
@@ -164,6 +188,7 @@ def main():
     ap.add_argument("html", nargs="+", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--force", action="store_true", help="內容與舊 PDF 相同也重寫")
     a = ap.parse_args()
     for h in a.html:
         if h.name.split("-")[0] not in ("lecture", "unit", "textbook"):
@@ -171,7 +196,7 @@ def main():
     ensure_fonts()
     if a.out:
         a.out.mkdir(parents=True, exist_ok=True)
-    jobs = [(h, (a.out or h.parent) / (h.stem + ".pdf")) for h in a.html]
+    jobs = [(h, (a.out or h.parent) / (h.stem + ".pdf"), a.force) for h in a.html]
     bad = 0
     with ProcessPoolExecutor(a.jobs) as ex:
         for dst, size, info, notes in ex.map(one, jobs):

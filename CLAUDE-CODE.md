@@ -49,7 +49,7 @@
 | [REFRESH-DASHBOARD](#refresh-dashboard) | `更新 XX 儀表板資料`（或「五科」） | 從 question_index.json 重新生成 dashboard-data.js |
 
 > ⛔ **已停用（2026-11-08 起五科）**：`ingest`、`compile all`、`lint wiki`、`add concept`——它們只寫已封存的 wiki。
-> 替代：分類一致性改用 `python scripts/audit_classification.py XX XX`（或 `exam-wiki-audit` skill）；跨檔數值一致性用 `python scripts/xcheck.py XX`；
+> 替代：分類一致性改用 `python scripts/audit_classification.py XX XX`（或 `exam-wiki-audit` skill）；題解與教材的數值一致性用 `python scripts/xcheck.py XX`（或 `all`）；推送前可先跑 `python scripts/check_site.py`；
 > 題目頁改由 `scripts/render_problem_view.py` 產生 `study/problems-view/`。舊步驟見 git 歷史或 `SS/archive/exam-wiki-SS-root/CLAUDE-CODE.md`。
 
 > 📥 **下載新年度考卷**（2026-11-28 起；腳本，不算在 12 個指令內）：**使用者在自己電腦的終端機**於根目錄執行

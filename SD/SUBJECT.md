@@ -367,7 +367,7 @@ CQC 組合：X_total = √[ΣΣρᵢⱼ·Xᵢ·Xⱼ]
 | 單元教材 | 單元總覽 `unit-SD-Un-m.html`（unit-overview） | 2026-11-24 起已改為單元總覽；7 個子項（U2-1 無主題，不做）各有單元總覽、觀念講義、教科書（＋PDF）與閃卡。舊 `study-`／`formula-given-` 在 `archive/study/` |
 | 頻率熱圖 | `build_frequency.py` | 2026-11-24 起與其他科相同，可直接重產 |
 | 題目瀏覽頁 | `render_problem_view.py` 由正本產生 | 103 頁；勘誤後重產單題 |
-| xcheck 封存區 | 根目錄 `scripts/xcheck.py` 註解說「舊目錄不存在時改掃封存處」，但判斷以執行目錄（根目錄）為準，五科在合併後**實際都沒掃到** `XX/archive/wiki/` | 原 repo 版（`archive/exam-wiki-SD-root/xcheck.py`）以科目資料夾為準，實測 SD A=3、SM A=2、SA A=7、RC A=23、SS A=0。**待使用者決定（五科通用）**：要不要掃已凍結的封存區；要掃就把 SD 版那三行併入根目錄，不掃就把根目錄註解改正 |
+| xcheck 封存區 | 根目錄 `scripts/xcheck.py` 註解說「舊目錄不存在時改掃封存處」，但判斷以執行目錄（根目錄）為準，五科在合併後**實際都沒掃到** `XX/archive/wiki/` | 原 repo 版（`archive/exam-wiki-SD-root/xcheck.py`）以科目資料夾為準，實測 SD A=3、SM A=2、SA A=7、RC A=23、SS A=0。**待使用者決定（五科通用）**：要不要掃已凍結的封存區；要掃就把 SD 版那三行併入根目錄，不掃就把根目錄註解改正。**2026-12-27 已處理**：xcheck 改為比對現行 `study/`，不掃封存區 |
 | 儀表板 | 五科共用樣板＋`scripts/refresh_dashboard.py`（`KB_*`） | `index.html` 沿用原 repo 版面，已相容 `KB_*`；資料一律用 `python scripts/refresh_dashboard.py SD` 更新（舊 `refresh-dashboard.ps1` 已移到 `archive/scripts/`）。篩選用 `designMethod` 四值 |
 | 網站網址 | — | **待辦**：舊站 `yjc5760.github.io/exam-wiki-SD` 維持上線；新站上線後在舊站加轉址 |
 | 起點頁 | `start.html`（exam-start-page） | 2026-11-26 建立，正本 `study/data/start-links.json` |

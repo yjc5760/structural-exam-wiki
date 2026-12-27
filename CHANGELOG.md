@@ -320,3 +320,18 @@
 - 五科 `XX/index.html` 的「已練習／需複習」改由 `scripts/dash_store.js`（同步成 `study/assets/dash.js`）讀寫，儲存鍵不變，另記更新時間 `ew_db_t_v1`；起點頁「💾 進度備份」一併匯出、匯入。意思與考題打卡不同，仍不合併。
 - 重產五科 `start.html`、`frequency-XX.html`、39 頁單元總覽與 `study/assets/lecture.js`。列印內容不變，PDF 不必重印。
 - `skills/exam-start-page`、`subject-frequency-map`、`unit-overview`、`unit-lecture` 同步並重新打包。未 commit。
+
+## 2026-12-27 教材 PDF 改為累積後一次重印（使用者選優化清單第 4、7 項；PDF-BATCH）
+- 起因：`.git` 約 3.3 GB，`study/` 的教材 PDF 有 821 個版本、共約 1.14 GB，現行版本只有約 173 MB。另有約 1.3 GB 是早已移除的影片講義。
+- `CLAUDE.md` 新增規則 15：內容有錯才立刻重印，其餘記在新增的根目錄 `PDF待重印.md`，累積後一次印。`unit-lecture`、`unit-overview`、`unit-textbook`、`exam-errata`、`exam-wiki-pipeline` 同步並重新打包。
+- `scripts/print_pdf.py`：新 PDF 的文字、連結、畫面與舊檔完全相同時保留舊檔（`--force` 可強制重寫）。實測同一份講義連印兩次不換檔，改一個標點就會換檔。
+- git 歷史沒有改寫。`.work/` 裡被 RC 題解、方法論與報告引用的 21 個檔，複製到 `RC/scripts/fixes/work-2026-11/`。未 commit。
+
+## 2026-12-27 題解與教材一致性掃描改版、部署前自動檢查（使用者選優化清單第 5 項；XCHECK）
+- `scripts/xcheck.py` 改為比對現行 `study/`（講義、教科書、單元總覽、閃卡）與 `methods/`，不再掃封存的 `archive/wiki`。分 S 舊值殘留、K 公式係數、V 符號不符、N 近似值四類。五科約 2.6 萬個數字，約 10 秒。以 300 筆模擬的「題解改了、教材沒跟上」測試，抓到 244 筆。
+- 新增 `scripts/xcheck_ignore.json`：已逐筆核對、確定沒問題的 21 筆與原因。
+- 找到並更正 5 處不一致：RC 表列第二式係數 2.1 → 2.12、RC-U3-3 的 a 12.6 → 12.2 cm、SS-2005-1 塊狀剪力 100.2 → 98.8 tf、SM-2020-2 力矩 1363.88 → 1363.75、SS-2009-3 的 Ix 尾數說明。題目答案都不變。另修正 SD 三題題目頁的星號顯示。細目見各科 log。
+- 新增 `scripts/check_site.py`，`.github/workflows/deploy-pages.yml` 在部署前執行。會擋：斷鏈（含大小寫）、空頁、JSON／JavaScript 語法錯誤、合併衝突標記。只提醒：頁面漏更新、教材與題解不一致、頁內錨點、Python 語法。誤報卡住時，在 Actions 手動執行並勾「略過檢查」。
+- `scripts/prune_deploy.py`：加快檔名比對，刪除範圍不變。
+- 重印 PDF 5 份：lecture-RC-U2-1、textbook-RC-U2-1、unit-RC-U2-1、lecture-RC-U3-3、lecture-SS-U1-1；textbook-SS-U2-1、textbook-SM-U2-3 記在 `PDF待重印.md`。
+- `skills/exam-errata` 同步並重新打包。未 commit。
