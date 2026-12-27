@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 由 scripts/build_flashcards.py 彙整 RC/study/data/flashcards-*.json 產生，勿手改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RC 全科混考衝刺｜鋼筋混凝土設計與預力混凝土設計</title>
+<script>try{var th=localStorage.getItem('ew_fc_theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<style>
+/* 閃卡（數學式以 KaTeX 渲染）：正面是問題，翻面是答案＋理由。單冊頁與全科混考頁共用本樣板，由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。標籤色：必背紅、陷阱橘、別賭琥珀、檢查／種子／自推紫、其餘綠。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--trap:#b84300;--trap-soft:#ffede3;--bet:#7d5a00;--bet-soft:#fdf3d0;--must:#b71c1c;--must-soft:#ffebee;
+--body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+*{box-sizing:border-box}
+html{overscroll-behavior-x:none}
+[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+button,select{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
+.sm{font-size:.85rem;padding:5px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font-size:.85rem;padding:4px 12px;border-radius:16px}
+.chips i{width:1px;height:20px;background:var(--bd)}
+.prog{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ac)}
+.prog a{margin-left:6px;cursor:pointer}
+.card{--c:var(--ac);background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.must{--c:var(--must);--s:var(--must-soft)}.card.trap{--c:var(--trap);--s:var(--trap-soft)}.card.bet{--c:var(--bet);--s:var(--bet-soft)}.card.key{--c:var(--key);--s:var(--key-soft)}.card.oth{--c:var(--ac);--s:var(--ac-soft)}
+.card{touch-action:pan-y pinch-zoom}
+.card:not(.open){cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700;background:var(--s);color:var(--c)}
+.st{font-weight:700}
+.st[data-g="1"]{color:var(--must)}.st[data-g="2"]{color:var(--bet)}.st[data-g="3"]{color:var(--ac)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance;cursor:pointer}
+.hintbtn{align-self:flex-start;font-size:.85rem;padding:4px 12px}
+.hinttx{margin:0;color:var(--key);background:var(--key-soft);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden}
+.back .sec{font-size:.88rem}
+.back p,.card h2{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+/* 操作列：桌機接在卡片下方，手機固定在螢幕底部 */
+.act{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.act .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act button{min-height:52px;padding:4px 6px;font-size:1.02rem}
+.act .g button{font-weight:700;line-height:1.3}
+.act small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.g1{color:var(--must)!important;background:var(--must-soft)!important;border-color:var(--must)!important}
+.g2{color:var(--bet)!important;background:var(--bet-soft)!important;border-color:var(--bet)!important}
+.g3{color:var(--ac)!important;background:var(--ac-soft)!important;border-color:var(--ac)!important}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
+.dots button.out{opacity:.35}
+.done{background:var(--ac-soft);border:1px solid var(--ac);border-radius:12px;padding:20px 22px}
+.done p{margin:0 0 12px}
+.done .bar a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);text-decoration:none;font-size:.95rem}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+details.bk2{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px 14px;font-size:.92rem}
+details.bk2 summary{cursor:pointer}
+details.bk2 p{margin:8px 0}
+textarea{width:100%;min-height:74px;font:12px/1.5 Consolas,monospace;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;word-break:break-all}
+/* 清單速覽 */
+main.list{gap:10px}
+main.list .card{padding:10px 14px;gap:6px;border-top-width:1px;border-left:6px solid var(--c)}
+main.list .card h2{font-size:1.02rem;text-wrap:wrap}
+main.list .back{padding-top:8px;gap:6px}
+main.list .back .f{font-size:1rem;padding:5px 10px}
+main.list .back .why{font-size:.88rem;color:var(--mut)}
+main.list .hintbtn,main.list .hinttx{display:none}
+main.list .card:not(.open) h2::after{content:"點一下看答案";display:block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px dashed var(--bd);border-radius:6px;text-align:center;margin-top:4px}
+@media (max-width:720px){
+main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd);grid-template-columns:48px 1fr 48px}
+main:not(.list) .card{min-height:38vh;padding:16px}
+/* 手機上卡片先出現：標題區收成幾行、篩選列排到卡片下面 */
+.lg{display:none}
+header p{font-size:.8rem;line-height:1.5}
+.links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.bar .sm{padding:5px 9px}
+main:not(.list) .chips{order:1}
+main:not(.list) .dots,main:not(.list) .hint{order:2}
+main:not(.list) .bk2{order:3}
+.card h2{font-size:1.2rem}
+}
+#sheet{display:none}
+@media print{
+@page{size:A4;margin:10mm 11mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+main{display:none!important}
+#sheet{display:block}
+#sheet a{color:inherit;text-decoration:none}
+#sheet h1{font-size:13pt;margin:0 0 2mm;display:flex;gap:8mm;align-items:baseline}
+#sheet h1 span{font-size:9.5pt;font-weight:400;margin-left:auto}
+.ps{break-inside:avoid;border-top:.3mm solid #999;padding:1.5mm 0}
+.ps p{margin:.6mm 0}
+.ps .f{font-weight:700;padding-left:2mm;border-left:1mm solid #2e7d32}
+.ps .why{font-size:9.5pt;color:#333}
+.pq{display:grid;grid-template-columns:43% 1fr;gap:3mm;break-inside:avoid;margin-bottom:1.2mm;font-size:10pt;line-height:1.4}
+.pq .w{border:.25mm solid #888;border-radius:1mm}
+.pa{break-before:page}
+.pa .r{display:grid;grid-template-columns:8mm 1fr;break-inside:avoid;border-bottom:.2mm solid #ccc;padding:.8mm 0;font-size:9.5pt}
+#sheet .katex{font-size:1.02em}
+}
+</style>
+</head>
+<body>
+<main id="main">
+<header>
+<a class="bk" href="../start.html">← 從這裡開始（RC 學習路徑）</a><br>
+<h1>RC 全科閃卡混考衝刺</h1>
+<p>鋼筋混凝土設計與預力混凝土設計｜7 冊 119 張混在一起抽。考卷不照章節出，先判斷這題屬於哪個單元也是考點。有到期或忘過的卡先考，沒有就抽「必背＋陷阱」。</p>
+<nav class="links"><a href="flashcards-RC-U1-1.html">🃏 RC-U1-1</a><a href="flashcards-RC-U1-2.html">🃏 RC-U1-2</a><a href="flashcards-RC-U4-1.html">🃏 RC-U4-1 預力上冊</a><a href="flashcards-RC-U4-2.html">🃏 RC-U4-2 預力下冊</a><a href="flashcards-RC-U3-3.html">🃏 RC-U3-3</a><a href="flashcards-RC-U3-2.html">🃏 RC-U3-2</a><a href="flashcards-RC-U2-1.html">🃏 RC-U2-1</a></nav>
+</header>
+<div class="bar">
+<span class="prog" id="prog" aria-live="polite"></span>
+<span class="sp"></span>
+<button id="mode" type="button" class="sm" aria-pressed="false">☰ 清單<span class="lg">速覽</span></button>
+<button id="p1" type="button" class="sm" title="列印速讀版：題目＋答案＋理由" aria-label="列印速讀版">🖨️ <span class="lg">速讀版</span></button>
+<button id="p2" type="button" class="sm" title="列印默寫卷：題目＋手寫空格，答案印在最後一頁" aria-label="列印默寫卷">✍️ <span class="lg">默寫卷</span></button>
+<button id="theme" type="button" class="sm" aria-label="切換深色／淺色">🌓</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="篩選（可複選）"></div>
+<div class="bar" id="listbar" hidden><button id="all1" type="button" class="sm">全部顯示答案</button><button id="all0" type="button" class="sm">全部遮住</button></div>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="3b5b49a0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">1 / 119</span></div>
+<h2>$\beta _{1}$ 怎麼取？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>只記 280 與 560 兩個端點，中間連直線</p>
+<div class="back" hidden>
+<p class="f">$f'_c \le  280$ 取 0.85、$\ge  560$ 取 0.65，中間直線內插（每 70 降 0.05）</p>
+<p class="why">只記兩個端點連直線：350 → 0.80、420 → 0.75。$f'_c$ 越高 $\beta _{1}$ 越小（越脆）。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　極限狀態的斷面長什麼樣：三個假設與等值應力塊</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="d4995c32" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">2 / 119</span></div>
+<h2>$\beta _{1} = 0.80$ 時，等值應力塊的應力要改成 $0.80f'_c$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不用，應力恆為 $0.85f'_c$；$\beta _{1}$ 只管 $a = \beta _{1}c$</p>
+<p class="why">0.85 是試體強度轉換成構材強度的試驗係數，不是安全係數，也與 $\beta _{1}$ 無關。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　極限狀態的斷面長什麼樣：三個假設與等值應力塊</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="a19cd884" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">3 / 119</span></div>
+<h2>判斷鋼筋是否降伏用 0.002 還是 $f_y/E_s$？</h2>
+<div class="back" hidden>
+<p class="f">降伏用 $\varepsilon _y = f_y/E_s = 0.00206$；0.002 只用在 $\phi$ 分區（SD420 的 $\varepsilon _{ty}$）</p>
+<p class="why">$E_s = 2.04\times 10^6 \,\text{kgf/cm}^2$，$4200/2.04\times 10^6 = 0.00206$。兩個數字用途不同，不要混。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　極限狀態的斷面長什麼樣：三個假設與等值應力塊</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-1" data-id="44c76205" data-tag="種子" hidden>
+<div class="top"><span class="tg">種子</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">4 / 119</span></div>
+<h2>單筋矩形梁 a 與 $M_n$ 怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$C=T$ 求 $a$；力臂到長方形的形心</p>
+<div class="back" hidden>
+<p class="f">$a = A_{s}f_y/(0.85f'_{c}b)$；$M_n = A_{s}f_y(d - a/2)$</p>
+<p class="why">$C = T$ 得 a；力臂到長方形形心是 $a/2$，不是 $c/2$。算完要回應變圖驗 $\varepsilon _t \ge  \varepsilon _y$。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　單筋矩形梁：一個 C＝T，推出 a 和 Mn</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U1-1" data-id="821a2086" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">5 / 119</span></div>
+<h2>提高 $f'_c$ 能大幅提高梁的 $M_n$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不能，$f'_c$ 只在 $a/2$ 裡；示範梁 280→350 只多 1.8%</p>
+<p class="why">a 從 8.94 變 7.15 cm，力臂只多 0.9 cm。但 $f'_c$ 對曲率韌性 $\mu _\phi$ 很有用。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　單筋矩形梁：一個 C＝T，推出 a 和 Mn</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-1" data-id="16c30831" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">6 / 119</span></div>
+<h2>$\varepsilon _t$ 與中性軸深度的關係？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>頂緣 0.003 是樞紐，相似三角形</p>
+<div class="back" hidden>
+<p class="f">$\varepsilon _t = 0.003(d_t - c)/c$</p>
+<p class="why">頂緣 0.003 是樞紐，相似三角形。雙排配筋算 $\varepsilon _t$ 用最外層 $d_t$，$M_n$ 力臂才用形心 d。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　延性的量尺：一把萬用鑰匙推出 εt、φ、ρb、As,max</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="2b9acc64" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">7 / 119</span></div>
+<h2>現行規範過渡區 $\phi$ 怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端點 0.65 與 0.90，中間寬 0.003 的直線</p>
+<div class="back" hidden>
+<p class="f">$\phi  = 0.65 + 0.25(\varepsilon _t - \varepsilon _{ty})/0.003$；SD420 $\varepsilon _{ty} = 0.002$</p>
+<p class="why">$\varepsilon _t \le  \varepsilon _{ty}$ 取 0.65、$\ge  \varepsilon _{ty} + 0.003 = 0.005$ 取 0.90，中間寬 0.003 的直線。$\varepsilon _t = 0.004 \to  0.817$，不可四捨五入。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　延性的量尺：一把萬用鑰匙推出 εt、φ、ρb、As,max</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="0cad119c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">8 / 119</span></div>
+<h2>現行規範非預力梁的鋼筋上限是什麼？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>必須是拉力控制；用相似三角形把 $\varepsilon_t$ 換成 $c/d_t$</p>
+<div class="back" hidden>
+<p class="f">須拉力控制：$\varepsilon _t \ge  \varepsilon _{ty} + 0.003$（SD420 為 0.005），$c_{\max } = 3d_t/8$</p>
+<p class="why">§9.3.3.1 取代舊的 $\varepsilon _t \ge  0.004$ 與 $0.75\rho _b$；舊規定只在題目明指舊版 ACI 時用。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　延性的量尺：一把萬用鑰匙推出 εt、φ、ρb、As,max</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-1" data-id="32e0155a" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">9 / 119</span></div>
+<h2>平衡鋼筋比 $\rho _b$ 怎麼寫？6120 從哪來？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$c_b/d=0.003/(0.003+f_y/E_s)$，上下同乘 $E_s$</p>
+<div class="back" hidden>
+<p class="f">$\rho _b = 0.85\beta _{1}f'_c/f_y \times  6120/(6120 + f_y)$</p>
+<p class="why">$c_b/d = 0.003/(0.003 + f_y/E_s)$，上下同乘 $E_s$：$0.003 \times  2.04\times 10^6 = 6120$。MPa 制為 600。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　延性的量尺：一把萬用鑰匙推出 εt、φ、ρb、As,max</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="7b1b6ea8" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">10 / 119</span></div>
+<h2>$f_y = 5600$、6900 時 $\phi$ 界限仍用 0.002、0.005 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，$\varepsilon _{ty} = f_y/E_s$，拉力控制界限為 $\varepsilon _{ty} + 0.003$</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/RC-2024-1.html">RC-2024-1</a> 換成 SD690 與 $\varepsilon _u = 0.004$：分子分母的 0.003 都換成 0.004，推法不變。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　延性的量尺：一把萬用鑰匙推出 εt、φ、ρb、As,max</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="44f64af2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">11 / 119</span></div>
+<h2>最小鋼筋量 $A_{s,\min }$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩式取大：一個跟 $\sqrt{f'_c}$ 有關，一個是常數，都除以 $f_y$</p>
+<div class="back" hidden>
+<p class="f">$A_{s,\min } = \max (0.8\sqrt{f'_c}, 14)/f_y \times  b_{w}d$</p>
+<p class="why">防一開裂鋼筋就拉斷。交點 $f'_c \approx  306$，常見 210～280 是 14 控制。T 形梁用腹板 $b_w$；MPa 制為 0.25 與 1.4。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　最小鋼筋量：怕的是「一開裂就斷」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="95c56fae" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">12 / 119</span></div>
+<h2>SD420 壓力筋要降伏，c 至少幾倍 $d'$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>壓力筋應變 $0.003(c-d')/c$ 要到 $\varepsilon_y$</p>
+<div class="back" hidden>
+<p class="f">$c \ge  3.19d'$</p>
+<p class="why">$0.003(c - d')/c \ge  0.00206 \to  d'/c \le  0.314$。不成立就令 $f'_s = 6120(c - d')/c$ 代回平衡解二次式取正根。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　雙筋梁：只多一支箭頭，卻要多驗一次「有沒有降伏」</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="e409194a" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">13 / 119</span></div>
+<h2>雙筋梁壓力筋的壓力 $C_s$ 怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">$a &gt; d'$ 時 $C_s = A'_s(f'_s - 0.85f'_c)$</p>
+<p class="why">壓力筋位在應力塊內，那塊混凝土已算在 $0.85f'_{c}ab$ 裡，要扣掉以免重複；$a \le  d'$ 才不扣。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　雙筋梁：只多一支箭頭，卻要多驗一次「有沒有降伏」</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U1-1" data-id="c58c9a86" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">14 / 119</span></div>
+<h2>加壓力筋主要增加強度還是延性？</h2>
+<div class="back" hidden>
+<p class="f">主要增加延性（示範梁 $M_n +2.9\%$、$\mu _\phi  +33\%$）</p>
+<p class="why">$C_s$ 分擔壓力 → c 變小 $\to  \phi _u = 0.003/c$ 變大、$\varepsilon _t$ 變大；力臂只略長。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　雙筋梁：只多一支箭頭，卻要多驗一次「有沒有降伏」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="07136a08" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">15 / 119</span></div>
+<h2>T 形梁有效翼寬 $b_e$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三個上限取小：翼厚的倍數、淨距的一半、淨跨的分數</p>
+<div class="back" hidden>
+<p class="f">內梁：$b_e = b_w + 2 \min (8h_f, s_w/2, \ell _n/8)$</p>
+<p class="why">先假設 $a \le  h_f$ 用 $b_e$ 算；$A_{s}f_y &gt; 0.85f'_{c}b_{e}h_f$ 才拆翼板（力臂 $d - h_f/2$）與腹板（$d - a_w/2$）。$s_w$、$\ell _n$ 是淨距、淨跨；邊梁單側 $\min (6h_f, s_w/2, \ell _n/12)$。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　T 形梁：先問「壓力區長什麼樣子」，再決定用哪個模型</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="880aa56e" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">16 / 119</span></div>
+<h2>負彎矩區的 T 形梁怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">翼板受拉不計，退化成寬 $b_w$ 的矩形梁</p>
+<p class="why">開裂後混凝土不受拉；壓力在梁底腹板。<a target="_blank" rel="noopener" href="problems-view/RC-2015-3.html">RC-2015-3</a> 就是這個陷阱。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　T 形梁：先問「壓力區長什麼樣子」，再決定用哪個模型</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-1" data-id="9fabe4a0" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">17 / 119</span></div>
+<h2>降伏曲率 $\phi _y$ 怎麼求？</h2>
+<div class="back" hidden>
+<p class="f">轉換斷面求 kd，$\phi _y = \varepsilon _y/(d - kd)$；不可用 Whitney 應力塊</p>
+<p class="why">降伏時頂緣約 0.001 仍彈性，$b(kd)^2/2 = nA_s(d - kd)$；壓力筋用 $(n - 1)A'_s$。$\phi _u = 0.003/c$，$\mu _\phi  = \phi _u/\phi _y$。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　彎矩–曲率與曲率韌性 μφ：撐到極限之前，它能彎多少</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-1" data-id="6dea75b0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">18 / 119</span></div>
+<h2>設計題的載重組合？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>重力一條；地震兩條，活載重因數較低，靜載重有利時打折</p>
+<div class="back" hidden>
+<p class="f">1.2D + 1.6L、1.2D + 1.0L ± 1.0E、0.9D ± 1.0E</p>
+<p class="why">地震組合活載重因數 1.0（同時滿載機率低）；0.9D ± 1.0E 可能讓梁端翻成正彎矩。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　設計：從載重到 As——先射一箭，再驗靶</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-1" data-id="75a1f8e5" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-RC-U1-1.html">RC-U1-1</a><span class="st"></span><span class="num">19 / 119</span></div>
+<h2>設計題算完 $A_s$ 還要驗哪三件事？</h2>
+<div class="back" hidden>
+<p class="f">排得下（改兩排要重算 d）、$\varepsilon _t \ge  0.005$、$A_s \ge  A_{s,\min }$</p>
+<p class="why">排不下改兩排，形心上移 d 變小，回頭重算（<a target="_blank" rel="noopener" href="problems-view/RC-2007-1.html">RC-2007-1</a>）。</p>
+<a class="sec" href="textbook-RC-U1-1.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　設計：從載重到 As——先射一箭，再驗靶</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="7a407455" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">20 / 119</span></div>
+<h2>壓力區鋼筋位在應力塊 a 以內時，鋼筋力怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">$F = A_s(f_s - 0.85f'_c)$</p>
+<p class="why">應力塊已算過那塊混凝土面積，要扣掉。判斷只看 $d_i &lt; a$；a 以內一定在中性軸以上、受壓（<a target="_blank" rel="noopener" href="problems-view/RC-2024-3.html">RC-2024-3</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2008-2.html">2008-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U1-2" data-id="4a490315" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">21 / 119</span></div>
+<h2>柱的 $M_n$ 要對哪一點取矩？</h2>
+<div class="back" hidden>
+<p class="f">對斷面形心（軸力作用點）</p>
+<p class="why">梁 $P = 0$，對任何點取矩都一樣；柱 $P \ne  0$，換點就多出 P × 位移。對其他點只拿來驗算 $P_n(e + \Delta )$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="2e711aaa" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">22 / 119</span></div>
+<h2>中排鋼筋在形心上，$P_n$ 與 $M_n$ 要算它嗎？</h2>
+<div class="back" hidden>
+<p class="f">$P_n$ 要算，$M_n$ 力臂為 0 不算</p>
+<p class="why">中排受拉降伏仍有軸力（<a target="_blank" rel="noopener" href="problems-view/RC-2021-2.html">RC-2021-2</a>）；只有剛好在中性軸上時應變為 0、兩者都沒貢獻。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="3d6f96a8" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">23 / 119</span></div>
+<h2>拉力筋對形心的彎矩是正還是負？</h2>
+<div class="back" hidden>
+<p class="f">正：拉（負）× 形心以下力臂（負）＝ 正</p>
+<p class="why">拉力筋項和壓力區同號，都使斷面往同一方向彎（<a target="_blank" rel="noopener" href="problems-view/RC-2002-2.html">RC-2002-2</a> 舊解寫成負號）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-2" data-id="10bac6bc" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">24 / 119</span></div>
+<h2>題目說「拉力筋應變恰為零」，c 與 $\phi$ 是多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\varepsilon_t=0$ 代入相似三角形，再看落在哪一區</p>
+<div class="back" hidden>
+<p class="f">$c = d_t$；$\phi  = 0.65$（螺旋柱 0.75）</p>
+<p class="why">S1 一行：$\varepsilon _t = 0$ 代相似三角形即得。$\varepsilon _t = 0 &lt; \varepsilon _{ty}$，壓力控制，不必內插。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="2396406d" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">25 / 119</span></div>
+<h2>給大軸力 P 時，拉力筋可以直接用 $f_y$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，先比 $c_b$；$c &gt; c_b$ 時拉力筋彈性，$f_s = 6120(d - c)/c$</p>
+<p class="why">平衡點上方拉力筋還沒降伏，寫成 P(c) 解二次式（<a target="_blank" rel="noopener" href="problems-view/RC-2019-2.html">RC-2019-2</a>）。解出 c 後回頭驗每一排的假設。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-2" data-id="47e9f680" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">26 / 119</span></div>
+<h2>給偏心距 e 時，怎麼先判斷落在哪一區？</h2>
+<div class="back" hidden>
+<p class="f">先算 $e_b = M_b/P_b$：$e &lt; e_b$ 壓力控制（$c &gt; c_b$）</p>
+<p class="why">定好方向再試 c 到 $M/P = e$，不要亂猜（<a target="_blank" rel="noopener" href="problems-view/RC-2002-2.html">RC-2002-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="5aa871ac" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">27 / 119</span></div>
+<h2>純軸壓強度 $P_0$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>混凝土與鋼筋全部到頂；混凝土要挖掉鋼筋面積</p>
+<div class="back" hidden>
+<p class="f">$P_0 = 0.85f'_c(A_g - A_{st}) + f_{y}A_{st}$</p>
+<p class="why">c → ∞ 全斷面降伏；混凝土要挖掉鋼筋面積，<a target="_blank" rel="noopener" href="problems-view/RC-2010-1.html">RC-2010-1</a> 漏扣差 29 tf。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="d7405628" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">28 / 119</span></div>
+<h2>柱最大設計軸力 $\phi P_{n,\max }$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>考慮意外偏心截頂；螺旋筋有預警，少削一點</p>
+<div class="back" hidden>
+<p class="f">箍筋柱 $0.80\phi P_0$、螺旋柱 $0.85\phi P_0$</p>
+<p class="why">考慮意外偏心的截頂，0.80（或 0.85）和 $\phi$ 兩個都要乘。螺旋筋圍束有預警，所以少削、$\phi$ 也較高。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="ca5dcde2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">29 / 119</span></div>
+<h2>柱縱筋比 $\rho _g$ 的範圍？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>下限防潛變把力轉給鋼筋，上限是施工擁擠</p>
+<div class="back" hidden>
+<p class="f">$0.01 \le  \rho _g \le  0.08$</p>
+<p class="why">下限防潛變把軸力轉移給鋼筋而降伏；上限是施工（澆置、搭接擁擠）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U1-2" data-id="7c5d8be6" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">30 / 119</span></div>
+<h2>柱的最大 $M_n$ 與最大 $\phi M_n$ 各在哪一點？</h2>
+<div class="back" hidden>
+<p class="f">$M_n$ 峰值在平衡點；$\phi M_n$ 峰值在 $\varepsilon _t = 0.005$（$c = 0.375d_t$）</p>
+<p class="why">過渡區 $\phi$ 升得比 $M_n$ 降得快，過 0.005 後 $\phi$ 封頂，乘積在折點最大（<a target="_blank" rel="noopener" href="problems-view/RC-2015-1.html">RC-2015-1</a>：104.1 vs 89.0）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　φ 分區：設計曲線與兩個峰值</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="4330f771" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">31 / 119</span></div>
+<h2>螺旋柱過渡區 $\phi$ 怎麼內插？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>端點 0.75 → 0.90，中間寬 0.003 的直線</p>
+<div class="back" hidden>
+<p class="f">$\phi  = 0.75 + 0.15(\varepsilon _t - 0.002)/0.003$</p>
+<p class="why">端點 0.75 → 0.90；箍筋柱是 0.65 + 0.25(·)。柱不強制拉力控制，先算 $\varepsilon _t$ 再內插（<a target="_blank" rel="noopener" href="problems-view/RC-2011-3.html">RC-2011-3</a>：0.7005）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　φ 分區：設計曲線與兩個峰值</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U1-2" data-id="21569cf1" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">32 / 119</span></div>
+<h2>螺旋筋的側向圍束壓力 $f_L$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切半圓自由體：兩個斷口各一支 $A_{sp}f_{yt}$</p>
+<div class="back" hidden>
+<p class="f">$f_L = 2A_{sp}f_{yt}/(d_{s}s) = \rho _{s}f_{yt}/2$，$\rho _s = 4A_{sp}/(d_{s}s)$</p>
+<p class="why">半圓自由體有兩個斷口，各一支 $A_{sp}f_{yt}$，漏 ½ 是常見錯誤。圍束強度 $f'_{cc} = f'_c + 4.1f_L$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="440e70f6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">33 / 119</span></div>
+<h2>螺旋筋最小體積比 $\rho _s$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>圍束增益＝保護層損失，形式是（面積比 − 1）</p>
+<div class="back" hidden>
+<p class="f">$\rho _s \ge  0.45(A_g/A_{ch} - 1)f'_c/f_{yt}$</p>
+<p class="why">增益 $2.05\rho _{s}f_{yt}A_{ch}$ ＝ 保護層損失 $0.85f'_c(A_g - A_{ch})$ 得 0.41，規範取 0.45 留餘裕。螺旋筋淨距 2.5～7.5 cm。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="72527fcf" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">34 / 119</span></div>
+<h2>剪力摩擦所需鋼筋 $A_{vf}$？</h2>
+<div class="back" hidden>
+<p class="f">$A_{vf} = V_u/(\phi \mu f_y)$，$\phi  = 0.75$</p>
+<p class="why">$V_n = \mu A_{vf}f_y$，夾緊力來自鋼筋被拉到 $f_y$，所以植筋要錨定到能發展 $f_y$（<a target="_blank" rel="noopener" href="problems-view/RC-2017-2.html">RC-2017-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="928386ee" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">35 / 119</span></div>
+<h2>柱 $\mu _\phi$ 的降伏與極限兩狀態，軸力怎麼取？</h2>
+<div class="back" hidden>
+<p class="f">同一個 N（題目給 $\gamma$ 就用 $P_n/\gamma$）</p>
+<p class="why">軸力不同中性軸就不同，比較失去意義（<a target="_blank" rel="noopener" href="problems-view/RC-2011-3.html">RC-2011-3</a>）。降伏用彈性三角形，不可用 Whitney；軸力越大 $\mu _\phi$ 越小。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　柱曲率韌性 μφ：同一個軸力下的兩條中性軸</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="b6b99eb1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">36 / 119</span></div>
+<h2>柱細長比用的迴轉半徑 r？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>規範取的是整數倍的 $h$ 或 $D$，不是 $h/\sqrt{12}$</p>
+<div class="back" hidden>
+<p class="f">矩形 $r = 0.3h$；圓形 $r = 0.25D$</p>
+<p class="why">規範取 0.3h，不是 $h/\sqrt{12}$；三次考題都沒印。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　細長柱彎矩放大（精簡版）：P-M 圖沒錯，是送進去的彎矩太小</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U1-2" data-id="da059868" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">37 / 119</span></div>
+<h2>非側移柱彎矩放大係數 $\delta _{ns}$ 的三個要點？</h2>
+<div class="back" hidden>
+<p class="f">$\delta _{ns} = C_m/(1 - P_u/0.75P_c) \ge  1$；$C_m$ 現行無 0.4 下限</p>
+<p class="why">0.75 是勁度折減；放大不能讓彎矩變小所以 $\ge  1$。<a target="_blank" rel="noopener" href="problems-view/RC-2016-3.html">RC-2016-3</a> $C_m = 0.25$ 照用。另檢 $M_{2,\min } = P_u(1.5 + 0.03h)$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　細長柱彎矩放大（精簡版）：P-M 圖沒錯，是送進去的彎矩太小</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U1-2" data-id="5af4567a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U1-2.html">RC-U1-2</a><span class="st"></span><span class="num">38 / 119</span></div>
+<h2>耐震圍束箍筋間距的 $s_o$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>基準 10 cm，再加（35 − $h_x$）的三分之一</p>
+<div class="back" hidden>
+<p class="f">$s_o = 10 + (35 - h_x)/3$，夾在 10～15 cm</p>
+<p class="why">間距先取 $\min (b/4, 6d_b, s_o)$ 再求 $A_{sh}$；$h_c$ 現行量到箍筋外緣，$A_{sh}$ 每個方向各自檢核（<a target="_blank" rel="noopener" href="problems-view/RC-2013-2.html">RC-2013-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　耐震圍束箍筋 Ash 與 so（精簡版）：同一個 S5，方形版</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-1" data-id="22d75aa5" data-tag="種子" hidden>
+<div class="top"><span class="tg">種子</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">39 / 119</span></div>
+<h2>預力梁上下緣應力（壓為正、e 向下為正）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三張圖相加：均勻壓、預力翹翹板、載重翹翹板</p>
+<div class="back" hidden>
+<p class="f">$f_t = P/A - Pe/S_t + M/S_t$；$f_b = P/A + Pe/S_b - M/S_b$</p>
+<p class="why">三張圖相加：均勻 $P/A$、預力翹翹板（上拉下壓）、載重翹翹板（上壓下拉）。$M = Pe$ 時全斷面 $P/A$。非對稱斷面 $S_t \ne  S_b$。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　三項應力疊加：預力是一根偏心的壓桿</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-1" data-id="d208b78e" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">40 / 119</span></div>
+<h2>懸臂預力梁的鋼腱偏在形心哪一側？</h2>
+<div class="back" hidden>
+<p class="f">形心上方</p>
+<p class="why">偏心放在彎矩圖受拉側；懸臂自重使上緣受拉（<a target="_blank" rel="noopener" href="problems-view/RC-2012-1.html">RC-2012-1</a>）。偏下會和自重同向，固定端上緣拉更兇。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　用哪個斷面、偏心往哪邊：淨／變換／合成，跟著彎矩圖走</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-1" data-id="78feb771" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">41 / 119</span></div>
+<h2>C 線位置與核心距？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>未開裂時 $T\approx P$，彎矩改變的是力臂</p>
+<div class="back" hidden>
+<p class="f">$y_C = e - M/P$；$k_t = r^2/c_b$、$k_b = r^2/c_t$</p>
+<p class="why">未開裂時 $T \approx  P$ 固定，彎矩改變的是力臂，C 線上移。C 線在核心內 ⇔ 全斷面受壓。矩形 $k = h/6$。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　C 線與核心：一張圖代替四條式子</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-1" data-id="a3261c03" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">42 / 119</span></div>
+<h2>上核心點距形心用 $r^2/c_t$ 還是 $r^2/c_b$？</h2>
+<div class="back" hidden>
+<p class="f">$k_t = r^2/c_b$</p>
+<p class="why">壓力合力在上核心點時，是對側（下緣）應力歸零，所以分母是 $c_b$。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　C 線與核心：一張圖代替四條式子</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-RC-U4-1" data-id="efad8bae" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">43 / 119</span></div>
+<h2>傳遞階段容許應力（kgf 制）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>混凝土還嫩用 $f'_{ci}$；端部放寬</p>
+<div class="back" hidden>
+<p class="f">壓 $0.60f'_{ci}$（端部 0.70）；拉 $0.8\sqrt{f'_{ci}}$（端部 $1.6\sqrt{f'_{ci}}$）</p>
+<p class="why">混凝土還嫩，用 $f'_{ci}$。傳遞時只有自重，不加活載重。端部放寬只管很短一段，一般位置用 0.8（<a target="_blank" rel="noopener" href="problems-view/RC-2010-4.html">RC-2010-4</a>）。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　兩階段與容許應力：每個係數都有出處</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-RC-U4-1" data-id="46dbcf3e" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">44 / 119</span></div>
+<h2>使用階段容許應力（kgf 制）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>持續載重會潛變，要比全部載重更嚴</p>
+<div class="back" hidden>
+<p class="f">壓 $0.45f'_c$（持續）、$0.60f'_c$（全部）；拉 U 類 $\le  2.0\sqrt{f'_c}$</p>
+<p class="why">持續載重會潛變，所以更嚴；<a target="_blank" rel="noopener" href="problems-view/RC-2021-4.html">RC-2021-4</a> 就是持續載重超限。U 類上限就是 $f_r$，T 類 2.0～$3.2\sqrt{f'_c}$。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　兩階段與容許應力：每個係數都有出處</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-1" data-id="865c9ce3" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">45 / 119</span></div>
+<h2>SI（MPa）係數直接代入 kgf 制會怎樣？要乘多少？</h2>
+<div class="back" hidden>
+<p class="f">會錯；√ 係數 kgf 制 ＝ SI × 3.19</p>
+<p class="why">$3.19 = \sqrt{10.197}$。<a target="_blank" rel="noopener" href="problems-view/RC-2014-4.html">RC-2014-4</a> 誤用 SI 係數，結論由「不符合」改為「符合」。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　兩階段與容許應力：每個係數都有出處</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-1" data-id="18f5f4b6" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">46 / 119</span></div>
+<h2>題目沒給容許拉應力時，可以取 0 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，依現行規範 U 類；題目明寫 0 才用 0</p>
+<p class="why">考卷給的值若在現行範圍內（較嚴或屬某類），照用作設計條件；超過現行上限才改。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　兩階段與容許應力：每個係數都有出處</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-1" data-id="c4816c68" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">47 / 119</span></div>
+<h2>灌漿與合成梁的載重各用哪個斷面？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>應力鎖在當時的斷面，照施工順序走</p>
+<div class="back" hidden>
+<p class="f">$F_i$、$M_G$ 用淨斷面 $\to  M_S$ 用變換斷面 $\to  M_L$ 用合成斷面</p>
+<p class="why">應力鎖在當時的斷面，已鎖入的不重新分配。版重作用時版還濕，梁單獨扛（<a target="_blank" rel="noopener" href="problems-view/RC-2011-5.html">RC-2011-5</a>）。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　用哪個斷面、偏心往哪邊：淨／變換／合成，跟著彎矩圖走</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-1" data-id="9b9e76fb" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">48 / 119</span></div>
+<h2>預力梁只檢核彎矩最大的斷面夠嗎？</h2>
+<div class="back" hidden>
+<p class="f">不夠，彎矩為零的端部（簡支端、懸臂自由端）也要檢核</p>
+<p class="why">端部沒有載重彎矩抵銷預力，拉應力可能超限一整段（<a target="_blank" rel="noopener" href="problems-view/RC-2012-1.html">RC-2012-1</a> 超限 201 cm）。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　用哪個斷面、偏心往哪邊：淨／變換／合成，跟著彎矩圖走</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-1" data-id="df5aa7a9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">49 / 119</span></div>
+<h2>組合斷面版的換算係數 n？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>同應變，$E_c\propto\sqrt{f'_c}$</p>
+<div class="back" hidden>
+<p class="f">$n = \sqrt{f'_c\text{版}/f'_c\text{梁}}$</p>
+<p class="why">平面保持平面同應變，$E_c \propto  \sqrt{f'_c}$，所以要開根號。換算版上算出的應力乘 n 才是真實應力。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　組合斷面兩階段疊加：$n=\sqrt{f&#x27;_{c,\text{版}}/f&#x27;_{c,\text{梁}}}$ 從哪來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-1" data-id="074d27e9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">50 / 119</span></div>
+<h2>預力梁開裂彎矩 $M_{cr}$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先把下緣壓應力歸零，再加 $f_r$</p>
+<div class="back" hidden>
+<p class="f">$M_{cr} = (P_e/A + P_{e}e/S_b + f_r)S_b$</p>
+<p class="why">先去壓（下緣歸零），再加 $f_r$ 才開裂；漏掉預力兩項是常見錯誤。USD 另需 $\phi M_n \ge  1.2M_{cr}$。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　三道門檻：去壓 → 開裂 → 極限；fps 四式怎麼選</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-1" data-id="f6997c51" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">51 / 119</span></div>
+<h2>應變相容法的鋼腱應變三段？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三段：有效預力、去壓、開裂後到極限</p>
+<div class="back" hidden>
+<p class="f">$\varepsilon _{ps} = f_{se}/E_p + (P_e/E_{c}A)(1 + e^2/r^2) + 0.003(d_p - c)/c$</p>
+<p class="why">有效預力應變 ＋ 去壓 ＋ 開裂後到極限。$f_{se} &lt; 0.5f_{pu}$ 時 $f_{ps}$ 近似式不適用，要用此法（<a target="_blank" rel="noopener" href="problems-view/RC-2018-4.html">RC-2018-4</a>）。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　三道門檻：去壓 → 開裂 → 極限；fps 四式怎麼選</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-1" data-id="7006008a" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">52 / 119</span></div>
+<h2>無握裹鋼腱 $f_{ps}$ 近似式怎麼選？</h2>
+<div class="back" hidden>
+<p class="f">$\ell /h \le  35$：$f_{se} + 700 + f'_c/(100\rho _p) \le  f_{se} + 4200$；$&gt; 35$：$/300\rho _p$、$\le  f_{se} + 2100$</p>
+<p class="why">公式與上限要成對使用（<a target="_blank" rel="noopener" href="problems-view/RC-2023-4.html">RC-2023-4</a>）；同時 $\le  f_{py}$。無握裹版還要配規範最小握裹鋼筋。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　三道門檻：去壓 → 開裂 → 極限；fps 四式怎麼選</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U4-1" data-id="665f6244" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U4-1.html">RC-U4-1 預力上冊</a><span class="st"></span><span class="num">53 / 119</span></div>
+<h2>為什麼無握裹 $f_{ps}$ 比有握裹小很多？</h2>
+<div class="back" hidden>
+<p class="f">無握裹鋼腱的伸長分散到全長，平均應變小</p>
+<p class="why">有握裹鋼腱在最大彎矩斷面跟著混凝土一起伸長，應力高很多。</p>
+<a class="sec" href="textbook-RC-U4-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　三道門檻：去壓 → 開裂 → 極限；fps 四式怎麼選</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U4-2" data-id="8ccfd906" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">54 / 119</span></div>
+<h2>偏心窗口的四條控制條件中，通常哪兩條控制？</h2>
+<div class="back" hidden>
+<p class="f">傳遞頂拉 → 上限；使用底拉 → 下限</p>
+<p class="why">偏心越大上緣越拉，傳遞時只有自重幫忙；偏心太小則壓不住全部載重。兩條壓應力條件離得遠，但仍要四條都寫。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　四控制條件 → 偏心窗口：一條式子寫四次</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="ed104c80" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">55 / 119</span></div>
+<h2>偏心量上限（傳遞頂拉）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>傳遞階段上緣拉應力：$P_i$ 與自重 $M_G$</p>
+<div class="back" hidden>
+<p class="f">$e \le  (P_i/A + M_G/S + f_{ti})S/P_i$</p>
+<p class="why">傳遞用 $P_i$ 與自重 $M_G$，不加活載重。$f_{ti}$ 依現行 $0.8\sqrt{f'_{ci}}$，不是一律取 0（<a target="_blank" rel="noopener" href="problems-view/RC-2010-4.html">RC-2010-4</a> 舊解）。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　四控制條件 → 偏心窗口：一條式子寫四次</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="cc956fc6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">56 / 119</span></div>
+<h2>偏心量下限（使用底拉）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>使用階段下緣拉應力：$P_e$ 與全部載重 $M_T$</p>
+<div class="back" hidden>
+<p class="f">$e \ge  (M_T/S - f_t - P_e/A)S/P_e$</p>
+<p class="why">使用用 $P_e$ 與全部載重 $M_T$。活載變大只讓下限上升、窗口變窄；超過上限就無解，要加大 P 或斷面。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　四控制條件 → 偏心窗口：一條式子寫四次</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-2" data-id="f85f091a" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">57 / 119</span></div>
+<h2>偏心窗口題考卷沒給自重時怎麼辦？</h2>
+<div class="back" hidden>
+<p class="f">自己假設單位重算 $M_G$ 並註明</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/RC-2010-4.html">RC-2010-4</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2025-4.html">2025-4</a> 都要自己補自重與容許值。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　四控制條件 → 偏心窗口：一條式子寫四次</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-2" data-id="1a5c37df" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">58 / 119</span></div>
+<h2>最優設計（四條同時達限）的 $M_{L,\max }$ 與 F？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>使用頂減傳遞頂得 $M_L$；傳遞上下相加得 $F$</p>
+<div class="back" hidden>
+<p class="f">$M_{L,\max } = (f_{ca} + f_{ta})S$；$F = (f_{ca} - f_{ta})A/2$（大小取正）</p>
+<p class="why">使用頂 − 傳遞頂得 $M_L/S$；傳遞上下相加得 $2F/A$。自重只影響 e，不減少活載容量（<a target="_blank" rel="noopener" href="problems-view/RC-2015-4.html">RC-2015-4</a>）。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　最優設計：四條同時達限，自重是「免費」的</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-2" data-id="9e0ad933" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">59 / 119</span></div>
+<h2>有預力損失（$P_e = \eta P_i$）時最優設計封閉解還能用嗎？</h2>
+<div class="back" hidden>
+<p class="f">不能，回到四條不等式求解</p>
+<p class="why">兩階段的 F 不同，封閉解的相加相減不再成立。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　最優設計：四條同時達限，自重是「免費」的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="b421226d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">60 / 119</span></div>
+<h2>直線與曲線鋼腱的偏心上限？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>梁端沒有 $M_G$ 幫忙，跨中有</p>
+<div class="back" hidden>
+<p class="f">直線 $e_s \le  k + f_{ti}S/P_i$（梁端控制）；曲線 $e_c \le  k + (f_{ti}S + M_G)/P_i$</p>
+<p class="why">梁端 $M_G = 0$，直線鋼腱整根被梁端卡住；曲線鋼腱跨中可多放 $M_G/P_i$。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　直線 vs 曲線鋼腱：偏心被誰卡住；直線鋼腱也有摩擦</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U4-2" data-id="f0404b77" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">61 / 119</span></div>
+<h2>曲線鋼腱比直線鋼腱多扛的彎矩？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>多放的偏心由自重換來，使用時再乘 $\eta$</p>
+<div class="back" hidden>
+<p class="f">$\Delta M = \eta M_G$</p>
+<p class="why">多放的偏心 $M_G/P_i$ 由傳遞時的自重換來，使用時乘 $P_e = \eta P_i$。與活載無關（<a target="_blank" rel="noopener" href="problems-view/RC-2010-4.html">RC-2010-4</a> 勘誤後 25.8 tf·m）。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　直線 vs 曲線鋼腱：偏心被誰卡住；直線鋼腱也有摩擦</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-2" data-id="c2b4f005" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">62 / 119</span></div>
+<h2>直線鋼腱的偏心可以整根套用端部放寬拉應力 $1.6\sqrt{f'_{ci}}$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，端部放寬只管很短一段，一般位置用 $0.8\sqrt{f'_{ci}}$</p>
+<p class="why">字面套用時 <a target="_blank" rel="noopener" href="problems-view/RC-2010-4.html">RC-2010-4</a> 離端 1.21 m 內超限；勘誤後直線 e 24.04 → 19.52 cm。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　直線 vs 曲線鋼腱：偏心被誰卡住；直線鋼腱也有摩擦</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-2" data-id="f73ceec1" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">63 / 119</span></div>
+<h2>直線鋼腱有沒有摩擦損失？</h2>
+<div class="back" hidden>
+<p class="f">有，擺動項 Kx 仍在：$P_x \approx  P_j(1 - Kx)$</p>
+<p class="why">通式 $P_x = P_{j}e^{-(\mu \alpha  + Kx)}$，直線 $\alpha  = 0$ 但 K 不為 0（<a target="_blank" rel="noopener" href="problems-view/RC-2005-5.html">RC-2005-5</a>）。$K = 0.0026/m$、20 m 約剩 94.9%。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　直線 vs 曲線鋼腱：偏心被誰卡住；直線鋼腱也有摩擦</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="144c0c51" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">64 / 119</span></div>
+<h2>拋物線鋼腱的等效載重？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$w=-Pe''$，垂度量到兩端弦線</p>
+<div class="back" hidden>
+<p class="f">$w_p = 8Pf/L^2$（向上），f 量到兩端弦線</p>
+<p class="why">$w = -Pe''$。f 不是量到形心：<a target="_blank" rel="noopener" href="problems-view/RC-2020-4.html">RC-2020-4</a> 弦線中點在 −17.5，跨中 +17.5，$f = 35$。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　等效載重：把鋼腱換成一組外力；載重平衡</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U4-2" data-id="0a0f62e0" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">65 / 119</span></div>
+<h2>等效載重最常漏掉什麼？怎麼檢查？</h2>
+<div class="back" hidden>
+<p class="f">錨碇的垂直分量 $Pe'$（與端彎矩 Pe）；檢查合力與合力矩為零</p>
+<p class="why">等效載重必須自平衡。<a target="_blank" rel="noopener" href="problems-view/RC-2024-4.html">RC-2024-4</a> 舊解漏了錨碇垂直力，$R_B$ 由 4.5 改為 0.25 tf。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　等效載重：把鋼腱換成一組外力；載重平衡</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U4-2" data-id="10339f19" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">66 / 119</span></div>
+<h2>載重平衡的目標？</h2>
+<div class="back" hidden>
+<p class="f">令 $w_p = w$（或 $P_{e}e(x) = M_{ext}(x)$），斷面只剩均勻 $P/A$</p>
+<p class="why">預力的等效載重剛好抵銷外載，梁不彎（<a target="_blank" rel="noopener" href="problems-view/RC-2020-4.html">RC-2020-4</a> 兩跨連續梁）。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　等效載重：把鋼腱換成一組外力；載重平衡</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U4-2" data-id="98634483" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">67 / 119</span></div>
+<h2>二次彎矩 $M_2$ 的形狀？簡支梁有沒有？</h2>
+<div class="back" hidden>
+<p class="f">支承間為直線；簡支梁沒有</p>
+<p class="why">等效載重自平衡，只有多餘支承產生反力，反力造成的彎矩在支承間線性。靜定梁可自由拱起，反力為零。$M = M_1 + M_2$，$M_1 = -Pe$。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　超靜定預力：主彎矩、二次彎矩、C 線、同位鋼腱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="2f8a34b8" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">68 / 119</span></div>
+<h2>超靜定預力梁的 C 線偏心與同位鋼腱？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$M_2$ 讓 C 線平移；沒有 $M_2$ 時兩線重合</p>
+<div class="back" hidden>
+<p class="f">$e_C = e - M_2/P$；同位鋼腱 ⇔ $M_2 = 0$</p>
+<p class="why">只有同位鋼腱的 C 線與鋼腱線重合。把鋼腱放到 C 線上（只改支承處偏心）就成為同位鋼腱。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　超靜定預力：主彎矩、二次彎矩、C 線、同位鋼腱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U4-2" data-id="edc4848f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U4-2.html">RC-U4-2 預力下冊</a><span class="st"></span><span class="num">69 / 119</span></div>
+<h2>兩跨等跨連續梁受均布載重的彎矩？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三彎矩或力法：兩跨對稱，中間支承不轉</p>
+<div class="back" hidden>
+<p class="f">中間支承 $M_B = -wL^2/8$；跨中約 $wL^2/16$</p>
+<p class="why">載重平衡與二次彎矩題常要用。受撐懸臂的支承反力 $R = 3wL/8$。</p>
+<a class="sec" href="textbook-RC-U4-2.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　等效載重：把鋼腱換成一組外力；載重平衡</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U3-3" data-id="960b9601" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">70 / 119</span></div>
+<h2>能力設計的核心順序？</h2>
+<div class="back" hidden>
+<p class="f">先選保險絲（梁端），用它的最大能力 $M_{pr}$ 推其他構件的需求</p>
+<p class="why">梁先降伏形成梁側移機構，變形分散到各層；結構分析的剪力只用來決定梁縱筋。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　能力設計與韌性：一串保險絲，選好誰先斷</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U3-3" data-id="67eb8038" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">71 / 119</span></div>
+<h2>為什麼位移韌性 $\mu _\Delta$ 比曲率韌性 $\mu _\phi$ 小？</h2>
+<div class="back" hidden>
+<p class="f">塑性曲率只在柱底 $L_p$ 範圍，彈性變形分布全柱</p>
+<p class="why">懸臂 $\delta _y = \phi _{y}L^2/3$、$\theta _p = (\phi  - \phi _y)L_p$，位移被稀釋。反曲點在中間時 $L = l_u/2$；需求要用實際彎矩反求曲率（<a target="_blank" rel="noopener" href="problems-view/RC-2022-4.html">RC-2022-4</a>）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　能力設計與韌性：一串保險絲，選好誰先斷</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="16cbb9d2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">72 / 119</span></div>
+<h2>$M_{pr}$ 怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>能力設計要上限：鋼筋可能超強，$\phi$ 該不該乘？</p>
+<div class="back" hidden>
+<p class="f">$M_{pr} = A_s(1.25f_y)(d - a/2)$，$a = 1.25f_{y}A_s/(0.85f'_{c}b)$，$\phi  = 1$</p>
+<p class="why">能力設計要上限：鋼筋可能超強與應變硬化；乘 $\phi$ 反而低估傳給其他構件的力。頂筋、底筋各一個 $M_{pr}$。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　耐震梁：從 $M_{pr}$ 一路推到密箍</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="13b73873" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">73 / 119</span></div>
+<h2>耐震梁塑鉸區箍筋的範圍與間距？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>範圍是梁深的倍數；間距三個上限取小</p>
+<div class="back" hidden>
+<p class="f">自柱面 2h；$s \le  \min (d/4, 6d_b, 15 \,\text{cm})$，第一支 $\le  5 \,\text{cm}$</p>
+<p class="why">$6d_b$ 用最細縱筋，防縱筋在兩箍間挫屈（<a target="_blank" rel="noopener" href="problems-view/RC-2016-2.html">RC-2016-2</a> 由 $6d_b$ 控制）。柱的第一支是 $s/2$，不是 5 cm。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　耐震梁：從 $M_{pr}$ 一路推到密箍</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-3" data-id="066663b0" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">74 / 119</span></div>
+<h2>耐震梁塑鉸區 $V_c = 0$ 的條件？</h2>
+<div class="back" hidden>
+<p class="f">地震剪力 ≥ ½ 總設計剪力，且 $N_u &lt; A_{g}f'_c/20$</p>
+<p class="why">兩條件同時成立才歸零（<a target="_blank" rel="noopener" href="problems-view/RC-2016-2.html">RC-2016-2</a> 不歸零）；反覆載重磨掉咬合。$A_v$ 算所有肢（<a target="_blank" rel="noopener" href="problems-view/RC-2025-2.html">RC-2025-2</a> 是 5 肢）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　耐震梁：從 $M_{pr}$ 一路推到密箍</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-RC-U3-3" data-id="90d21aca" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">75 / 119</span></div>
+<h2>耐震柱圍束箍筋 $A_{sh}$ 兩式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>第一式補保護層損失（面積比 − 1），第二式是下限</p>
+<div class="back" hidden>
+<p class="f">$0.3sb_c(f'_c/f_{yt})(A_g/A_{ch} - 1)$ 與 $0.09sb_c(f'_c/f_{yt})$，取大</p>
+<p class="why">第一式是保護層損失由核心補回；兩式交於 $A_g/A_{ch} = 1.3$，小柱第一式控制。$b_c$ 量到箍筋外緣（<a target="_blank" rel="noopener" href="problems-view/RC-2012-3.html">RC-2012-3</a>）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　耐震柱圍束：保護層掉了以後，核心要撐起整根柱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="85e4124c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">76 / 119</span></div>
+<h2>柱圍束區長度 $l_o$ 與箍筋間距？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三個長度取大；三個間距取小</p>
+<div class="back" hidden>
+<p class="f">$l_o \ge  \max (h, l_n/6, 45 \,\text{cm})$；$s \le  \min (b/4, 6d_b, s_o)$</p>
+<p class="why">$s_o = 10 + (35 - h_x)/3$，夾在 10～15 cm。間距通常先控制，再求 $A_{sh}$。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　耐震柱圍束：保護層掉了以後，核心要撐起整根柱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="1760e0d0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">77 / 119</span></div>
+<h2>強柱弱梁的規定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>接頭彎矩平衡，柱比梁多兩成</p>
+<div class="back" hidden>
+<p class="f">$\sum M_{nc} \ge  1.2\sum M_{nb}$（標稱強度）</p>
+<p class="why">接頭彎矩平衡。1.2 會被梁超強吃掉（示範梁 $M_{pr}/M_n = 1.22$），所以滿足後柱端仍要 $l_o$、$A_{sh}$ 圍束。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　強柱弱梁與柱設計剪力：接頭的彎矩平衡</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-3" data-id="81c3ab4c" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">78 / 119</span></div>
+<h2>柱設計剪力 $V_{col}$？</h2>
+<div class="back" hidden>
+<p class="f">$V_{col} = \sum M_{pr}$（一個接頭）$/l_n$</p>
+<p class="why">一個接頭的梁 $M_{pr}$ 由上下柱等分，不是 $2M_{pr}/l_n$（<a target="_blank" rel="noopener" href="problems-view/RC-2012-3.html">RC-2012-3</a>：25.17 不是 50.35）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　強柱弱梁與柱設計剪力：接頭的彎矩平衡</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="3df63bcd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">79 / 119</span></div>
+<h2>內梁柱接頭的水平剪力 $V_{jh}$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>在柱中央水平切一刀，取上半塊</p>
+<div class="back" hidden>
+<p class="f">$V_{jh} = T_1 + C_2 - V_{col}$，$T = 1.25f_{y}A_s$</p>
+<p class="why">在柱中央水平切一刀取上半塊。內接頭兩側都要算，$C_2 = T_2$；鋼筋拉力也用 $1.25f_y$。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　梁柱接頭：在柱中央切一刀水平線</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-RC-U3-3" data-id="e9287ddf" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">80 / 119</span></div>
+<h2>梁柱接頭剪力強度與 $\phi$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>看有幾項圍束條件成立，三檔 $\gamma$</p>
+<div class="back" hidden>
+<p class="f">$V_n = \gamma \sqrt{f'_c} A_j$，$\gamma$：剪力方向梁連續＋兩側橫向梁圍束 5.3、只成立一項 3.9、都不成立 3.2；$\phi  = 0.85$</p>
+<p class="why">以 0.53 為單位：最高檔 10 倍、最低檔 6 倍；屋頂層（柱不連續）整組降為 3.9／3.2／2.1。需求已用 $1.25f_y$，所以 $\phi$ 比剪力的 0.75 高。不足只能加大柱（<a target="_blank" rel="noopener" href="problems-view/RC-2018-2.html">RC-2018-2</a>）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　梁柱接頭：在柱中央切一刀水平線</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="49c01f3b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">81 / 119</span></div>
+<h2>接頭有效寬度 $b_j$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>斜壓桿只在梁寬附近展開，梁兩側分開算</p>
+<div class="back" hidden>
+<p class="f">$b_j = b_w + \min (h/4, x_1) + \min (h/4, x_2) \le  b_c$</p>
+<p class="why">斜壓桿只在梁寬附近展開，梁兩側分開算；梁貼齊柱面的那側加 0（<a target="_blank" rel="noopener" href="problems-view/RC-2003-3.html">RC-2003-3</a>：$24 + 0 + 10 = 34$ cm）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　梁柱接頭：在柱中央切一刀水平線</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-3" data-id="c3fe7108" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">82 / 119</span></div>
+<h2>耐震構架的搭接長度與位置？</h2>
+<div class="back" hidden>
+<p class="f">乙級 $1.3l_d$；柱只能在淨高中央一半、用拉力搭接</p>
+<p class="why">塑鉸區保護層會剝落，不可搭接。梁是避開三個禁區（接頭內、柱面 2h、塑鉸區）；規範沒有「同斷面搭接 $\le  1/2$」，柱守 $\rho _g \le  6\%$。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　錨定與搭接：鋼筋的力要靠握裹交給混凝土</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="f0b94872" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">83 / 119</span></div>
+<h2>伸展長度 $l_d$ 的圍束指標上限？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>到某值後破壞由劈裂改為拔出</p>
+<div class="back" hidden>
+<p class="f">$(c_b + K_{tr})/d_b \le  2.5$</p>
+<p class="why">到 2.5 後破壞由劈裂改為拔出，再圍束也沒用。$c_b$ 取保護層與半中心距的小者（<a target="_blank" rel="noopener" href="problems-view/RC-2003-2.html">RC-2003-2</a>）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　錨定與搭接：鋼筋的力要靠握裹交給混凝土</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="302bfecd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">84 / 119</span></div>
+<h2>剪力牆標稱剪力強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>混凝土項加水平鋼筋項；矮牆的混凝土係數較大</p>
+<div class="back" hidden>
+<p class="f">$V_n = A_{cv}(\alpha _c\sqrt{f'_c} + \rho _{t}f_y) \le  2.12\sqrt{f'_c} A_{cv}$；$h_w/l_w \le  1.5$ 時 $\alpha _c = 0.80$</p>
+<p class="why">矮牆斜壓桿直接傳力，混凝土貢獻大；高牆 0.53。$A_{cv} = t_{w}l_w$ 用全長，不是 $t_{w}d$。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　剪力牆與橫膈版：站起來的深梁、躺下來的深梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-3" data-id="10b90966" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">85 / 119</span></div>
+<h2>剪力牆的兩個門檻？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩個門檻的係數差一倍</p>
+<div class="back" hidden>
+<p class="f">$V_u &gt; 0.265\sqrt{f'_c} A_{cv}$ 要 $\rho  \ge  0.0025$；$V_u &gt; 0.53\sqrt{f'_c} A_{cv}$ 或 $h_w/l_w \ge  2$ 要雙層</p>
+<p class="why">0.265 是 $V_c$ 的一半。$h_w/l_w \le  2$ 時垂直筋比不得小於水平筋比。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　剪力牆與橫膈版：站起來的深梁、躺下來的深梁</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-3" data-id="86c9b4a2" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-3.html">RC-U3-3</a><span class="st"></span><span class="num">86 / 119</span></div>
+<h2>剪力牆一定要設邊界構材嗎？</h2>
+<div class="back" hidden>
+<p class="f">不一定，$P/A + Mc/I &gt; 0.2f'_c$ 才要（可停止於 $0.15f'_c$）</p>
+<p class="why">邊緣壓碎前先圍束（<a target="_blank" rel="noopener" href="problems-view/RC-2003-4.html">RC-2003-4</a>）。橫膈版的撓曲筋與抗剪筋要相加，不可兼任（<a target="_blank" rel="noopener" href="problems-view/RC-2019-3.html">RC-2019-3</a>）。</p>
+<a class="sec" href="textbook-RC-U3-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　剪力牆與橫膈版：站起來的深梁、躺下來的深梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="ba89124d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">87 / 119</span></div>
+<h2>基腳承載力檢核與強度設計各用什麼土壓？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>一本帳驗土壤（服務載重），一本帳驗混凝土（因數化載重）</p>
+<div class="back" hidden>
+<p class="f">承載力：$(P_D + P_L + W_f + W_s)/A \le  q_a$；強度：$q_u = (1.2P_D + 1.6P_L)/A$</p>
+<p class="why">$q_a$ 是容許值，已含安全係數，用服務載重。基腳自重與覆土均勻，在原地被正下方土壓抵銷，不進 $q_u$。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　基腳的兩本帳：一本驗土壤、一本驗混凝土</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-2" data-id="58f564b2" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">88 / 119</span></div>
+<h2>題目說基腳「地表下 1.5 m」，指的是哪個面？</h2>
+<div class="back" hidden>
+<p class="f">基腳底面；覆土厚 ＝ 1.5 m − 基腳全厚</p>
+<p class="why">誤當成頂面會多算或少算覆土重量。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　基腳的兩本帳：一本驗土壤、一本驗混凝土</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U3-2" data-id="5d9b4a37" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">89 / 119</span></div>
+<h2>基腳柱面彎矩 $M_u$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>把基腳翻過來，看成固定在柱面的懸臂</p>
+<div class="back" hidden>
+<p class="f">$M_u = q_{u}BL^2/2$，$L = (B - c)/2$</p>
+<p class="why">把基腳翻過來看成固定在柱面的倒懸臂；懸臂長從柱面量，不是 $B/2$。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　柱面彎矩與配筋：把基腳翻過來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="e667d9b6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">90 / 119</span></div>
+<h2>樓版與基腳的最少鋼筋與最大間距？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>防乾縮溫度裂縫，用全厚</p>
+<div class="back" hidden>
+<p class="f">$A_{s,\min } = 0.0018A_g$（用全厚 h）；$s \le  \min (3h, 45 \,\text{cm})$</p>
+<p class="why">防的是全斷面乾縮溫度裂縫，所以用 h，不用 $14/f_y\cdot bd$。外支承彎矩小時常由 0.0018 控制。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　柱面彎矩與配筋：把基腳翻過來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="c09cf696" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">91 / 119</span></div>
+<h2>基腳三個臨界斷面各驗什麼？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>都是從柱面出發的 45° 裂縫</p>
+<div class="back" hidden>
+<p class="f">柱面驗彎矩、距柱面 d 驗單向剪力、距柱面 $d/2$ 驗穿孔剪力</p>
+<p class="why">都是從柱面出發的 45° 裂縫：單向取裂縫腳 d，穿孔取錐面半深 $d/2$。$d \ge  L$ 就不必驗單向。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　三個臨界斷面：柱面、距柱面 $d$、距柱面 $d/2$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="b6e146dd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">92 / 119</span></div>
+<h2>方柱基腳的穿孔周長 $b_o$ 與 $V_{u2}$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>方框每邊外推 $d/2$；剪力要扣掉方框內的土壓</p>
+<div class="back" hidden>
+<p class="f">$b_o = 4(c + d)$；$V_{u2} = P_u - q_u(c + d)^2$</p>
+<p class="why">方框邊長 c + d（每邊外推 $d/2$），扣掉方框內的土壓。這兩式五題零次印出。單向剪力 $V_{u1} = q_{u}B(L - d)$。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　三個臨界斷面：柱面、距柱面 $d$、距柱面 $d/2$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="1a0f21dc" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">93 / 119</span></div>
+<h2>現行規範無剪力筋版與基腳的單向剪力 $V_c$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>無箍筋、縱筋比低，$\rho_w$ 以 1/3 次方進來</p>
+<div class="back" hidden>
+<p class="f">$V_c = 2.12\lambda _s\rho _w^{1/3}\sqrt{f'_c} b_{w}d \le  1.33\sqrt{f'_c} b_{w}d$</p>
+<p class="why">無箍筋、縱筋比低，咬合差；基腳約為舊式 0.53 的六成。<a target="_blank" rel="noopener" href="problems-view/RC-2007-3.html">RC-2007-3</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2017-3.html">2017-3</a> 結論因此翻轉。不足時加厚比加鋼筋有效。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　單向剪力：規範改了什麼，結論為什麼翻</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="c567207e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">94 / 119</span></div>
+<h2>尺寸效應係數 $\lambda _s$ 與何時可取 1？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>深度越大單位強度越低：$\sqrt{2/(\cdots)}$，$d$ 用 cm</p>
+<div class="back" hidden>
+<p class="f">$\lambda _s = \sqrt{2/(1 + 0.04d)} \le  1$；淺基礎（獨立、聯合、筏基）可取 1</p>
+<p class="why">13.2.6.2 放寬只限直接坐在土上的淺基礎；樓版、樁帽要乘（<a target="_blank" rel="noopener" href="problems-view/RC-2020-3.html">RC-2020-3</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2021-3.html">2021-3</a>）。<a target="_blank" rel="noopener" href="problems-view/RC-2025-1.html">RC-2025-1</a> 獨立基腳乘了會誤判。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　穿孔剪力：沿一圈周長拉裂，三種變弱方式取最弱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="570cdee5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">95 / 119</span></div>
+<h2>穿孔剪力 $V_c$ 的三式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>基本係數是單向的 2 倍；柱太扁、周長太長各有一式</p>
+<div class="back" hidden>
+<p class="f">$\lambda _s\sqrt{f'_c} b_{o}d \times  \min \{1.06, 0.53(1 + 2/\beta ), 0.265(2 + \alpha _{s}d/b_o)\}$</p>
+<p class="why">被四周版子圍住，基本係數是單向的 2 倍；柱太扁或周長太長都往 0.53 掉。方柱內柱通常 1.06 控制。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　穿孔剪力：沿一圈周長拉裂，三種變弱方式取最弱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="8be89960" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">96 / 119</span></div>
+<h2>穿孔剪力式中的 $\alpha _s$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>臨界周長的面數 × 10</p>
+<div class="back" hidden>
+<p class="f">內柱 40、邊柱 30、角柱 20</p>
+<p class="why">臨界周長的面數 × 10。角隅樁也用 20。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　穿孔剪力：沿一圈周長拉裂，三種變弱方式取最弱</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-2" data-id="cf6e57ae" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">97 / 119</span></div>
+<h2>樓版配剪力筋後，穿孔 $V_c$ 與上限各變成多少？</h2>
+<div class="back" hidden>
+<p class="f">$V_c = 0.53\lambda _s\sqrt{f'_c} b_{o}d$；$V_n \le  1.60\sqrt{f'_c} b_{o}d$</p>
+<p class="why">斜裂縫張開後圍束強度只保留一半。$V_s = A_vf_{yt}d/s$，$A_v$ 數同一周線所有肢（<a target="_blank" rel="noopener" href="problems-view/RC-2020-3.html">RC-2020-3</a> 是 8 肢）。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　穿孔不足之後：版剪力筋與樁帽</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U3-2" data-id="bbd776d3" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">98 / 119</span></div>
+<h2>剛性樁帽偏心時的樁力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>剛體只會下沉加轉動，與 $P/A\pm My/I$ 同形</p>
+<div class="back" hidden>
+<p class="f">$P_i = P_u/n \pm  P_{u}e_{x}x_i/\sum x^2$</p>
+<p class="why">剛體只會下沉加轉動，樁力沿 x 呈直線，與 $P/A$ ± $My/I$ 同形。$\sum x^2$ 所有樁都算；拉力樁也要檢查。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　穿孔不足之後：版剪力筋與樁帽</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-2" data-id="5ff8d504" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">99 / 119</span></div>
+<h2>角隅樁的穿孔臨界周長怎麼取？</h2>
+<div class="back" hidden>
+<p class="f">取周長最小者：¼ 圓弧加兩條到帽邊的直線</p>
+<p class="why">樁靠近兩個帽邊時，沖向帽邊比整圓短（<a target="_blank" rel="noopener" href="problems-view/RC-2021-3.html">RC-2021-3</a>：$138.9 &lt; 235.6 \,\text{cm}$）。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　穿孔不足之後：版剪力筋與樁帽</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U3-2" data-id="8ad2c551" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">100 / 119</span></div>
+<h2>單向版最小厚度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每多一端連續，分母加 4；懸臂另記</p>
+<div class="back" hidden>
+<p class="f">簡支 ℓ/20、一端連續 ℓ/24、兩端連續 ℓ/28、懸臂 ℓ/10</p>
+<p class="why">撓度比 $\propto  (\ell /h)^3$；每多一端連續分母 +4。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　樓版：1 m 寬的梁</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-2" data-id="8b1ef9c0" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">101 / 119</span></div>
+<h2>單向版的版厚與彎矩係數，跨度各用什麼？</h2>
+<div class="back" hidden>
+<p class="f">版厚表的 ℓ 用跨度（一體澆置取中心距）；彎矩係數用淨跨 $\ell _n$</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/RC-2013-1.html">RC-2013-1</a> 誤用淨跨，h 19 → 20 cm。彎矩係數 1/24、1/14、1/10、1/16、1/11，$M_u = C_{m}w_u\ell _n^2$。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　樓版：1 m 寬的梁</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U3-2" data-id="63c535c4" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U3-2.html">RC-U3-2</a><span class="st"></span><span class="num">102 / 119</span></div>
+<h2>雙向版角隅筋的配置？</h2>
+<div class="back" hidden>
+<p class="f">上下層都要，範圍取長跨 ℓ/5，量同最大正彎矩筋</p>
+<p class="why">角落翹起被梁壓住：版頂沿對角線受拉、版底垂直對角線受拉（<a target="_blank" rel="noopener" href="problems-view/RC-2002-1.html">RC-2002-1</a>）。</p>
+<a class="sec" href="textbook-RC-U3-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　樓版：1 m 寬的梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="1b73da3f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">103 / 119</span></div>
+<h2>RC 梁 $V_c$ 簡化式（kgf 制）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>混凝土被斜拉裂，開裂剪應力 $\propto\sqrt{f'_c}$</p>
+<div class="back" hidden>
+<p class="f">$V_c = 0.53\sqrt{f'_c} b_{w}d$（MPa 制為 ⅙$\sqrt{f'_c}$）</p>
+<p class="why">剪力在 45° 產生等量主拉應力，是被拉裂；開裂剪應力 $\propto  \sqrt{f'_c}$。T 形梁用腹板 $b_w$；兩制差約 3.2 倍，不可混代。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　剪力破壞是拉裂：$V_c$ 從哪裡來</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-RC-U2-1" data-id="f849e89f" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">104 / 119</span></div>
+<h2>軸壓、軸拉各讓斜裂縫變平還是變陡？</h2>
+<div class="back" hidden>
+<p class="f">軸壓 → 較平、$V_c$ 變大；軸拉 → 較陡、$V_c$ 變小</p>
+<p class="why">莫爾圓壓左移、拉右移，主拉方向跟著轉，裂縫垂直於主拉方向（<a target="_blank" rel="noopener" href="problems-view/RC-2010-3.html">RC-2010-3</a>）。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　軸力怎麼改 $V_c$：把莫爾圓推左推右</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="f94f610a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">105 / 119</span></div>
+<h2>現行規範有軸力時的 $V_c$ 修正？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>簡化式再加一項 $N_u/A_g$，壓拉同一條式</p>
+<div class="back" hidden>
+<p class="f">$V_c = [0.53\sqrt{f'_c} + N_u/6A_g]b_{w}d$；壓項 $\le  0.05f'_c$，拉為負、$V_c \ge  0$</p>
+<p class="why">舊的 $1 + N_u/140A_g$、$1 + N_u/35A_g$ 已改為壓拉同一條式。$A_g$ 用全斷面 bh；$N_u$ 是因數化軸力。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　軸力怎麼改 $V_c$：把莫爾圓推左推右</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U2-1" data-id="aaf6a290" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">106 / 119</span></div>
+<h2>$V_c$ 第二式 $2.1\rho _w^{1/3}\sqrt{f'_c}$ 何時才比簡化式大？</h2>
+<div class="back" hidden>
+<p class="f">$\rho _w &gt; 1.61\%$ 時</p>
+<p class="why">$2.1\rho _w^{1/3} = 0.53 \to  \rho _w = (0.53/2.1)^3 = 1.61\%$。兩式取大，上限 $1.33\sqrt{f'_c} b_{w}d$。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　軸力怎麼改 $V_c$：把莫爾圓推左推右</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-RC-U2-1" data-id="cf144297" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">107 / 119</span></div>
+<h2>箍筋提供的剪力 $V_s$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>45° 裂縫的水平長是 $d$，數穿過幾根箍筋</p>
+<div class="back" hidden>
+<p class="f">$V_s = A_vf_{yt}d/s$</p>
+<p class="why">45° 裂縫水平長 d，穿過 $d/s$ 根箍筋。$A_v$ 算穿過裂縫的所有肢；$f_{yt}$ 用箍筋的（<a target="_blank" rel="noopener" href="problems-view/RC-2021-1.html">RC-2021-1</a> 是 2800）。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架類比與箍筋四件套：數一數穿過裂縫的箍筋</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="afc78f2b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">108 / 119</span></div>
+<h2>剪力強度折減係數 $\phi$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>預警排序：介於撓曲 0.90 與壓力控制 0.65 之間</p>
+<div class="back" hidden>
+<p class="f">$\phi  = 0.75$</p>
+<p class="why">預警排序：撓曲 0.90 ＞ 剪力 0.75 ＞ 壓力控制 0.65。不是 0.85 或 0.9。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架類比與箍筋四件套：數一數穿過裂縫的箍筋</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="753f3375" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">109 / 119</span></div>
+<h2>箍筋最大間距？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每條 45° 裂縫至少一根；$V_s$ 太大時全部減半</p>
+<div class="back" hidden>
+<p class="f">min($d/2$, 60 cm)；$V_s &gt; 1.06\sqrt{f'_c} b_{w}d$ 時 min($d/4$, 30 cm)</p>
+<p class="why">$d/2$ 保證每條 45° 裂縫至少一根箍筋。$1.06 = 2 \times  0.53$，即 $V_s$ 超過 2 倍 $V_c$ 就減半。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架類比與箍筋四件套：數一數穿過裂縫的箍筋</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="5505db0f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">110 / 119</span></div>
+<h2>$V_s$ 的上限？超過怎麼辦？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>防斜壓桿壓碎，是 $V_c$ 係數 0.53 的 4 倍</p>
+<div class="back" hidden>
+<p class="f">$V_s \le  2.12\sqrt{f'_c} b_{w}d$；超過只能加大斷面或提高 $f'_c$</p>
+<p class="why">$2.12 = 4 \times  0.53$，防斜壓桿壓碎，與箍筋無關，加密箍筋沒用。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架類比與箍筋四件套：數一數穿過裂縫的箍筋</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="1afaa509" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">111 / 119</span></div>
+<h2>最小剪力筋 $A_{v,\min }$ 與何時要配？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩式取大，和 $A_{s,\min}$ 同一個交點；門檻是 $\phi V_c$ 的一半</p>
+<div class="back" hidden>
+<p class="f">$A_{v,\min } = \max (0.2\sqrt{f'_c}, 3.5)b_{w}s/f_{yt}$；$V_u &gt; \tfrac12\phi V_c$ 就要配</p>
+<p class="why">防開裂後箍筋接不住。交點 $f'_c \approx  306$，與 $A_{s,\min }$ 的 0.8 與 14 交點相同。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架類比與箍筋四件套：數一數穿過裂縫的箍筋</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U2-1" data-id="51e23e54" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">112 / 119</span></div>
+<h2>設計剪力取距支承 d 的三個條件？</h2>
+<div class="back" hidden>
+<p class="f">端區受壓、載重作用在梁頂、d 以內無集中載重</p>
+<p class="why">d 以內載重經短壓桿直接進支承。倒 T 下翼板、吊掛、d 內集中載重都要取支承面（<a target="_blank" rel="noopener" href="problems-view/RC-2020-2.html">RC-2020-2</a>）。d 從支承面量起。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　臨界斷面：$d$ 偏移是「有條件的優惠」</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U2-1" data-id="55c58be5" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">113 / 119</span></div>
+<h2>懸臂梁的臨界斷面一律取固定端面嗎？</h2>
+<div class="back" hidden>
+<p class="f">不是，判準是三條件，不是構件名稱</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/RC-2006-1.html">RC-2006-1</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2023-3.html">2023-3</a> 的懸臂都可偏移 d。d 以內的箍筋同 d 處。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　臨界斷面：$d$ 偏移是「有條件的優惠」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="1e9fe10c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">114 / 119</span></div>
+<h2>耐震梁的設計剪力 $V_e$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>剪力由兩端塑鉸彎矩加重力決定</p>
+<div class="back" hidden>
+<p class="f">$V_e = (M_{pr,l} + M_{pr,r})/l_n \pm  w_{u}l_n/2$，$M_{pr}$ 用 $1.25f_y$、$\phi  = 1$</p>
+<p class="why">能力設計：剪力由兩端塑鉸彎矩加重力決定。要彎矩上限才安全，所以不乘 $\phi$。重力與地震同向那端控制。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　耐震剪力鏈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="17378706" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">115 / 119</span></div>
+<h2>耐震梁塑鉸區何時取 $V_c = 0$？</h2>
+<div class="back" hidden>
+<p class="f">地震剪力 ≥ ½ 總設計剪力，且軸壓 $&lt; A_{g}f'_c/20$</p>
+<p class="why">兩條件同時成立才歸零，且只在自柱面 2h 的塑鉸區（<a target="_blank" rel="noopener" href="problems-view/RC-2016-2.html">RC-2016-2</a> 不歸零）；反覆載重磨掉骨材咬合。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　耐震剪力鏈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="f8a619a5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">116 / 119</span></div>
+<h2>扭力可忽略的門檻（kgf 制）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>開裂扭矩的四分之一；斷面只看 $A_{cp}^2/p_{cp}$</p>
+<div class="back" hidden>
+<p class="f">$T_u &lt; \phi \cdot 0.265\sqrt{f'_c} A_{cp}^2/p_{cp}$</p>
+<p class="why">門檻是 $T_{cr} = 1.06\sqrt{f'_c} A_{cp}^2/p_{cp}$ 的 ¼。MPa 係數 1/12 代 kgf 是舊解常見錯誤（<a target="_blank" rel="noopener" href="problems-view/RC-2023-3.html">RC-2023-3</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2011-4.html">2011-4</a>）。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　剪力＋扭力：把實心斷面看成一根管子</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-RC-U2-1" data-id="dcdc7f21" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">117 / 119</span></div>
+<h2>扭剪共用一組閉合箍時，間距怎麼求？</h2>
+<div class="back" hidden>
+<p class="f">同一肢疊加 $A_t/s + A_v/(ns)$ 再求 s</p>
+<p class="why">不是扭、剪各算間距取小（<a target="_blank" rel="noopener" href="problems-view/RC-2018-1.html">RC-2018-1</a> 舊解）。$A_t$ 一肢、$A_v$ 全部肢；抗扭只計外圍閉合箍，$A_o = 0.85A_{oh}$。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　剪力＋扭力：把實心斷面看成一根管子</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="9114b1c0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">118 / 119</span></div>
+<h2>剪力摩擦係數 $\mu$ 怎麼選？上限多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三級粗糙度，介面越粗 $\mu$ 越大</p>
+<div class="back" hidden>
+<p class="f">整體澆置 1.4、刻意打毛 1.0、未打毛 0.6；$V_n \le  \min (0.2f'_c, 55)A_c$</p>
+<p class="why">粗糙介面滑動時被撐開，鋼筋受拉產生夾緊力，鋸齒越深越有效。「粗糙處理」取 1.0（<a target="_blank" rel="noopener" href="problems-view/RC-2017-2.html">RC-2017-2</a>）。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　介面剪力與 D 區：摩擦是被「撐開」逼出來的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-RC-U2-1" data-id="69ee5b33" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-RC-U2-1.html">RC-U2-1</a><span class="st"></span><span class="num">119 / 119</span></div>
+<h2>STM 壓桿與節點強度係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$0.85\times\beta\times f'_c$；節點錨的拉桿越多越弱</p>
+<div class="back" hidden>
+<p class="f">壓桿 $0.85\beta _{s}f'_c$（1.0/0.75/0.4）；節點 $0.85\beta _{n}f'_c$（CCC 1.0/CCT 0.8/CTT 0.6）</p>
+<p class="why">瓶形壓桿中段有橫拉，有腹筋取 0.75；節點錨越多拉桿越弱。深梁 $l_n \le  4h$ 或 $a \le  2h$ 改用 STM（<a target="_blank" rel="noopener" href="problems-view/RC-2009-3.html">RC-2009-3</a>）。</p>
+<a class="sec" href="textbook-RC-U2-1.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　介面剪力與 D 區：摩擦是被「撐開」逼出來的</a>
+</div>
+</article>
+<div class="done" id="done" hidden><p id="doneMsg"></p><div class="bar" id="doneBar"></div></div>
+<div class="act" id="act">
+<button id="prev" type="button" aria-label="上一張">←</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<div class="g" id="grades" hidden>
+<button type="button" class="g1" data-g="1">忘了<small>等一下再考</small></button>
+<button type="button" class="g2" data-g="2">猶豫<small>明天再考</small></button>
+<button type="button" class="g3" data-g="3">秒答<small id="g3t"></small></button>
+</div>
+<button id="next" type="button" aria-label="跳過，下一張">→</button>
+</div>
+<div class="dots" id="dots" role="group" aria-label="卡片列表"></div>
+<p class="hint">鍵盤：空白鍵翻面，1 忘了、2 猶豫、3 秒答，← → 換卡不計分，H 提示。手機可左右滑動換卡。默寫卷與速讀版印目前篩選到的卡片。</p>
+<details class="bk2"><summary>進度備份／換裝置（五科共用一份）</summary>
+<p>進度只存在這個瀏覽器。要在另一台裝置接著刷：在這裡複製或下載進度碼，到另一台的任何一頁閃卡貼上匯入。匯入是合併，同一張卡留較新的那次自評。</p>
+<div class="bar"><button id="ex" type="button" class="sm">複製進度碼</button><button id="dl" type="button" class="sm">下載成檔案</button><input id="fi" type="file" accept=".txt,text/plain" hidden><button id="fb" type="button" class="sm">從檔案匯入</button></div>
+<p><textarea id="code" aria-label="進度碼" placeholder="把另一台的進度碼貼在這裡，再按「匯入」"></textarea></p>
+<div class="bar"><button id="im" type="button" class="sm">匯入</button><span class="prog" id="bkmsg" role="status"></span></div>
+</details>
+</main>
+<div id="sheet"></div>
+<script>
+/* 閃卡進度的唯一讀寫處：閃卡頁、混考頁、起點頁都內嵌這一份（build_flashcards.py／build_start.py 產生時嵌入，勿在頁面裡另寫一份）。
+   localStorage「ew_fc_v2」＝{v:2, m:{冊:1 已遷移}, last:{冊:卡片代碼}, d:{冊:{卡片代碼:{b,d,w,g,t}}}}
+   b 熟練階（0–4）、d 到期日（1970 起的本地日數）、w 忘了的次數、g 最近一次自評（1 忘了 2 猶豫 3 秒答）、t 最後自評時間（分）。
+   卡片代碼由題目文字算出（study_links.card_id），中間增刪卡片不會錯位。 */
+var FC=(function(){
+var K='ew_fc_v2',IV=[1,3,7,14],B36=36;
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=2;['m','last','d'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+/* 舊格式（鍵＝冊名，內容＝{索引:1}）→ 新格式。索引對照用改版當天的卡序 legacy；舊鍵留著不刪。舊紀錄當作答對過兩次，3 天後複習 */
+function migrate(decks){
+  var o=load(),n=0,ch=false,t=today();
+  decks.forEach(function(k){
+    if(o.m[k.k])return;
+    var old=null;try{old=JSON.parse(localStorage.getItem(k.k))}catch(e){}
+    if(!old||typeof old!=='object')return;
+    var ids=k.old||k.ids,d=o.d[k.k]||(o.d[k.k]={});
+    Object.keys(old).forEach(function(i){var id=ids[i];if(old[i]&&id&&!d[id]){d[id]={b:2,d:t+3,w:0,g:3,t:1};n++}});
+    o.m[k.k]=1;ch=true;
+  });
+  if(ch)put(o);
+  return n;
+}
+function get(k,id){var d=load().d[k];return d&&d[id]||null}
+/* 秒答：到期（或新卡）才升一階，1→3→7→14 天；同一天重複按不會灌水。猶豫：明天。忘了：歸零、今天仍到期 */
+function grade(k,id,g){
+  var o=load(),d=o.d[k]||(o.d[k]={}),t=today(),r=d[id]||{b:0,d:0,w:0,g:0,t:0},due=!r.g||r.d<=t;
+  if(g===1){r.b=0;r.d=t;r.w++}
+  else if(g===2){if(due)r.b=Math.max(0,r.b-1);r.d=due?t+1:Math.min(r.d,t+1)}
+  else if(due){r.b=Math.min(IV.length,r.b+1);r.d=t+IV[r.b-1]}
+  r.g=g;r.t=Math.floor(Date.now()/6e4);d[id]=r;put(o);return r;
+}
+function is(r,s,t){ /* ok 已熟、due 到期、weak 弱卡（忘過、還沒回到 7 天以上間隔）、todo 還沒熟 */
+  return s==='ok'?!!r&&r.g===3:s==='due'?!!r&&r.d<=t:s==='weak'?!!r&&r.w>0&&r.b<3:!r||r.g!==3}
+function stat(k,ids){var d=load().d[k]||{},t=today(),s={n:ids.length,seen:0,ok:0,due:0,weak:0};
+  ids.forEach(function(i){var r=d[i];if(r)s.seen++;['ok','due','weak'].forEach(function(x){if(is(r,x,t))s[x]++})});return s}
+function last(k,id){var o=load();if(id===undefined)return o.last[k];if(id===null)delete o.last[k];else o.last[k]=id;put(o)}
+function clear(k){var o=load();delete o.d[k];delete o.last[k];o.m[k]=1;put(o)}
+/* 進度碼：EWFC2|冊:代碼.b.d.w.g.t,…|…|總筆數（數字為 36 進位）。五科共用同一份進度，所以匯出的是全部 */
+function dump(){var o=load(),n=0,out=['EWFC2'];
+  Object.keys(o.d).sort().forEach(function(k){var a=Object.keys(o.d[k]).map(function(i){var r=o.d[k][i];n++;
+    return [i].concat([r.b,r.d,r.w,r.g,r.t].map(function(x){return (x||0).toString(B36)})).join('.')});
+    if(a.length)out.push(k.replace(/^flashcards-/,'')+':'+a.join(','))});
+  out.push(n.toString(B36));return {code:out.join('|'),n:n}}
+/* 匯入是合併：同一張卡留最後自評的那一筆；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),n=0,got=[],t=today();
+  if(p.length<2||p[0]!=='EWFC2')return {err:'這不是閃卡進度碼（開頭應為 EWFC2）'};
+  var total=parseInt(p[p.length-1],B36);
+  for(var i=1;i<p.length-1;i++){
+    var m=/^([A-Za-z0-9-]+):(.+)$/.exec(p[i]);if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};
+    var c=m[2].split(',');
+    for(var j=0;j<c.length;j++){
+      if(!/^[0-9a-z]{4,16}(\.[0-9a-z]{1,8}){5}$/.test(c[j]))return {err:'進度碼不完整或被改過，沒有匯入'};
+      var f=c[j].split('.'),v=f.slice(1).map(function(x){return parseInt(x,B36)});
+      if(v[0]>4||v[3]<1||v[3]>3)return {err:'進度碼不完整或被改過，沒有匯入'};
+      got.push(['flashcards-'+m[1],f[0],{b:v[0],d:Math.min(v[1],t+14),w:v[2],g:v[3],t:v[4]}]);n++;
+    }
+  }
+  if(n!==total)return {err:'進度碼少了一截（應有 '+(total||0)+' 筆，只讀到 '+n+' 筆），沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(x){var d=o.d[x[0]]||(o.d[x[0]]={}),r=d[x[1]];
+    if(!r||x[2].t>r.t){if(r)x[2].w=Math.max(r.w,x[2].w);d[x[1]]=x[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:n,ch:ch};
+}
+return {migrate:migrate,get:get,grade:grade,is:is,stat:stat,last:last,clear:clear,dump:dump,restore:restore,today:today};
+})();
+
+</script>
+<script>
+(function(){
+var CFG={"review":true,"decks":[{"k":"flashcards-RC-U1-1","t":"RC-U1-1","ids":["3b5b49a0","d4995c32","a19cd884","44c76205","821a2086","16c30831","2b9acc64","0cad119c","32e0155a","7b1b6ea8","44f64af2","95c56fae","e409194a","c58c9a86","07136a08","880aa56e","9fabe4a0","6dea75b0","75a1f8e5"]},{"k":"flashcards-RC-U1-2","t":"RC-U1-2","ids":["7a407455","4a490315","2e711aaa","3d6f96a8","10bac6bc","2396406d","47e9f680","5aa871ac","d7405628","ca5dcde2","7c5d8be6","4330f771","21569cf1","440e70f6","72527fcf","928386ee","b6b99eb1","da059868","5af4567a"]},{"k":"flashcards-RC-U4-1","t":"RC-U4-1 預力上冊","ids":["22d75aa5","d208b78e","78feb771","a3261c03","efad8bae","46dbcf3e","865c9ce3","18f5f4b6","c4816c68","9b9e76fb","df5aa7a9","074d27e9","f6997c51","7006008a","665f6244"]},{"k":"flashcards-RC-U4-2","t":"RC-U4-2 預力下冊","ids":["8ccfd906","ed104c80","cc956fc6","f85f091a","1a5c37df","9e0ad933","b421226d","f0404b77","c2b4f005","f73ceec1","144c0c51","0a0f62e0","10339f19","98634483","2f8a34b8","edc4848f"]},{"k":"flashcards-RC-U3-3","t":"RC-U3-3","ids":["960b9601","67eb8038","16cbb9d2","13b73873","066663b0","90d21aca","85e4124c","1760e0d0","81c3ab4c","3df63bcd","e9287ddf","49c01f3b","c3fe7108","f0b94872","302bfecd","10b90966","86c9b4a2"]},{"k":"flashcards-RC-U3-2","t":"RC-U3-2","ids":["ba89124d","58f564b2","5d9b4a37","e667d9b6","c09cf696","b6e146dd","1a0f21dc","c567207e","570cdee5","8be89960","cf6e57ae","bbd776d3","5ff8d504","8ad2c551","8b1ef9c0","63c535c4"]},{"k":"flashcards-RC-U2-1","t":"RC-U2-1","ids":["1b73da3f","f849e89f","f94f610a","aaf6a290","cf144297","afc78f2b","753f3375","5505db0f","1afaa509","51e23e54","55c58be5","1e9fe10c","17378706","f8a619a5","dcdc7f21","9114b1c0","69ee5b33"]}]};
+/* CFG：review 是否混考頁；deck 本冊；decks 本科各冊（k 冊名、t 標題、ids 卡片代碼） */
+var $=function(id){return document.getElementById(id)},main=$('main');
+FC.migrate(CFG.decks);
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length;
+var C=cards.map(function(c){return {el:c,k:c.getAttribute('data-k')||CFG.deck,id:c.getAttribute('data-id'),tag:c.getAttribute('data-tag'),h2:c.querySelector('h2'),back:c.querySelector('.back')}});
+var STATE={due:'到期',weak:'弱卡',todo:'還沒熟'},SNAME=['','忘了','猶豫','秒答'];
+var tagSel={},stSel={},queue=[],pos=0,fin=false,list=false,round,limit=CFG.review?20:0,open=false;
+function rec(i){return FC.get(C[i].k,C[i].id)}
+function any(o){return Object.keys(o).some(function(k){return o[k]})}
+function ok(i){
+  if(any(tagSel)&&!tagSel[C[i].tag])return false;
+  if(!any(stSel))return true;
+  var r=rec(i),t=FC.today();return Object.keys(stSel).some(function(s){return stSel[s]&&FC.is(r,s,t)});
+}
+function picked(){return C.map(function(_,i){return i}).filter(ok)}
+/* 只渲染要看的那張，混考頁上百張也不卡 */
+function tex(el){if(el._t||!window.renderMathInElement)return;el._t=1;renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  if(CFG.review)for(i=1;i<a.length;i++)if(C[a[i]].k===C[a[i-1]].k)for(j=i+1;j<a.length;j++)if(C[a[j]].k!==C[a[i-1]].k){t=a[i];a[i]=a[j];a[j]=t;break}
+  return a}
+function start(ids,mix){
+  queue=ids||picked();if(mix)shuffle(queue);if(limit&&!ids)queue=queue.slice(0,limit);
+  pos=0;round={g:[0,0,0,0],bad:{},n:queue.length};
+  if(list){drawList();return}
+  if(queue.length)show(false);else finish();
+}
+function show(o){
+  fin=false;open=o;var i=queue[pos],c=C[i];
+  C.forEach(function(x,j){var on=j===i;x.el.hidden=!on;x.back.hidden=!(on&&o);x.el.classList.toggle('open',on&&o)});
+  tex(c.el);head(i);
+  $('done').hidden=true;$('act').hidden=false;$('flip').hidden=o;$('grades').hidden=!o;
+  $('prev').disabled=pos===0;
+  if(o){var r=rec(i),t=FC.today(),b=!r||r.d<=t?[1,3,7,14][Math.min(r?r.b:0,3)]:r.d-t;$('g3t').textContent=b+' 天後再考'}
+  if(!CFG.review)FC.last(c.k,c.id);
+  dots();prog();
+}
+function head(i){
+  var r=rec(i),s=C[i].el.querySelector('.st'),again=queue.slice(0,pos).indexOf(i)>=0;
+  s.textContent=again?'再考一次':r?'上次：'+SNAME[r.g]:'';s.setAttribute('data-g',again?1:r?r.g:0);
+  C[i].el.querySelector('.num').textContent=list?(i+1)+' / '+N:(pos+1)+' / '+queue.length;
+}
+function dots(){
+  var d=$('dots');if(CFG.review||list){d.hidden=true;return}d.hidden=false;
+  if(!d.children.length)C.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.onclick=function(){var p=queue.indexOf(i,pos);if(p<0)p=queue.indexOf(i);if(p<0){queue.splice(pos,0,i);p=pos}pos=p;show(false)};d.appendChild(b)});
+  [].forEach.call(d.children,function(b,i){var r=rec(i);b.className=(r?'g'+r.g+' ':'')+(!fin&&i===queue[pos]?'cur ':'')+(ok(i)?'':'out');
+    b.setAttribute('aria-label','第 '+(i+1)+' 張'+(r?'，上次'+SNAME[r.g]:''))});
+}
+function sum(){var s={n:0,seen:0,ok:0,due:0,weak:0};(CFG.review?CFG.decks:CFG.decks.filter(function(d){return d.k===CFG.deck})).forEach(function(d){var x=FC.stat(d.k,d.ids);Object.keys(s).forEach(function(k){s[k]+=x[k]})});return s}
+function prog(){
+  var s=sum(),p=$('prog');p.innerHTML='已熟 <b>'+s.ok+'</b> / '+s.n+(s.due?'｜到期 <b>'+s.due+'</b>':'')+(list?'｜清單 '+picked().length+' 張':fin?'':'<span class="lg">｜這一輪 '+(pos+1)+' / '+queue.length+'</span>');
+  chips(s);
+}
+function chips(s){
+  var box=$('chips');
+  if(!box.children.length){
+    Object.keys(STATE).forEach(function(k){add(k,STATE[k],stSel)});box.appendChild(document.createElement('i'));
+    var tags=C.map(function(c){return c.tag});tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){add(t,t+' '+tags.filter(function(x){return x===t}).length,tagSel)});
+    box.appendChild(document.createElement('i'));
+    var b=document.createElement('button');b.type='button';b.textContent='🔀 洗牌';b.onclick=function(){start(null,true)};box.appendChild(b);
+    if(CFG.review){var l=document.createElement('label');l.className='prog';l.innerHTML='每輪 <select class="sm"><option>10</option><option selected>20</option><option>50</option><option value="0">全部</option></select> 張';l.querySelector('select').onchange=function(){limit=+this.value;start(null,true)};box.appendChild(l)}
+  }
+  function add(k,t,sel){var b=document.createElement('button');b.type='button';b.textContent=t;b._k=k;b._s=sel;b.onclick=function(){sel[k]=!sel[k];start(null,CFG.review)};box.appendChild(b)}
+  var cnt={due:s.due,weak:s.weak,todo:s.n-s.ok};
+  [].forEach.call(box.children,function(b){if(!b._s)return;b.setAttribute('aria-pressed',b._s[b._k]?'true':'false');if(b._s===stSel)b.textContent=STATE[b._k]+' '+cnt[b._k]});
+}
+function deckStat(d){var x=FC.stat(d.k,d.ids);return '已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:'')}
+function finish(){
+  fin=true;C.forEach(function(c){c.el.hidden=true});$('act').hidden=true;$('done').hidden=false;
+  if(!CFG.review)FC.last(CFG.deck,null);
+  var g=round.g,bad=Object.keys(round.bad).map(Number),bar=$('doneBar');bar.textContent='';
+  $('doneMsg').textContent=!round.n?(any(stSel)||any(tagSel)?'目前的篩選條件下沒有卡片。':'沒有卡片。'):
+    g[1]+g[2]+g[3]?'這一輪刷完了：秒答 '+g[3]+' 次、猶豫 '+g[2]+' 次、忘了 '+g[1]+' 次。'+(bad.length?'忘了或猶豫的有 '+bad.length+' 張。':'全部秒答 🎉 到期那天再考一次，還答得出來才算真的記住。'):'看完一輪了，這次沒有自評。翻面後按「忘了／猶豫／秒答」才會排複習日。';
+  function btn(t,f,c){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=f;bar.appendChild(b)}
+  function lnk(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;bar.appendChild(a)}
+  if(bad.length)btn('只再刷這 '+bad.length+' 張',function(){start(bad,CFG.review)},'pri');
+  if(round.n)btn(CFG.review?'再抽一輪':'再刷一次',function(){start(null,CFG.review)},bad.length?'':'pri');
+  if(any(stSel)||any(tagSel))btn('清除篩選',function(){tagSel={};stSel={};$('chips').textContent='';start(null,CFG.review)},round.n?'':'pri');
+  if(!CFG.review){var i=CFG.decks.map(function(d){return d.k}).indexOf(CFG.deck),n=CFG.decks[i+1];
+    if(n)lnk('➡️ 接著刷下一冊：'+n.t+'（'+deckStat(n)+'）',n.k+'.html');
+    lnk('🔀 全科混考',CFG.reviewHref)}
+  dots();prog();
+}
+function step(d){if(fin||list)return;if(d<0&&pos===0)return;pos+=d;if(pos>=queue.length)finish();else show(false);up()}
+function up(){if(fin)return;var y=C[queue[pos]].el.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-12)}
+function grade(g){
+  if(fin||list||!open)return;var i=queue[pos],c=C[i];FC.grade(c.k,c.id,g);round.g[g]++;
+  if(g<3)round.bad[i]=1;
+  if(g===1){/* 同一輪隔 3 張再考；後面已經排了同一張就移過來，不重複 */
+    for(var j=queue.length-1;j>pos;j--)if(queue[j]===i)queue.splice(j,1);
+    queue.splice(Math.min(pos+4,queue.length),0,i);
+  }
+  step(1);
+}
+/* 清單速覽 */
+function drawList(){
+  var on={};picked().forEach(function(i){on[i]=1});
+  C.forEach(function(c,i){c.el.hidden=!on[i];c.back.hidden=true;c.el.classList.remove('open');if(on[i]){tex(c.el);head(i)}});
+  $('done').hidden=true;$('act').hidden=true;dots();prog();
+}
+function openAll(v){C.forEach(function(c){if(!c.el.hidden){c.back.hidden=!v;c.el.classList.toggle('open',v)}})}
+$('all1').onclick=function(){openAll(true)};$('all0').onclick=function(){openAll(false)};
+$('mode').onclick=function(){list=!list;main.classList.toggle('list',list);this.setAttribute('aria-pressed',list?'true':'false');this.innerHTML=list?'🃏 <span class="lg">回</span>卡片<span class="lg">模式</span>':'☰ 清單<span class="lg">速覽</span>';$('listbar').hidden=!list;start(null,CFG.review)};
+/* 點卡片任何地方翻面；反白文字、點連結或按鈕時不翻 */
+C.forEach(function(c){
+  c.el.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||String(window.getSelection&&getSelection())||swiped)return;
+    var isOpen=c.el.classList.contains('open');
+    if(isOpen&&!e.target.closest('h2'))return;
+    if(list){c.back.hidden=isOpen;c.el.classList.toggle('open',!isOpen)}else show(!isOpen);
+  });
+  var hb=c.el.querySelector('.hintbtn');
+  if(hb)hb.onclick=function(){var t=c.el.querySelector('.hinttx');t.hidden=!t.hidden;hb.setAttribute('aria-expanded',!t.hidden)};
+});
+/* 左右滑動換卡；從螢幕邊緣開始的滑動留給系統返回手勢，長公式自己能捲時不攔 */
+var sx=null,sy=0,swiped=false;
+main.addEventListener('touchstart',function(e){sx=null;if(list||fin||e.touches.length!==1||!e.target.closest('.card'))return;
+  var f=e.target.closest('.f');if(f&&f.scrollWidth>f.clientWidth+2)return;
+  var t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)/2&&!String(getSelection())){swiped=true;setTimeout(function(){swiped=false},350);step(dx<0?1:-1)}},{passive:true});
+$('flip').onclick=function(){show(true)};
+$('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+[].forEach.call($('grades').children,function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
+/* 滑鼠點過的按鈕不留焦點，空白鍵才會繼續翻面 */
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&e.detail>0)b.blur()});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a,summary'))return;
+  if(list||fin)return;
+  if(e.key===' '){e.preventDefault();show(!open)}
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='1'||e.key==='2'||e.key==='3')grade(+e.key);
+  else if(e.key==='h'||e.key==='H'){var b=C[queue[pos]].el.querySelector('.hintbtn');if(b)b.click()}
+});
+/* 深淺色：第一次依系統，按過就記住 */
+$('theme').onclick=function(){var r=document.documentElement,now=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=now==='dark'?'light':'dark';
+  r.setAttribute('data-theme',t);try{localStorage.setItem('ew_fc_theme',t)}catch(e){}};
+/* 列印：單冊印篩選到的卡，混考頁印這一輪抽到的卡 */
+function sheet(quiz){
+  var ids=(CFG.review&&!list?queue.filter(function(x,i){return queue.indexOf(x)===i}):picked()),box=$('sheet'),h=document.querySelector('header h1').textContent;
+  if(!ids.length)ids=C.map(function(_,i){return i});
+  ids.forEach(function(i){tex(C[i].el)});
+  var q=function(i){return C[i].h2.innerHTML},f=function(i){return C[i].back.querySelector('.f').innerHTML},w=function(i){return C[i].back.querySelector('.why').innerHTML};
+  if(!quiz)box.innerHTML='<h1>'+h+'<span>共 '+ids.length+' 張</span></h1>'+ids.map(function(i,n){return '<div class="ps"><b>'+(n+1)+'.［'+C[i].tag+'］'+q(i)+'</b><p class="f">'+f(i)+'</p><p class="why">'+w(i)+'</p></div>'}).join('');
+  else{var mm=Math.max(12,Math.min(26,Math.floor(2580/ids.length)/10-1.2));
+    box.innerHTML='<h1>'+h+'　默寫卷<span>日期＿＿＿＿　答對＿＿／'+ids.length+'</span></h1>'+ids.map(function(i,n){return '<div class="pq" style="min-height:'+mm+'mm"><div>'+(n+1)+'. '+q(i)+'</div><div class="w"></div></div>'}).join('')+
+    '<div class="pa"><h1>答案</h1>'+ids.map(function(i,n){return '<div class="r"><b>'+(n+1)+'</b><div>'+f(i)+'</div></div>'}).join('')+'</div>'}
+}
+var ready=false;
+function print(quiz){sheet(quiz);ready=true;window.print()}
+$('p1').onclick=function(){print(false)};$('p2').onclick=function(){print(true)};
+addEventListener('beforeprint',function(){if(!ready)sheet(false)});
+addEventListener('afterprint',function(){ready=false;$('sheet').textContent=''});
+/* 進度備份 */
+function msg(t){$('bkmsg').textContent=t}
+$('ex').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}$('code').value=x.code;$('code').select();
+  var done=function(){msg('已複製 '+x.n+' 張卡的進度')},no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.code).then(done,no);else no()};
+$('dl').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}var a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([x.code],{type:'text/plain'}));
+  a.download='閃卡進度-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載 '+x.n+' 張卡的進度')};
+function imp(s){var r=FC.restore(s);if(r.err){msg(r.err);return}msg('讀到 '+r.n+' 張，更新 '+r.ch+' 張');if(list)drawList();else if(fin)finish();else show(open)}
+$('im').onclick=function(){imp($('code').value)};
+$('fb').onclick=function(){$('fi').click()};
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);this.value=''};
+if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
+/* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
+var h=location.hash.slice(1),s0=sum();
+if(STATE[h])stSel[h]=true;
+else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
+var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
+start(null,CFG.review);
+if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
+  var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
+function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
+})();
+</script>
+</body>
+</html>

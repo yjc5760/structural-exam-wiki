@@ -3,71 +3,130 @@
 <!-- 由 scripts/build_flashcards.py 從 study/data/flashcards-RC-U1-2.json 產生，勿手改 -->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RC-U1-2 閃卡｜鋼筋混凝土設計與預力混凝土設計</title>
+<script>try{var th=localStorage.getItem('ew_fc_theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <style>
-/* 閃卡（數學式以 KaTeX 渲染）：單欄、一次一張；正面是問題，翻面是答案＋理由。本頁由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。配色沿用教科書講義（拉力＝綠、種子＝紫、剪力＝橘）。 */
-:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--warn:#b55300;--warn-soft:#fff3e0;--must:#b71c1c;--must-soft:#ffebee;
+/* 閃卡（數學式以 KaTeX 渲染）：正面是問題，翻面是答案＋理由。單冊頁與全科混考頁共用本樣板，由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。標籤色：必背紅、陷阱橘、別賭琥珀、檢查／種子／自推紫、其餘綠。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--trap:#b84300;--trap-soft:#ffede3;--bet:#7d5a00;--bet-soft:#fdf3d0;--must:#b71c1c;--must-soft:#ffebee;
 --body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--warn:#f0a35a;--warn-soft:#3a2a17;--must:#ef8a8a;--must-soft:#3d2020}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--warn:#f0a35a;--warn-soft:#3a2a17;--must:#ef8a8a;--must-soft:#3d2020}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+html{overscroll-behavior-x:none}
+[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
 header h1{margin:0;font-size:1.3rem;line-height:1.4}
 header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar .sp{flex:1}
-button{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+.sp{flex:1}
+button,select{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--ac)}
-button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
 button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
-.dots{display:flex;flex-wrap:wrap;gap:6px}
-.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
-.dots button.cur{border:2px solid var(--ink);color:var(--ink);font-weight:700}
-.dots button.known{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--ac);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
-.card[hidden],.back[hidden]{display:none}
-.top{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--mut)}
-.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
-.tg{padding:1px 10px;border-radius:12px;font-weight:700}
-.tg.must{background:var(--must-soft);color:var(--must)}
-.tg.bet{background:var(--warn-soft);color:var(--warn)}
-.tg.give{background:var(--ac-soft);color:var(--ac)}
-.tg.oth{background:var(--key-soft);color:var(--key)}
-.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance}
-.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
-.back p{margin:0;max-width:40em}
-.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums}
-sub{font-size:.72em}
-.katex{font-size:1.08em}
-.card h2 .katex{font-size:1.02em}
-.back .f .katex{font-size:1.12em}
-.back .f{overflow-x:auto;overflow-y:hidden}
-.back p,.card h2{overflow-wrap:anywhere}
-.katex{position:relative}
-header a{color:var(--ac)}
-header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
-.hint{color:var(--mut);font-size:.85rem;margin:0}
-.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
+.sm{font-size:.85rem;padding:5px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font-size:.85rem;padding:4px 12px;border-radius:16px}
+.chips i{width:1px;height:20px;background:var(--bd)}
 .prog{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .prog b{color:var(--ac)}
-select{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink)}
+.prog a{margin-left:6px;cursor:pointer}
+.card{--c:var(--ac);background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.must{--c:var(--must);--s:var(--must-soft)}.card.trap{--c:var(--trap);--s:var(--trap-soft)}.card.bet{--c:var(--bet);--s:var(--bet-soft)}.card.key{--c:var(--key);--s:var(--key-soft)}.card.oth{--c:var(--ac);--s:var(--ac-soft)}
+.card{touch-action:pan-y pinch-zoom}
+.card:not(.open){cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700;background:var(--s);color:var(--c)}
+.st{font-weight:700}
+.st[data-g="1"]{color:var(--must)}.st[data-g="2"]{color:var(--bet)}.st[data-g="3"]{color:var(--ac)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance;cursor:pointer}
+.hintbtn{align-self:flex-start;font-size:.85rem;padding:4px 12px}
+.hinttx{margin:0;color:var(--key);background:var(--key-soft);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden}
+.back .sec{font-size:.88rem}
+.back p,.card h2{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+/* 操作列：桌機接在卡片下方，手機固定在螢幕底部 */
+.act{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.act .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act button{min-height:52px;padding:4px 6px;font-size:1.02rem}
+.act .g button{font-weight:700;line-height:1.3}
+.act small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.g1{color:var(--must)!important;background:var(--must-soft)!important;border-color:var(--must)!important}
+.g2{color:var(--bet)!important;background:var(--bet-soft)!important;border-color:var(--bet)!important}
+.g3{color:var(--ac)!important;background:var(--ac-soft)!important;border-color:var(--ac)!important}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
 .dots button.out{opacity:.35}
 .done{background:var(--ac-soft);border:1px solid var(--ac);border-radius:12px;padding:20px 22px}
-.done[hidden]{display:none}
 .done p{margin:0 0 12px}
-@media (max-width:560px){.bar .sp{display:none}button{padding:8px 12px}}
-@media print{.bar,.dots,.hint,.done,header .bk,.links{display:none!important}.card,.card[hidden]{display:block;break-inside:avoid;margin-bottom:10px}.back,.back[hidden]{display:block}}
+.done .bar a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);text-decoration:none;font-size:.95rem}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+details.bk2{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px 14px;font-size:.92rem}
+details.bk2 summary{cursor:pointer}
+details.bk2 p{margin:8px 0}
+textarea{width:100%;min-height:74px;font:12px/1.5 Consolas,monospace;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;word-break:break-all}
+/* 清單速覽 */
+main.list{gap:10px}
+main.list .card{padding:10px 14px;gap:6px;border-top-width:1px;border-left:6px solid var(--c)}
+main.list .card h2{font-size:1.02rem;text-wrap:wrap}
+main.list .back{padding-top:8px;gap:6px}
+main.list .back .f{font-size:1rem;padding:5px 10px}
+main.list .back .why{font-size:.88rem;color:var(--mut)}
+main.list .hintbtn,main.list .hinttx{display:none}
+main.list .card:not(.open) h2::after{content:"點一下看答案";display:block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px dashed var(--bd);border-radius:6px;text-align:center;margin-top:4px}
+@media (max-width:720px){
+main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd);grid-template-columns:48px 1fr 48px}
+main:not(.list) .card{min-height:38vh;padding:16px}
+/* 手機上卡片先出現：標題區收成幾行、篩選列排到卡片下面 */
+.lg{display:none}
+header p{font-size:.8rem;line-height:1.5}
+.links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.bar .sm{padding:5px 9px}
+main:not(.list) .chips{order:1}
+main:not(.list) .dots,main:not(.list) .hint{order:2}
+main:not(.list) .bk2{order:3}
+.card h2{font-size:1.2rem}
+}
+#sheet{display:none}
+@media print{
+@page{size:A4;margin:10mm 11mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+main{display:none!important}
+#sheet{display:block}
+#sheet a{color:inherit;text-decoration:none}
+#sheet h1{font-size:13pt;margin:0 0 2mm;display:flex;gap:8mm;align-items:baseline}
+#sheet h1 span{font-size:9.5pt;font-weight:400;margin-left:auto}
+.ps{break-inside:avoid;border-top:.3mm solid #999;padding:1.5mm 0}
+.ps p{margin:.6mm 0}
+.ps .f{font-weight:700;padding-left:2mm;border-left:1mm solid #2e7d32}
+.ps .why{font-size:9.5pt;color:#333}
+.pq{display:grid;grid-template-columns:43% 1fr;gap:3mm;break-inside:avoid;margin-bottom:1.2mm;font-size:10pt;line-height:1.4}
+.pq .w{border:.25mm solid #888;border-radius:1mm}
+.pa{break-before:page}
+.pa .r{display:grid;grid-template-columns:8mm 1fr;break-inside:avoid;border-bottom:.2mm solid #ccc;padding:.8mm 0;font-size:9.5pt}
+#sheet .katex{font-size:1.02em}
+}
 </style>
 </head>
 <body>
-<main>
+<main id="main">
 <header>
 <a class="bk" href="../start.html">← 從這裡開始（RC 學習路徑）</a><br>
 <h1>RC-U1-2 閃卡</h1>
@@ -75,234 +134,477 @@ select{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1
 <nav class="links"><a href="lecture-RC-U1-2.html">📘 觀念講義</a><a href="unit-RC-U1-2.html">🔍 單元總覽</a></nav>
 </header>
 <div class="bar">
-<button id="prev" type="button">← 上一張</button>
-<button id="flip" type="button" class="pri">看答案</button>
-<button id="next" type="button">下一張 →</button>
-<span class="sp"></span>
-<button id="know" type="button" aria-pressed="false">記住了</button>
-<button id="only" type="button" aria-pressed="false">只看還沒記住的</button>
-<button id="shuf" type="button">洗牌</button>
-</div>
-<div class="bar">
 <span class="prog" id="prog" aria-live="polite"></span>
 <span class="sp"></span>
-<label>標籤 <select id="tag"><option value="">全部</option></select></label>
-<button id="reset" type="button">清除記住紀錄</button>
+<button id="mode" type="button" class="sm" aria-pressed="false">☰ 清單<span class="lg">速覽</span></button>
+<button id="p1" type="button" class="sm" title="列印速讀版：題目＋答案＋理由" aria-label="列印速讀版">🖨️ <span class="lg">速讀版</span></button>
+<button id="p2" type="button" class="sm" title="列印默寫卷：題目＋手寫空格，答案印在最後一頁" aria-label="列印默寫卷">✍️ <span class="lg">默寫卷</span></button>
+<button id="theme" type="button" class="sm" aria-label="切換深色／淺色">🌓</button>
 </div>
-<div class="dots" id="dots" aria-label="卡片列表"></div>
-<article class="card" data-i="0">
-<div class="top"><span class="tg oth">陷阱</span><span class="num">1 / 19</span></div>
+<div class="chips" id="chips" role="group" aria-label="篩選（可複選）"></div>
+<div class="bar" id="listbar" hidden><button id="all1" type="button" class="sm">全部顯示答案</button><button id="all0" type="button" class="sm">全部遮住</button></div>
+<article class="card trap" data-id="7a407455" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">1 / 19</span></div>
 <h2>壓力區鋼筋位在應力塊 a 以內時，鋼筋力怎麼算？</h2>
 <div class="back" hidden>
 <p class="f">$F = A_s(f_s - 0.85f'_c)$</p>
-<p class="why">應力塊已算過那塊混凝土面積，要扣掉。判斷只看 $d_i &lt; a$；a 以內一定在中性軸以上、受壓（RC-2024-3、2008-2）。</p>
+<p class="why">應力塊已算過那塊混凝土面積，要扣掉。判斷只看 $d_i &lt; a$；a 以內一定在中性軸以上、受壓（<a target="_blank" rel="noopener" href="problems-view/RC-2024-3.html">RC-2024-3</a>、<a target="_blank" rel="noopener" href="problems-view/RC-2008-2.html">2008-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
 </div>
 </article>
-<article class="card" data-i="1" hidden>
-<div class="top"><span class="tg oth">觀念</span><span class="num">2 / 19</span></div>
+<article class="card oth" data-id="4a490315" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><span class="st"></span><span class="num">2 / 19</span></div>
 <h2>柱的 $M_n$ 要對哪一點取矩？</h2>
 <div class="back" hidden>
 <p class="f">對斷面形心（軸力作用點）</p>
 <p class="why">梁 $P = 0$，對任何點取矩都一樣；柱 $P \ne  0$，換點就多出 P × 位移。對其他點只拿來驗算 $P_n(e + \Delta )$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
 </div>
 </article>
-<article class="card" data-i="2" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">3 / 19</span></div>
+<article class="card trap" data-id="2e711aaa" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">3 / 19</span></div>
 <h2>中排鋼筋在形心上，$P_n$ 與 $M_n$ 要算它嗎？</h2>
 <div class="back" hidden>
 <p class="f">$P_n$ 要算，$M_n$ 力臂為 0 不算</p>
-<p class="why">中排受拉降伏仍有軸力（RC-2021-2）；只有剛好在中性軸上時應變為 0、兩者都沒貢獻。</p>
+<p class="why">中排受拉降伏仍有軸力（<a target="_blank" rel="noopener" href="problems-view/RC-2021-2.html">RC-2021-2</a>）；只有剛好在中性軸上時應變為 0、兩者都沒貢獻。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
 </div>
 </article>
-<article class="card" data-i="3" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">4 / 19</span></div>
+<article class="card trap" data-id="3d6f96a8" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">4 / 19</span></div>
 <h2>拉力筋對形心的彎矩是正還是負？</h2>
 <div class="back" hidden>
 <p class="f">正：拉（負）× 形心以下力臂（負）＝ 正</p>
-<p class="why">拉力筋項和壓力區同號，都使斷面往同一方向彎（RC-2002-2 舊解寫成負號）。</p>
+<p class="why">拉力筋項和壓力區同號，都使斷面往同一方向彎（<a target="_blank" rel="noopener" href="problems-view/RC-2002-2.html">RC-2002-2</a> 舊解寫成負號）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一個 c 決定一切：應變相容＋力平衡的四件套</a>
 </div>
 </article>
-<article class="card" data-i="4" hidden>
-<div class="top"><span class="tg oth">自推</span><span class="num">5 / 19</span></div>
+<article class="card key" data-id="10bac6bc" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><span class="st"></span><span class="num">5 / 19</span></div>
 <h2>題目說「拉力筋應變恰為零」，c 與 $\phi$ 是多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\varepsilon_t=0$ 代入相似三角形，再看落在哪一區</p>
 <div class="back" hidden>
 <p class="f">$c = d_t$；$\phi  = 0.65$（螺旋柱 0.75）</p>
 <p class="why">S1 一行：$\varepsilon _t = 0$ 代相似三角形即得。$\varepsilon _t = 0 &lt; \varepsilon _{ty}$，壓力控制，不必內插。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
 </div>
 </article>
-<article class="card" data-i="5" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">6 / 19</span></div>
+<article class="card trap" data-id="2396406d" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">6 / 19</span></div>
 <h2>給大軸力 P 時，拉力筋可以直接用 $f_y$ 嗎？</h2>
 <div class="back" hidden>
 <p class="f">不行，先比 $c_b$；$c &gt; c_b$ 時拉力筋彈性，$f_s = 6120(d - c)/c$</p>
-<p class="why">平衡點上方拉力筋還沒降伏，寫成 P(c) 解二次式（RC-2019-2）。解出 c 後回頭驗每一排的假設。</p>
+<p class="why">平衡點上方拉力筋還沒降伏，寫成 P(c) 解二次式（<a target="_blank" rel="noopener" href="problems-view/RC-2019-2.html">RC-2019-2</a>）。解出 c 後回頭驗每一排的假設。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
 </div>
 </article>
-<article class="card" data-i="6" hidden>
-<div class="top"><span class="tg oth">檢查</span><span class="num">7 / 19</span></div>
+<article class="card key" data-id="47e9f680" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><span class="st"></span><span class="num">7 / 19</span></div>
 <h2>給偏心距 e 時，怎麼先判斷落在哪一區？</h2>
 <div class="back" hidden>
 <p class="f">先算 $e_b = M_b/P_b$：$e &lt; e_b$ 壓力控制（$c &gt; c_b$）</p>
-<p class="why">定好方向再試 c 到 $M/P = e$，不要亂猜（RC-2002-2）。</p>
+<p class="why">定好方向再試 c 到 $M/P = e$，不要亂猜（<a target="_blank" rel="noopener" href="problems-view/RC-2002-2.html">RC-2002-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　互制圖上解一個點：給 c、給 εt＝0、給 Pu、給 e</a>
 </div>
 </article>
-<article class="card" data-i="7" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">8 / 19</span></div>
+<article class="card must" data-id="5aa871ac" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">8 / 19</span></div>
 <h2>純軸壓強度 $P_0$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>混凝土與鋼筋全部到頂；混凝土要挖掉鋼筋面積</p>
 <div class="back" hidden>
 <p class="f">$P_0 = 0.85f'_c(A_g - A_{st}) + f_{y}A_{st}$</p>
-<p class="why">c → ∞ 全斷面降伏；混凝土要挖掉鋼筋面積，RC-2010-1 漏扣差 29 tf。</p>
+<p class="why">c → ∞ 全斷面降伏；混凝土要挖掉鋼筋面積，<a target="_blank" rel="noopener" href="problems-view/RC-2010-1.html">RC-2010-1</a> 漏扣差 29 tf。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
 </div>
 </article>
-<article class="card" data-i="8" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">9 / 19</span></div>
+<article class="card must" data-id="d7405628" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">9 / 19</span></div>
 <h2>柱最大設計軸力 $\phi P_{n,\max }$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>考慮意外偏心截頂；螺旋筋有預警，少削一點</p>
 <div class="back" hidden>
 <p class="f">箍筋柱 $0.80\phi P_0$、螺旋柱 $0.85\phi P_0$</p>
 <p class="why">考慮意外偏心的截頂，0.80（或 0.85）和 $\phi$ 兩個都要乘。螺旋筋圍束有預警，所以少削、$\phi$ 也較高。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
 </div>
 </article>
-<article class="card" data-i="9" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">10 / 19</span></div>
+<article class="card must" data-id="ca5dcde2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">10 / 19</span></div>
 <h2>柱縱筋比 $\rho _g$ 的範圍？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>下限防潛變把力轉給鋼筋，上限是施工擁擠</p>
 <div class="back" hidden>
 <p class="f">$0.01 \le  \rho _g \le  0.08$</p>
 <p class="why">下限防潛變把軸力轉移給鋼筋而降伏；上限是施工（澆置、搭接擁擠）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　特徵點與整條曲線：純軸壓、截頂、平衡點、純彎</a>
 </div>
 </article>
-<article class="card" data-i="10" hidden>
-<div class="top"><span class="tg oth">觀念</span><span class="num">11 / 19</span></div>
+<article class="card oth" data-id="7c5d8be6" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><span class="st"></span><span class="num">11 / 19</span></div>
 <h2>柱的最大 $M_n$ 與最大 $\phi M_n$ 各在哪一點？</h2>
 <div class="back" hidden>
 <p class="f">$M_n$ 峰值在平衡點；$\phi M_n$ 峰值在 $\varepsilon _t = 0.005$（$c = 0.375d_t$）</p>
-<p class="why">過渡區 $\phi$ 升得比 $M_n$ 降得快，過 0.005 後 $\phi$ 封頂，乘積在折點最大（RC-2015-1：104.1 vs 89.0）。</p>
+<p class="why">過渡區 $\phi$ 升得比 $M_n$ 降得快，過 0.005 後 $\phi$ 封頂，乘積在折點最大（<a target="_blank" rel="noopener" href="problems-view/RC-2015-1.html">RC-2015-1</a>：104.1 vs 89.0）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　φ 分區：設計曲線與兩個峰值</a>
 </div>
 </article>
-<article class="card" data-i="11" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">12 / 19</span></div>
+<article class="card must" data-id="4330f771" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">12 / 19</span></div>
 <h2>螺旋柱過渡區 $\phi$ 怎麼內插？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>端點 0.75 → 0.90，中間寬 0.003 的直線</p>
 <div class="back" hidden>
 <p class="f">$\phi  = 0.75 + 0.15(\varepsilon _t - 0.002)/0.003$</p>
-<p class="why">端點 0.75 → 0.90；箍筋柱是 0.65 + 0.25(·)。柱不強制拉力控制，先算 $\varepsilon _t$ 再內插（RC-2011-3：0.7005）。</p>
+<p class="why">端點 0.75 → 0.90；箍筋柱是 0.65 + 0.25(·)。柱不強制拉力控制，先算 $\varepsilon _t$ 再內插（<a target="_blank" rel="noopener" href="problems-view/RC-2011-3.html">RC-2011-3</a>：0.7005）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　φ 分區：設計曲線與兩個峰值</a>
 </div>
 </article>
-<article class="card" data-i="12" hidden>
-<div class="top"><span class="tg oth">自推</span><span class="num">13 / 19</span></div>
+<article class="card key" data-id="21569cf1" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><span class="st"></span><span class="num">13 / 19</span></div>
 <h2>螺旋筋的側向圍束壓力 $f_L$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切半圓自由體：兩個斷口各一支 $A_{sp}f_{yt}$</p>
 <div class="back" hidden>
 <p class="f">$f_L = 2A_{sp}f_{yt}/(d_{s}s) = \rho _{s}f_{yt}/2$，$\rho _s = 4A_{sp}/(d_{s}s)$</p>
 <p class="why">半圓自由體有兩個斷口，各一支 $A_{sp}f_{yt}$，漏 ½ 是常見錯誤。圍束強度 $f'_{cc} = f'_c + 4.1f_L$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
 </div>
 </article>
-<article class="card" data-i="13" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">14 / 19</span></div>
+<article class="card must" data-id="440e70f6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">14 / 19</span></div>
 <h2>螺旋筋最小體積比 $\rho _s$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>圍束增益＝保護層損失，形式是（面積比 − 1）</p>
 <div class="back" hidden>
 <p class="f">$\rho _s \ge  0.45(A_g/A_{ch} - 1)f'_c/f_{yt}$</p>
 <p class="why">增益 $2.05\rho _{s}f_{yt}A_{ch}$ ＝ 保護層損失 $0.85f'_c(A_g - A_{ch})$ 得 0.41，規範取 0.45 留餘裕。螺旋筋淨距 2.5～7.5 cm。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
 </div>
 </article>
-<article class="card" data-i="14" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">15 / 19</span></div>
+<article class="card trap" data-id="72527fcf" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">15 / 19</span></div>
 <h2>剪力摩擦所需鋼筋 $A_{vf}$？</h2>
 <div class="back" hidden>
 <p class="f">$A_{vf} = V_u/(\phi \mu f_y)$，$\phi  = 0.75$</p>
-<p class="why">$V_n = \mu A_{vf}f_y$，夾緊力來自鋼筋被拉到 $f_y$，所以植筋要錨定到能發展 $f_y$（RC-2017-2）。</p>
+<p class="why">$V_n = \mu A_{vf}f_y$，夾緊力來自鋼筋被拉到 $f_y$，所以植筋要錨定到能發展 $f_y$（<a target="_blank" rel="noopener" href="problems-view/RC-2017-2.html">RC-2017-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　圍束：螺旋柱、加大柱、新舊混凝土介面</a>
 </div>
 </article>
-<article class="card" data-i="15" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">16 / 19</span></div>
+<article class="card trap" data-id="928386ee" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">16 / 19</span></div>
 <h2>柱 $\mu _\phi$ 的降伏與極限兩狀態，軸力怎麼取？</h2>
 <div class="back" hidden>
 <p class="f">同一個 N（題目給 $\gamma$ 就用 $P_n/\gamma$）</p>
-<p class="why">軸力不同中性軸就不同，比較失去意義（RC-2011-3）。降伏用彈性三角形，不可用 Whitney；軸力越大 $\mu _\phi$ 越小。</p>
+<p class="why">軸力不同中性軸就不同，比較失去意義（<a target="_blank" rel="noopener" href="problems-view/RC-2011-3.html">RC-2011-3</a>）。降伏用彈性三角形，不可用 Whitney；軸力越大 $\mu _\phi$ 越小。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　柱曲率韌性 μφ：同一個軸力下的兩條中性軸</a>
 </div>
 </article>
-<article class="card" data-i="16" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">17 / 19</span></div>
+<article class="card must" data-id="b6b99eb1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">17 / 19</span></div>
 <h2>柱細長比用的迴轉半徑 r？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>規範取的是整數倍的 $h$ 或 $D$，不是 $h/\sqrt{12}$</p>
 <div class="back" hidden>
 <p class="f">矩形 $r = 0.3h$；圓形 $r = 0.25D$</p>
 <p class="why">規範取 0.3h，不是 $h/\sqrt{12}$；三次考題都沒印。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　細長柱彎矩放大（精簡版）：P-M 圖沒錯，是送進去的彎矩太小</a>
 </div>
 </article>
-<article class="card" data-i="17" hidden>
-<div class="top"><span class="tg oth">陷阱</span><span class="num">18 / 19</span></div>
+<article class="card trap" data-id="da059868" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><span class="st"></span><span class="num">18 / 19</span></div>
 <h2>非側移柱彎矩放大係數 $\delta _{ns}$ 的三個要點？</h2>
 <div class="back" hidden>
 <p class="f">$\delta _{ns} = C_m/(1 - P_u/0.75P_c) \ge  1$；$C_m$ 現行無 0.4 下限</p>
-<p class="why">0.75 是勁度折減；放大不能讓彎矩變小所以 $\ge  1$。RC-2016-3 $C_m = 0.25$ 照用。另檢 $M_{2,\min } = P_u(1.5 + 0.03h)$。</p>
+<p class="why">0.75 是勁度折減；放大不能讓彎矩變小所以 $\ge  1$。<a target="_blank" rel="noopener" href="problems-view/RC-2016-3.html">RC-2016-3</a> $C_m = 0.25$ 照用。另檢 $M_{2,\min } = P_u(1.5 + 0.03h)$。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　細長柱彎矩放大（精簡版）：P-M 圖沒錯，是送進去的彎矩太小</a>
 </div>
 </article>
-<article class="card" data-i="18" hidden>
-<div class="top"><span class="tg must">必背</span><span class="num">19 / 19</span></div>
+<article class="card must" data-id="5af4567a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><span class="st"></span><span class="num">19 / 19</span></div>
 <h2>耐震圍束箍筋間距的 $s_o$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>基準 10 cm，再加（35 − $h_x$）的三分之一</p>
 <div class="back" hidden>
 <p class="f">$s_o = 10 + (35 - h_x)/3$，夾在 10～15 cm</p>
-<p class="why">間距先取 $\min (b/4, 6d_b, s_o)$ 再求 $A_{sh}$；$h_c$ 現行量到箍筋外緣，$A_{sh}$ 每個方向各自檢核（RC-2013-2）。</p>
+<p class="why">間距先取 $\min (b/4, 6d_b, s_o)$ 再求 $A_{sh}$；$h_c$ 現行量到箍筋外緣，$A_{sh}$ 每個方向各自檢核（<a target="_blank" rel="noopener" href="problems-view/RC-2013-2.html">RC-2013-2</a>）。</p>
+<a class="sec" href="textbook-RC-U1-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　耐震圍束箍筋 Ash 與 so（精簡版）：同一個 S5，方形版</a>
 </div>
 </article>
-<div class="done" id="done" hidden><p id="doneMsg"></p><button id="again" type="button" class="pri">再看一次全部</button></div>
-<p class="hint">鍵盤：空白鍵翻面，← → 換卡，K 標記記住。「記住了」的紀錄只存在這個瀏覽器。</p>
+<div class="done" id="done" hidden><p id="doneMsg"></p><div class="bar" id="doneBar"></div></div>
+<div class="act" id="act">
+<button id="prev" type="button" aria-label="上一張">←</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<div class="g" id="grades" hidden>
+<button type="button" class="g1" data-g="1">忘了<small>等一下再考</small></button>
+<button type="button" class="g2" data-g="2">猶豫<small>明天再考</small></button>
+<button type="button" class="g3" data-g="3">秒答<small id="g3t"></small></button>
+</div>
+<button id="next" type="button" aria-label="跳過，下一張">→</button>
+</div>
+<div class="dots" id="dots" role="group" aria-label="卡片列表"></div>
+<p class="hint">鍵盤：空白鍵翻面，1 忘了、2 猶豫、3 秒答，← → 換卡不計分，H 提示。手機可左右滑動換卡。默寫卷與速讀版印目前篩選到的卡片。</p>
+<details class="bk2"><summary>進度備份／換裝置（五科共用一份）</summary>
+<p>進度只存在這個瀏覽器。要在另一台裝置接著刷：在這裡複製或下載進度碼，到另一台的任何一頁閃卡貼上匯入。匯入是合併，同一張卡留較新的那次自評。</p>
+<div class="bar"><button id="ex" type="button" class="sm">複製進度碼</button><button id="dl" type="button" class="sm">下載成檔案</button><input id="fi" type="file" accept=".txt,text/plain" hidden><button id="fb" type="button" class="sm">從檔案匯入</button></div>
+<p><textarea id="code" aria-label="進度碼" placeholder="把另一台的進度碼貼在這裡，再按「匯入」"></textarea></p>
+<div class="bar"><button id="im" type="button" class="sm">匯入</button><button id="reset" type="button" class="sm">清除這一冊的紀錄</button><span class="prog" id="bkmsg" role="status"></span></div>
+</details>
 </main>
+<div id="sheet"></div>
+<script>
+/* 閃卡進度的唯一讀寫處：閃卡頁、混考頁、起點頁都內嵌這一份（build_flashcards.py／build_start.py 產生時嵌入，勿在頁面裡另寫一份）。
+   localStorage「ew_fc_v2」＝{v:2, m:{冊:1 已遷移}, last:{冊:卡片代碼}, d:{冊:{卡片代碼:{b,d,w,g,t}}}}
+   b 熟練階（0–4）、d 到期日（1970 起的本地日數）、w 忘了的次數、g 最近一次自評（1 忘了 2 猶豫 3 秒答）、t 最後自評時間（分）。
+   卡片代碼由題目文字算出（study_links.card_id），中間增刪卡片不會錯位。 */
+var FC=(function(){
+var K='ew_fc_v2',IV=[1,3,7,14],B36=36;
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=2;['m','last','d'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+/* 舊格式（鍵＝冊名，內容＝{索引:1}）→ 新格式。索引對照用改版當天的卡序 legacy；舊鍵留著不刪。舊紀錄當作答對過兩次，3 天後複習 */
+function migrate(decks){
+  var o=load(),n=0,ch=false,t=today();
+  decks.forEach(function(k){
+    if(o.m[k.k])return;
+    var old=null;try{old=JSON.parse(localStorage.getItem(k.k))}catch(e){}
+    if(!old||typeof old!=='object')return;
+    var ids=k.old||k.ids,d=o.d[k.k]||(o.d[k.k]={});
+    Object.keys(old).forEach(function(i){var id=ids[i];if(old[i]&&id&&!d[id]){d[id]={b:2,d:t+3,w:0,g:3,t:1};n++}});
+    o.m[k.k]=1;ch=true;
+  });
+  if(ch)put(o);
+  return n;
+}
+function get(k,id){var d=load().d[k];return d&&d[id]||null}
+/* 秒答：到期（或新卡）才升一階，1→3→7→14 天；同一天重複按不會灌水。猶豫：明天。忘了：歸零、今天仍到期 */
+function grade(k,id,g){
+  var o=load(),d=o.d[k]||(o.d[k]={}),t=today(),r=d[id]||{b:0,d:0,w:0,g:0,t:0},due=!r.g||r.d<=t;
+  if(g===1){r.b=0;r.d=t;r.w++}
+  else if(g===2){if(due)r.b=Math.max(0,r.b-1);r.d=due?t+1:Math.min(r.d,t+1)}
+  else if(due){r.b=Math.min(IV.length,r.b+1);r.d=t+IV[r.b-1]}
+  r.g=g;r.t=Math.floor(Date.now()/6e4);d[id]=r;put(o);return r;
+}
+function is(r,s,t){ /* ok 已熟、due 到期、weak 弱卡（忘過、還沒回到 7 天以上間隔）、todo 還沒熟 */
+  return s==='ok'?!!r&&r.g===3:s==='due'?!!r&&r.d<=t:s==='weak'?!!r&&r.w>0&&r.b<3:!r||r.g!==3}
+function stat(k,ids){var d=load().d[k]||{},t=today(),s={n:ids.length,seen:0,ok:0,due:0,weak:0};
+  ids.forEach(function(i){var r=d[i];if(r)s.seen++;['ok','due','weak'].forEach(function(x){if(is(r,x,t))s[x]++})});return s}
+function last(k,id){var o=load();if(id===undefined)return o.last[k];if(id===null)delete o.last[k];else o.last[k]=id;put(o)}
+function clear(k){var o=load();delete o.d[k];delete o.last[k];o.m[k]=1;put(o)}
+/* 進度碼：EWFC2|冊:代碼.b.d.w.g.t,…|…|總筆數（數字為 36 進位）。五科共用同一份進度，所以匯出的是全部 */
+function dump(){var o=load(),n=0,out=['EWFC2'];
+  Object.keys(o.d).sort().forEach(function(k){var a=Object.keys(o.d[k]).map(function(i){var r=o.d[k][i];n++;
+    return [i].concat([r.b,r.d,r.w,r.g,r.t].map(function(x){return (x||0).toString(B36)})).join('.')});
+    if(a.length)out.push(k.replace(/^flashcards-/,'')+':'+a.join(','))});
+  out.push(n.toString(B36));return {code:out.join('|'),n:n}}
+/* 匯入是合併：同一張卡留最後自評的那一筆；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),n=0,got=[],t=today();
+  if(p.length<2||p[0]!=='EWFC2')return {err:'這不是閃卡進度碼（開頭應為 EWFC2）'};
+  var total=parseInt(p[p.length-1],B36);
+  for(var i=1;i<p.length-1;i++){
+    var m=/^([A-Za-z0-9-]+):(.+)$/.exec(p[i]);if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};
+    var c=m[2].split(',');
+    for(var j=0;j<c.length;j++){
+      if(!/^[0-9a-z]{4,16}(\.[0-9a-z]{1,8}){5}$/.test(c[j]))return {err:'進度碼不完整或被改過，沒有匯入'};
+      var f=c[j].split('.'),v=f.slice(1).map(function(x){return parseInt(x,B36)});
+      if(v[0]>4||v[3]<1||v[3]>3)return {err:'進度碼不完整或被改過，沒有匯入'};
+      got.push(['flashcards-'+m[1],f[0],{b:v[0],d:Math.min(v[1],t+14),w:v[2],g:v[3],t:v[4]}]);n++;
+    }
+  }
+  if(n!==total)return {err:'進度碼少了一截（應有 '+(total||0)+' 筆，只讀到 '+n+' 筆），沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(x){var d=o.d[x[0]]||(o.d[x[0]]={}),r=d[x[1]];
+    if(!r||x[2].t>r.t){if(r)x[2].w=Math.max(r.w,x[2].w);d[x[1]]=x[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:n,ch:ch};
+}
+return {migrate:migrate,get:get,grade:grade,is:is,stat:stat,last:last,clear:clear,dump:dump,restore:restore,today:today};
+})();
+
+</script>
 <script>
 (function(){
-var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length,order=cards.map(function(_,i){return i}),pos=0,only=false,known={};
-var KEY='flashcards-RC-U1-2';
-try{known=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){known={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
-var $=function(id){return document.getElementById(id)},dots=$('dots'),tag='',fin=false;
-var tags=cards.map(function(c){return c.querySelector('.tg').textContent});
-tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t+'（'+tags.filter(function(x){return x===t}).length+'）';$('tag').appendChild(o)});
-function inTag(i){return !tag||tags[i]===tag}
-function ok(i){return inTag(i)&&(!only||!known[i])}
-cards.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','第 '+(i+1)+' 張');b.onclick=function(){pos=order.indexOf(i);show(false)};dots.appendChild(b)});
-function cur(){return order[pos]}
-function show(open){
-  fin=false;
-  cards.forEach(function(c,i){c.hidden=i!==cur();c.querySelector('.back').hidden=!(open&&i===cur())});
-  $('flip').textContent=open?'蓋住答案':'看答案';
-  $('know').setAttribute('aria-pressed',known[cur()]?'true':'false');
-  [].forEach.call(dots.children,function(b,i){b.className=(i===cur()?'cur ':'')+(known[i]?'known ':'')+(inTag(i)?'':'out')});
-  $('done').hidden=true;['flip','know'].forEach(function(k){$(k).disabled=false});prog();
+var CFG={"review":false,"deck":"flashcards-RC-U1-2","reviewHref":"flashcards-RC-review.html","decks":[{"k":"flashcards-RC-U1-1","t":"RC-U1-1","ids":["3b5b49a0","d4995c32","a19cd884","44c76205","821a2086","16c30831","2b9acc64","0cad119c","32e0155a","7b1b6ea8","44f64af2","95c56fae","e409194a","c58c9a86","07136a08","880aa56e","9fabe4a0","6dea75b0","75a1f8e5"]},{"k":"flashcards-RC-U1-2","t":"RC-U1-2","ids":["7a407455","4a490315","2e711aaa","3d6f96a8","10bac6bc","2396406d","47e9f680","5aa871ac","d7405628","ca5dcde2","7c5d8be6","4330f771","21569cf1","440e70f6","72527fcf","928386ee","b6b99eb1","da059868","5af4567a"]},{"k":"flashcards-RC-U4-1","t":"RC-U4-1 預力上冊","ids":["22d75aa5","d208b78e","78feb771","a3261c03","efad8bae","46dbcf3e","865c9ce3","18f5f4b6","c4816c68","9b9e76fb","df5aa7a9","074d27e9","f6997c51","7006008a","665f6244"]},{"k":"flashcards-RC-U4-2","t":"RC-U4-2 預力下冊","ids":["8ccfd906","ed104c80","cc956fc6","f85f091a","1a5c37df","9e0ad933","b421226d","f0404b77","c2b4f005","f73ceec1","144c0c51","0a0f62e0","10339f19","98634483","2f8a34b8","edc4848f"]},{"k":"flashcards-RC-U3-3","t":"RC-U3-3","ids":["960b9601","67eb8038","16cbb9d2","13b73873","066663b0","90d21aca","85e4124c","1760e0d0","81c3ab4c","3df63bcd","e9287ddf","49c01f3b","c3fe7108","f0b94872","302bfecd","10b90966","86c9b4a2"]},{"k":"flashcards-RC-U3-2","t":"RC-U3-2","ids":["ba89124d","58f564b2","5d9b4a37","e667d9b6","c09cf696","b6e146dd","1a0f21dc","c567207e","570cdee5","8be89960","cf6e57ae","bbd776d3","5ff8d504","8ad2c551","8b1ef9c0","63c535c4"]},{"k":"flashcards-RC-U2-1","t":"RC-U2-1","ids":["1b73da3f","f849e89f","f94f610a","aaf6a290","cf144297","afc78f2b","753f3375","5505db0f","1afaa509","51e23e54","55c58be5","1e9fe10c","17378706","f8a619a5","dcdc7f21","9114b1c0","69ee5b33"]}]};
+/* CFG：review 是否混考頁；deck 本冊；decks 本科各冊（k 冊名、t 標題、ids 卡片代碼） */
+var $=function(id){return document.getElementById(id)},main=$('main');
+FC.migrate(CFG.decks);
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length;
+var C=cards.map(function(c){return {el:c,k:c.getAttribute('data-k')||CFG.deck,id:c.getAttribute('data-id'),tag:c.getAttribute('data-tag'),h2:c.querySelector('h2'),back:c.querySelector('.back')}});
+var STATE={due:'到期',weak:'弱卡',todo:'還沒熟'},SNAME=['','忘了','猶豫','秒答'];
+var tagSel={},stSel={},queue=[],pos=0,fin=false,list=false,round,limit=CFG.review?20:0,open=false;
+function rec(i){return FC.get(C[i].k,C[i].id)}
+function any(o){return Object.keys(o).some(function(k){return o[k]})}
+function ok(i){
+  if(any(tagSel)&&!tagSel[C[i].tag])return false;
+  if(!any(stSel))return true;
+  var r=rec(i),t=FC.today();return Object.keys(stSel).some(function(s){return stSel[s]&&FC.is(r,s,t)});
 }
+function picked(){return C.map(function(_,i){return i}).filter(ok)}
+/* 只渲染要看的那張，混考頁上百張也不卡 */
+function tex(el){if(el._t||!window.renderMathInElement)return;el._t=1;renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  if(CFG.review)for(i=1;i<a.length;i++)if(C[a[i]].k===C[a[i-1]].k)for(j=i+1;j<a.length;j++)if(C[a[j]].k!==C[a[i-1]].k){t=a[i];a[i]=a[j];a[j]=t;break}
+  return a}
+function start(ids,mix){
+  queue=ids||picked();if(mix)shuffle(queue);if(limit&&!ids)queue=queue.slice(0,limit);
+  pos=0;round={g:[0,0,0,0],bad:{},n:queue.length};
+  if(list){drawList();return}
+  if(queue.length)show(false);else finish();
+}
+function show(o){
+  fin=false;open=o;var i=queue[pos],c=C[i];
+  C.forEach(function(x,j){var on=j===i;x.el.hidden=!on;x.back.hidden=!(on&&o);x.el.classList.toggle('open',on&&o)});
+  tex(c.el);head(i);
+  $('done').hidden=true;$('act').hidden=false;$('flip').hidden=o;$('grades').hidden=!o;
+  $('prev').disabled=pos===0;
+  if(o){var r=rec(i),t=FC.today(),b=!r||r.d<=t?[1,3,7,14][Math.min(r?r.b:0,3)]:r.d-t;$('g3t').textContent=b+' 天後再考'}
+  if(!CFG.review)FC.last(c.k,c.id);
+  dots();prog();
+}
+function head(i){
+  var r=rec(i),s=C[i].el.querySelector('.st'),again=queue.slice(0,pos).indexOf(i)>=0;
+  s.textContent=again?'再考一次':r?'上次：'+SNAME[r.g]:'';s.setAttribute('data-g',again?1:r?r.g:0);
+  C[i].el.querySelector('.num').textContent=list?(i+1)+' / '+N:(pos+1)+' / '+queue.length;
+}
+function dots(){
+  var d=$('dots');if(CFG.review||list){d.hidden=true;return}d.hidden=false;
+  if(!d.children.length)C.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.onclick=function(){var p=queue.indexOf(i,pos);if(p<0)p=queue.indexOf(i);if(p<0){queue.splice(pos,0,i);p=pos}pos=p;show(false)};d.appendChild(b)});
+  [].forEach.call(d.children,function(b,i){var r=rec(i);b.className=(r?'g'+r.g+' ':'')+(!fin&&i===queue[pos]?'cur ':'')+(ok(i)?'':'out');
+    b.setAttribute('aria-label','第 '+(i+1)+' 張'+(r?'，上次'+SNAME[r.g]:''))});
+}
+function sum(){var s={n:0,seen:0,ok:0,due:0,weak:0};(CFG.review?CFG.decks:CFG.decks.filter(function(d){return d.k===CFG.deck})).forEach(function(d){var x=FC.stat(d.k,d.ids);Object.keys(s).forEach(function(k){s[k]+=x[k]})});return s}
 function prog(){
-  var all=cards.map(function(_,i){return i}).filter(inTag),k=all.filter(function(i){return known[i]}).length;
-  $('prog').innerHTML='已記住 <b>'+k+'</b> / '+all.length+(tag?'（標籤：'+tag+'）':'')+(only?'｜還沒記住 '+(all.length-k)+' 張':'');
+  var s=sum(),p=$('prog');p.innerHTML='已熟 <b>'+s.ok+'</b> / '+s.n+(s.due?'｜到期 <b>'+s.due+'</b>':'')+(list?'｜清單 '+picked().length+' 張':fin?'':'<span class="lg">｜這一輪 '+(pos+1)+' / '+queue.length+'</span>');
+  chips(s);
 }
-/* 目前條件下沒有卡可看：顯示完成提示，不停在已記住的卡上 */
+function chips(s){
+  var box=$('chips');
+  if(!box.children.length){
+    Object.keys(STATE).forEach(function(k){add(k,STATE[k],stSel)});box.appendChild(document.createElement('i'));
+    var tags=C.map(function(c){return c.tag});tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){add(t,t+' '+tags.filter(function(x){return x===t}).length,tagSel)});
+    box.appendChild(document.createElement('i'));
+    var b=document.createElement('button');b.type='button';b.textContent='🔀 洗牌';b.onclick=function(){start(null,true)};box.appendChild(b);
+    if(CFG.review){var l=document.createElement('label');l.className='prog';l.innerHTML='每輪 <select class="sm"><option>10</option><option selected>20</option><option>50</option><option value="0">全部</option></select> 張';l.querySelector('select').onchange=function(){limit=+this.value;start(null,true)};box.appendChild(l)}
+  }
+  function add(k,t,sel){var b=document.createElement('button');b.type='button';b.textContent=t;b._k=k;b._s=sel;b.onclick=function(){sel[k]=!sel[k];start(null,CFG.review)};box.appendChild(b)}
+  var cnt={due:s.due,weak:s.weak,todo:s.n-s.ok};
+  [].forEach.call(box.children,function(b){if(!b._s)return;b.setAttribute('aria-pressed',b._s[b._k]?'true':'false');if(b._s===stSel)b.textContent=STATE[b._k]+' '+cnt[b._k]});
+}
+function deckStat(d){var x=FC.stat(d.k,d.ids);return '已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:'')}
 function finish(){
-  fin=true;cards.forEach(function(c){c.hidden=true});
-  [].forEach.call(dots.children,function(b,i){b.className=(known[i]?'known ':'')+(inTag(i)?'':'out')});
-  $('doneMsg').textContent=(tag?'「'+tag+'」':'這一冊')+'的卡片全部記住了 🎉 隔幾天再清除紀錄重測一次，還答得出來才算真的記住。';
-  $('done').hidden=false;['flip','know'].forEach(function(k){$(k).disabled=true});prog();
+  fin=true;C.forEach(function(c){c.el.hidden=true});$('act').hidden=true;$('done').hidden=false;
+  if(!CFG.review)FC.last(CFG.deck,null);
+  var g=round.g,bad=Object.keys(round.bad).map(Number),bar=$('doneBar');bar.textContent='';
+  $('doneMsg').textContent=!round.n?(any(stSel)||any(tagSel)?'目前的篩選條件下沒有卡片。':'沒有卡片。'):
+    g[1]+g[2]+g[3]?'這一輪刷完了：秒答 '+g[3]+' 次、猶豫 '+g[2]+' 次、忘了 '+g[1]+' 次。'+(bad.length?'忘了或猶豫的有 '+bad.length+' 張。':'全部秒答 🎉 到期那天再考一次，還答得出來才算真的記住。'):'看完一輪了，這次沒有自評。翻面後按「忘了／猶豫／秒答」才會排複習日。';
+  function btn(t,f,c){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=f;bar.appendChild(b)}
+  function lnk(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;bar.appendChild(a)}
+  if(bad.length)btn('只再刷這 '+bad.length+' 張',function(){start(bad,CFG.review)},'pri');
+  if(round.n)btn(CFG.review?'再抽一輪':'再刷一次',function(){start(null,CFG.review)},bad.length?'':'pri');
+  if(any(stSel)||any(tagSel))btn('清除篩選',function(){tagSel={};stSel={};$('chips').textContent='';start(null,CFG.review)},round.n?'':'pri');
+  if(!CFG.review){var i=CFG.decks.map(function(d){return d.k}).indexOf(CFG.deck),n=CFG.decks[i+1];
+    if(n)lnk('➡️ 接著刷下一冊：'+n.t+'（'+deckStat(n)+'）',n.k+'.html');
+    lnk('🔀 全科混考',CFG.reviewHref)}
+  dots();prog();
 }
-function isOpen(){return !cards[cur()].querySelector('.back').hidden}
-function step(d){
-  for(var k=0;k<N;k++){pos=(pos+d+N)%N;if(ok(cur())){show(false);return}}
-  finish();
+function step(d){if(fin||list)return;if(d<0&&pos===0)return;pos+=d;if(pos>=queue.length)finish();else show(false);up()}
+function up(){if(fin)return;var y=C[queue[pos]].el.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-12)}
+function grade(g){
+  if(fin||list||!open)return;var i=queue[pos],c=C[i];FC.grade(c.k,c.id,g);round.g[g]++;
+  if(g<3)round.bad[i]=1;
+  if(g===1){/* 同一輪隔 3 張再考；後面已經排了同一張就移過來，不重複 */
+    for(var j=queue.length-1;j>pos;j--)if(queue[j]===i)queue.splice(j,1);
+    queue.splice(Math.min(pos+4,queue.length),0,i);
+  }
+  step(1);
 }
-function settle(){if(ok(cur()))show(false);else step(1)}
-$('flip').onclick=function(){if(!fin)show(!isOpen())};
-$('next').onclick=function(){step(1)};
-$('prev').onclick=function(){step(-1)};
-$('know').onclick=function(){if(fin)return;var i=cur();if(known[i])delete known[i];else known[i]=1;save();show(isOpen())};
-$('only').onclick=function(){only=!only;this.setAttribute('aria-pressed',only?'true':'false');settle()};
-$('tag').onchange=function(){tag=this.value;settle()};
-$('again').onclick=function(){only=false;$('only').setAttribute('aria-pressed','false');settle()};
-$('reset').onclick=function(){if(!Object.keys(known).length||!confirm('清除這一冊「記住了」的紀錄？'))return;known={};save();settle()};
-$('shuf').onclick=function(){for(var i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}pos=0;settle()};
-cards.forEach(function(c){c.querySelector('h2').onclick=function(){show(!isOpen())};c.querySelector('h2').style.cursor='pointer'});
+/* 清單速覽 */
+function drawList(){
+  var on={};picked().forEach(function(i){on[i]=1});
+  C.forEach(function(c,i){c.el.hidden=!on[i];c.back.hidden=true;c.el.classList.remove('open');if(on[i]){tex(c.el);head(i)}});
+  $('done').hidden=true;$('act').hidden=true;dots();prog();
+}
+function openAll(v){C.forEach(function(c){if(!c.el.hidden){c.back.hidden=!v;c.el.classList.toggle('open',v)}})}
+$('all1').onclick=function(){openAll(true)};$('all0').onclick=function(){openAll(false)};
+$('mode').onclick=function(){list=!list;main.classList.toggle('list',list);this.setAttribute('aria-pressed',list?'true':'false');this.innerHTML=list?'🃏 <span class="lg">回</span>卡片<span class="lg">模式</span>':'☰ 清單<span class="lg">速覽</span>';$('listbar').hidden=!list;start(null,CFG.review)};
+/* 點卡片任何地方翻面；反白文字、點連結或按鈕時不翻 */
+C.forEach(function(c){
+  c.el.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||String(window.getSelection&&getSelection())||swiped)return;
+    var isOpen=c.el.classList.contains('open');
+    if(isOpen&&!e.target.closest('h2'))return;
+    if(list){c.back.hidden=isOpen;c.el.classList.toggle('open',!isOpen)}else show(!isOpen);
+  });
+  var hb=c.el.querySelector('.hintbtn');
+  if(hb)hb.onclick=function(){var t=c.el.querySelector('.hinttx');t.hidden=!t.hidden;hb.setAttribute('aria-expanded',!t.hidden)};
+});
+/* 左右滑動換卡；從螢幕邊緣開始的滑動留給系統返回手勢，長公式自己能捲時不攔 */
+var sx=null,sy=0,swiped=false;
+main.addEventListener('touchstart',function(e){sx=null;if(list||fin||e.touches.length!==1||!e.target.closest('.card'))return;
+  var f=e.target.closest('.f');if(f&&f.scrollWidth>f.clientWidth+2)return;
+  var t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)/2&&!String(getSelection())){swiped=true;setTimeout(function(){swiped=false},350);step(dx<0?1:-1)}},{passive:true});
+$('flip').onclick=function(){show(true)};
+$('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+[].forEach.call($('grades').children,function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
+/* 滑鼠點過的按鈕不留焦點，空白鍵才會繼續翻面 */
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&e.detail>0)b.blur()});
 document.addEventListener('keydown',function(e){
-  if(e.target.tagName==='SELECT'||(e.target.tagName==='BUTTON'&&e.key==='Enter'))return;
-  if(e.key===' '){if(fin)return;e.preventDefault();show(!isOpen())}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a,summary'))return;
+  if(list||fin)return;
+  if(e.key===' '){e.preventDefault();show(!open)}
   else if(e.key==='ArrowRight')step(1);
   else if(e.key==='ArrowLeft')step(-1);
-  else if(e.key==='k'||e.key==='K')$('know').click();
+  else if(e.key==='1'||e.key==='2'||e.key==='3')grade(+e.key);
+  else if(e.key==='h'||e.key==='H'){var b=C[queue[pos]].el.querySelector('.hintbtn');if(b)b.click()}
 });
-show(false);
-function tex(){if(window.renderMathInElement)renderMathInElement(document.querySelector('main'),{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tex);else tex();
+/* 深淺色：第一次依系統，按過就記住 */
+$('theme').onclick=function(){var r=document.documentElement,now=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=now==='dark'?'light':'dark';
+  r.setAttribute('data-theme',t);try{localStorage.setItem('ew_fc_theme',t)}catch(e){}};
+/* 列印：單冊印篩選到的卡，混考頁印這一輪抽到的卡 */
+function sheet(quiz){
+  var ids=(CFG.review&&!list?queue.filter(function(x,i){return queue.indexOf(x)===i}):picked()),box=$('sheet'),h=document.querySelector('header h1').textContent;
+  if(!ids.length)ids=C.map(function(_,i){return i});
+  ids.forEach(function(i){tex(C[i].el)});
+  var q=function(i){return C[i].h2.innerHTML},f=function(i){return C[i].back.querySelector('.f').innerHTML},w=function(i){return C[i].back.querySelector('.why').innerHTML};
+  if(!quiz)box.innerHTML='<h1>'+h+'<span>共 '+ids.length+' 張</span></h1>'+ids.map(function(i,n){return '<div class="ps"><b>'+(n+1)+'.［'+C[i].tag+'］'+q(i)+'</b><p class="f">'+f(i)+'</p><p class="why">'+w(i)+'</p></div>'}).join('');
+  else{var mm=Math.max(12,Math.min(26,Math.floor(2580/ids.length)/10-1.2));
+    box.innerHTML='<h1>'+h+'　默寫卷<span>日期＿＿＿＿　答對＿＿／'+ids.length+'</span></h1>'+ids.map(function(i,n){return '<div class="pq" style="min-height:'+mm+'mm"><div>'+(n+1)+'. '+q(i)+'</div><div class="w"></div></div>'}).join('')+
+    '<div class="pa"><h1>答案</h1>'+ids.map(function(i,n){return '<div class="r"><b>'+(n+1)+'</b><div>'+f(i)+'</div></div>'}).join('')+'</div>'}
+}
+var ready=false;
+function print(quiz){sheet(quiz);ready=true;window.print()}
+$('p1').onclick=function(){print(false)};$('p2').onclick=function(){print(true)};
+addEventListener('beforeprint',function(){if(!ready)sheet(false)});
+addEventListener('afterprint',function(){ready=false;$('sheet').textContent=''});
+/* 進度備份 */
+function msg(t){$('bkmsg').textContent=t}
+$('ex').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}$('code').value=x.code;$('code').select();
+  var done=function(){msg('已複製 '+x.n+' 張卡的進度')},no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.code).then(done,no);else no()};
+$('dl').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}var a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([x.code],{type:'text/plain'}));
+  a.download='閃卡進度-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載 '+x.n+' 張卡的進度')};
+function imp(s){var r=FC.restore(s);if(r.err){msg(r.err);return}msg('讀到 '+r.n+' 張，更新 '+r.ch+' 張');if(list)drawList();else if(fin)finish();else show(open)}
+$('im').onclick=function(){imp($('code').value)};
+$('fb').onclick=function(){$('fi').click()};
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);this.value=''};
+if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
+/* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
+var h=location.hash.slice(1),s0=sum();
+if(STATE[h])stSel[h]=true;
+else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
+var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
+start(null,CFG.review);
+if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
+  var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
+function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
 })();
 </script>
 </body>

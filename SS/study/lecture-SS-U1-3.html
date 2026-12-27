@@ -10,15 +10,11 @@
 <script defer src="assets/katex/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 <link rel="stylesheet" href="assets/lecture.css">
+<script src="assets/lecture.js"></script>
+<script type="application/json" id="lec-data">{"u":"SS-U1-3","s":"SS","x":["SS-2013-4","SS-2020-3","SS-2003-4","SS-2011-1","SS-2022-1"],"y":2026,"l":["SS-U1-1","SS-U1-2","SS-U1-3","SS-U1-4","SS-U2-1","SS-U2-3"],"mk":["LRFD","ASD"],"m":{"SS-2003-4":"ASD","SS-2004-4":"ASD","SS-2007-2":"ASD","SS-2008-4":"ASD","SS-2012-3":"LRFD","SS-2013-4":"LRFD","SS-2014-3":"LRFD","SS-2014-4":"LRFD","SS-2019-3":"ASD","SS-2020-3":"LRFD","SS-2022-1":"LRFD","SS-2026-3":"LRFD","SS-2026-4":"LRFD"}}</script>
 <style>
 .fig>svg{display:block;margin:0 auto;max-width:100%;height:auto}
 </style>
-<style id="pdfbtn-css">a.pdfbtn{display:inline-block;margin-left:8px;padding:1px 8px;font-size:.8em;font-weight:600;color:#fff!important;background:#e65100;border-radius:4px;text-decoration:none;vertical-align:middle;white-space:nowrap}a.pdfbtn:hover{background:#bf360c}@media print{a.pdfbtn{display:none}}</style>
-<style id="mobile-css">/* 手機：導覽列改單列左右滑、寬表格與長算式自己捲動；限 screen，不影響列印（2026-12-23） */
-@media screen and (max-width:760px){nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch}nav a{flex:0 0 auto;white-space:nowrap}
-main table{display:block;overflow-x:auto;max-width:100%}.katex-display{max-width:100%}.fig{overflow-x:auto}.fig>svg{min-width:560px}
-main p,main li,summary{overflow-wrap:anywhere}.katex{position:relative}main div{min-width:0}
-main h2 .katex,main h3 .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}</style>
 </head>
 <body>
 <style>@media print{#start-backlink{display:none}}</style><div id="start-backlink" style="font:14px/1.6 'Noto Sans TC',system-ui,sans-serif;padding:8px 16px;background:#2f4a5e;color:#fff"><a href="../start.html" style="color:#fff;text-decoration:none">← 從這裡開始（SS 學習路徑）</a></div>
@@ -51,6 +47,7 @@ main h2 .katex,main h3 .katex{display:inline-block;max-width:100%;overflow-x:aut
   <a href="textbook-SS-U1-3-interaction.html" style="background:#e8f5e9;color:#2e7d32">📗 教科書：軸力彎矩互制</a>
   <a href="flashcards-SS-U1-3-amplification.html" style="background:#fff3e0;color:#e65100">🃏 閃卡：二階效應放大</a>
   <a href="flashcards-SS-U1-3-interaction.html" style="background:#fff3e0;color:#e65100">🃏 閃卡：軸力彎矩互制</a>
+  <a href="https://youtu.be/N9_AECPTywg" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫</a>
   <!--/materials-->
   <a href="unit-SS-U1-3.html" title="單元總覽：考什麼、公式給／背、每題要背哪幾條"
      style="background:#e3f2fd;color:#1565c0">📊 單元總覽</a>
@@ -2188,70 +2185,70 @@ DAM 把二階、初始不完美、剛度折減、ASD×1.6 全部顯式化 → �
 
 <div class="lead">答不出來的，回到括號裡的章節。<b>能用自己的話講出「為什麼」，才是真的懂。</b></div>
 
-<details><summary>Q1　為什麼柱和梁的內力算一次就定了，梁柱卻要放大？（§0、§1）</summary>
+<details data-k="1795214e"><summary>Q1　為什麼柱和梁的內力算一次就定了，梁柱卻要放大？（§0、§1）</summary>
 <p>因為二階效應需要 \(P\) 與側向變形<b>同時存在</b>。純柱有 \(P\) 但沒有外加彎矩造成的變形（\(\delta\) 只是挫屈模態）；
 純梁有 \(\delta\) 但沒有 \(P\)，\(P\delta = 0\)。只有梁柱兩者都有，於是「彎矩 → 變形 → 更多彎矩」形成迴圈。</p>
 </details>
 
-<details><summary>Q2　\(1/(1-P/P_{cr})\) 這個分母的物理意義是什麼？（§2.1）</summary>
+<details data-k="ee0e7344"><summary>Q2　\(1/(1-P/P_{cr})\) 這個分母的物理意義是什麼？（§2.1）</summary>
 <p>它是「剩餘勁度的倒數」。微分方程 \(-EIy''=M_0+Py\) 整理後得 \((P_{cr}-P)y_0 = M_0\)，
 左邊 \((P_{cr}-P)\) 就是彈性勁度 \(P_{cr}\) 減去軸力貢獻的負「幾何勁度」\(P\)。
 當 \(P \to P_{cr}\)，剩餘勁度歸零 → 位移無限大 → 這就是挫屈。所以放大係數趨於無限與挫屈是同一件事。</p>
 </details>
 
-<details><summary>Q3　\(B_1\) 為什麼要乘 \(C_m\)，而 \(B_2\) 不用？（§2.2、§3.1）</summary>
+<details data-k="4aac59b0"><summary>Q3　\(B_1\) 為什麼要乘 \(C_m\)，而 \(B_2\) 不用？（§2.2、§3.1）</summary>
 <p>推導假設「兩端等值彎矩」（均勻彎矩，最不利），真實彎矩多半沿長度變化，所以要用 \(C_m \leq 1\) 折減。
 但 \(B_2\) 處理的是整層剛體平移，側移彎矩在柱兩端都是最大值（線性、單曲率），本來就是最不利分佈，
 沒有折減空間 → 分子恆為 1。</p>
 </details>
 
-<details><summary>Q4　為什麼單曲率的 \(C_m\) 比雙曲率大？（§3.1）</summary>
+<details data-k="b8dada41"><summary>Q4　為什麼單曲率的 \(C_m\) 比雙曲率大？（§3.1）</summary>
 <p>因為單曲率（C 形）的兩端彎矩把變形<b>推往同一側</b>，\(\delta_{max}\) 大 → \(P\delta\) 大 → 需要更大的放大。
 雙曲率（S 形）上下互相抵消、中間有反曲點（該處位移為零），\(\delta_{max}\) 小很多 → 放大少。
 所以規則不是背的：\(C_m\) 大小反映「變形會不會累積」。</p>
 </details>
 
-<details><summary>Q5　\(B_1\) 為什麼用 \(K=1\)，\(B_2\) 卻用對位圖的 \(K\)？（§1、§8.1）</summary>
+<details data-k="21a08b51"><summary>Q5　\(B_1\) 為什麼用 \(K=1\)，\(B_2\) 卻用對位圖的 \(K\)？（§1、§8.1）</summary>
 <p>它們問的是不同問題。\(P_{e1}\) 問「這根構件在<b>兩端不許相對移動</b>下離挫屈多遠」→ 非側移模式，\(K \leq 1\)，實務取 1.0。
 \(\sum P_{e2}\) 問「這整層在<b>允許側移</b>下離側移挫屈多遠」→ 側移模式，\(K>1\)。
 兩者差 \(K^2\) 倍（\(K=1.8\) 時差 3.24 倍）。</p>
 </details>
 
-<details><summary>Q6　為什麼靠桿要進 \(\sum P_u\) 但不進 \(\sum P_{e2}\)？（§4.3）</summary>
+<details data-k="02a41373"><summary>Q6　為什麼靠桿要進 \(\sum P_u\) 但不進 \(\sum P_{e2}\)？（§4.3）</summary>
 <p>因為 \(\sum P_{e2}\) 是「這一層能提供多少抗側移能力」，靠桿兩端鉸接、彎矩勁度為零，貢獻 0。
 但 \(\sum P_u\) 是「這一層的重量在側移時會造成多少傾倒需求」，靠桿的重量照樣壓在整層帳上，
 且必須靠抗側力構架撐著不倒。<b>只出力不幫忙</b>，所以進分子不進分母。</p>
 </details>
 
-<details><summary>Q7　\(B_2\) 算出 2.87，可以照用嗎？（§2.1、§4.4）</summary>
+<details data-k="3468d26b"><summary>Q7　\(B_2\) 算出 2.87，可以照用嗎？（§2.1、§4.4）</summary>
 <p>依台灣規範 (8.2) 可以，條文沒有上限。但放大係數是雙曲線，越往右對輸入誤差越敏感；
 AISC 360-05 起規定 \(\Delta_{2nd}/\Delta_{1st} > 1.5\)（約 \(B_2 > 1.5\)）時不得再用有效長度法，必須改用直接分析法。
 工程意義是同一件事：<b>構架太軟，應改設計（加大柱、加斜撐）</b>。注意：坊間常見的「\(\sum P_u/\sum P_{e2} \leq 0.6\)」並非規範條文。</p></details>
 
-<details><summary>Q8　P-M 互制式裡的 8/9 是怎麼來的？（§6.2）</summary>
+<details data-k="5e24ebb9"><summary>Q8　P-M 互制式裡的 8/9 是怎麼來的？（§6.2）</summary>
 <p>它是為了讓兩段折線在分界點 \(P_u/\phi_cP_n = 0.2\) 連續。
 把 0.2 代入 H1-1b 得 \(M_u/\phi_bM_n = 1-0.1 = 0.9\)；要讓 H1-1a 在同一點也得到 0.9，
 彎矩項的係數必須是 \(0.8/0.9 = 8/9\)。所以 8/9 不是實驗值，是幾何約束的結果。</p>
 </details>
 
-<details><summary>Q9　為什麼規範用雙折線而不用真實的外凸曲線？（§6.1）</summary>
+<details data-k="09d6655f"><summary>Q9　為什麼規範用雙折線而不用真實的外凸曲線？（§6.1）</summary>
 <p>三個理由：① 雙折線在真實曲線<b>內側</b>，永遠偏保守；② 線性方程可直接代入求解未知量，不必解非線性；
 ③ 對 H 型斷面誤差在 5% 以內，工程上可接受。</p>
 </details>
 
-<details><summary>Q10　ASD 為什麼需要「穩定式」和「強度式」兩條？（§7.1）</summary>
+<details data-k="d9ca7837"><summary>Q10　ASD 為什麼需要「穩定式」和「強度式」兩條？（§7.1）</summary>
 <p>它們檢查不同位置。穩定式檢查構件<b>中段</b>（有 \(P\delta\) 放大，容許值 \(F_a\) 含挫屈折減）；
 強度式檢查構件<b>端部</b>（二階彎矩為零，但軸力容許值放寬為 \(0.6F_y\)，分母變大後彎矩項相對更吃重，可能反而更嚴）。
 LRFD 合併成一條，是因為 \(\phi_cP_n\) 與 \(\phi_bM_n\) 已各自吃進挫屈折減。</p>
 </details>
 
-<details><summary>Q11　直接分析法憑什麼可以令 \(K = 1.0\)？（§8.2）</summary>
+<details data-k="732833e6"><summary>Q11　直接分析法憑什麼可以令 \(K = 1.0\)？（§8.2）</summary>
 <p>因為 \(K\) 原本就是「二階效應 ＋ 初始不完美 ＋ 非彈性軟化」的替身。
 DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、假想水平力 \(0.002\alpha Y_i\)、剛度折減 \(0.8\tau_b\)），
 替身沒有必要再留著。演化方向是「把藏在 \(K\) 裡的假設一項項搬到分析裡明說」。</p>
 </details>
 
-<details><summary>Q12　強柱弱梁為什麼柱要扣軸壓、梁要乘 1.25？（§9.2）</summary>
+<details data-k="353512ac"><summary>Q12　強柱弱梁為什麼柱要扣軸壓、梁要乘 1.25？（§9.2）</summary>
 <p>這是能力設計的通則：<b>對希望先壞的構件（梁）高估其強度，對希望不壞的構件（柱）低估其強度。</b>
 柱同時受軸壓，軸力吃掉部分斷面強度（這就是 P-M 互制的另一種寫法）→ 剩餘彎矩容量要扣；
 梁的實際強度高於標稱值（材料超強＋應變硬化；我國併為 1.25，AISC 341 拆成 \(1.1R_y\)），若不放大，梁可能不會如你所願先降伏。兩邊都往保守走，破壞順序才有保障。</p>
@@ -2263,7 +2260,7 @@ DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、�
 <div class="lead">從 13 題中挑出彼此重疊最少、能練到最多<b>獨立技能</b>的 6 題（約占全單元一半）。
 選題邏輯：<b>練完之後，剩下 7 題你都知道該從哪裡下手。</b></div>
 
-<h3>① <a class="qlink" href="problems-view/SS-2013-4.html" target="_blank">SS-2013-4</a>（102 年，LRFD）— 二階效應的完整訓練<a class="pdfbtn" href="practice/SS-2013-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>① <a class="qlink" href="problems-view/SS-2013-4.html" target="_blank">SS-2013-4</a>（102 年，LRFD）— 二階效應的完整訓練<a class="pdfbtn" href="practice/SS-2013-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/Khlkt8AIymY" target="_blank" rel="noopener" title="B1B2放大法 無側撐鋼架（先自己寫過再看）">🎬 解題影片</a></h3>
 <div class="box">
 <b>為什麼選它</b>：本單元<b>唯一</b>把 \(M_{nt}\)／\(M_{lt}\) 拆解、對位圖查 \(K\)、\(P_{e1}\) 與 \(\sum P_{eK}\) 的差別、
 \(C_m\)、\(B_1\)、\(B_2\) 六件事一次考完的題目。它還逼你做兩次一階結構分析（阻止側移／純側移），
@@ -2274,7 +2271,7 @@ DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、�
 如果柱底改成固接（\(G=1\)），\(K\) 與 \(B_2\) 各往哪個方向變、變多少？
 </div>
 
-<h3>② <a class="qlink" href="problems-view/SS-2020-3.html" target="_blank">SS-2020-3</a>（109 年，LRFD）— 雙軸 P-M 完整流程＋兩個符號陷阱<a class="pdfbtn" href="practice/SS-2020-3-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>② <a class="qlink" href="problems-view/SS-2020-3.html" target="_blank">SS-2020-3</a>（109 年，LRFD）— 雙軸 P-M 完整流程＋兩個符號陷阱<a class="pdfbtn" href="practice/SS-2020-3-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/PnpkDSeDf6s" target="_blank" rel="noopener" title="梁柱雙軸互制（先自己寫過再看）">🎬 解題影片</a></h3>
 <div class="box">
 <b>為什麼選它</b>：雙軸彎矩 → 兩軸都要算 \(B_1\) 與 \(\phi_bM_n\)；
 還埋了本單元最惡毒的兩個陷阱：<b>\(M_1/M_2\) 的單／雙曲率判斷</b>（知識庫記載原解析曾誤判為雙曲率、後更正）
@@ -2286,7 +2283,7 @@ DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、�
 另外三個勘誤點：\(P_{e1}\) 依規範取 \(K = 1\)（不是題給的 1.8／1.2）、\(B_1\) 用台灣 (8.2-3)、弱軸 \(\phi_bM_{ny}\) 受 \(1.5F_yS_y\) 上限控制。
 </div>
 
-<h3>③ <a class="qlink" href="problems-view/SS-2003-4.html" target="_blank">SS-2003-4</a>（92 年，ASD）— ASD 全套，權重最高的一題<a class="pdfbtn" href="practice/SS-2003-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>③ <a class="qlink" href="problems-view/SS-2003-4.html" target="_blank">SS-2003-4</a>（92 年，ASD）— ASD 全套，權重最高的一題<a class="pdfbtn" href="practice/SS-2003-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/2DaVn2kLJQE" target="_blank" rel="noopener" title="雙軸梁柱ASD檢核（先自己寫過再看）">🎬 解題影片</a></h3>
 <div class="box">
 <b>為什麼選它</b>：ASD 雙軸互制的完整版 —— \(f_a/F_a\) 門檻判斷、\(C_{mx}\)／\(C_{my}\)、
 \(F'_{ex}\)／\(F'_{ey}\)、<b>穩定式與強度式兩條都要寫</b>。勘誤後確認柱頂為水平滾支承、柱底鉸接 ⇒ <b>有側撐構架</b>，兩端力偶同向 ⇒ <b>雙曲率 \(C_m = 0.2\)</b>，結果穩定式 0.595 OK、強度式 1.140 N.G.。
@@ -2299,7 +2296,7 @@ DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、�
 強度式為什麼分母是 \(0.6F_y\) 而不是 \(F_a\)？為什麼本題是強度式控制（提示：\(C_m = 0.2\) 把穩定式的彎矩項壓得很小）？
 </div>
 
-<h3>④ <a class="qlink" href="problems-view/SS-2011-1.html" target="_blank">SS-2011-1</a>（100 年，概念）— 觀念鏈題，投報率最高<a class="pdfbtn" href="practice/SS-2011-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>④ <a class="qlink" href="problems-view/SS-2011-1.html" target="_blank">SS-2011-1</a>（100 年，概念）— 觀念鏈題，投報率最高<a class="pdfbtn" href="practice/SS-2011-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/nKk8tQ8OdN4" target="_blank" rel="noopener" title="直接分析法（先自己寫過再看）">🎬 解題影片</a></h3>
 <div class="box">
 <b>為什麼選它</b>：計算量為零，但它是<b>整個穩定設計哲學的因果鏈</b>：
 二階 vs 一階、初始不完美的兩種模擬法、剛度折減的物理意義與啟動條件、1.6 係數的推導。
@@ -2310,7 +2307,7 @@ DAM 已經在分析中把這三件事全部顯式算過（顯式二階分析、�
 假想水平力為什麼是 \(0.002\) 倍的重力載重？剛度折減是「一律 0.8」還是「有條件」——兩層都要答到。
 </div>
 
-<h3>⑤ <a class="qlink" href="problems-view/SS-2022-1.html" target="_blank">SS-2022-1</a>（111 年，LRFD）— 需要自己建立斷面性質的近年題<a class="pdfbtn" href="practice/SS-2022-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>⑤ <a class="qlink" href="problems-view/SS-2022-1.html" target="_blank">SS-2022-1</a>（111 年，LRFD）— 需要自己建立斷面性質的近年題<a class="pdfbtn" href="practice/SS-2022-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/fpS1AflKLXs" target="_blank" rel="noopener" title="箱形梁柱檢核（先自己寫過再看）">🎬 解題影片</a></h3>
 <div class="box">
 <b>為什麼選它</b>：箱形柱 → 斷面性質要<b>自己算</b>（\(A\)、\(I\)、\(S\)、\(Z\)、\(r\)），
 寬厚比要判斷<b>局部挫屈</b>（且淨寬 \(b = B-2t\) 是獨立陷阱），

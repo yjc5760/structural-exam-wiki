@@ -2813,3 +2813,18 @@ $T = \tfrac12 \times 15.63 \times 22.5 \times 30 = 5{,}275.125 \to \mathbf{5{,}2
 - **怎麼驗證**：新增 21 支 `verify_RC-YYYY-N.py`，連同既有共 45 支全部 MISMATCHES: 0；改動的圖重產並目視。
 - **同步下游**：problems-view 65 頁；講義 U1-1、U1-2、U3-2、U3-3；教科書 U1-1、U2-1、U3-2、U3-3；單元總覽 U1-1、U2-1、U3-2、U3-3；閃卡 U3-2、U3-3；methods `moment-magnifier-method`、`effective-inertia-deflection`；`question_index.json` 的 `codeClauses` 與標籤；`clause_texts` 補 18.3.4.2、25.7.2.3；熱圖、儀表板、`kb/`；PDF 重印。
 - **狀態**：RC-2023-2 由 verified 退回 unverified，全科 verified 0 題；ledger 未動。
+
+## [2026-12-27] FLASHCARD-REVIEW | 7 份閃卡複習功能升級
+
+- 依使用者貼上的五科閃卡檢視報告處理；7 份 119 張卡片的問題、答案、理由內容不變，只統一數學式排版。
+- 資料檔加兩個選填欄位：`sec`（每張卡對應的教科書章節，119 張都有）、`hint`（推導起點提示，純記憶的規定不加）。
+- 頁面：題號連題目頁、忘了／猶豫／秒答自評與間隔複習、到期與弱卡篩選、清單速覽、速讀版與默寫卷列印、手機操作列、深淺色、進度碼。舊的「記住了」紀錄自動換算，舊鍵保留。
+- 新增 `study/flashcards-RC-review.html`（全科混考）；`start.html` 顯示各冊已熟與到期張數。
+- `build_flashcards.py --repo RC --all --check` 無 ✗、無 ⚠。未 commit。
+
+## [2026-12-27] LECTURE-REVIEW | 7 份觀念講義閱讀功能升級
+- 起因：使用者貼上講義檢視報告，三批建議逐項核對後處理（講義不做深色模式為使用者決定）。
+- 頁面：左側目錄與閱讀進度、`§x.y` 可點、⚡ 急救版、手算範例遮罩、自測與精選題打卡、限時 25 分鐘計時、考點表篩選、點圖放大、接續上次、進度碼；導覽列與精選題補上影片連結。進度只存在瀏覽器（`ew_lec_v1`），與閃卡紀錄分開。
+- `RC-U1-1` 35 個指向舊閱讀器 `#md=` 的題號改連題目頁。
+- 共用樣式與功能改以 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 為正本，由 `add_material_links.py` 同步到 `study/assets/`；`start.html` 顯示各講義進度與急救版入口。
+- 驗證：7 份以瀏覽器開啟無錯誤、無公式錯誤、無橫向溢出；新舊 HTML 重印比對，頁數與文字相同，現有 PDF 不必重印。未 commit。

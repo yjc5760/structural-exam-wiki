@@ -268,3 +268,18 @@
 
 ## 2026-12-25 規範版本規則補例：考卷印的 Ec 舊式也改用現行式（使用者決定）
 - `CLAUDE.md`「規範版本」加例：考卷印 $E_c=15{,}000\sqrt{f'_c}$ → 用 112 年版 §19.2.2.1(b) 的 $12{,}000\sqrt{f'_c}$；考卷直接給 $E_c$ 或 $n$ 的數值則照用。RC 7 題同步更正（5 題答案改變），見 `RC/wiki/queries/log.md` ERRATA。未 commit。
+
+## 2026-12-27 五科閃卡複習功能升級（使用者貼上檢視報告，三批全做；FLASHCARD-REVIEW）
+- `flashcards_template.html` 改版：題號連結、三段自評（忘了同輪再考、猶豫 1 天、秒答 1／3／7／14 天）、整卡點擊與滑動、手機底部操作列、清單速覽、速讀版與默寫卷列印、深淺色、接續上次、進度碼。
+- 新增 `flashcards_store.js`（進度讀寫唯一正本，localStorage `ew_fc_v2`，以題目文字的代碼辨識卡片）與 `flashcards_legacy.json`（改版前卡序，只供換算舊紀錄，不可更新）。
+- `build_flashcards.py`：新欄位 `hint`、`sec`、`id`；每科多產一頁 `flashcards-XX-review.html`；寫檔時整科一起重產；排版檢查加強。沒有另寫 `build_flashcards_review.py`，避免混考頁忘了重產。
+- `build_start.py`：起點頁顯示每冊「已熟／到期」與全科混考入口。`study_links.py` 加閃卡清單與卡片代碼。
+- 深淺色切換只在閃卡頁；其他教材圖檔顏色固定，維持淺色（使用者先前決定）。
+- `skills/unit-flashcards` 同步並重新打包。未 commit。
+
+## 2026-12-27 五科觀念講義閱讀功能升級（使用者貼上檢視報告；LECTURE-REVIEW）
+- 37 份講義加入：左側目錄與閱讀進度、`§x.y` 可點、⚡ 急救版、手算範例遮罩、自測與精選題打卡、限時 25 分鐘計時、考點表篩選、點圖放大、接續上次、進度碼；導覽列加觀念影片，精選題加「🎬 解題影片」。
+- 新增 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 為唯一正本，由 `add_material_links.py` 同步到各科 `study/assets/`（原本五科各一份 lecture.css，內容已有出入）。進度存 localStorage `ew_lec_v1`，與閃卡的 `ew_fc_v2` 分開。
+- `RC-U1-1` 35 個指向舊閱讀器 `#md=` 的題號改連題目頁。`build_start.py`、`study_links.py`：起點頁顯示每份講義的進度與急救版入口。
+- 講義不做深色模式（使用者決定）。內容文字與 PDF 不變，不必重印。
+- `skills/unit-lecture`、`exam-start-page`、`unit-flashcards` 同步並重新打包。未 commit。

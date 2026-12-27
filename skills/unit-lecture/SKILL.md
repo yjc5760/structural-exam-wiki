@@ -366,66 +366,41 @@ cp /tmp/v/node_modules/katex/dist/fonts/*.woff2 $D/fonts/     # 只複製 woff2�
 
 驗收時以瀏覽器數 `.katex-error`，必須為 0（Step 5.4 的腳本會印出）。
 
-### 版面 CSS（house style，沿用以維持六科一致）
+### 版面 CSS 與閱讀功能（共用檔，不要貼進頁面）
 
-```css
-:root{--ac:#1565c0;--ac2:#e3f2fd;--tension:#2e7d32;--tension2:#e8f5e9;
---comp:#c62828;--comp2:#ffebee;--warn:#ef6c00;--warn2:#fff3e0;
---key:#6a1b9a;--key2:#f3e5f5;--bg:#f7f9fb;--card:#fff;--ink:#263238;--mut:#607d8b;--bd:#dfe6ea}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
-background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px}
-header{background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:34px 26px}
-header h1{margin:0 0 8px;font-size:1.6em}header .sub{opacity:.9;font-size:.93em;margin:0}
-header .meta{margin-top:12px;font-size:.82em;opacity:.8}
-nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--bd);
-padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-nav a{text-decoration:none;color:var(--ac);font-size:.85em;padding:4px 11px;border-radius:14px;background:var(--ac2)}
-nav a:hover{background:var(--ac);color:#fff}
-main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
-section{margin-bottom:46px}
-h2{font-size:1.32em;border-left:6px solid var(--ac);padding-left:12px;margin:44px 0 18px;line-height:1.4}
-h3{font-size:1.08em;margin:30px 0 10px;color:#0d47a1}
-h4{font-size:.99em;margin:20px 0 8px;color:#37474f}
-.lead{font-size:1.03em;background:#fff;border:1px solid var(--bd);border-left:5px solid var(--ac);
-border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:16px 18px;margin:16px 0}
-.why{background:var(--key2);border:1px solid #ce93d8;border-left:5px solid var(--key);
-border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
-.why b:first-child{color:var(--key)}
-.trap{background:var(--warn2);border:1px solid #ffcc80;border-left:5px solid var(--warn);
-border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
-.trap b:first-child{color:#e65100}
-.tens{background:var(--tension2);border:1px solid #a5d6a7;border-left:5px solid var(--tension);
-border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
-.comp{background:var(--comp2);border:1px solid #ef9a9a;border-left:5px solid var(--comp);
-border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
-.fig{background:#fff;border:1px solid var(--bd);border-radius:11px;padding:16px 14px 10px;margin:20px 0;overflow-x:auto}
-.fig>svg{display:block;margin:0 auto;max-width:100%;height:auto}
-.fig .cap{font-size:.85em;color:var(--mut);text-align:center;margin-top:10px;line-height:1.6}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9em;background:#fff}
-th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#eceff1;font-weight:600}
-tbody tr:nth-child(even){background:#fafcfd}
-ul,ol{margin:10px 0 10px 4px;padding-left:22px}li{margin:5px 0}
-.pill{display:inline-block;font-size:.76em;padding:2px 8px;border-radius:10px;margin-right:4px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}}
-details{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:10px 14px;margin:12px 0}
-summary{cursor:pointer;font-weight:600;color:var(--ac)}
-details p{border-left:3px solid #e0e0e0;padding-left:12px;margin:8px 0;color:#37474f}
-.qlink{color:#1565c0;text-decoration:none;border-bottom:1px dotted #90caf9;font-weight:600}
-.katex-display{margin:14px 0!important;overflow-x:auto;overflow-y:hidden}
-footer{text-align:center;color:var(--mut);font-size:.83em;padding:26px;border-top:1px solid var(--bd)}
-```
+樣式與互動功能各只有一份正本，都在根目錄 `scripts/`：
 
-> ⚠️ 一定是 `.fig>svg`（子選擇器），**不可寫成 `.fig svg`**：後者會把圖說裡 KaTeX 根號的 SVG
+| 正本 | 內容 | 同步到 |
+|------|------|--------|
+| `scripts/lecture.css` | 版面、方塊配色、手機版、閱讀介面、列印規則 | `XX/study/assets/lecture.css` |
+| `scripts/lecture_store.js` | 進度讀寫（localStorage `ew_lec_v1`、進度碼），起點頁也用同一份 | `XX/study/assets/lecture.js`（前半） |
+| `scripts/lecture_app.js` | 目錄、§ 連結、急救版、範例遮罩、自測與精選題打卡、計時、表格篩選、點圖放大 | `XX/study/assets/lecture.js`（後半） |
+
+- 要改樣式或功能只改 `scripts/` 的正本，再對五科各跑一次 `python3 scripts/add_material_links.py XX`；不要改 `study/assets/` 的副本。
+- 新講義的 `<head>` 不用貼樣式：腳本會補上 `lecture.css`、`lecture.js` 與本頁資料 `lec-data`。頁內 `<style>` 只寫該頁特有的規則。
+- 新增的介面元素一律帶 class `lx`，列印時不會出現；`lecture.js` 在列印狀態下直接結束，PDF 不受影響。
+- 講義不加深色模式（使用者 2026-12-27 決定）。
+
+> ⚠️ 圖的樣式一定是 `.fig>svg`（子選擇器），**不可寫成 `.fig svg`**：後者會把圖說裡 KaTeX 根號的 SVG
 > 也變成 `display:block`，根號整個消失（SS-U1-2、U1-3 與 SD 三份講義都中過）。
-> 若另外寫了 `svg text{font-family:…}`，要改成 `svg text:not([font-family])`，
+> 若頁內另外寫了 `svg text{font-family:…}`，要改成 `svg text:not([font-family])`，
 > 否則會蓋掉 SVG 內指定的數學字型。
 
 用途約定：`.why` 紫＝為什麼／物理直覺；`.trap` 橘＝陷阱；`.lead` 藍＝該節主張；
-`.box` 白＝手算範例；`.tens`/`.comp` 綠/紅＝成對概念的兩側。
+`.box` 白＝手算範例；`.chain` 灰＝因果鏈；`.tens`/`.comp` 綠/紅＝成對概念的兩側。
+
+### 閱讀功能靠這些寫法辨認內容（必守）
+
+`lecture.js` 不需要在本文加標記，但要認得出結構；寫法不對，該功能就會漏掉那一段：
+
+| 功能 | 需要的寫法 |
+|------|-----------|
+| 目錄、接續上次、`§x.y` 可點 | 每節 `<section id="sN">`＋`<h2>`；小節標題以節號開頭（`<h3>4.2 …`）。引用寫 `§4.2`；引用別份講義寫「SS-U1-2 §4.2」；引用規範條文時在 § 前寫出規範名稱，才不會被當成本頁節號 |
+| ⚡ 急救版 | 只留 `.lead`、`.trap`、因果鏈（`.chain` 或以「因果鏈」開頭的段落）、流程圖、陷阱總表、自我檢測；考點對照表與精選題的 `<h2>` 要含「對照」「精選」或「★」 |
+| 範例遮罩 | 手算範例放 `.box`，標題含「範例」或「手算」；已知條件寫成第一段，以「題設：」或「條件：」開頭，後面一步一段 |
+| 自測打卡 | 自我檢測每題一個 `<details>`，題目放 `<summary>`。`data-k` 由腳本補；**題目改字時保留原本的 `data-k`**，否則使用者那一題的紀錄會消失 |
+| 精選題打卡、計時、解題影片 | 每題標題用 `.qlink` 連題目頁；`a.pdfbtn` 連 `practice/XX-YYYY-N.pdf`。「🎬 解題影片」由腳本依 `start-links.json` 補 |
+| 考點表篩選 | 表格有「年」或題號欄，8 列以上才出現篩選；SS 的 LRFD／ASD、RC 的 USD／WSD 由表內文字判斷 |
 
 ### 分段寫檔
 
@@ -463,10 +438,10 @@ footer{text-align:center;color:var(--mut);font-size:.83em;padding:26px;border-to
    style="background:#eceff1;color:#455a64">🖨️ 本頁 PDF</a>
 ```
 
-   教科書、閃卡連結、本文題號連結與手機版樣式不必手寫：跑 `python3 scripts/add_material_links.py XX`，
-   會依 `start-links.json` 補上（檔案存在才加；可重複執行）。
-   五科講義的共用樣式各在 `XX/study/assets/lecture.css`（2026-12-25 起），新講義 `<link>` 它，
-   頁內 `<style>` 只寫該頁特有的規則；列印 PDF 時要連同這個檔一起帶到容器。
+   教科書、閃卡、觀念影片連結，本文題號連結，精選題的解題影片鈕，共用樣式與閱讀功能都不必手寫：
+   跑 `python3 scripts/add_material_links.py XX`，會依 `start-links.json` 補上（檔案存在才加；可重複執行，`--check` 只檢查）。
+   之後跑 `python3 scripts/build_start.py --repo XX`，起點頁才會顯示這份講義的進度與急救版入口。
+   列印 PDF 時要把整個 `XX/study/assets/` 一起帶到容器。
    內嵌 SVG 的曲線取樣點多時，跑 `python3 scripts/svg_slim.py <講義.html>` 縮小檔案（外觀不變，可重複執行）。
 
 2. **單元總覽 → 講義**：`scripts/build_unit_page.py` 會自動偵測 `lecture-XX-Un-m.html`，
@@ -775,10 +750,13 @@ print('PDF ->', PDF)
    全檔沒有「速查頁」字樣，且 PDF 版沒有殘留 nav。
 7. **題號連結渲染**：依 Step 7「題號連結」小節的驗證清單逐項核對
    （無 `@@MATH` 殘留、圖片路徑存在、無 `.md` 連結殘留）。
-8. **寫 log**：在 `<REPO>/wiki/queries/log.md` 追加一筆（只可 append），寫明**改了什麼、為什麼錯、怎麼驗證的**、
+8. **閱讀功能**：跑過 `add_material_links.py XX` 後在瀏覽器開講義（桌面與手機寬度各一次），主控台不得有錯誤；
+   點一個 `§x.y`、開關 ⚡ 急救版與範例遮罩、自測與精選題各打一次卡再重新整理，確認都有作用。
+   遮罩開著時，題設要看得到、算式要被遮住。
+9. **寫 log**：在 `<REPO>/wiki/queries/log.md` 追加一筆（只可 append），寫明**改了什麼、為什麼錯、怎麼驗證的**、
    腳本位置、PDF 是否已重出、有哪些「觀察到但未改動、待使用者決定」的事項（例如題解正本與規範不符）。
    講義 footer 加一行改版日期與摘要。
-9. **交付**：把講義直接寫進該科資料夾；回覆中列出**所有動到的檔案路徑**，git commit 由使用者自己做。
+10. **交付**：把講義直接寫進該科資料夾；回覆中列出**所有動到的檔案路徑**，git commit 由使用者自己做。
 
 ---
 
@@ -798,7 +776,7 @@ print('PDF ->', PDF)
    圖號依節次編，新增圖在 log 列出。
 4. **備份**：改動前留 `.bak`（確認 `.gitignore` 已排除），或確認 git 有乾淨的上一版。
 5. **CSS 檢查**：`.fig svg` → `.fig>svg`（見 Step 7）。
-6. **PDF 重出**（Step 8），**驗證**（Step 9），**寫 log 與交付**（Step 9 第 8–9 項）。
+6. **PDF 重出**（Step 8），**驗證**（Step 9），**寫 log 與交付**（Step 9 第 9–10 項）。
 
 ---
 

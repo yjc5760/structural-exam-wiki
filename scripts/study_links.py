@@ -6,8 +6,11 @@
 add_material_links 匯入，本身不執行。連結一律讀 XX/study/data/start-links.json（與起點頁同一份），檔案存在才回傳。
 root 是科目資料夾（如 SS/）；回傳的站內路徑以 study/ 為基準。
 """
-import json, re
+import hashlib, json, re
+from functools import lru_cache
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 
 def units(root):
@@ -78,11 +81,13 @@ _SHORT = re.compile(r"(?<![A-Za-z0-9/_.–—~〜-])((?:19|20)\d{2}-\d{1,2})(?![
 _CHAIN = re.compile(r"([A-Z]{2})-\d{4}-\d+(?:[ 、,，／/與和及]+\d{4}-\d+)*[ 、,，／/與和及]+$")
 
 
-def link_ids(html, root, attrs=""):
-    """正文裡的純文字題號 → problems-view 連結；題目頁不存在就不連。回傳 (新 HTML, 連結數)。可重複執行"""
+def link_ids(html, root, attrs="", short_ids=None):
+    """正文裡的純文字題號 → problems-view 連結；題目頁不存在就不連。回傳 (新 HTML, 連結數)。可重複執行。
+    short_ids：短題號要不要連；None 時依 SHORT_ID（閃卡的短題號一律是本科，傳 True）"""
     root = Path(root).resolve()
     pv, n, subj = root / "study/problems-view", [0], root.name
     have = {p.stem for p in pv.glob("*.html")}
+    use_short = subj in SHORT_ID if short_ids is None else short_ids
 
     def link(qid, text):
         n[0] += 1
@@ -100,7 +105,7 @@ def link_ids(html, root, attrs=""):
 
     def one(a, b):
         t = html[a:b]
-        if subj in SHORT_ID:
+        if use_short:
             seg[0] = a
             t = _SHORT.sub(short, t)  # 完整題號的年份前面是「-」，不會被這條吃到
         return _ID.sub(full, t)
@@ -111,3 +116,56 @@ def link_ids(html, root, attrs=""):
         at = m.end()
     out.append(one(at, len(html)))
     return "".join(out), n[0]
+
+
+# ---------- 閃卡：卡片代碼與各冊清單（2026-12-27 起；build_flashcards、build_start 共用） ----------
+def card_id(card):
+    """卡片代碼（瀏覽器進度的鍵）：題目去掉 LaTeX 排版與標點後的雜湊，所以補 $、改空格不會變。
+    題目真的改字又是同一張卡時，在資料檔加 "id": "<舊代碼>" 留住既有紀錄"""
+    if card.get("id"):
+        return card["id"]
+    s = card["q"].replace("\\tfrac", "\\frac")
+    s = re.sub(r"\\(text|mathrm|operatorname|left|right|[,;! ])", "", s)
+    s = re.sub(r"[\s$\\{}_^,.，、。；;：:？?！!（）()「」]", "", s)
+    return hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
+
+
+@lru_cache(maxsize=None)
+def flashcard_decks(root):
+    """本科各冊閃卡，照起點頁的單元順序：[{"k": 冊名, "t": 標題, "ids": [...], "old": 舊索引對照（與 ids 相同就省略）}]"""
+    root = Path(root)
+    p = HERE / "flashcards_legacy.json"
+    legacy = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    files = {f.stem: f for f in sorted((root / "study/data").glob("flashcards-*.json"))}
+    order = [h.rsplit("/", 1)[-1][:-5] for u in units(root) for _, h in u.get("flashcards") or []]
+    out = []
+    for k in [x for x in dict.fromkeys(order) if x in files] + [x for x in files if x not in order]:
+        d = json.loads(files[k].read_text(encoding="utf-8"))
+        deck = {"k": k, "t": f"{d['unit']} {d.get('part', '')}".strip(), "ids": [card_id(c) for c in d["cards"]]}
+        if legacy.get(k) and legacy[k] != deck["ids"]:
+            deck["old"] = legacy[k]
+        out.append(deck)
+    return out
+
+
+# ---------- 講義進度（2026-12-27 起；add_material_links、build_start 共用） ----------
+def lecture_meta_of(html):
+    """一份講義的 {"q": 自我檢測代碼, "x": 精選題號（有練習卷按鈕的題）}"""
+    return {"q": re.findall(r'<details[^>]* data-k="([^"]+)"', html),
+            "x": list(dict.fromkeys(re.findall(r'<a class="pdfbtn" href="practice/([A-Z]{2}-\d{4}-\d+)-practice', html)))}
+
+
+def lecture_meta(root):
+    """{單元: {"q": [...], "x": [...], "n": {節 id: 導覽列短名}}}，供起點頁顯示進度"""
+    out = {}
+    for p in sorted((Path(root) / "study").glob("lecture-*.html")):
+        t = p.read_text(encoding="utf-8")
+        nav = re.search(r"<nav\b.*?</nav>", t, re.S)
+        names = re.findall(r'<a href="#(s\d+[a-z]?)"[^>]*>(.*?)</a>', nav.group(0), re.S) if nav else []
+        out[p.stem[8:]] = {**lecture_meta_of(t), "n": {k: re.sub(r"<[^>]+>|\s+", " ", v).strip() for k, v in names}}
+    return out
+
+
+def js(obj):
+    """嵌進 <script> 的 JSON"""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

@@ -2691,3 +2691,18 @@ $P \to \infty$ 而溢出 925 處，改為只畫 $P \ge 0.45P_a$ 的視窗後解�
 - **下游同步**：題目頁、`lecture-SM-U1-4`、`lecture-SM-U3-3`、`textbook-SM-U3-3` ch4、`unit-SM-U1-5`、`unit-SM-U3-3`（html／pdf）、`dashboard-data.js`、`kb/`。
 - **怎麼驗證**：新增 `verify_SM-2008-4／2011-4／2016-3／2020-1／2020-2／2025-3.py`，都是 MISMATCHES: 0；重繪的圖逐張看過。
 - `verificationStatus`、題目正本、ledger 未動，未 commit。
+
+## [2026-12-27] FLASHCARD-REVIEW | 8 份閃卡複習功能升級
+
+- 依使用者貼上的五科閃卡檢視報告處理；8 份 123 張卡片的問題、答案、理由內容不變，只統一數學式排版。
+- 更正兩張卡的公式顯示：`SM-U1-5` 第 13 張、`SM-U3-1` 第 2 張的 $\sqrt{\text{OCR}}$，原本根號只蓋到 O。
+- 資料檔加兩個選填欄位：`sec`（每張卡對應的教科書章節，123 張都有）、`hint`（推導起點提示，純記憶的規定不加）。
+- 頁面：題號連題目頁、忘了／猶豫／秒答自評與間隔複習、到期與弱卡篩選、清單速覽、速讀版與默寫卷列印、手機操作列、深淺色、進度碼。舊的「記住了」紀錄自動換算，舊鍵保留。
+- 新增 `study/flashcards-SM-review.html`（全科混考）；`start.html` 顯示各冊已熟與到期張數。
+- `build_flashcards.py --repo SM --all --check` 無 ✗、無 ⚠。未 commit。
+
+## [2026-12-27] LECTURE-REVIEW | 11 份觀念講義閱讀功能升級
+- 起因：使用者貼上講義檢視報告，三批建議逐項核對後處理（講義不做深色模式為使用者決定）。
+- 頁面：左側目錄與閱讀進度、`§x.y` 可點、⚡ 急救版、手算範例遮罩、自測與精選題打卡、限時 25 分鐘計時、考點表篩選、點圖放大、接續上次、進度碼；導覽列與精選題補上影片連結。進度只存在瀏覽器（`ew_lec_v1`），與閃卡紀錄分開。
+- 共用樣式與功能改以 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 為正本，由 `add_material_links.py` 同步到 `study/assets/`；`start.html` 顯示各講義進度與急救版入口。
+- 驗證：11 份以瀏覽器開啟無錯誤、無公式錯誤、無橫向溢出；新舊 HTML 重印比對，頁數與文字相同，現有 PDF 不必重印。未 commit。

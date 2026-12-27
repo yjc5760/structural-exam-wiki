@@ -63,7 +63,7 @@ XX/raw/json/question_index.json                  ──→ XX/dashboard-data.js�
                                                  ──→ XX/study/unit-XX-Un-m.html（scripts/build_unit_page.py，資料 XX/study/data/unit-*.json）
                                                  ──→ XX/study/frequency-XX.html（scripts/build_frequency.py）
 XX/study/data/start-links.json                   ──→ XX/start.html（scripts/build_start.py）
-XX/study/data/flashcards-*.json                  ──→ XX/study/flashcards-*.html（scripts/build_flashcards.py；純文字閃卡，2026-12-05 起）
+XX/study/data/flashcards-*.json                  ──→ XX/study/flashcards-*.html（scripts/build_flashcards.py；純文字閃卡，2026-12-05 起；同時產生全科混考頁 flashcards-XX-review.html）
 XX/raw/solutions/ ＋ question_index              ──→ XX/study/lecture-*、textbook-*（講義，Cowork 維護）
 Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wiki/queries/（直接存入）
 變更紀錄                                         ──→ XX/wiki/queries/log.md（append only）
@@ -119,9 +119,11 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── build_unit_page.py ＋ unit_page_template.html ← 單元總覽
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
-│   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡
+│   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡與全科混考頁
+│   ├── flashcards_store.js     ← 閃卡進度讀寫（嵌進閃卡頁與起點頁，唯一正本）；flashcards_legacy.json 是舊紀錄換算用的凍結卡序，不可更新
 │   ├── build_textbook.py       ← 教科書組裝（各 textbook-XX-Un-m/build.py 是薄殼，呼叫本檔）
-│   ├── add_material_links.py   ← 講義補教科書／閃卡連結、題號連結與手機樣式（依 start-links.json）
+│   ├── add_material_links.py   ← 講義補教材／影片連結、題號連結，並把下面三個正本同步到各科 study/assets/（依 start-links.json）
+│   ├── lecture.css ＋ lecture_store.js ＋ lecture_app.js ← 講義共用樣式、進度讀寫、閱讀功能的唯一正本（不改 study/assets/ 的副本）
 │   ├── print_pdf.py ＋ compress_pdf.py ← 教材列印 A4 PDF、無損壓縮（需在有 playwright、pymupdf 的環境跑）
 │   ├── audit_classification.py ← 主副分類稽核
 │   ├── build_kb_index.py       ← 五科知識索引（kb/）＋題目瀏覽頁信任標章

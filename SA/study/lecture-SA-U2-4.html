@@ -9,15 +9,11 @@
 <script defer src="assets/katex/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 <link rel="stylesheet" href="assets/lecture.css">
+<script src="assets/lecture.js"></script>
+<script type="application/json" id="lec-data">{"u":"SA-U2-4","s":"SA","x":["SA-2025-1","SA-2015-4","SA-2018-2","SA-2013-4","SA-2025-4"],"y":2026,"l":["SA-U1-2","SA-U1-3","SA-U2-1","SA-U2-3","SA-U2-4","SA-U3-2"]}</script>
 <style>
 header{background:linear-gradient(135deg,#004d40,#00695c 60%,#26a69a);color:#fff;padding:34px 26px}
 </style>
-<style id="pdfbtn-css">a.pdfbtn{display:inline-block;margin-left:8px;padding:1px 8px;font-size:.8em;font-weight:600;color:#fff!important;background:#e65100;border-radius:4px;text-decoration:none;vertical-align:middle;white-space:nowrap}a.pdfbtn:hover{background:#bf360c}@media print{a.pdfbtn{display:none}}</style>
-<style id="mobile-css">/* 手機：導覽列改單列左右滑、寬表格與長算式自己捲動；限 screen，不影響列印（2026-12-23） */
-@media screen and (max-width:760px){nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch}nav a{flex:0 0 auto;white-space:nowrap}
-main table{display:block;overflow-x:auto;max-width:100%}.katex-display{max-width:100%}.fig{overflow-x:auto}.fig>svg{min-width:560px}
-main p,main li,summary{overflow-wrap:anywhere}.katex{position:relative}main div{min-width:0}
-main h2 .katex,main h3 .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}</style>
 </head>
 <body>
 <style>@media print{#start-backlink{display:none}}</style><div id="start-backlink" style="font:14px/1.6 'Noto Sans TC',system-ui,sans-serif;padding:8px 16px;background:#2f4a5e;color:#fff"><a href="../start.html" style="color:#fff;text-decoration:none">← 從這裡開始（SA 學習路徑）</a></div>
@@ -49,6 +45,7 @@ main h2 .katex,main h3 .katex{display:inline-block;max-width:100%;overflow-x:aut
   <!--materials-->
   <a href="textbook-SA-U2-4.html" style="background:#e8f5e9;color:#2e7d32">📗 教科書</a>
   <a href="flashcards-SA-U2-4.html" style="background:#fff3e0;color:#e65100">🃏 閃卡</a>
+  <details><summary>🎬 觀念影片（7 集）</summary><div><a href="https://youtu.be/Af4vjbYiyOg" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：矩陣分析法：核心觀念</a><a href="https://youtu.be/C2HNiqewt1I" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：矩陣分析法：元素勁度矩陣</a><a href="https://youtu.be/J1KcmhempJU" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：矩陣分析法：座標轉換與整體組裝</a><a href="https://youtu.be/Jexka7hNMds" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：矩陣分析法：等值節點載重與非載重效應</a><a href="https://youtu.be/wFiItYiRwUw" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：矩陣分析法：靜態濃縮與全景SOP</a><a href="https://youtu.be/44s1toF96yk" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：位移法三兄弟</a><a href="https://youtu.be/mEDywrFaFfo" target="_blank" rel="noopener" style="background:#ffebee;color:#b71c1c">🎬 觀念動畫：靜態凝縮</a></div></details>
   <!--/materials-->
 <a href="unit-SA-U2-4.html" title="單元總覽：考什麼、公式給／背、每題要背哪幾條" style="background:#e3f2fd;color:#1565c0">🧭 U2-4 單元總覽</a>
 <a href="lecture-SA-U2-4.pdf" target="_blank" style="background:#eceff1;color:#455a64">🖨️ 本頁 PDF</a>
@@ -787,40 +784,40 @@ $$k=K_{33}-7.2\frac{EI}{L^3}=24\frac{EI}{L^3}-7.2\frac{EI}{L^3}=16.8\frac{EI}{L^
 
 <p class="lead">先自己講一遍再展開。講不出來的直接回去看對應節次 —— 那就是你的破口。</p>
 
-<details><summary>1. 為什麼位移法（矩陣法）比力法更適合電腦？</summary>
+<details data-k="7133818b"><summary>1. 為什麼位移法（矩陣法）比力法更適合電腦？</summary>
 <p>力法要人為挑選「哪幾個是多餘力」，這個選擇沒有唯一解、無法程式化；位移法的未知量是自由度，是「數出來」的，規則完全機械化。此外位移在節點上是唯一值，力則是每根桿各一組。（§0）</p></details>
 
-<details><summary>2. \(K_{ij}\) 的定義是什麼？為什麼一定要「鎖住其他自由度」？</summary>
+<details data-k="a5dced1c"><summary>2. \(K_{ij}\) 的定義是什麼？為什麼一定要「鎖住其他自由度」？</summary>
 <p>令第 j 個自由度位移為 1、其餘為 0 時，第 i 個自由度上必須施加的力。必須鎖住，是因為勁度是「阻抗」，阻抗大小取決於周圍的約束程度；不鎖住就沒有明確定義。這也是後面固端力必須存在的理由。（§1 §6）</p></details>
 
-<details><summary>3. 為什麼 \([K]\) 一定對稱？</summary>
+<details data-k="d95f7cb1"><summary>3. 為什麼 \([K]\) 一定對稱？</summary>
 <p>Maxwell–Betti 互易定理：線彈性系統中，第一組力對第二組位移作的功等於第二組力對第一組位移作的功。手算完組裝一定要檢查這件事。（§1）</p></details>
 
-<details><summary>4. \(\det[K]=0\) 代表你算錯了嗎？</summary>
+<details data-k="f9ef5a2a"><summary>4. \(\det[K]=0\) 代表你算錯了嗎？</summary>
 <p>不一定。它代表結構在該組自由度下是<b>幾何不穩定</b>（機構），也可能是自由度取錯（例如漏了約束、或把不獨立的自由度列成獨立）。先檢查結構穩定性，再檢查自由度。（§1 §4）</p></details>
 
-<details><summary>5. \(12EI/L^3\)、\(6EI/L^2\)、\(4EI/L\)、\(2EI/L\) 分別是什麼實驗量到的？</summary>
+<details data-k="a61f7748"><summary>5. \(12EI/L^3\)、\(6EI/L^2\)、\(4EI/L\)、\(2EI/L\) 分別是什麼實驗量到的？</summary>
 <p>前兩個來自「一端單位下沉、兩端不准轉」：需要的剪力 \(12EI/L^3\)、兩端要出的彎矩 \(6EI/L^2\)。後兩個來自「一端轉 1 弧度、不准移動」：近端 \(4EI/L\)、遠端 \(2EI/L\)（比值 1/2 就是傳遞係數）。（§3）</p></details>
 
-<details><summary>6. 為什麼桁架元素的勁度矩陣是 \(\frac{EA}{L}\begin{bmatrix}c^2&cs\\cs&s^2\end{bmatrix}\)，而不是別的形狀？</summary>
+<details data-k="c7b8c530"><summary>6. 為什麼桁架元素的勁度矩陣是 \(\frac{EA}{L}\begin{bmatrix}c^2&cs\\cs&s^2\end{bmatrix}\)，而不是別的形狀？</summary>
 <p>投影兩次：位移投影到桿軸得伸長 \(e=cu+sv\)，虎克定律給 \(N=(EA/L)e\)，軸力再投影回 x、y 得 \((cN,sN)\)。合起來就是 \((EA/L)\,\mathbf{n}\mathbf{n}^T\)，秩為 1。（§4）</p></details>
 
-<details><summary>7. 「忽略軸向變形」在自由度上到底做了什麼？</summary>
+<details data-k="84ba09a8"><summary>7. 「忽略軸向變形」在自由度上到底做了什麼？</summary>
 <p>它是幾何約束：每根桿兩端沿桿軸方向的位移必須相同。這會沿著桿件鏈式傳遞，讓多個節點的位移合併或直接歸零。<a class="qlink" target="_blank" href="problems-view/SA-2018-2.html">SA-2018-2</a> 靠它把潛在的 5 個自由度壓成 3 個。（§2）</p></details>
 
-<details><summary>8. 為什麼跨間載重要先算固端力再反號？</summary>
+<details data-k="9ebe6cc9"><summary>8. 為什麼跨間載重要先算固端力再反號？</summary>
 <p>因為勁度矩陣是在「節點全鎖」的狀態下量出來的。要把載重效應和矩陣放在同一個基準上，必須先算「鎖住時載重造成什麼」（固端力），再把節點上多出的不平衡力反號釋放。兩個狀態相加才是真實答案。（§6）</p></details>
 
-<details><summary>9. 為什麼回代時 \(\{f\}=[k]\{d\}+\{f_F\}\) 不能漏掉 \(\{f_F\}\)？</summary>
+<details data-k="71824b52"><summary>9. 為什麼回代時 \(\{f\}=[k]\{d\}+\{f_F\}\) 不能漏掉 \(\{f_F\}\)？</summary>
 <p>\([k]\{d\}\) 只是「放開」那一階段新增的內力，跨間載重的效應全部藏在 \(\{f_F\}\) 裡。漏掉它等於把載重從題目裡刪掉。<a class="qlink" target="_blank" href="problems-view/SA-2011-4.html">SA-2011-4</a> 的製造誤差是同樣道理。（§6 §9）</p></details>
 
-<details><summary>10. 為什麼靜態凝縮永遠讓勁度變小，而不是變大？</summary>
+<details data-k="9d8b986f"><summary>10. 為什麼靜態凝縮永遠讓勁度變小，而不是變大？</summary>
 <p>被消掉的自由度上沒有外力，它會自行移動到平衡位置 —— 這是對結構的「讓步」。數學上扣掉的 \(K_{ab}K_{bb}^{-1}K_{ba}\) 恆為半正定。\(4\to3\)、\(12\to3\)、\(24\to16.8\) 都是同一件事。（§7）</p></details>
 
-<details><summary>11. 門型剛架的側向勁度為什麼一定落在 \(6EI/L^3\) 與 \(24EI/L^3\) 之間？</summary>
+<details data-k="2cd15e56"><summary>11. 門型剛架的側向勁度為什麼一定落在 \(6EI/L^3\) 與 \(24EI/L^3\) 之間？</summary>
 <p>上界是梁 \(EI\to\infty\)：節點完全不轉，每柱貢獻 \(12EI/L^3\)（剪力棟架假設）。下界是梁 \(EI\to0\)：柱頂可自由轉，每柱只剩 \(3EI/L^3\)。梁柱等勁度時為 \(84EI/(5L^3)=16.8EI/L^3\)。（§7 §10）</p></details>
 
-<details><summary>12. 為什麼實心圓桿的 \(J=2I\)，而工型鋼不能這樣算？</summary>
+<details data-k="7c15d66d"><summary>12. 為什麼實心圓桿的 \(J=2I\)，而工型鋼不能這樣算？</summary>
 <p>\(J=\int r^2dA=I_x+I_y\)（垂直軸定理）。實心圓對任何形心軸 \(I_x=I_y=I\)，故 \(J=2I\)。開口薄壁斷面（工型、槽型）扭轉時斷面會<b>翹曲</b>，實際扭轉常數遠小於 \(I_x+I_y\)，必須另查斷面表。（§3 §8）</p></details>
 </section>
 
@@ -830,35 +827,35 @@ $$k=K_{33}-7.2\frac{EI}{L^3}=24\frac{EI}{L^3}-7.2\frac{EI}{L^3}=16.8\frac{EI}{L^
 <p class="lead">選題標準不是「覆蓋率最高」，而是<b>一題能練到最多互相獨立的技能、彼此重疊最少</b>。下面五題涵蓋本子項 14 題主分類中的絕大多數判斷點。</p>
 
 <div class="box">
-<h3>① <a class="qlink" href="problems-view/SA-2025-1.html" target="_blank">SA-2025-1</a>（2025）門型剛架的側向勁度<a class="pdfbtn" href="practice/SA-2025-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>① <a class="qlink" href="problems-view/SA-2025-1.html" target="_blank">SA-2025-1</a>（2025）門型剛架的側向勁度<a class="pdfbtn" href="practice/SA-2025-1-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/guqnHH2ReO0" target="_blank" rel="noopener" title="門型剛架側向勁度（先自己寫過再看）">🎬 解題影片</a></h3>
 <p><b>為什麼選它：</b>計算量最小、觀念密度最高的一題。自由度盤點、單位位移實驗、組裝、對稱降維、靜態凝縮、上下界驗算，六件事全在同一題裡，而且答案是一個乾淨的數字可以自己驗。<b>投報率第一名。</b></p>
 <p><b>先讀：</b>§1 → §2 → §7 → §10（本講義 §10 已完整示範，練習時請蓋住答案自己重推一次）</p>
 <p><b>做完要能回答：</b>為什麼梁 BC 沒有弦角？為什麼凝縮後從 24 掉到 16.8 而不是變大？如果柱底改成鉸支承，答案會變成多少？</p>
 </div>
 
 <div class="box">
-<h3>② <a class="qlink" href="problems-view/SA-2015-4.html" target="_blank">SA-2015-4</a>（2015）剛架＋抗扭彈簧＋線性彈簧<a class="pdfbtn" href="practice/SA-2015-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>② <a class="qlink" href="problems-view/SA-2015-4.html" target="_blank">SA-2015-4</a>（2015）剛架＋抗扭彈簧＋線性彈簧<a class="pdfbtn" href="practice/SA-2015-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/hyO0ArUxupY" target="_blank" rel="noopener" title="直接勁度法 彈簧接頭（先自己寫過再看）">🎬 解題影片</a></h3>
 <p><b>為什麼選它：</b>本單元<b>自由度判定</b>的天花板，而且是唯一一題「題目給了一個參數但正確答案裡不會出現它」的題目。這種「假資訊」的判斷，是任何標準題練不到的。它同時練到半剛性接頭的節點拆分。</p>
 <p><b>先讀：</b>§2（整節）→ §8</p>
 <p><b>做完要能回答：</b>為什麼水平彈簧 \(k_s\) 不出現在 \([K]\) 裡？把「忽略軸向變形」這句話拿掉，自由度會變成幾個？「無垂直力傳遞」這句話在自由度上代表什麼？</p>
 </div>
 
 <div class="box">
-<h3>③ <a class="qlink" href="problems-view/SA-2018-2.html" target="_blank">SA-2018-2</a>（2018）Z 型剛架，有側移，求 BMD<a class="pdfbtn" href="practice/SA-2018-2-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>③ <a class="qlink" href="problems-view/SA-2018-2.html" target="_blank">SA-2018-2</a>（2018）Z 型剛架，有側移，求 BMD<a class="pdfbtn" href="practice/SA-2018-2-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/Khe5rDqECdg" target="_blank" rel="noopener" title="直接勁度法 Z字形剛架（先自己寫過再看）">🎬 解題影片</a></h3>
 <p><b>為什麼選它：</b>最完整的一題「標準剛架矩陣題」：3 個自由度、側移合併、耦合項正負號、固端力、回代畫彎矩圖並標局部極值。做完這一題等於把 §2、§5、§6、§9 一次跑完，<a class="qlink" target="_blank" href="problems-view/SA-2008-4.html">SA-2008-4</a> 的技能被它包含。</p>
 <p><b>先讀：</b>§2 → §5 → §6 → §9</p>
 <p><b>做完要能回答：</b>為什麼 \(K_{12}\) 和 \(K_{13}\) 一正一負？為什麼「看起來對稱」的結構卻有側移？BC 梁端（\(PL/24\)，上緣受拉）與跨中（\(5PL/24\)，下緣受拉）的彎矩為什麼異號？</p>
 </div>
 
 <div class="box">
-<h3>④ <a class="qlink" href="problems-view/SA-2013-4.html" target="_blank">SA-2013-4</a>（2013）四桿桁架，3 自由度，反求外力<a class="pdfbtn" href="practice/SA-2013-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>④ <a class="qlink" href="problems-view/SA-2013-4.html" target="_blank">SA-2013-4</a>（2013）四桿桁架，3 自由度，反求外力<a class="pdfbtn" href="practice/SA-2013-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/37ijVtVvNvA" target="_blank" rel="noopener" title="直接勁度法 桁架（先自己寫過再看）">🎬 解題影片</a></h3>
 <p><b>為什麼選它：</b>桁架是本子項的最大宗（4 題），這一題是其中資訊量最大的：3 個自由度（不是簡單的 2 個）、四根桿、跨節點耦合項、單位換算陷阱，而且要<b>反過來</b>用 \(\{P\}=[K]\{D\}\)。反向使用能檢驗你是不是真的理解矩陣的意義，而不是只會按流程。</p>
 <p><b>先讀：</b>§4 → §10（桁架流程那段）</p>
 <p><b>做完要能回答：</b>BD 桿為什麼會同時貢獻到三個自由度？為什麼 \(K_{12}^{(BD)}\) 是 \(-c^2\) 而不是 \(+c^2\)？把單位改成 m 與 kN，哪些數字會變？</p>
 </div>
 
 <div class="box">
-<h3>⑤ <a class="qlink" href="problems-view/SA-2025-4.html" target="_blank">SA-2025-4</a>（2025）U 型格床結構<a class="pdfbtn" href="practice/SA-2025-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a></h3>
+<h3>⑤ <a class="qlink" href="problems-view/SA-2025-4.html" target="_blank">SA-2025-4</a>（2025）U 型格床結構<a class="pdfbtn" href="practice/SA-2025-4-practice.pdf" target="_blank" title="開啟練習卷 PDF（可直接列印）">🖨️ 練習卷</a><a class="vidbtn" href="https://youtu.be/ueIhaUFivwo" target="_blank" rel="noopener" title="格床結構矩陣位移法（先自己寫過再看）">🎬 解題影片</a></h3>
 <p><b>為什麼選它：</b>最新題型，也是唯一同時處理<b>彎曲與扭轉</b>的題目。它逼你自己建立座標與對稱條件（沒有現成的自由度編號可抄），這是別題練不到的前置能力。若不用對稱，6×6 手算幾乎不可能完成 —— 這一題等於在教「考場上怎麼避免自殺」。</p>
 <p><b>先讀：</b>§3（扭轉那段）→ §7（對稱）→ §8（格床圖）</p>
 <p><b>做完要能回答：</b>為什麼 \(J=2I\)？為什麼 \(\theta_{xb}=-\theta_{xc}\) 而 \(\theta_{yb}=+\theta_{yc}\)？為什麼 bc 桿沒有相對扭轉？如果桿件改成工型鋼，哪一步會失效？</p>

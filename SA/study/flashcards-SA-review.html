@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 由 scripts/build_flashcards.py 彙整 SA/study/data/flashcards-*.json 產生，勿手改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SA 全科混考衝刺｜結構學</title>
+<script>try{var th=localStorage.getItem('ew_fc_theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<style>
+/* 閃卡（數學式以 KaTeX 渲染）：正面是問題，翻面是答案＋理由。單冊頁與全科混考頁共用本樣板，由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。標籤色：必背紅、陷阱橘、別賭琥珀、檢查／種子／自推紫、其餘綠。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--trap:#b84300;--trap-soft:#ffede3;--bet:#7d5a00;--bet-soft:#fdf3d0;--must:#b71c1c;--must-soft:#ffebee;
+--body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+*{box-sizing:border-box}
+html{overscroll-behavior-x:none}
+[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+button,select{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
+.sm{font-size:.85rem;padding:5px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font-size:.85rem;padding:4px 12px;border-radius:16px}
+.chips i{width:1px;height:20px;background:var(--bd)}
+.prog{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ac)}
+.prog a{margin-left:6px;cursor:pointer}
+.card{--c:var(--ac);background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.must{--c:var(--must);--s:var(--must-soft)}.card.trap{--c:var(--trap);--s:var(--trap-soft)}.card.bet{--c:var(--bet);--s:var(--bet-soft)}.card.key{--c:var(--key);--s:var(--key-soft)}.card.oth{--c:var(--ac);--s:var(--ac-soft)}
+.card{touch-action:pan-y pinch-zoom}
+.card:not(.open){cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700;background:var(--s);color:var(--c)}
+.st{font-weight:700}
+.st[data-g="1"]{color:var(--must)}.st[data-g="2"]{color:var(--bet)}.st[data-g="3"]{color:var(--ac)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance;cursor:pointer}
+.hintbtn{align-self:flex-start;font-size:.85rem;padding:4px 12px}
+.hinttx{margin:0;color:var(--key);background:var(--key-soft);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden}
+.back .sec{font-size:.88rem}
+.back p,.card h2{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+/* 操作列：桌機接在卡片下方，手機固定在螢幕底部 */
+.act{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.act .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act button{min-height:52px;padding:4px 6px;font-size:1.02rem}
+.act .g button{font-weight:700;line-height:1.3}
+.act small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.g1{color:var(--must)!important;background:var(--must-soft)!important;border-color:var(--must)!important}
+.g2{color:var(--bet)!important;background:var(--bet-soft)!important;border-color:var(--bet)!important}
+.g3{color:var(--ac)!important;background:var(--ac-soft)!important;border-color:var(--ac)!important}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
+.dots button.out{opacity:.35}
+.done{background:var(--ac-soft);border:1px solid var(--ac);border-radius:12px;padding:20px 22px}
+.done p{margin:0 0 12px}
+.done .bar a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);text-decoration:none;font-size:.95rem}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+details.bk2{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px 14px;font-size:.92rem}
+details.bk2 summary{cursor:pointer}
+details.bk2 p{margin:8px 0}
+textarea{width:100%;min-height:74px;font:12px/1.5 Consolas,monospace;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;word-break:break-all}
+/* 清單速覽 */
+main.list{gap:10px}
+main.list .card{padding:10px 14px;gap:6px;border-top-width:1px;border-left:6px solid var(--c)}
+main.list .card h2{font-size:1.02rem;text-wrap:wrap}
+main.list .back{padding-top:8px;gap:6px}
+main.list .back .f{font-size:1rem;padding:5px 10px}
+main.list .back .why{font-size:.88rem;color:var(--mut)}
+main.list .hintbtn,main.list .hinttx{display:none}
+main.list .card:not(.open) h2::after{content:"點一下看答案";display:block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px dashed var(--bd);border-radius:6px;text-align:center;margin-top:4px}
+@media (max-width:720px){
+main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd);grid-template-columns:48px 1fr 48px}
+main:not(.list) .card{min-height:38vh;padding:16px}
+/* 手機上卡片先出現：標題區收成幾行、篩選列排到卡片下面 */
+.lg{display:none}
+header p{font-size:.8rem;line-height:1.5}
+.links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.bar .sm{padding:5px 9px}
+main:not(.list) .chips{order:1}
+main:not(.list) .dots,main:not(.list) .hint{order:2}
+main:not(.list) .bk2{order:3}
+.card h2{font-size:1.2rem}
+}
+#sheet{display:none}
+@media print{
+@page{size:A4;margin:10mm 11mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+main{display:none!important}
+#sheet{display:block}
+#sheet a{color:inherit;text-decoration:none}
+#sheet h1{font-size:13pt;margin:0 0 2mm;display:flex;gap:8mm;align-items:baseline}
+#sheet h1 span{font-size:9.5pt;font-weight:400;margin-left:auto}
+.ps{break-inside:avoid;border-top:.3mm solid #999;padding:1.5mm 0}
+.ps p{margin:.6mm 0}
+.ps .f{font-weight:700;padding-left:2mm;border-left:1mm solid #2e7d32}
+.ps .why{font-size:9.5pt;color:#333}
+.pq{display:grid;grid-template-columns:43% 1fr;gap:3mm;break-inside:avoid;margin-bottom:1.2mm;font-size:10pt;line-height:1.4}
+.pq .w{border:.25mm solid #888;border-radius:1mm}
+.pa{break-before:page}
+.pa .r{display:grid;grid-template-columns:8mm 1fr;break-inside:avoid;border-bottom:.2mm solid #ccc;padding:.8mm 0;font-size:9.5pt}
+#sheet .katex{font-size:1.02em}
+}
+</style>
+</head>
+<body>
+<main id="main">
+<header>
+<a class="bk" href="../start.html">← 從這裡開始（SA 學習路徑）</a><br>
+<h1>SA 全科閃卡混考衝刺</h1>
+<p>結構學｜6 冊 101 張混在一起抽。考卷不照章節出，先判斷這題屬於哪個單元也是考點。有到期或忘過的卡先考，沒有就抽「必背＋陷阱」。</p>
+<nav class="links"><a href="flashcards-SA-U2-3.html">🃏 SA-U2-3</a><a href="flashcards-SA-U1-2.html">🃏 SA-U1-2</a><a href="flashcards-SA-U2-4.html">🃏 SA-U2-4</a><a href="flashcards-SA-U1-3.html">🃏 SA-U1-3</a><a href="flashcards-SA-U2-1.html">🃏 SA-U2-1</a><a href="flashcards-SA-U3-2.html">🃏 SA-U3-2</a></nav>
+</header>
+<div class="bar">
+<span class="prog" id="prog" aria-live="polite"></span>
+<span class="sp"></span>
+<button id="mode" type="button" class="sm" aria-pressed="false">☰ 清單<span class="lg">速覽</span></button>
+<button id="p1" type="button" class="sm" title="列印速讀版：題目＋答案＋理由" aria-label="列印速讀版">🖨️ <span class="lg">速讀版</span></button>
+<button id="p2" type="button" class="sm" title="列印默寫卷：題目＋手寫空格，答案印在最後一頁" aria-label="列印默寫卷">✍️ <span class="lg">默寫卷</span></button>
+<button id="theme" type="button" class="sm" aria-label="切換深色／淺色">🌓</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="篩選（可複選）"></div>
+<div class="bar" id="listbar" hidden><button id="all1" type="button" class="sm">全部顯示答案</button><button id="all0" type="button" class="sm">全部遮住</button></div>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="ffd7d8f1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">1 / 101</span></div>
+<h2>傾角變位法的符號約定？</h2>
+<div class="back" hidden>
+<p class="f">M、$\theta$、$\psi$ 一律順時針為正；$\psi  = \Delta /L$</p>
+<p class="why">唯一要硬背的約定，整題不換。負的轉角＝逆時針（<a target="_blank" rel="noopener" href="problems-view/SA-2017-3.html">SA-2017-3</a> 舊解答反）。桿端彎矩轉彎矩圖：左端照抄、右端變號。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　三個主角 θ、ψ、M：彎矩只認「相對於弦」的轉角</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="db0fc43d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">2 / 101</span></div>
+<h2>傾角變位主式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>自己轉自己出 4、遠端傳來 2，角度都相對於弦</p>
+<div class="back" hidden>
+<p class="f">$M_{AB} = (2EI/L)(2\theta _A + \theta _B - 3\psi ) + M_{F,AB}$</p>
+<p class="why">簡支梁端轉角 $ML/3EI$、$ML/6EI$ 反過來得近 4 遠 2；$\theta$ 換成 $\theta  - \psi$。自己轉自己出 4（$\theta _A$ 乘 2）。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　主式從哪來：兩個 4EI/L、一個 2EI/L、一個 −3ψ</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-3" data-id="ec1d7501" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">3 / 101</span></div>
+<h2>為什麼是 $-3\psi$ 不是 $-2\psi$？</h2>
+<div class="back" hidden>
+<p class="f">剛體轉動 $\theta _A = \theta _B = \psi$ 時括號必須為 0：$2 + 1 - 3 = 0$</p>
+<p class="why">兩端切線相對弦都轉 $-\psi$，近端 4、遠端傳來 2，合 6，提出 $2EI/L$ 剩 3。$\psi$ 要除以 L，括號內每項都是角度。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　主式從哪來：兩個 4EI/L、一個 2EI/L、一個 −3ψ</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="6735b931" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">4 / 101</span></div>
+<h2>固端彎矩怎麼推（均布、跨中 P、偏心 P）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端夾死 → $M/EI$ 總面積為 0</p>
+<div class="back" hidden>
+<p class="f">$\mp wL^2/12$、∓$PL/8$；$M_{F,AB} = -Pab^2/L^2$、$M_{F,BA} = +Pa^2b/L^2$</p>
+<p class="why">兩端夾死 → $M/EI$ 總面積 $= 0$（端彎矩 $\times  L =$ 簡支彎矩圖面積），偏心再加一次矩 $= 0$。近端拿遠段平方，靠近哪端哪端大。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　固端彎矩：wL²/12、PL/8、Pab²/L² 從兩個條件長出來</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-3" data-id="869fcf83" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">5 / 101</span></div>
+<h2>柱子或向上載重的固端彎矩符號怎麼定？</h2>
+<div class="back" hidden>
+<p class="f">鎖住後畫彈性曲線，夾具反著它想轉的方向扳</p>
+<p class="why">不能一律套「左負右正」。站在 A 面向 B，載重在左手邊就反號（<a target="_blank" rel="noopener" href="problems-view/SA-2023-3.html">SA-2023-3</a> 柱受向左均布：$M_{F,AB} = +60$）。<a target="_blank" rel="noopener" href="problems-view/SA-2017-3.html">SA-2017-3</a> 右柱固端彎矩符號曾勘誤。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　固端彎矩：wL²/12、PL/8、Pab²/L² 從兩個條件長出來</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-3" data-id="3971ed42" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">6 / 101</span></div>
+<h2>支承沉陷要放在哪裡？</h2>
+<div class="back" hidden>
+<p class="f">放進 $\psi$，或當固端彎矩 $-6EI\Delta /L^2$，只能擇一</p>
+<p class="why">同一件事算兩次是常見錯誤。兩端等量沉陷只是平移，$\psi  = 0$（<a target="_blank" rel="noopener" href="problems-view/SA-2019-3.html">SA-2019-3</a> BC 跨）。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　無側移結構：節點平衡、桿端剪力、彈簧與沉陷</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="563edb09" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">7 / 101</span></div>
+<h2>遠端鉸接的修正式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>遠端鉸 → 簡支梁端轉角 $ML/3EI$；放開遠端傳一半過來</p>
+<div class="back" hidden>
+<p class="f">$M_{AB} = (3EI/L)(\theta _A - \psi ) + \bar{M}_{F,AB}$，$\bar{M}_{F,AB} = M_{F,AB} - \tfrac12M_{F,BA}$</p>
+<p class="why">遠端鉸 → 簡支梁 $ML/3EI$ → 3；放開遠端傳一半過來。3 與 −½ 一定成對。均布 $wL^2/8$、跨中 P 為 $3PL/16$。只有遠端彎矩確定為 0 才能用。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　遠端鉸接：3EI/L 與修正固端彎矩</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U2-3" data-id="2dd5b084" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">8 / 101</span></div>
+<h2>鉸端轉角怎麼反求？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>用遠端彎矩 $=0$ 反求 $\theta$</p>
+<div class="back" hidden>
+<p class="f">$\theta _{\text{遠}} = (3\psi  - \theta _{\text{近}})/2 - M_{F,\text{遠近}}L/4EI$</p>
+<p class="why">修正式把鉸端 $\theta$ 消掉了，題目問時要用 $M_{\text{遠}} = 0$ 反求並翻譯方向（<a target="_blank" rel="noopener" href="problems-view/SA-2017-3.html">SA-2017-3</a> $\theta _A$、$\theta _D$ 方向曾勘誤）。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　遠端鉸接：3EI/L 與修正固端彎矩</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="e2a9a8c4" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">9 / 101</span></div>
+<h2>桿端剪力怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>簡支剪力加端彎矩力偶</p>
+<div class="back" hidden>
+<p class="f">$V = V_0 \pm  (M_{AB} + M_{BA})/L$</p>
+<p class="why">簡支剪力加端彎矩力偶；端彎矩合起來往哪轉，那一對力就反著轉。用 $\sum F_y$ 驗：例 $25 + 35 = wL = 60$。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　無側移結構：節點平衡、桿端剪力、彈簧與沉陷</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="cbfec114" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">10 / 101</span></div>
+<h2>單層剛架的層剪力方程？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切開整層，對柱底取矩</p>
+<div class="back" hidden>
+<p class="f">$\sum (M_{\text{上}} + M_{\text{下}}) = -\sum P_x\cdot y$</p>
+<p class="why">切開整層，對柱底取矩。每個 $\Delta$ 配一條。柱上有載重要乘各自高度；垂直力不進；節點水平力只進層剪力，不進節點彎矩平衡。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　有側移剛架：層剪力方程、12EI/L³ 與短柱</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-3" data-id="c1a9aab2" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">11 / 101</span></div>
+<h2>只有柱底固定的剛架，一定有側移嗎？</h2>
+<div class="back" hidden>
+<p class="f">不一定；看節點能不能水平移動，不是看柱底</p>
+<p class="why">梁不計軸向變形，遠端又接在鉸支承或固定端，節點就被梁拉住。<a target="_blank" rel="noopener" href="problems-view/SA-2026-3.html">SA-2026-3</a> 只剩 $\theta _A$、$\theta _B$，不必列層剪力方程，多設 $\Delta$ 只會多一條解出 0 的式子。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　無側移結構：節點平衡、桿端剪力、彈簧與沉陷</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SA-U2-3" data-id="0d543d41" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">12 / 101</span></div>
+<h2>柱的側移勁度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>主式代 $\theta=0$，兩端彎矩合起來除以 $h$</p>
+<div class="back" hidden>
+<p class="f">兩端固定 $12EI/h^3$；一端鉸 $3EI/h^3$</p>
+<p class="why">主式代 $\theta  = 0$：$6 + 6 = 12$；修正式 3。只在柱頂不轉（梁無限硬）時成立。同層剪力照勁度分：3 m 與 6 m 柱勁度比 8:1。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　有側移剛架：層剪力方程、12EI/L³ 與短柱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="5ca98b6d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">13 / 101</span></div>
+<h2>有斜桿時 $\psi$ 比例怎麼定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端沿桿軸位移相等，位移只能垂直桿軸</p>
+<div class="back" hidden>
+<p class="f">位移圖：一端不動，另一端只能垂直桿軸走</p>
+<p class="why">兩端沿桿軸位移相等，位移三角形＝桿件三角形轉 90°。平移的桿 $\psi  = 0$，不是看起來斜就有 $\psi$。斜桿上載重只取法向分量。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　斜桿與非正交構架：位移圖定 ψ、虛功列側移方程</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-3" data-id="5880a749" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">14 / 101</span></div>
+<h2>虛功形式的側移方程？</h2>
+<div class="back" hidden>
+<p class="f">$\sum (M_{ij} + M_{ji})\delta \psi _{ij} + \sum P\delta  = 0$</p>
+<p class="why">每根桿是平衡剛體，剛體運動下總功為 0，右邊是 0。寫成 $P\delta  = \sum M\delta \psi$ 就是正負全反（<a target="_blank" rel="noopener" href="problems-view/SA-2014-3.html">SA-2014-3</a> 少負號）。垂直柱時退回層剪力方程。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　斜桿與非正交構架：位移圖定 ψ、虛功列側移方程</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="d5adc52c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">15 / 101</span></div>
+<h2>對稱與反對稱的降維規則？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>鏡子把順時針變逆時針</p>
+<div class="back" hidden>
+<p class="f">對稱 $\theta ' = -\theta$、軸上 $\theta  = 0$、無側移；反對稱 $\theta ' = \theta$、有側移</p>
+<p class="why">鏡子把順時針變逆時針，所以對稱不是 $\theta _C = \theta _B$。被軸切的梁：對稱 $2EI/L$、反對稱 $6EI/L$。幾何、支承、接頭要全對稱（<a target="_blank" rel="noopener" href="problems-view/SA-2024-3.html">SA-2024-3</a> 有內鉸不能用）。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　對稱／反對稱降維：照一次鏡子，未知數砍一半</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U2-3" data-id="29db98c0" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">16 / 101</span></div>
+<h2>門型剛架（柱底固定、等 EI、等長）側移勁度？</h2>
+<div class="back" hidden>
+<p class="f">$16.8EI/L^3$；柱底鉸接為 $4EI/L^3$</p>
+<p class="why">極限檢查：梁無限硬 24（鉸底 6）、梁無勁度 6（鉸底 0），答案落在中間。側移方向和外力同向。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　有側移剛架：層剪力方程、12EI/L³ 與短柱</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-3" data-id="ac8fca34" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-3.html">SA-U2-3</a><span class="st"></span><span class="num">17 / 101</span></div>
+<h2>非均勻斷面桿件怎麼寫主式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>4、2 換成 $k_{AA}$、$k_{AB}$；$\psi$ 的係數由剛體轉動為 0 決定</p>
+<div class="back" hidden>
+<p class="f">$M_{AB} = k_{AA}\theta _A + k_{AB}\theta _B - (k_{AA} + k_{AB})\psi  + M_{F,AB}$</p>
+<p class="why">4、2 只對等斷面。重算柔度 $f = \int m_{i}m_j/EI$ 再求逆；$f_{AB}$ 必為負。傳遞係數 $C_{AB} = -f_{AB}/f_{BB}$，分母是鎖住端的柔度（<a target="_blank" rel="noopener" href="problems-view/SA-2025-3.html">SA-2025-3</a>）。</p>
+<a class="sec" href="textbook-SA-U2-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　非均勻斷面的廣義式：把 4、2 換成 kAA、kAB</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="323c5d6d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">18 / 101</span></div>
+<h2>三條靜不定度公式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每桿未知（1 或 3）加反力，減去節點方程（2 或 3）與釋放</p>
+<div class="back" hidden>
+<p class="f">桁架 $i = m + r - 2j$；剛架 $i = 3m + r - 3j - c$；樹狀梁 $i = r - 3 - c$</p>
+<p class="why">每桿未知 1（桁架）或 3（剛架端力），每節點方程 2 或 3，每個釋放減 1。懸臂梁、三角形桁架代進去要得 0。有閉合環就不能用樹狀式。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　靜定判定：數未知數、數方程，再看一眼幾何</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-2" data-id="ea442491" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">19 / 101</span></div>
+<h2>一個鉸接 k 根桿，釋放數 c 算多少？</h2>
+<div class="back" hidden>
+<p class="f">$c = k - 1$（接 3 根是 2）</p>
+<p class="why">鉸讓 k 根桿彼此可以相對轉動，只需 k − 1 個條件。誤算成 1 會把靜不定度多算。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　靜定判定：數未知數、數方程，再看一眼幾何</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U1-2" data-id="918d690c" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">20 / 101</span></div>
+<h2>算出 $i = 0$ 就一定穩定可解嗎？</h2>
+<div class="back" hidden>
+<p class="f">不一定：還要看反力是否全平行、交於一點，或三鉸共線</p>
+<p class="why">計數只是必要條件，幾何不穩定時方程有解不唯一。也要回頭確認支承讀對：固定端看成鉸是 <a target="_blank" rel="noopener" href="problems-view/SA-2016-1.html">SA-2016-1</a> 舊解的錯。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　靜定判定：數未知數、數方程，再看一眼幾何</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="b88f1a11" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">21 / 101</span></div>
+<h2>內鉸為什麼只多一條方程？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>左段矩＋右段矩＝整體矩</p>
+<div class="back" hidden>
+<p class="f">鉸一側對鉸取矩 $= 0$；左右兩側只能用一條</p>
+<p class="why">左段矩 + 右段矩 = 整體矩，整體那條已在 3 條平衡裡。解法：拿掉另一段站不住的是附屬結構，先解它，鉸力反向加到主結構。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　內鉸：一個 $M=0$ 換一條方程</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-2" data-id="e14cc66c" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">22 / 101</span></div>
+<h2>鉸兩側各有一個大小相同、一順一逆的力偶，可以抵銷嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，各屬所在那根桿的分離體</p>
+<p class="why">整體驗算抓不到這個錯（<a target="_blank" rel="noopener" href="problems-view/SA-2002-1.html">SA-2002-1</a>）。鉸本身 $M = 0$，但有外加力偶的桿端不是 0。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　內鉸：一個 $M=0$ 換一條方程</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="3dabf141" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">23 / 101</span></div>
+<h2>桁架斜桿力分量怎麼拆最不容易錯？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>二力桿的力沿桿：力三角形 ∽ 桿三角形</p>
+<div class="back" hidden>
+<p class="f">$F/L = F_x/\Delta x = F_y/\Delta y$</p>
+<p class="why">二力桿力沿桿，力三角形 ∽ 桿三角形；方向看「往右幾、往下幾」，不必查 sin／cos。未知桿力一律畫成離開節點（拉），負號就是壓。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架 I：二力桿、節點法、零力桿</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="7724af65" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">24 / 101</span></div>
+<h2>零力桿的兩條規則與前提？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>挑一個方向，讓其他桿都沒有分量</p>
+<div class="back" hidden>
+<p class="f">兩桿不共線 → 兩根都 0；三桿兩根共線 → 第三根 0；節點無外力、非支承</p>
+<p class="why">挑其他桿都沒分量的方向寫 $\sum F = 0$。先點清桿數、對 $m = 2j - r$；線條交叉處不一定是節點（看小圓圈）。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架 I：二力桿、節點法、零力桿</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="3b4c8cdd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">25 / 101</span></div>
+<h2>截面法取矩點怎麼選？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>一半是一個剛體，只有 3 條方程</p>
+<div class="back" hidden>
+<p class="f">最多切 3 根；對另兩根桿交點取矩，兩根平行就用垂直方向 $\sum F$</p>
+<p class="why">一半是一個剛體，只有 3 條方程。切到 4 根就換地方或先用節點法求一根（K 型）。斜桿力沿作用線滑到一個分量穿過取矩點再拆。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　桁架 II：截面法、取矩點、K 型與三鉸桁架、移動載重</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U1-2" data-id="0377ddff" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">26 / 101</span></div>
+<h2>桁架弦桿力的快速檢查？</h2>
+<div class="back" hidden>
+<p class="f">弦桿力 $\approx  M_{\text{梁}}/h$；正彎矩區下弦拉、上弦壓</p>
+<p class="why">把桁架看成挖空的梁，M 取同跨簡支梁在取矩點的彎矩。三鉸型桁架兩端鉸支，要先用中間鉸求水平反力。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　桁架 II：截面法、取矩點、K 型與三鉸桁架、移動載重</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="4e7332f9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">27 / 101</span></div>
+<h2>載重、剪力、彎矩的微分關係？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切一小片 $dx$，寫 $\sum F_y$ 與 $\sum M$</p>
+<div class="back" hidden>
+<p class="f">$dV/dx = -w$；$dM/dx = V$</p>
+<p class="why">一小片 dx 的 $\sum F_y$ 與 $\sum M$。積分：$\Delta M =$ 剪力圖面積。彎矩極值在 $V = 0$ 處，不一定在跨中（<a target="_blank" rel="noopener" href="problems-view/SA-2004-1.html">SA-2004-1</a> 在 $x = 1.5\,\text{m}$）。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　內力圖：從一小片 $dx$ 長出剪力圖與彎矩圖</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-2" data-id="04f843e4" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">28 / 101</span></div>
+<h2>集中力偶讓內力圖怎麼跳？</h2>
+<div class="back" hidden>
+<p class="f">剪力不跳；彎矩跳 $M_0$，由左往右遇順時針力偶往上跳</p>
+<p class="why">力偶不影響 $\sum F_y$。固定端順時針反力矩不代表負彎矩：<a target="_blank" rel="noopener" href="problems-view/SA-2012-1.html">SA-2012-1</a> a–b 段是 +160。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　內力圖：從一小片 $dx$ 長出剪力圖與彎矩圖</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="c42a52d2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">29 / 101</span></div>
+<h2>共軛梁的對應與支承轉換？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩條鏈 $w\to V\to M$ 與 $M/EI\to\theta\to y$ 是同一組微分方程</p>
+<div class="back" hidden>
+<p class="f">$w^* = M/EI$（正 M 向上）、$\theta  = V^*$、$y = M^*$；固定↔自由、內鉸↔中間支承</p>
+<p class="why">兩條鏈 w→V→M 與 $M/EI\to \theta \to y$ 是同一組微分方程。內鉸 y 連續、$\theta$ 可跳，所以變成能給集中反力的中間支承。不同 EI 段要先除以各自 EI。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　共軛梁：把彎矩圖當載重，標準撓度全部推出來</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U1-2" data-id="8e4f931a" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">30 / 101</span></div>
+<h2>懸臂與簡支的標準撓度係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>懸臂 P：$M/EI$ 三角形面積 × $2L/3$；簡支看成兩根 $L/2$ 懸臂</p>
+<div class="back" hidden>
+<p class="f">懸臂 $PL^3/3EI$、$PL^2/2EI$、$wL^4/8EI$；簡支 $PL^3/48EI$、$5wL^4/384EI$、$wL^3/24EI$</p>
+<p class="why">懸臂 P：三角形面積 × $2L/3$；簡支中點 P＝兩根 $L/2$ 懸臂各掛 $P/2$。簡支均布用 2/3 拋物線面積，不是 1/3。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　共軛梁：把彎矩圖當載重，標準撓度全部推出來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="4cabddc5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">31 / 101</span></div>
+<h2>單位力法的完整式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>虛的內力 × 真的變形，彎曲、軸力、彈簧各一項</p>
+<div class="back" hidden>
+<p class="f">$\Delta  = \int mM/EI dx + \sum nNL/EA + \sum fF/k$</p>
+<p class="why">虛的內力 × 真的變形。虛擬系統只放那個 1，不帶真實載重；n、N 同一套正負號。剛梁 EI → ∞ 彎曲項為 0。負號表示與單位力反向，要寫進答案。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　虛功：單位力法的彎曲項、軸力項、彈簧項</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="e331057c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">32 / 101</span></div>
+<h2>靜定結構受溫差、沉陷、製造誤差，內力是多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>沒有外力時，平衡方程右邊全是 0</p>
+<div class="back" hidden>
+<p class="f">全部為 0，只產生位移</p>
+<p class="why">沒有外力時平衡方程右邊全 0，唯一解就是內力 0。所以題目給的 E、A 是誘餌（<a target="_blank" rel="noopener" href="problems-view/SA-2024-2.html">SA-2024-2</a>）。靜不定結構就會產生內力。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　非外力成因：溫差、製造誤差、支承沉陷與逆向題</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-2" data-id="a158a1e4" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">33 / 101</span></div>
+<h2>含支承位移與溫差的虛功方程？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>虛擬反力在真實支承位移上也做功</p>
+<div class="back" hidden>
+<p class="f">$1\cdot \Delta  + \sum \bar{R}_j\cdot \delta _j = \sum n(NL/EA + \alpha \Delta T\cdot L +$ 誤差$) + \int mM/EI dx$</p>
+<p class="why">虛擬反力在真實支承位移上也做功，移項就是剛體位移。$\Delta L = \alpha \Delta TL$ 別漏乘 L；過長為正、過短為負。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　非外力成因：溫差、製造誤差、支承沉陷與逆向題</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-2" data-id="58749729" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-2.html">SA-U1-2</a><span class="st"></span><span class="num">34 / 101</span></div>
+<h2>附屬結構或彈簧上的點求位移，最常漏什麼？</h2>
+<div class="back" hidden>
+<p class="f">鉸點或彈簧帶來的剛體位移</p>
+<p class="why">附屬結構先跟著主結構的鉸點動，再加自己的彈性變形（<a target="_blank" rel="noopener" href="problems-view/SA-2004-3.html">2004-3</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2022-1.html">2022-1</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2023-1.html">2023-1</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2024-1.html">2024-1</a>）。最大位移在絕對轉角 $\theta  = 0$ 處，不在載重點。</p>
+<a class="sec" href="textbook-SA-U1-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　共軛梁：把彎矩圖當載重，標準撓度全部推出來</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SA-U2-4" data-id="0a8643b7" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">35 / 101</span></div>
+<h2>勁度矩陣第 j 行的物理意義？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>做一次「鎖住、推一下」的實驗</p>
+<div class="back" hidden>
+<p class="f">只推 $D_j = 1$、其他全部鎖住時，各自由度需要的力</p>
+<p class="why">忘了長相就做一次「鎖住、推一下」的實驗。接到同一節點的元素都會頂回來，所以 $K_{11} = k_1 + k_2$。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　勁度是量出來的：彈簧、桁架桿、扭轉桿</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U2-4" data-id="4da81e13" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">36 / 101</span></div>
+<h2>組完 [K] 的三個免費檢查？</h2>
+<div class="back" hidden>
+<p class="f">對稱；對角線為正；自由元素每列和 $= 0$</p>
+<p class="why">列和 0＝剛體平移不需要力，所以單一元素 [k] 不能求逆，要先刪支承自由度。對角線負數代表正負號錯或機構。$K_{13} \ne  K_{31}$ 通常是耦合項號錯。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　勁度是量出來的：彈簧、桁架桿、扭轉桿</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="0f28bd25" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">37 / 101</span></div>
+<h2>實心圓桿扭轉常數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$J=I_x+I_y$</p>
+<div class="back" hidden>
+<p class="f">$J = \pi d^4/32 = 2I$</p>
+<p class="why">$J = \int r^2 dA = I_x + I_y$。考卷只給 G 不給 J。直徑加 10%，扭轉勁度約增 46%（$d^4$）。彎曲用 EI、扭轉用 GJ。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　勁度是量出來的：彈簧、桁架桿、扭轉桿</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="18c9f395" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">38 / 101</span></div>
+<h2>梁元素的四個數字怎麼來？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>懸臂柔度矩陣求逆，行列式 $L^4/12$；遠端由平衡補</p>
+<div class="back" hidden>
+<p class="f">$12EI/L^3$、$6EI/L^2$、$4EI/L$、$2EI/L$</p>
+<p class="why">懸臂柔度 $[L^3/3, L^2/2$; $L^2/2, L]$ 求逆，行列式 $L^4(1/3 - 1/4) = L^4/12$，12 跑到分子；遠端 2 由平衡 −4 + 6 補出。量綱：平移對平移 $L^3$、交叉 $L^2$、轉角對轉角 L。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　梁元素的四個數字：12、6、4、2</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="160913eb" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">39 / 101</span></div>
+<h2>柱的側移勁度與梁的修正轉動勁度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>靜態凝縮：$12-6^2/4$、$4-2^2/4$</p>
+<div class="back" hidden>
+<p class="f">柱兩端鎖轉 $12EI/L^3$、一端鉸 $3EI/L^3$；梁遠端鉸 $3EI/L$</p>
+<p class="why">凝縮：$12 - 36/4 = 3$；$4 - 2^2/4 = 3$。$3EI/L$ 是轉動、$3EI/L^3$ 是平移，看量綱別混。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　梁元素的四個數字：12、6、4、2</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="6cd4fd7b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">40 / 101</span></div>
+<h2>自由度怎麼數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每節點 3 個，減支承、減不伸縮的桿</p>
+<div class="back" hidden>
+<p class="f">節點 × 3 − 支承（固 3、鉸 2、滾 1）− 每根不伸縮桿 1 − 剛桿 2</p>
+<p class="why">門型剛架忽略軸向變形只剩 3 個（u、$\theta _B$、$\theta _C$）。剛桿兩端轉角相同，用 [T] 綁住，$[K] = [T]^T[k][T]$。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　自由度盤點與組裝：$\{P\}=[K]\{D\}$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="18937aa3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">41 / 101</span></div>
+<h2>解出位移後反力怎麼求？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>反力列只剩和自由位移的耦合塊</p>
+<div class="back" hidden>
+<p class="f">$\{R_s\} = [K_{sf}]\{D_f\}$</p>
+<p class="why">不必重新取自由體。門型剛架側推 $\Delta  = 1$：$M_A = 6EI/L^2 + (2EI/L)(-3/5L) = 24EI/5L^2$。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　自由度盤點與組裝：$\{P\}=[K]\{D\}$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="427ff95f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">42 / 101</span></div>
+<h2>斜桁架元素的整體勁度與桿力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>位移投影進去、力投影出來</p>
+<div class="back" hidden>
+<p class="f">$(EA/L)[c^2, cs$; $cs, s^2]$；$N = (EA/L)(c\Delta u + s\Delta v)$</p>
+<p class="why">位移投影進去 $e = cu + sv$、力投影出來。$c = \Delta x/L$、$s = \Delta y/L$ 要帶號，錯了只影響 cs 項、對角線看不出來。方向 i→j 就用 j − i，拉為正。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　斜桿與座標轉換：$c^2,\ cs,\ s^2$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-4" data-id="8f7ad43b" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">43 / 101</span></div>
+<h2>座標轉換公式的順序？</h2>
+<div class="back" hidden>
+<p class="f">$[k] = [T]^T[k'][T]$</p>
+<p class="why">位移投影進去 $\{d'\} = [T]\{d\}$、力投影出來。$\theta  = 0$ 時 $[T] = [I]$ 必須退回局部矩陣，用來檢查有沒有背反。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　斜桿與座標轉換：$c^2,\ cs,\ s^2$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="3ba9d5b3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">44 / 101</span></div>
+<h2>跨間載重的等效節點載重與回代？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先鎖住再放開：鎖頭的力要還回去</p>
+<div class="back" hidden>
+<p class="f">$\{P\} = \{P_{\text{節點}}\} - \{f_F\}$；$\{f\} = [k]\{d\} + \{f_F\}$</p>
+<p class="why">先鎖住再放開：鎖頭的力要還回去所以反號。回代漏加固端力最常失分（<a target="_blank" rel="noopener" href="problems-view/SA-2018-2.html">SA-2018-2</a> 漏加得 −$PL/12$，節點立刻不平衡）。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　載重向量與回代：先鎖住，再放開</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-4" data-id="d4f862a9" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">45 / 101</span></div>
+<h2>柱身有側向均布載重 w，等效節點載重只算固端彎矩夠嗎？</h2>
+<div class="back" hidden>
+<p class="f">不夠；水平自由度還要加固端剪力 $wh/2$</p>
+<p class="why">鎖住柱頂時水平方向也頂著 $wh/2$，放開要還回去（<a target="_blank" rel="noopener" href="problems-view/SA-2026-4.html">SA-2026-4</a> 的 $f_3 = 30$ kN）。同題轉角順時針為正，$K_{13} = -6EI/h^2$；耦合項的號跟著題目的自由度走。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　載重向量與回代：先鎖住，再放開</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-4" data-id="4a03ab51" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">46 / 101</span></div>
+<h2>倒掛柱（固定端在上）的耦合項？</h2>
+<div class="back" hidden>
+<p class="f">$6EI/L^2$ 號與正放柱相反</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2018-2.html">SA-2018-2</a> 的 AB、CD 柱上下顛倒，$K_{12} = -6EI/L^2$、$K_{13} = +6EI/L^2$。每根柱都畫一次推一下的圖判斷。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　載重向量與回代：先鎖住，再放開</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="df767877" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">47 / 101</span></div>
+<h2>製造誤差與支承沉陷怎麼進矩陣法？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>太短的桿鎖住時受拉；沉陷是已知位移，移到右邊</p>
+<div class="back" hidden>
+<p class="f">誤差：$T_0 = (EA/L)\Delta L_0$，$\{P_{eq}\} = T_0\{c, s\}$，回代 $N = ke + T_0$；沉陷：$\{P_f\} -= [K_{fs}]\{D_s\}$</p>
+<p class="why">太短的桿鎖住時受拉，把節點拉向遠端。沉陷會讓節點轉，所有彎矩都變，不只改反力。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　載重向量與回代：先鎖住，再放開</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="92b1ffec" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">48 / 101</span></div>
+<h2>靜態凝縮公式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>放手的自由度力為 0：下半列解出代回上半列</p>
+<div class="back" hidden>
+<p class="f">$[K^*] = [K_{aa}] - [K_{ab}][K_{bb}]^{-1}[K_{ba}]$；單一自由度 $a - b^2/c$</p>
+<p class="why">放手的自由度力 $= 0$：下半列解 $D_b$，代回上半列。凝縮後只會變軟。被放手的節點有外力時要修正 $P_a$。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　靜態凝縮與側向勁度</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-4" data-id="d6c1cd0b" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">49 / 101</span></div>
+<h2>門型剛架側向勁度能寫 $\sum 12EI/h^3$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行；等 EI、等長時是 $84EI/5L^3$（16.8），一般式 $(EI_c/L^3)(24 - 72/(4 + 6\rho ))$</p>
+<p class="why">24 只在梁無限剛時成立。反對稱兩端同向轉，梁給 $6EI/L$（反向轉才是 2）。極限：$\rho  \to  \infty$ 得 24、$\rho  = 0$ 得 6。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　靜態凝縮與側向勁度</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="cd24f604" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">50 / 101</span></div>
+<h2>塑鉸形成後矩陣怎麼改？</h2>
+<div class="back" hidden>
+<p class="f">塑鉸＝放手：該處轉動勁度拿掉重組 [K]，勁度 0 即機構</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2024-4.html">SA-2024-4</a> 梁端塑鉸後柱變底固定頂鉸接，每根 $3(2EI)/(2L)^3 = 0.75$，合 1.5。用機構法 $P_u\Delta  = \sum M_p\phi$ 互證。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　靜態凝縮與側向勁度</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="9b7266ce" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">51 / 101</span></div>
+<h2>旋轉彈簧（半剛接）怎麼放進 [K]？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩側各一個轉角，中間夾一支彈簧</p>
+<div class="back" hidden>
+<p class="f">兩側各一個轉角，夾 $k_\theta [1, -1$; −1, 1]；接地彈簧在對角線 $+k_s$</p>
+<p class="why">k → ∞ 不代無限大，直接合併自由度；k → 0 脫鉤。兩端都被鎖住的彈簧不變形，不進 [K]（<a target="_blank" rel="noopener" href="problems-view/SA-2015-4.html">SA-2015-4</a> 的 $k_s$）。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　特殊元素：彈簧、半剛接、格床扭轉</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-4" data-id="a9e9b4c3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-4.html">SA-U2-4</a><span class="st"></span><span class="num">52 / 101</span></div>
+<h2>格床的轉角勁度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>看轉角向量是沿桿軸還是垂直桿軸</p>
+<div class="back" hidden>
+<p class="f">轉角向量沿桿軸 → 扭轉 $GJ/L$；垂直桿軸 → 彎曲</p>
+<p class="why">對稱時平行於對稱面的轉角反號、垂直的同號，垂直位移同號。實心圓 $GJ/L = 2GI/L$（<a target="_blank" rel="noopener" href="problems-view/SA-2025-4.html">SA-2025-4</a>）。</p>
+<a class="sec" href="textbook-SA-U2-4.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　特殊元素：彈簧、半剛接、格床扭轉</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="b59850a0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">53 / 101</span></div>
+<h2>影響線和彎矩圖的根本差別？</h2>
+<div class="back" hidden>
+<p class="f">影響線橫軸是載重位置、斷面固定；峰值在斷面上方</p>
+<p class="why">彎矩影響線縱距是單位載重造成的彎矩，單位是 m，乘實際載重才是 kN·m。用單位就能抓出把它當彎矩圖讀的錯。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　影響線是什麼：斷面不動，載重在跑</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="24c70fc7" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">54 / 101</span></div>
+<h2>簡支梁斷面 C 的三條影響線？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>永遠取不含載重的那一塊列平衡</p>
+<div class="back" hidden>
+<p class="f">$R_A = (L - x)/L$；$V_C$ 於 C 跳 1（左 −$x/L$、右 1 − $x/L$）；$M_C$ 峰值 $ab/L$</p>
+<p class="why">永遠取不含載重的那一塊列平衡。$V_C$ 兩段平行；$R_A + R_B = 1$。$M_C$ 交叉法峰值在 C 正上方。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　影響線是什麼：斷面不動，載重在跑</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SA-U1-3" data-id="1cebb2fc" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">55 / 101</span></div>
+<h2>靜定影響線的折點只會出現在哪？</h2>
+<div class="back" hidden>
+<p class="f">支承、內鉸、所求斷面</p>
+<p class="why">平衡方程係數固定，解對 x 是一次式；只有載重跨過這些點時自由體多或少那個 1，直線才轉折。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　影響線是什麼：斷面不動，載重在跑</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="5827566d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">56 / 101</span></div>
+<h2>Müller-Breslau 原理與三種拆法？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>拆掉所求量的束制，順正向推 1</p>
+<div class="back" hidden>
+<p class="f">影響線 = 拆掉所求量的束制、順正向推 1 的形狀；反力拿支承、剪力切滑塊、彎矩插鉸</p>
+<p class="why">虛功 $X\cdot 1 - 1\cdot \delta (x) = 0$。只放開所求那一個束制：滑塊兩側平行（M 照傳），鉸兩側相接（V 照傳）。挑一個載重位置用平衡驗正負號。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　Müller-Breslau 作圖：拆掉它、推一下、看形狀</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-3" data-id="51edf430" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">57 / 101</span></div>
+<h2>求 $M_B$ 影響線時，B 點插鉸後「推 1」推的是什麼？</h2>
+<div class="back" hidden>
+<p class="f">鉸兩側的相對轉角 $= 1$ rad，不是撓度 1</p>
+<p class="why">解除的是彎矩，對應的變位就是轉角；B 有支承，縱距仍是 0。兩側依跨長分配：<a target="_blank" rel="noopener" href="problems-view/SA-2026-2.html">SA-2026-2</a> 的 12 m、16 m 兩跨各轉 3/7、4/7 rad，不是各半。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　靜不定影響線：拆、推、量、除以 $f_{ii}$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-3" data-id="e329016e" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">58 / 101</span></div>
+<h2>固定端旁那一段的反力影響線長什麼樣？</h2>
+<div class="back" hidden>
+<p class="f">水平（縱距處處相等）</p>
+<p class="why">求垂直反力只放開垂直位移，轉動仍被擋，那段只能平移。懸臂段要原樣延長且常變號；Gerber 梁推上層不動下層，縱距可大於 1（<a target="_blank" rel="noopener" href="problems-view/SA-2025-2.html">SA-2025-2</a> 的 $R_C$ 在 D 為 2）。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　Müller-Breslau 作圖：拆掉它、推一下、看形狀</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="c268d248" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">59 / 101</span></div>
+<h2>桁架影響線在節間內為什麼一定是直線？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>縱梁簡支，載重只從節點進入</p>
+<div class="back" hidden>
+<p class="f">縱梁簡支，載重只從節點進入：$\eta  = (1 - t)\eta _i + t\eta _j$</p>
+<p class="why">分配比例對位置是一次式。弦桿 $N = \pm M_{\text{矩心}}/$力臂，峰值在矩心下方；斜桿 $N = \pm V_{\text{節間}}/\sin \theta$，在本節間內變號。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架影響線：節間直線＋截面法</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-3" data-id="ac7286d8" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">60 / 101</span></div>
+<h2>桁架某格沒有斜桿，對影響線有什麼影響？</h2>
+<div class="back" hidden>
+<p class="f">那一格等於剪力滑塊：只擋彎矩、不擋剪力</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2022-3.html">SA-2022-3</a> 的 12～15 m 無斜桿格，$R_a + R_b$ 只等於左側載重，載重在 15 m 時 $R_b = -1/4$。只剩交於一點的桿則等效內鉸。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　桁架影響線：節間直線＋截面法</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="e616f965" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">61 / 101</span></div>
+<h2>均布活載重求最大效應怎麼鋪？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>影響線有正有負，鋪到負區會怎樣？</p>
+<div class="back" hidden>
+<p class="f">只鋪影響線同號區；效應 $= w \times$ 同號面積</p>
+<p class="why">鋪到負區只會減少總和。負區不相連就分開鋪。斜桿、懸臂段的影響線有正有負，拉與壓兩個極值都要求。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　求最大效應：輪壓列與均布載重的面積</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="fb410f2c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">62 / 101</span></div>
+<h2>輪壓列在三角形影響線上的臨界輪判定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>臨界輪進入左坡前後，左坡平均由小於變成大於全跨平均</p>
+<div class="back" hidden>
+<p class="f">$W_L/a \le  W/L \le  (W_L + P)/a$</p>
+<p class="why">效應對位置是折線，只在某輪壓上折點時轉向。白話：臨界輪進入左坡前後，左坡平均載重由小於變成大於全跨平均。注意行駛方向。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　求最大效應：輪壓列與均布載重的面積</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="615dc8c3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">63 / 101</span></div>
+<h2>靜不定結構的力影響線公式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>用力 1 只推得動 $f_{ii}$，要放大成推 1</p>
+<div class="back" hidden>
+<p class="f">$\text{IL} = v(x)/f_{ii}$（在束制點施 1 的撓度曲線除以該點柔度）</p>
+<p class="why">拆掉束制後還站得住，用力 1 只推得動 $f_{ii}$，要放大成推 1。所以是曲線不是折線。檢查：束制點縱距 $= 1$、反力影響線無因次。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　靜不定影響線：拆、推、量、除以 $f_{ii}$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-3" data-id="9f2e76f1" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">64 / 101</span></div>
+<h2>位移影響線要不要除以 $f_{ii}$？</h2>
+<div class="back" hidden>
+<p class="f">不除；就是在該點施 1 的撓度曲線，單位 m/kN</p>
+<p class="why">由互易 $f_{Cx} = f_{xC}$。除以 $f_{ii}$ 只給力的影響線用（<a target="_blank" rel="noopener" href="problems-view/SA-2018-4.html">SA-2018-4</a>）。最常失分反而是力的影響線忘了除（<a target="_blank" rel="noopener" href="problems-view/SA-2016-2.html">2016-2</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2020-3.html">2020-3</a>）。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　互易定理：位移影響線與靜不定桁架</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="82687ee9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">65 / 101</span></div>
+<h2>互易定理？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩者都等於 $\int M_iM_j/EI\,dx$</p>
+<div class="back" hidden>
+<p class="f">$f_{ij} = f_{ji}$</p>
+<p class="why">兩者都等於 $\int M_{i}M_j/EI dx$，被積函數對 i、j 對稱。讓「1 掃過全跨、量 C」換成「1 在 C、量全跨」，只分析一次。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　互易定理：位移影響線與靜不定桁架</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U1-3" data-id="df6b900d" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">66 / 101</span></div>
+<h2>一端固定、一端滾支承梁的滾支承反力影響線？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>拆滾支承成懸臂：$v=x^2(3L-x)/6EI$，除以自由端柔度</p>
+<div class="back" hidden>
+<p class="f">$R(x) = x^2(3L - x)/2L^3$（x 從固定端量）</p>
+<p class="why">拆滾支承成懸臂，$v = x^2(3L - x)/6EI$、$f = L^3/3EI$，相除。$L = 10$、$x = 5$ 時 5/16。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　靜不定影響線：拆、推、量、除以 $f_{ii}$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U1-3" data-id="aa3d9f58" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">67 / 101</span></div>
+<h2>剛架柱頂施 1 求 $f_{CC}$，常漏什麼？</h2>
+<div class="back" hidden>
+<p class="f">柱段彎矩（力臂恆為 L），<a target="_blank" rel="noopener" href="problems-view/SA-2016-2.html">SA-2016-2</a> 柱段佔 75%</p>
+<p class="why">梁段 $L^3/3EI$、柱段 $L^3/EI$，合計 $4L^3/3EI$。剛架受垂直力也會側移，柔度法自動包含。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　靜不定影響線：拆、推、量、除以 $f_{ii}$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U1-3" data-id="b0e59e04" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">68 / 101</span></div>
+<h2>三彎矩方程（單位載重距外側支承 u）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>B 處兩側轉角諧和；端轉角 $ML/3EI$、$ML/6EI$</p>
+<div class="back" hidden>
+<p class="f">$M_{A}L_1 + 2M_B(L_1 + L_2) + M_{C}L_2 = -\sum u(L^2 - u^2)/L$</p>
+<p class="why">由 B 處轉角諧和推：端轉角 $ML/3EI$、$ML/6EI$、$u(L^2 - u^2)/6EIL$。u 一律從所在跨的外側支承量。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　連續梁：共軛梁法與三彎矩方程（精簡）</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U1-3" data-id="f40c3383" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U1-3.html">SA-U1-3</a><span class="st"></span><span class="num">69 / 101</span></div>
+<h2>等跨兩跨連續梁中間支承彎矩影響線與極值？</h2>
+<div class="back" hidden>
+<p class="f">$M_B = -u(L^2 - u^2)/4L^2$；$u = L/\sqrt{3}$ 時 −0.0962L</p>
+<p class="why">全線為負。斷面彎矩 = 簡支值 $+ M_B$ 內插，所以峰值不是 $L/4$（<a target="_blank" rel="noopener" href="problems-view/SA-2005-3.html">SA-2005-3</a> 為 65/32 不是 2.5）；鄰跨載重的負值不能漏。</p>
+<a class="sec" href="textbook-SA-U1-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　連續梁：共軛梁法與三彎矩方程（精簡）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="13ea76b2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">70 / 101</span></div>
+<h2>應變能 U 的各項？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\tfrac12$ × 力 × 變形，變形＝力 ÷ 勁度</p>
+<div class="back" hidden>
+<p class="f">$U = \int M^2/2EI dx + \sum N^2L/2EA + \sum R^2/2k$（＋$\int \kappa V^2/2GA$、$\int T^2/2GJ$）</p>
+<p class="why">½ × 力 × 變形，變形 = 力 ÷ 勁度。從 0 長大的力是三角形（有 ½）。求位移時漏 ½ 差一倍。U 一定 $\ge  0$，算出負值就是代數錯。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　功與應變能：一個三角形，長出五種 U</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="75d42896" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">71 / 101</span></div>
+<h2>看到題目給 2EI 的柱，第一步要做什麼？</h2>
+<div class="back" hidden>
+<p class="f">先用平衡檢查那根構件有沒有彎矩</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2014-4.html">SA-2014-4</a> D 是滾支承、不能給水平力，CD 柱整根沒有彎矩，2EI 是誘餌，整題就是一支 A 固定、C 被頂住的梁。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　功與應變能：一個三角形，長出五種 U</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="3966b268" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">72 / 101</span></div>
+<h2>卡氏第二定理？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先放小力 $dP$，後來的載重讓它被載著走</p>
+<div class="back" hidden>
+<p class="f">$\Delta _i = \partial U/\partial P_i$</p>
+<p class="why">先放小力 dP，後來的載重讓它被載著走 $\Delta$（矩形，沒有 ½）。展開 $M = M_0 + Pm$、$\partial M/\partial P = m$，就是單位力法 $\int mM/EI dx + \sum nNL/EA$。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　卡氏第二定理：多推一點點，就量到位移</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="776f7d12" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">73 / 101</span></div>
+<h2>沒有力的點求位移，虛設力的順序？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先代 0 就微不出東西</p>
+<div class="back" hidden>
+<p class="f">加虛設力 Q → 先微分 → 令 $Q = 0 \to$ 再積分</p>
+<p class="why">先令 $Q = 0$ 就微不出東西。求轉角加力偶、求位移加力。題目指定卡氏定理時，答案卷要寫出 Q、∂U/∂Q、∂M/∂Q。正值表示與 Q 同向。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　卡氏第二定理：多推一點點，就量到位移</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="867e81f4" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">74 / 101</span></div>
+<h2>最小功法的條件式？有沉陷時？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\partial U/\partial R$ 就是多餘力那一點的位移</p>
+<div class="back" hidden>
+<p class="f">$\partial U/\partial R = 0$；支承沉陷時 $\partial U/\partial R =$ 沿 R 方向的已知位移</p>
+<p class="why">∂U/∂R 就是多餘力那一點的位移；U(R) 是拋物線，谷底就是解。展開即柔度式 $\delta _{10} + R\cdot f_{11} = 0$。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　最小功法：拿掉一個支承，再要求它「不准動」</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="b0c8935c" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">75 / 101</span></div>
+<h2>選多餘力時要檢查什麼？</h2>
+<div class="back" hidden>
+<p class="f">拿掉後的基本結構要站得住（不能變機構）</p>
+<p class="why">優先拿滾支承或整個鉸支承（<a target="_blank" rel="noopener" href="problems-view/SA-2018-3.html">2018-3</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2019-1.html">2019-1</a>）。有內鉸不代表靜定，內鉸只多一條方程，照數（<a target="_blank" rel="noopener" href="problems-view/SA-2017-2.html">2017-2</a>）。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　最小功法：拿掉一個支承，再要求它「不准動」</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="1de49af3" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">76 / 101</span></div>
+<h2>斜桿積分最常漏什麼？</h2>
+<div class="back" hidden>
+<p class="f">$ds/dx$：彎矩用水平距離寫，積分沿桿長</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2008-3.html">2008-3</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2005-1.html">2005-1</a>。分段只在桿上真的有載重、支承、節點、鉸的地方，不在力的作用線延長穿過處。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　最小功法：拿掉一個支承，再要求它「不准動」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="7081c433" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">77 / 101</span></div>
+<h2>圖乘法兩個三角形相乘的係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩個大值在同側相乘較大；三角形形心在 $2/3$</p>
+<div class="back" hidden>
+<p class="f">同側 $L/3$、反側 $L/6$、三角形配常數 $L/2$</p>
+<p class="why">$\int Mm = A_M\cdot m(\bar{x})$，三角形形心在 2/3。同側是兩個大值相乘所以較大。梯形：L/6(2ac + ad + bc + 2bd)；拿不準用 Simpson L/6(左 + 4中 + 右)，三次以下精確。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　分段彎矩與圖乘法：不積分也能算 $\int Mm\,dx$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="bc45cbb9" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">78 / 101</span></div>
+<h2>拋物線面積與形心？</h2>
+<div class="back" hidden>
+<p class="f">面積 2/3·bh、形心距頂點 3/8·b（頂點＝切線水平那端）</p>
+<p class="why">凹角拋物線（另一端水平）是 1/3 面積、形心 3/4。先畫出來找頂點再配係數（<a target="_blank" rel="noopener" href="problems-view/SA-2016-3.html">2016-3</a>、<a target="_blank" rel="noopener" href="problems-view/SA-2017-2.html">2017-2</a>）。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　分段彎矩與圖乘法：不積分也能算 $\int Mm\,dx$</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U2-1" data-id="ce8a9480" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">79 / 101</span></div>
+<h2>兩端固定梁受集中載重 P 的固端彎矩？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>靠近的那端扛最多；用 $a\to0$ 檢查誰配平方</p>
+<div class="back" hidden>
+<p class="f">$M_A = -Pab^2/L^2$、$M_C = -Pa^2b/L^2$（a 距 A）</p>
+<p class="why">以 R、$M_C$ 兩個多餘力推。a → 0 極限確認：靠近的那端扛最多。跨中 $PL/8$；全跨均布積分得 $wL^2/12$。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　反過來做：用最小功法推出固端彎矩表</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U2-1" data-id="edc5aa09" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">80 / 101</span></div>
+<h2>一端固定一端簡支梁的標準答案？</h2>
+<div class="back" hidden>
+<p class="f">跨中 P：簡支端 $5P/16$、固定端 $3PL/16$；全跨 w：簡支端 $3wL/8$、固定端 $wL^2/8$</p>
+<p class="why">最小功法 $\int (Rx - wx^2/2)x dx = 0 \to  R = 3wL/8$。用來驗算自己的結果。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　最小功法：拿掉一個支承，再要求它「不准動」</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="5a516bda" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">81 / 101</span></div>
+<h2>兩端固定梁中間有內鉸，能用 $wL^2/12$ 驗算嗎？</h2>
+<div class="back" hidden>
+<p class="f">不能；$m = n$ 時 $wL^2/8$，m → 0 時 $M_b \to  wL^2/8$</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2017-2.html">SA-2017-2</a> 固端通式要用正確極限驗算。內鉸只讓 $M = 0$，剪力照傳，M(x) 一條式子用到底。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　反過來做：用最小功法推出固端彎矩表</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="f71ab0da" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">82 / 101</span></div>
+<h2>彈簧在能量法裡怎麼處理？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彈簧也儲存能量，等於一根桿</p>
+<div class="back" hidden>
+<p class="f">U 加 $R^2/2k$，等於一根長 $EA/k$ 的桿</p>
+<p class="why">彈簧力是一個未知反力，漏了會誤判靜定（<a target="_blank" rel="noopener" href="problems-view/SA-2012-2.html">2012-2</a>）。檢查 k → ∞ 回到剛性支承、k → 0 回到沒支承。混合結構答案保留 $\alpha  = EI/EA$。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　桁架、彈簧、梁＋桁架：把每根構件都當成彈簧</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U2-1" data-id="7237e3cf" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">83 / 101</span></div>
+<h2>只能受拉的纜索怎麼解？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先當一般桿件解，看正負號</p>
+<div class="back" hidden>
+<p class="f">先當桿件解，算出壓力就令 $N = 0$ 重解，再驗算兩端相對位移變短</p>
+<p class="why">負值再小也是壓（<a target="_blank" rel="noopener" href="problems-view/SA-2018-3.html">2018-3</a> AE 鬆弛、BF 70.75 kN）。逐步失效題（<a target="_blank" rel="noopener" href="problems-view/SA-2019-1.html">2019-1</a>）壓桿退出後同一 P 下位移跳躍，P–U 圖畫水平段。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　只能受拉的纜索、到強度就退出的桿件（精簡）</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U2-1" data-id="dc555408" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U2-1.html">SA-U2-1</a><span class="st"></span><span class="num">84 / 101</span></div>
+<h2>梁＋桁架的位移只算彎曲項會怎樣？</h2>
+<div class="back" hidden>
+<p class="f">漏了軸力項；兩項都要：$\int mM/EI + \sum nNL/EA$</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2006-1.html">2006-1</a>。兩個鉸支承之間要問水平力算不算得出來，不然會漏掉桁架的水平多餘力。反力負值時檢查支承能不能拉。</p>
+<a class="sec" href="textbook-SA-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　桁架、彈簧、梁＋桁架：把每根構件都當成彈簧</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="96e55f84" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">85 / 101</span></div>
+<h2>兩端不轉（梁 $I = \infty$、柱底固定）的柱側向勁度與柱端彎矩？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>反曲點在中點，切成兩支 $h/2$ 懸臂串聯</p>
+<div class="back" hidden>
+<p class="f">$k = 12EI/h^3$；$M = Vh/2 = 6EI\cdot \Delta /h^2$</p>
+<p class="why">反曲點在中點，切成兩支 $h/2$ 懸臂串聯：$\Delta  = Vh^3/12EI$。前提是柱頂不轉，梁有限勁度要用傾角變位或矩陣法。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一根柱就是一支彈簧</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U3-2" data-id="b0c9ed13" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">86 / 101</span></div>
+<h2>柱底鉸接、柱頂接剛性梁的勁度與彎矩？</h2>
+<div class="back" hidden>
+<p class="f">$k = 3EI/h^3$；柱頂 $M = Vh = 3EI\cdot \Delta /h^2$，柱底 0</p>
+<p class="why">反曲點在鉸，整根是一支 h 懸臂，勁度剛好 1/4。不要把 $3EI\Delta /h^2$ 套到兩端不轉的柱。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一根柱就是一支彈簧</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U3-2" data-id="bcef2499" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">87 / 101</span></div>
+<h2>挑高柱（高 2h）的勁度與柱底彎矩？</h2>
+<div class="back" hidden>
+<p class="f">勁度 $k/8$；柱底 $M = V\cdot (2h)/2 = Vh$</p>
+<p class="why">$h^3$ 在分母，高度加倍剩 1/8，不是 1/2。力臂是這根柱的半高：<a target="_blank" rel="noopener" href="problems-view/SA-2022-4.html">SA-2022-4</a> 為 $55 \times  3.6 = 198 \,\text{kN·m}$，寫成 99 就錯一半。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　一根柱就是一支彈簧</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="c9cca3c1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">88 / 101</span></div>
+<h2>層剪力怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>取切面以上的自由體</p>
+<div class="back" hidden>
+<p class="f">$V_i = \sum _{j\ge i}F_j$（切面以上外力和，從屋頂往下加）</p>
+<p class="why">切面以上的自由體 $\sum F_x = 0$。檢查：$V_1 =$ 外力合計 = 柱底反力合計。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剪力建築：層剪力、層勁度、[Kf]</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="014acf65" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">89 / 101</span></div>
+<h2>層勁度與層間位移？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>同層並聯、上下串聯</p>
+<div class="back" hidden>
+<p class="f">$K_i = \sum k_c$（同層並聯）；$\Delta _i = V_i/K_i$；$\Delta _{\text{頂}} = \sum \Delta _i$（上下串聯）</p>
+<p class="why">同層柱側移相同，力照勁度分（3.6 與 7.2 m 柱為 8:1）。頂層位移不能平均分給各層。層勁度別漏乘柱數。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剪力建築：層剪力、層勁度、[Kf]</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="177a986c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">90 / 101</span></div>
+<h2>兩層剪力建築的 $[K_f]$（頂層在前）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>推某一層、其他鎖住，看被幾層夾住</p>
+<div class="back" hidden>
+<p class="f">$[K_2, -K_2$; $-K_2, K_1 + K_2]$</p>
+<p class="why">推某一層、其他鎖住：被上下兩層夾住的那層對角才是 $K_1 + K_2$，頂層只有一個 K。挑高柱兩端接地面與二樓，位移差是 $\Delta _2 - 0$。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剪力建築：層剪力、層勁度、[Kf]</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U3-2" data-id="c14c9eb4" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">91 / 101</span></div>
+<h2>牆矩陣與構架矩陣相加前要先做什麼？</h2>
+<div class="back" hidden>
+<p class="f">確認自由度順序一致（<a target="_blank" rel="noopener" href="problems-view/SA-2020-4.html">SA-2020-4</a> 的 $\Delta _1$ 是頂層）</p>
+<p class="why">順序錯開等於把兩個不同順序的矩陣硬加，位移和連桿力全錯。作答第一行寫「$1 =$ 頂層、$2 =$ 一樓」。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剪力建築：層剪力、層勁度、[Kf]</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="944da167" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">92 / 101</span></div>
+<h2>牆–構架互制的連桿力怎麼求？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>連桿逼同層同位移，等於並聯</p>
+<div class="back" hidden>
+<p class="f">$[K] = [K_f] + [K_w]$ 解 $\{\Delta \}$；連桿力 $= \{F_w\} = [K_w]\{\Delta \}$</p>
+<p class="why">連桿逼同層同位移＝並聯。$F_w$ 正值＝構架推牆＝連桿受壓（<a target="_blank" rel="noopener" href="problems-view/SA-2020-4.html">SA-2020-4</a> ef 壓 60 kN）。牆底剪力是牆受的力合計，不是外力合計。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　牆–構架互制：誰硬誰扛，但不是每層都照比例</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SA-U3-2" data-id="e91b3a94" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">93 / 101</span></div>
+<h2>牆–構架互制沿高度怎麼分力？</h2>
+<div class="back" hidden>
+<p class="f">下部牆 $&gt; F$、構架反向；上部構架 $&gt; F$、牆反向</p>
+<p class="why">構架剪力型底部最斜，牆撓曲型頂部最斜，連桿逼成同一條線。不是每層照勁度比 1:5 分（那是把牆當剪力型）。每層兩者相加 $= F$。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　牆–構架互制：誰硬誰扛，但不是每層都照比例</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SA-U3-2" data-id="71a44e36" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">94 / 101</span></div>
+<h2>怎麼從 $[K_w]$ 看出牆不是剪力型彈簧？</h2>
+<div class="back" hidden>
+<p class="f">頂層那一行相加 $\ne  0$（如 $1 - 2 = -1$）</p>
+<p class="why">推頂層、鎖一樓時地面仍要出力，表示一樓以下的牆也在彎。剪力型的頂層行和一定是 0。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　牆–構架互制：誰硬誰扛，但不是每層都照比例</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="1eea4a37" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">95 / 101</span></div>
+<h2>剛性樓板的剛心？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>只平移時，柱力合力的位置</p>
+<div class="back" hidden>
+<p class="f">$x_r = \sum k_y\cdot x/\sum k_y$；$y_r = \sum k_x\cdot y/\sum k_x$</p>
+<p class="why">只平移時柱力合力的位置。往 y 推求 $x_r$ 要用 $k_y$，別用錯方向。外力偏離剛心 e 產生扭矩 $M_t = Fe$。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剛性樓板扭轉：剛心、$K_\theta$、各柱剪力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="b895397f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">96 / 101</span></div>
+<h2>剛性樓板的扭轉勁度與轉角？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>繞剛心轉，每根柱兩個方向都出力</p>
+<div class="back" hidden>
+<p class="f">$K_\theta  = \sum k_x\cdot y'^2 + \sum k_y\cdot x'^2$；$\theta  = M_t/K_\theta$（x'、y' 量到剛心）</p>
+<p class="why">繞剛心轉 $\theta$，每根柱兩向都動、兩向都出力，只算 $\sum k_{y}x'^2$ 會漏。量到幾何中心就要解 3×3 聯立。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剛性樓板扭轉：剛心、$K_\theta$、各柱剪力</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U3-2" data-id="1b2f9c06" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">97 / 101</span></div>
+<h2>剛性樓板只受 y 向力，柱有沒有 x 向剪力？</h2>
+<div class="back" hidden>
+<p class="f">有：$u_i = \Delta _x - \theta y_i'$，$v_i = \Delta _y + \theta x_i'$</p>
+<p class="why">樓板在轉，剛心上下的柱會左右走（<a target="_blank" rel="noopener" href="problems-view/SA-2021-4.html">SA-2021-4</a> C3 x 向 4 kN、C1 反向相消）。題目問二個方向。檢查 $\sum V_y = F$、$\sum V_x = 0$。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剛性樓板扭轉：剛心、$K_\theta$、各柱剪力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="f92a55c8" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">98 / 101</span></div>
+<h2>范倫迪爾桁架近似分析的弦桿軸力與剪力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每根桿中點當鉸，從格間中點切開</p>
+<div class="back" hidden>
+<p class="f">$N_{\text{上}} = -M/h$（壓）、$N_{\text{下}} = +M/h$（拉）；上下弦各 $V/2$</p>
+<p class="why">每根桿中點當鉸，格間中點切開只剩軸力偶。弦剪力 $V/2$ 來自節點 $\sum M = 0$，寫出推導才完整。簡支往下彎上壓下拉。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　近似分析：范倫迪爾桁架（反曲點當鉸）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="c9fd6b75" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">99 / 101</span></div>
+<h2>范倫迪爾桁架腹桿的剪力、軸力與端彎矩？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>取上弦節點 $\sum F_x$、$\sum F_y$</p>
+<div class="back" hidden>
+<p class="f">$V_{\text{腹}} = \Delta N_{\text{弦}}$；$N_{\text{腹}} = \Delta V_{\text{弦}}$；桿端 $M = V\ell /2$</p>
+<p class="why">上弦節點 $\sum F_x$、$\sum F_y$。彎矩圖每根桿中點為 0、反對稱直線，不是單曲率。最後用下弦節點 $\sum F_y = 0$（含載重）一次對完。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　近似分析：范倫迪爾桁架（反曲點當鉸）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SA-U3-2" data-id="c964ef16" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">100 / 101</span></div>
+<h2>偏心斜撐連梁轉角？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩個剛性三角形繞底角轉，連梁把轉角放大</p>
+<div class="back" hidden>
+<p class="f">$\gamma  = (L/e)\theta$，$L = L_1 + e + L_2$，$\theta  = \Delta _i/h$</p>
+<p class="why">兩個剛性三角形繞底角轉 $\theta$，弦轉角 $(L_1 + L_2)\theta /e$ 再加端點自己轉的 $\theta$。e → L 時退回 $\gamma  = \theta$。連梁 1 用一樓的 $\theta _1$。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　偏心斜撐的連梁轉角：$\gamma=(L/e)\,\theta$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SA-U3-2" data-id="17db29e8" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SA-U3-2.html">SA-U3-2</a><span class="st"></span><span class="num">101 / 101</span></div>
+<h2>「不需精確分析」時頂層位移怎麼分給各層？</h2>
+<div class="back" hidden>
+<p class="f">各層勁度相同時照層剪力比分：$\Delta _i = \Delta _{\text{頂}}\cdot V_i/\sum V$</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SA-2023-4.html">SA-2023-4</a> 為 9:7:4，不是平均分。只有屋頂受力（各層剪力相同）時才平均。EI 沒給就不要建矩陣。</p>
+<a class="sec" href="textbook-SA-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　偏心斜撐的連梁轉角：$\gamma=(L/e)\,\theta$</a>
+</div>
+</article>
+<div class="done" id="done" hidden><p id="doneMsg"></p><div class="bar" id="doneBar"></div></div>
+<div class="act" id="act">
+<button id="prev" type="button" aria-label="上一張">←</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<div class="g" id="grades" hidden>
+<button type="button" class="g1" data-g="1">忘了<small>等一下再考</small></button>
+<button type="button" class="g2" data-g="2">猶豫<small>明天再考</small></button>
+<button type="button" class="g3" data-g="3">秒答<small id="g3t"></small></button>
+</div>
+<button id="next" type="button" aria-label="跳過，下一張">→</button>
+</div>
+<div class="dots" id="dots" role="group" aria-label="卡片列表"></div>
+<p class="hint">鍵盤：空白鍵翻面，1 忘了、2 猶豫、3 秒答，← → 換卡不計分，H 提示。手機可左右滑動換卡。默寫卷與速讀版印目前篩選到的卡片。</p>
+<details class="bk2"><summary>進度備份／換裝置（五科共用一份）</summary>
+<p>進度只存在這個瀏覽器。要在另一台裝置接著刷：在這裡複製或下載進度碼，到另一台的任何一頁閃卡貼上匯入。匯入是合併，同一張卡留較新的那次自評。</p>
+<div class="bar"><button id="ex" type="button" class="sm">複製進度碼</button><button id="dl" type="button" class="sm">下載成檔案</button><input id="fi" type="file" accept=".txt,text/plain" hidden><button id="fb" type="button" class="sm">從檔案匯入</button></div>
+<p><textarea id="code" aria-label="進度碼" placeholder="把另一台的進度碼貼在這裡，再按「匯入」"></textarea></p>
+<div class="bar"><button id="im" type="button" class="sm">匯入</button><span class="prog" id="bkmsg" role="status"></span></div>
+</details>
+</main>
+<div id="sheet"></div>
+<script>
+/* 閃卡進度的唯一讀寫處：閃卡頁、混考頁、起點頁都內嵌這一份（build_flashcards.py／build_start.py 產生時嵌入，勿在頁面裡另寫一份）。
+   localStorage「ew_fc_v2」＝{v:2, m:{冊:1 已遷移}, last:{冊:卡片代碼}, d:{冊:{卡片代碼:{b,d,w,g,t}}}}
+   b 熟練階（0–4）、d 到期日（1970 起的本地日數）、w 忘了的次數、g 最近一次自評（1 忘了 2 猶豫 3 秒答）、t 最後自評時間（分）。
+   卡片代碼由題目文字算出（study_links.card_id），中間增刪卡片不會錯位。 */
+var FC=(function(){
+var K='ew_fc_v2',IV=[1,3,7,14],B36=36;
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=2;['m','last','d'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+/* 舊格式（鍵＝冊名，內容＝{索引:1}）→ 新格式。索引對照用改版當天的卡序 legacy；舊鍵留著不刪。舊紀錄當作答對過兩次，3 天後複習 */
+function migrate(decks){
+  var o=load(),n=0,ch=false,t=today();
+  decks.forEach(function(k){
+    if(o.m[k.k])return;
+    var old=null;try{old=JSON.parse(localStorage.getItem(k.k))}catch(e){}
+    if(!old||typeof old!=='object')return;
+    var ids=k.old||k.ids,d=o.d[k.k]||(o.d[k.k]={});
+    Object.keys(old).forEach(function(i){var id=ids[i];if(old[i]&&id&&!d[id]){d[id]={b:2,d:t+3,w:0,g:3,t:1};n++}});
+    o.m[k.k]=1;ch=true;
+  });
+  if(ch)put(o);
+  return n;
+}
+function get(k,id){var d=load().d[k];return d&&d[id]||null}
+/* 秒答：到期（或新卡）才升一階，1→3→7→14 天；同一天重複按不會灌水。猶豫：明天。忘了：歸零、今天仍到期 */
+function grade(k,id,g){
+  var o=load(),d=o.d[k]||(o.d[k]={}),t=today(),r=d[id]||{b:0,d:0,w:0,g:0,t:0},due=!r.g||r.d<=t;
+  if(g===1){r.b=0;r.d=t;r.w++}
+  else if(g===2){if(due)r.b=Math.max(0,r.b-1);r.d=due?t+1:Math.min(r.d,t+1)}
+  else if(due){r.b=Math.min(IV.length,r.b+1);r.d=t+IV[r.b-1]}
+  r.g=g;r.t=Math.floor(Date.now()/6e4);d[id]=r;put(o);return r;
+}
+function is(r,s,t){ /* ok 已熟、due 到期、weak 弱卡（忘過、還沒回到 7 天以上間隔）、todo 還沒熟 */
+  return s==='ok'?!!r&&r.g===3:s==='due'?!!r&&r.d<=t:s==='weak'?!!r&&r.w>0&&r.b<3:!r||r.g!==3}
+function stat(k,ids){var d=load().d[k]||{},t=today(),s={n:ids.length,seen:0,ok:0,due:0,weak:0};
+  ids.forEach(function(i){var r=d[i];if(r)s.seen++;['ok','due','weak'].forEach(function(x){if(is(r,x,t))s[x]++})});return s}
+function last(k,id){var o=load();if(id===undefined)return o.last[k];if(id===null)delete o.last[k];else o.last[k]=id;put(o)}
+function clear(k){var o=load();delete o.d[k];delete o.last[k];o.m[k]=1;put(o)}
+/* 進度碼：EWFC2|冊:代碼.b.d.w.g.t,…|…|總筆數（數字為 36 進位）。五科共用同一份進度，所以匯出的是全部 */
+function dump(){var o=load(),n=0,out=['EWFC2'];
+  Object.keys(o.d).sort().forEach(function(k){var a=Object.keys(o.d[k]).map(function(i){var r=o.d[k][i];n++;
+    return [i].concat([r.b,r.d,r.w,r.g,r.t].map(function(x){return (x||0).toString(B36)})).join('.')});
+    if(a.length)out.push(k.replace(/^flashcards-/,'')+':'+a.join(','))});
+  out.push(n.toString(B36));return {code:out.join('|'),n:n}}
+/* 匯入是合併：同一張卡留最後自評的那一筆；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),n=0,got=[],t=today();
+  if(p.length<2||p[0]!=='EWFC2')return {err:'這不是閃卡進度碼（開頭應為 EWFC2）'};
+  var total=parseInt(p[p.length-1],B36);
+  for(var i=1;i<p.length-1;i++){
+    var m=/^([A-Za-z0-9-]+):(.+)$/.exec(p[i]);if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};
+    var c=m[2].split(',');
+    for(var j=0;j<c.length;j++){
+      if(!/^[0-9a-z]{4,16}(\.[0-9a-z]{1,8}){5}$/.test(c[j]))return {err:'進度碼不完整或被改過，沒有匯入'};
+      var f=c[j].split('.'),v=f.slice(1).map(function(x){return parseInt(x,B36)});
+      if(v[0]>4||v[3]<1||v[3]>3)return {err:'進度碼不完整或被改過，沒有匯入'};
+      got.push(['flashcards-'+m[1],f[0],{b:v[0],d:Math.min(v[1],t+14),w:v[2],g:v[3],t:v[4]}]);n++;
+    }
+  }
+  if(n!==total)return {err:'進度碼少了一截（應有 '+(total||0)+' 筆，只讀到 '+n+' 筆），沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(x){var d=o.d[x[0]]||(o.d[x[0]]={}),r=d[x[1]];
+    if(!r||x[2].t>r.t){if(r)x[2].w=Math.max(r.w,x[2].w);d[x[1]]=x[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:n,ch:ch};
+}
+return {migrate:migrate,get:get,grade:grade,is:is,stat:stat,last:last,clear:clear,dump:dump,restore:restore,today:today};
+})();
+
+</script>
+<script>
+(function(){
+var CFG={"review":true,"decks":[{"k":"flashcards-SA-U2-3","t":"SA-U2-3","ids":["ffd7d8f1","db0fc43d","ec1d7501","6735b931","869fcf83","3971ed42","563edb09","2dd5b084","e2a9a8c4","cbfec114","c1a9aab2","0d543d41","5ca98b6d","5880a749","d5adc52c","29db98c0","ac8fca34"]},{"k":"flashcards-SA-U1-2","t":"SA-U1-2","ids":["323c5d6d","ea442491","918d690c","b88f1a11","e14cc66c","3dabf141","7724af65","3b4c8cdd","0377ddff","4e7332f9","04f843e4","c42a52d2","8e4f931a","4cabddc5","e331057c","a158a1e4","58749729"]},{"k":"flashcards-SA-U2-4","t":"SA-U2-4","ids":["0a8643b7","4da81e13","0f28bd25","18c9f395","160913eb","6cd4fd7b","18937aa3","427ff95f","8f7ad43b","3ba9d5b3","d4f862a9","4a03ab51","df767877","92b1ffec","d6c1cd0b","cd24f604","9b7266ce","a9e9b4c3"]},{"k":"flashcards-SA-U1-3","t":"SA-U1-3","ids":["b59850a0","24c70fc7","1cebb2fc","5827566d","51edf430","e329016e","c268d248","ac7286d8","e616f965","fb410f2c","615dc8c3","9f2e76f1","82687ee9","df6b900d","aa3d9f58","b0e59e04","f40c3383"]},{"k":"flashcards-SA-U2-1","t":"SA-U2-1","ids":["13ea76b2","75d42896","3966b268","776f7d12","867e81f4","b0c8935c","1de49af3","7081c433","bc45cbb9","ce8a9480","edc5aa09","5a516bda","f71ab0da","7237e3cf","dc555408"]},{"k":"flashcards-SA-U3-2","t":"SA-U3-2","ids":["96e55f84","b0c9ed13","bcef2499","c9cca3c1","014acf65","177a986c","c14c9eb4","944da167","e91b3a94","71a44e36","1eea4a37","b895397f","1b2f9c06","f92a55c8","c9fd6b75","c964ef16","17db29e8"]}]};
+/* CFG：review 是否混考頁；deck 本冊；decks 本科各冊（k 冊名、t 標題、ids 卡片代碼） */
+var $=function(id){return document.getElementById(id)},main=$('main');
+FC.migrate(CFG.decks);
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length;
+var C=cards.map(function(c){return {el:c,k:c.getAttribute('data-k')||CFG.deck,id:c.getAttribute('data-id'),tag:c.getAttribute('data-tag'),h2:c.querySelector('h2'),back:c.querySelector('.back')}});
+var STATE={due:'到期',weak:'弱卡',todo:'還沒熟'},SNAME=['','忘了','猶豫','秒答'];
+var tagSel={},stSel={},queue=[],pos=0,fin=false,list=false,round,limit=CFG.review?20:0,open=false;
+function rec(i){return FC.get(C[i].k,C[i].id)}
+function any(o){return Object.keys(o).some(function(k){return o[k]})}
+function ok(i){
+  if(any(tagSel)&&!tagSel[C[i].tag])return false;
+  if(!any(stSel))return true;
+  var r=rec(i),t=FC.today();return Object.keys(stSel).some(function(s){return stSel[s]&&FC.is(r,s,t)});
+}
+function picked(){return C.map(function(_,i){return i}).filter(ok)}
+/* 只渲染要看的那張，混考頁上百張也不卡 */
+function tex(el){if(el._t||!window.renderMathInElement)return;el._t=1;renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  if(CFG.review)for(i=1;i<a.length;i++)if(C[a[i]].k===C[a[i-1]].k)for(j=i+1;j<a.length;j++)if(C[a[j]].k!==C[a[i-1]].k){t=a[i];a[i]=a[j];a[j]=t;break}
+  return a}
+function start(ids,mix){
+  queue=ids||picked();if(mix)shuffle(queue);if(limit&&!ids)queue=queue.slice(0,limit);
+  pos=0;round={g:[0,0,0,0],bad:{},n:queue.length};
+  if(list){drawList();return}
+  if(queue.length)show(false);else finish();
+}
+function show(o){
+  fin=false;open=o;var i=queue[pos],c=C[i];
+  C.forEach(function(x,j){var on=j===i;x.el.hidden=!on;x.back.hidden=!(on&&o);x.el.classList.toggle('open',on&&o)});
+  tex(c.el);head(i);
+  $('done').hidden=true;$('act').hidden=false;$('flip').hidden=o;$('grades').hidden=!o;
+  $('prev').disabled=pos===0;
+  if(o){var r=rec(i),t=FC.today(),b=!r||r.d<=t?[1,3,7,14][Math.min(r?r.b:0,3)]:r.d-t;$('g3t').textContent=b+' 天後再考'}
+  if(!CFG.review)FC.last(c.k,c.id);
+  dots();prog();
+}
+function head(i){
+  var r=rec(i),s=C[i].el.querySelector('.st'),again=queue.slice(0,pos).indexOf(i)>=0;
+  s.textContent=again?'再考一次':r?'上次：'+SNAME[r.g]:'';s.setAttribute('data-g',again?1:r?r.g:0);
+  C[i].el.querySelector('.num').textContent=list?(i+1)+' / '+N:(pos+1)+' / '+queue.length;
+}
+function dots(){
+  var d=$('dots');if(CFG.review||list){d.hidden=true;return}d.hidden=false;
+  if(!d.children.length)C.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.onclick=function(){var p=queue.indexOf(i,pos);if(p<0)p=queue.indexOf(i);if(p<0){queue.splice(pos,0,i);p=pos}pos=p;show(false)};d.appendChild(b)});
+  [].forEach.call(d.children,function(b,i){var r=rec(i);b.className=(r?'g'+r.g+' ':'')+(!fin&&i===queue[pos]?'cur ':'')+(ok(i)?'':'out');
+    b.setAttribute('aria-label','第 '+(i+1)+' 張'+(r?'，上次'+SNAME[r.g]:''))});
+}
+function sum(){var s={n:0,seen:0,ok:0,due:0,weak:0};(CFG.review?CFG.decks:CFG.decks.filter(function(d){return d.k===CFG.deck})).forEach(function(d){var x=FC.stat(d.k,d.ids);Object.keys(s).forEach(function(k){s[k]+=x[k]})});return s}
+function prog(){
+  var s=sum(),p=$('prog');p.innerHTML='已熟 <b>'+s.ok+'</b> / '+s.n+(s.due?'｜到期 <b>'+s.due+'</b>':'')+(list?'｜清單 '+picked().length+' 張':fin?'':'<span class="lg">｜這一輪 '+(pos+1)+' / '+queue.length+'</span>');
+  chips(s);
+}
+function chips(s){
+  var box=$('chips');
+  if(!box.children.length){
+    Object.keys(STATE).forEach(function(k){add(k,STATE[k],stSel)});box.appendChild(document.createElement('i'));
+    var tags=C.map(function(c){return c.tag});tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){add(t,t+' '+tags.filter(function(x){return x===t}).length,tagSel)});
+    box.appendChild(document.createElement('i'));
+    var b=document.createElement('button');b.type='button';b.textContent='🔀 洗牌';b.onclick=function(){start(null,true)};box.appendChild(b);
+    if(CFG.review){var l=document.createElement('label');l.className='prog';l.innerHTML='每輪 <select class="sm"><option>10</option><option selected>20</option><option>50</option><option value="0">全部</option></select> 張';l.querySelector('select').onchange=function(){limit=+this.value;start(null,true)};box.appendChild(l)}
+  }
+  function add(k,t,sel){var b=document.createElement('button');b.type='button';b.textContent=t;b._k=k;b._s=sel;b.onclick=function(){sel[k]=!sel[k];start(null,CFG.review)};box.appendChild(b)}
+  var cnt={due:s.due,weak:s.weak,todo:s.n-s.ok};
+  [].forEach.call(box.children,function(b){if(!b._s)return;b.setAttribute('aria-pressed',b._s[b._k]?'true':'false');if(b._s===stSel)b.textContent=STATE[b._k]+' '+cnt[b._k]});
+}
+function deckStat(d){var x=FC.stat(d.k,d.ids);return '已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:'')}
+function finish(){
+  fin=true;C.forEach(function(c){c.el.hidden=true});$('act').hidden=true;$('done').hidden=false;
+  if(!CFG.review)FC.last(CFG.deck,null);
+  var g=round.g,bad=Object.keys(round.bad).map(Number),bar=$('doneBar');bar.textContent='';
+  $('doneMsg').textContent=!round.n?(any(stSel)||any(tagSel)?'目前的篩選條件下沒有卡片。':'沒有卡片。'):
+    g[1]+g[2]+g[3]?'這一輪刷完了：秒答 '+g[3]+' 次、猶豫 '+g[2]+' 次、忘了 '+g[1]+' 次。'+(bad.length?'忘了或猶豫的有 '+bad.length+' 張。':'全部秒答 🎉 到期那天再考一次，還答得出來才算真的記住。'):'看完一輪了，這次沒有自評。翻面後按「忘了／猶豫／秒答」才會排複習日。';
+  function btn(t,f,c){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=f;bar.appendChild(b)}
+  function lnk(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;bar.appendChild(a)}
+  if(bad.length)btn('只再刷這 '+bad.length+' 張',function(){start(bad,CFG.review)},'pri');
+  if(round.n)btn(CFG.review?'再抽一輪':'再刷一次',function(){start(null,CFG.review)},bad.length?'':'pri');
+  if(any(stSel)||any(tagSel))btn('清除篩選',function(){tagSel={};stSel={};$('chips').textContent='';start(null,CFG.review)},round.n?'':'pri');
+  if(!CFG.review){var i=CFG.decks.map(function(d){return d.k}).indexOf(CFG.deck),n=CFG.decks[i+1];
+    if(n)lnk('➡️ 接著刷下一冊：'+n.t+'（'+deckStat(n)+'）',n.k+'.html');
+    lnk('🔀 全科混考',CFG.reviewHref)}
+  dots();prog();
+}
+function step(d){if(fin||list)return;if(d<0&&pos===0)return;pos+=d;if(pos>=queue.length)finish();else show(false);up()}
+function up(){if(fin)return;var y=C[queue[pos]].el.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-12)}
+function grade(g){
+  if(fin||list||!open)return;var i=queue[pos],c=C[i];FC.grade(c.k,c.id,g);round.g[g]++;
+  if(g<3)round.bad[i]=1;
+  if(g===1){/* 同一輪隔 3 張再考；後面已經排了同一張就移過來，不重複 */
+    for(var j=queue.length-1;j>pos;j--)if(queue[j]===i)queue.splice(j,1);
+    queue.splice(Math.min(pos+4,queue.length),0,i);
+  }
+  step(1);
+}
+/* 清單速覽 */
+function drawList(){
+  var on={};picked().forEach(function(i){on[i]=1});
+  C.forEach(function(c,i){c.el.hidden=!on[i];c.back.hidden=true;c.el.classList.remove('open');if(on[i]){tex(c.el);head(i)}});
+  $('done').hidden=true;$('act').hidden=true;dots();prog();
+}
+function openAll(v){C.forEach(function(c){if(!c.el.hidden){c.back.hidden=!v;c.el.classList.toggle('open',v)}})}
+$('all1').onclick=function(){openAll(true)};$('all0').onclick=function(){openAll(false)};
+$('mode').onclick=function(){list=!list;main.classList.toggle('list',list);this.setAttribute('aria-pressed',list?'true':'false');this.innerHTML=list?'🃏 <span class="lg">回</span>卡片<span class="lg">模式</span>':'☰ 清單<span class="lg">速覽</span>';$('listbar').hidden=!list;start(null,CFG.review)};
+/* 點卡片任何地方翻面；反白文字、點連結或按鈕時不翻 */
+C.forEach(function(c){
+  c.el.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||String(window.getSelection&&getSelection())||swiped)return;
+    var isOpen=c.el.classList.contains('open');
+    if(isOpen&&!e.target.closest('h2'))return;
+    if(list){c.back.hidden=isOpen;c.el.classList.toggle('open',!isOpen)}else show(!isOpen);
+  });
+  var hb=c.el.querySelector('.hintbtn');
+  if(hb)hb.onclick=function(){var t=c.el.querySelector('.hinttx');t.hidden=!t.hidden;hb.setAttribute('aria-expanded',!t.hidden)};
+});
+/* 左右滑動換卡；從螢幕邊緣開始的滑動留給系統返回手勢，長公式自己能捲時不攔 */
+var sx=null,sy=0,swiped=false;
+main.addEventListener('touchstart',function(e){sx=null;if(list||fin||e.touches.length!==1||!e.target.closest('.card'))return;
+  var f=e.target.closest('.f');if(f&&f.scrollWidth>f.clientWidth+2)return;
+  var t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)/2&&!String(getSelection())){swiped=true;setTimeout(function(){swiped=false},350);step(dx<0?1:-1)}},{passive:true});
+$('flip').onclick=function(){show(true)};
+$('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+[].forEach.call($('grades').children,function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
+/* 滑鼠點過的按鈕不留焦點，空白鍵才會繼續翻面 */
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&e.detail>0)b.blur()});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a,summary'))return;
+  if(list||fin)return;
+  if(e.key===' '){e.preventDefault();show(!open)}
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='1'||e.key==='2'||e.key==='3')grade(+e.key);
+  else if(e.key==='h'||e.key==='H'){var b=C[queue[pos]].el.querySelector('.hintbtn');if(b)b.click()}
+});
+/* 深淺色：第一次依系統，按過就記住 */
+$('theme').onclick=function(){var r=document.documentElement,now=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=now==='dark'?'light':'dark';
+  r.setAttribute('data-theme',t);try{localStorage.setItem('ew_fc_theme',t)}catch(e){}};
+/* 列印：單冊印篩選到的卡，混考頁印這一輪抽到的卡 */
+function sheet(quiz){
+  var ids=(CFG.review&&!list?queue.filter(function(x,i){return queue.indexOf(x)===i}):picked()),box=$('sheet'),h=document.querySelector('header h1').textContent;
+  if(!ids.length)ids=C.map(function(_,i){return i});
+  ids.forEach(function(i){tex(C[i].el)});
+  var q=function(i){return C[i].h2.innerHTML},f=function(i){return C[i].back.querySelector('.f').innerHTML},w=function(i){return C[i].back.querySelector('.why').innerHTML};
+  if(!quiz)box.innerHTML='<h1>'+h+'<span>共 '+ids.length+' 張</span></h1>'+ids.map(function(i,n){return '<div class="ps"><b>'+(n+1)+'.［'+C[i].tag+'］'+q(i)+'</b><p class="f">'+f(i)+'</p><p class="why">'+w(i)+'</p></div>'}).join('');
+  else{var mm=Math.max(12,Math.min(26,Math.floor(2580/ids.length)/10-1.2));
+    box.innerHTML='<h1>'+h+'　默寫卷<span>日期＿＿＿＿　答對＿＿／'+ids.length+'</span></h1>'+ids.map(function(i,n){return '<div class="pq" style="min-height:'+mm+'mm"><div>'+(n+1)+'. '+q(i)+'</div><div class="w"></div></div>'}).join('')+
+    '<div class="pa"><h1>答案</h1>'+ids.map(function(i,n){return '<div class="r"><b>'+(n+1)+'</b><div>'+f(i)+'</div></div>'}).join('')+'</div>'}
+}
+var ready=false;
+function print(quiz){sheet(quiz);ready=true;window.print()}
+$('p1').onclick=function(){print(false)};$('p2').onclick=function(){print(true)};
+addEventListener('beforeprint',function(){if(!ready)sheet(false)});
+addEventListener('afterprint',function(){ready=false;$('sheet').textContent=''});
+/* 進度備份 */
+function msg(t){$('bkmsg').textContent=t}
+$('ex').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}$('code').value=x.code;$('code').select();
+  var done=function(){msg('已複製 '+x.n+' 張卡的進度')},no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.code).then(done,no);else no()};
+$('dl').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}var a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([x.code],{type:'text/plain'}));
+  a.download='閃卡進度-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載 '+x.n+' 張卡的進度')};
+function imp(s){var r=FC.restore(s);if(r.err){msg(r.err);return}msg('讀到 '+r.n+' 張，更新 '+r.ch+' 張');if(list)drawList();else if(fin)finish();else show(open)}
+$('im').onclick=function(){imp($('code').value)};
+$('fb').onclick=function(){$('fi').click()};
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);this.value=''};
+if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
+/* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
+var h=location.hash.slice(1),s0=sum();
+if(STATE[h])stSel[h]=true;
+else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
+var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
+start(null,CFG.review);
+if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
+  var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
+function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
+})();
+</script>
+</body>
+</html>

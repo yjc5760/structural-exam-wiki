@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 由 scripts/build_flashcards.py 彙整 SD/study/data/flashcards-*.json 產生，勿手改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SD 全科混考衝刺｜結構動力分析與耐震設計</title>
+<script>try{var th=localStorage.getItem('ew_fc_theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<style>
+/* 閃卡（數學式以 KaTeX 渲染）：正面是問題，翻面是答案＋理由。單冊頁與全科混考頁共用本樣板，由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。標籤色：必背紅、陷阱橘、別賭琥珀、檢查／種子／自推紫、其餘綠。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--trap:#b84300;--trap-soft:#ffede3;--bet:#7d5a00;--bet-soft:#fdf3d0;--must:#b71c1c;--must-soft:#ffebee;
+--body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+*{box-sizing:border-box}
+html{overscroll-behavior-x:none}
+[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+button,select{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
+.sm{font-size:.85rem;padding:5px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font-size:.85rem;padding:4px 12px;border-radius:16px}
+.chips i{width:1px;height:20px;background:var(--bd)}
+.prog{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ac)}
+.prog a{margin-left:6px;cursor:pointer}
+.card{--c:var(--ac);background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.must{--c:var(--must);--s:var(--must-soft)}.card.trap{--c:var(--trap);--s:var(--trap-soft)}.card.bet{--c:var(--bet);--s:var(--bet-soft)}.card.key{--c:var(--key);--s:var(--key-soft)}.card.oth{--c:var(--ac);--s:var(--ac-soft)}
+.card{touch-action:pan-y pinch-zoom}
+.card:not(.open){cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700;background:var(--s);color:var(--c)}
+.st{font-weight:700}
+.st[data-g="1"]{color:var(--must)}.st[data-g="2"]{color:var(--bet)}.st[data-g="3"]{color:var(--ac)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance;cursor:pointer}
+.hintbtn{align-self:flex-start;font-size:.85rem;padding:4px 12px}
+.hinttx{margin:0;color:var(--key);background:var(--key-soft);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden}
+.back .sec{font-size:.88rem}
+.back p,.card h2{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+/* 操作列：桌機接在卡片下方，手機固定在螢幕底部 */
+.act{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.act .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act button{min-height:52px;padding:4px 6px;font-size:1.02rem}
+.act .g button{font-weight:700;line-height:1.3}
+.act small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.g1{color:var(--must)!important;background:var(--must-soft)!important;border-color:var(--must)!important}
+.g2{color:var(--bet)!important;background:var(--bet-soft)!important;border-color:var(--bet)!important}
+.g3{color:var(--ac)!important;background:var(--ac-soft)!important;border-color:var(--ac)!important}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
+.dots button.out{opacity:.35}
+.done{background:var(--ac-soft);border:1px solid var(--ac);border-radius:12px;padding:20px 22px}
+.done p{margin:0 0 12px}
+.done .bar a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);text-decoration:none;font-size:.95rem}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+details.bk2{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px 14px;font-size:.92rem}
+details.bk2 summary{cursor:pointer}
+details.bk2 p{margin:8px 0}
+textarea{width:100%;min-height:74px;font:12px/1.5 Consolas,monospace;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;word-break:break-all}
+/* 清單速覽 */
+main.list{gap:10px}
+main.list .card{padding:10px 14px;gap:6px;border-top-width:1px;border-left:6px solid var(--c)}
+main.list .card h2{font-size:1.02rem;text-wrap:wrap}
+main.list .back{padding-top:8px;gap:6px}
+main.list .back .f{font-size:1rem;padding:5px 10px}
+main.list .back .why{font-size:.88rem;color:var(--mut)}
+main.list .hintbtn,main.list .hinttx{display:none}
+main.list .card:not(.open) h2::after{content:"點一下看答案";display:block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px dashed var(--bd);border-radius:6px;text-align:center;margin-top:4px}
+@media (max-width:720px){
+main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd);grid-template-columns:48px 1fr 48px}
+main:not(.list) .card{min-height:38vh;padding:16px}
+/* 手機上卡片先出現：標題區收成幾行、篩選列排到卡片下面 */
+.lg{display:none}
+header p{font-size:.8rem;line-height:1.5}
+.links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.bar .sm{padding:5px 9px}
+main:not(.list) .chips{order:1}
+main:not(.list) .dots,main:not(.list) .hint{order:2}
+main:not(.list) .bk2{order:3}
+.card h2{font-size:1.2rem}
+}
+#sheet{display:none}
+@media print{
+@page{size:A4;margin:10mm 11mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+main{display:none!important}
+#sheet{display:block}
+#sheet a{color:inherit;text-decoration:none}
+#sheet h1{font-size:13pt;margin:0 0 2mm;display:flex;gap:8mm;align-items:baseline}
+#sheet h1 span{font-size:9.5pt;font-weight:400;margin-left:auto}
+.ps{break-inside:avoid;border-top:.3mm solid #999;padding:1.5mm 0}
+.ps p{margin:.6mm 0}
+.ps .f{font-weight:700;padding-left:2mm;border-left:1mm solid #2e7d32}
+.ps .why{font-size:9.5pt;color:#333}
+.pq{display:grid;grid-template-columns:43% 1fr;gap:3mm;break-inside:avoid;margin-bottom:1.2mm;font-size:10pt;line-height:1.4}
+.pq .w{border:.25mm solid #888;border-radius:1mm}
+.pa{break-before:page}
+.pa .r{display:grid;grid-template-columns:8mm 1fr;break-inside:avoid;border-bottom:.2mm solid #ccc;padding:.8mm 0;font-size:9.5pt}
+#sheet .katex{font-size:1.02em}
+}
+</style>
+</head>
+<body>
+<main id="main">
+<header>
+<a class="bk" href="../start.html">← 從這裡開始（SD 學習路徑）</a><br>
+<h1>SD 全科閃卡混考衝刺</h1>
+<p>結構動力分析與耐震設計｜7 冊 106 張混在一起抽。考卷不照章節出，先判斷這題屬於哪個單元也是考點。有到期或忘過的卡先考，沒有就抽「必背＋陷阱」。</p>
+<nav class="links"><a href="flashcards-SD-U1-3.html">🃏 SD-U1-3</a><a href="flashcards-SD-U2-2.html">🃏 SD-U2-2</a><a href="flashcards-SD-U3-1.html">🃏 SD-U3-1</a><a href="flashcards-SD-U1-2.html">🃏 SD-U1-2</a><a href="flashcards-SD-U3-2.html">🃏 SD-U3-2</a><a href="flashcards-SD-U2-3.html">🃏 SD-U2-3</a><a href="flashcards-SD-U1-1.html">🃏 SD-U1-1</a></nav>
+</header>
+<div class="bar">
+<span class="prog" id="prog" aria-live="polite"></span>
+<span class="sp"></span>
+<button id="mode" type="button" class="sm" aria-pressed="false">☰ 清單<span class="lg">速覽</span></button>
+<button id="p1" type="button" class="sm" title="列印速讀版：題目＋答案＋理由" aria-label="列印速讀版">🖨️ <span class="lg">速讀版</span></button>
+<button id="p2" type="button" class="sm" title="列印默寫卷：題目＋手寫空格，答案印在最後一頁" aria-label="列印默寫卷">✍️ <span class="lg">默寫卷</span></button>
+<button id="theme" type="button" class="sm" aria-label="切換深色／淺色">🌓</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="篩選（可複選）"></div>
+<div class="bar" id="listbar" hidden><button id="all1" type="button" class="sm">全部顯示答案</button><button id="all0" type="button" class="sm">全部遮住</button></div>
+<article class="card trap" data-k="flashcards-SD-U1-3" data-id="bf6d0d64" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">1 / 106</span></div>
+<h2>反應譜求 SDOF 位移與力，單位最常錯在哪？</h2>
+<div class="back" hidden>
+<p class="f">$S_a$ 以 g 計要先乘 9.81：$S_d = S_{a}g/\omega ^2$、$F = mS_a$</p>
+<p class="why">重量除 g、Hz 乘 $2\pi$、$S_a$ 乘 g 三個單位檢查。質量加倍設計力不一定加倍：週期變 $\sqrt{2}$ 倍，$S_a$ 可能下降。$T^2 \propto  m$，不是 $T \propto  m$。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　單自由度：四種反應的計算流程</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="99726fee" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">2 / 106</span></div>
+<h2>多自由度的特徵值問題？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每一層彈簧淨力剛好等於 $m\omega^2\phi$</p>
+<div class="back" hidden>
+<p class="f">$K\phi  = \omega ^2M\phi$；$\det (K - \omega ^2M) = 0$</p>
+<p class="why">每一層彈簧淨力剛好等於 $m\omega ^2\phi$。解出的是 $\omega ^2$，記得開根號。檢查 $\sum \omega ^2 = \operatorname{tr}(M^{-1}K)$；第 n 振態有 n − 1 次變號。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　特徵值與振態：每一層都剛好打平的形狀</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="b28f9632" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">3 / 106</span></div>
+<h2>解出 $\omega ^2$ 後振態比例怎麼求？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>行列式為 0，兩列相依，任一列都能用</p>
+<div class="back" hidden>
+<p class="f">代回任一列：$\phi _2/\phi _1 = (K_{11} - \omega ^2m_1)/(-K_{12})$</p>
+<p class="why">$\det  = 0$ 保證兩列相依，用兩列各算一次可驗算。振態是齊次解沒有大小，要寫明正規化方式。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　特徵值與振態：每一層都剛好打平的形狀</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SD-U1-3" data-id="a7815a99" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">4 / 106</span></div>
+<h2>兩層等質量 m、等勁度 k 的頻率與振態？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>特徵方程 $\lambda^2-3\lambda+1=0$，$\lambda=m\omega^2/k$</p>
+<div class="back" hidden>
+<p class="f">$\omega ^2 = 0.382k/m$、$2.618k/m$；$\phi _1 = \{0.618, 1\}$、$\phi _2 = \{-1.618, 1\}$</p>
+<p class="why">$\lambda ^2 - 3\lambda  + 1 = 0$，$\lambda  = (3 \mp  \sqrt{5})/2$。第 1 振態有效質量 94.7%，可當檢查答案。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　特徵值與振態：每一層都剛好打平的形狀</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="b5a20077" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">5 / 106</span></div>
+<h2>三層 $m$、$m$、$m/2$（等勁度）特徵方程與根？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>中間那個根是 2，提出來解二次式</p>
+<div class="back" hidden>
+<p class="f">$\lambda ^3 - 6\lambda ^2 + 9\lambda  - 2 = 0$；$\lambda  = 2 - \sqrt{3}$、2、$2 + \sqrt{3}$</p>
+<p class="why">即 0.268、2、3.732（<a target="_blank" rel="noopener" href="problems-view/SD-2016-4.html">2016-4</a>）。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　特徵值與振態：每一層都剛好打平的形狀</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-3" data-id="1d55dbee" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">6 / 106</span></div>
+<h2>模態初始條件怎麼投影？</h2>
+<div class="back" hidden>
+<p class="f">$q_n(0) = \phi _n^T\cdot M\cdot u(0)/M_n$；脈衝的模態外力用 $\phi _n^T\cdot I$</p>
+<p class="why">少了 M 或沒除 $M_n$ 是常見錯。$t = 0$ 代回 $\sum \phi _{n}q_n(0) = u(0)$ 驗算。<a target="_blank" rel="noopener" href="problems-view/SD-2016-1.html">2016-1</a> 脈衝加在一樓時第 2 振態分到較多。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　模態疊加歷時：拆開算、加回來</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U1-3" data-id="52446ff4" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">7 / 106</span></div>
+<h2>反應譜法需要建立阻尼矩陣 C 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不需要，只要各振態阻尼比（決定用哪條反應譜）</p>
+<p class="why">模態疊加要求阻尼也正交（Rayleigh 阻尼或直接指定振態阻尼比都滿足），否則模態方程耦合（<a target="_blank" rel="noopener" href="problems-view/SD-2008-1.html">2008-1</a>）。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　模態疊加歷時：拆開算、加回來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="3723282f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">8 / 106</span></div>
+<h2>參與因子與有效質量？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$L_n=\phi_n^TM\iota$，和 $M_n$ 相除</p>
+<div class="back" hidden>
+<p class="f">$\Gamma _n = L_n/M_n$（$L_n = \phi _n^T\cdot M\cdot \iota$）；$M_n^{eff} = L_n^2/M_n$</p>
+<p class="why">$\sum M^{eff} =$ 總質量。$\Gamma$ 依正規化而變，但 $\Gamma \phi$ 不變：把 $\phi _1$ 改成頂樓 $= 1$，頂樓位移仍是 0.344 m。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　反應譜分析：每個振態都是一台被地震搖的台車</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="cee35734" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">9 / 106</span></div>
+<h2>反應譜分析各振態的位移、樓層力與基底剪力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>位移用 $S_d$、力用 $S_a$，都乘 $\Gamma_n$</p>
+<div class="back" hidden>
+<p class="f">$u_n = \Gamma _n\phi _{n}S_{dn}$；$f_n = \Gamma _{n}M\phi _{n}S_{an}$；$V_{bn} = M_n^{eff}S_{an}$</p>
+<p class="why">樓層力用 $S_a$ 是因為 $f = Ku = \omega ^2Mu$、$\omega ^2S_d = S_a$。先判斷 T 落在譜的哪一段。頂樓取最後一個分量（自由度由下而上編）。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　反應譜分析：每個振態都是一台被地震搖的台車</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-3" data-id="d877627e" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">10 / 106</span></div>
+<h2>層剪力與層間位移要在組合前還是組合後算？</h2>
+<div class="back" hidden>
+<p class="f">每個振態內先算層剪力、先相減求層間位移，最後才 SRSS</p>
+<p class="why">SRSS 丟掉符號；組合後再相減會抹掉高振態兩層反向的貢獻。第 2 振態有效質量只有 5%，層間位移貢獻仍可觀。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　反應譜分析：每個振態都是一台被地震搖的台車</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="afe4cb77" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">11 / 106</span></div>
+<h2>SRSS 組合與適用條件？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>峰值不會同時發生</p>
+<div class="back" hidden>
+<p class="f">$r = \sqrt{\sum r_n^2}$，適用於頻率分得開的振態</p>
+<p class="why">互不相關的峰值不會同時發生，所以平方相加。絕對值和假設同時同號到峰，過度保守（範例平均高估 21%），只當上界。歷時分析可逐時刻相加，不用 SRSS。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　振態組合與非彈性：峰值不同時、降伏換韌性</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U1-3" data-id="988d58a5" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">12 / 106</span></div>
+<h2>什麼時候要改用 CQC？</h2>
+<div class="back" hidden>
+<p class="f">頻率接近的振態（扭轉耦合、對稱平面結構）：$r = \sqrt{\sum \sum \rho _{ij}r_{i}r_j}$</p>
+<p class="why">頻率比 0.95 時兩振態幾乎同步：同號 SRSS 低估、反號高估。$\beta  \to  1$ 時 CQC → 代數和。$\rho$ 公式考卷會給，但要知道何時用。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　振態組合與非彈性：峰值不同時、降伏換韌性</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-3" data-id="2b204d73" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">13 / 106</span></div>
+<h2>等位移與等能量法則？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>長週期位移相等、中週期面積相等</p>
+<div class="back" hidden>
+<p class="f">長週期 $\mu  = R$；中週期 $\mu  = (R^2 + 1)/2$</p>
+<p class="why">等位移：力除 R、位移不變，不能把位移也除 R。等能量：彈塑性與彈性的面積相等（彈性三角形 $\tfrac12R^2F_{y}u_y$）。極短週期 R → 1。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　振態組合與非彈性：峰值不同時、降伏換韌性</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U1-3" data-id="14566e36" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">14 / 106</span></div>
+<h2>規範倒三角豎向分配與振態疊加差在哪？</h2>
+<div class="back" hidden>
+<p class="f">倒三角＋頂層 $F_t$ 是第 1 振態近似加高振態補償；振態疊加各振態分別算再組合</p>
+<p class="why">振態疊加能反映質量、勁度不規則與高振態效應（<a target="_blank" rel="noopener" href="problems-view/SD-2018-3.html">2018-3</a>）。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　振態組合與非彈性：峰值不同時、降伏換韌性</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U1-3" data-id="31d2ede4" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U1-3.html">SD-U1-3</a><span class="st"></span><span class="num">15 / 106</span></div>
+<h2>限制樓板加速度，結構要更硬還是更軟？</h2>
+<div class="back" hidden>
+<p class="f">看外力頻率在共振哪一側：$r &gt; \sqrt{2}$ 時更軟；r 小於 1 時更硬讓 r 遠離 1</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SD-2007-3.html">2007-3</a>。傳到上部的加速度比就是傳導率曲線，$\sqrt{2}$ 是分界。</p>
+<a class="sec" href="textbook-SD-U1-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　單自由度：四種反應的計算流程</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="a1b9ac25" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">16 / 106</span></div>
+<h2>50 年超越機率 P 與回歸期 $T_R$ 的關係？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每年擲一次中獎機率 $1/T_R$ 的骰子，連續 50 次都沒中</p>
+<div class="back" hidden>
+<p class="f">$P = 1 - (1 - 1/T_R)^{50}$；10% → 475 年</p>
+<p class="why">每年擲一次中獎機率 $1/T_R$ 的骰子。$T_R \approx  50/P$ 只在小機率時成立，80%（中小度地震）要用精確式。475 年地震 100 年內超越機率 19%。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　三個地震水準與回歸期：擲 50 年的骰子</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U2-2" data-id="5f2b3482" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">17 / 106</span></div>
+<h2>三個地震水準各用哪個力？</h2>
+<div class="back" hidden>
+<p class="f">層間位移角用 V*、強度設計用 V、崩塌檢核用 $V_M$</p>
+<p class="why">中小度地震（V*）要求不降伏、保護非結構構件；設計地震（V）允許韌性；最大考量地震（$V_M$）大震不倒。三者取大，不是 V 一定最大。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　三個地震水準與回歸期：擲 50 年的骰子</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="71c03509" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">18 / 106</span></div>
+<h2>工址設計譜 $S_{aD}$ 的轉角週期與四段形狀？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$T_0^D$ 是平台與雙曲線的交點；四段接點都連續</p>
+<div class="back" hidden>
+<p class="f">$T_0^D = S_{D1}/S_{DS}$；上升至 $0.2T_0^D$、平台 $S_{DS}$、雙曲線 $S_{D1}/T$、$2.5T_0^D$ 後取 $0.4S_{DS}$</p>
+<p class="why">$T = 0$ 等於地表加速度 $0.4S_{DS}$；上升段台灣寫法 $0.4 + 3T/T_0^D$（$0.2T_0$ 處要等於 1）。長週期不再繼續 $S_{D1}/T$ 下降（隔震除外）。三個接點都連續。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　工址設計水平譜加速度係數 $S_{aD}$：一條四段線</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U2-2" data-id="84732729" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">19 / 106</span></div>
+<h2>最大考量地震譜可以用 $S_{MS} = 1.5S_{DS}$ 嗎？</h2>
+<div class="back" hidden>
+<p class="f">不行，現行規範兩水準分別查表</p>
+<p class="why">1.5 倍是美國 ASCE 7 的 ⅔ 觀念，SD 題庫已勘誤舊解混用者，一律依現行台灣規範。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　工址設計水平譜加速度係數 $S_{aD}$：一條四段線</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="7ebff987" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">20 / 106</span></div>
+<h2>容許韌性容量 $R_a$ 與韌性折減 $F_u$（一般工址）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>韌性只用掉一部分（除 1.5）；長週期等位移、中短週期等面積</p>
+<div class="back" hidden>
+<p class="f">$R_a = 1 + (R - 1)/1.5$；長週期 $F_u = R_a$，中短週期 $F_u = \sqrt{2R_a - 1}$</p>
+<p class="why">長週期等位移 $\mu  = F_u$；中週期等面積 $\tfrac12F_u^2 = \mu  - \tfrac12$。依 $T/T_0^D$ 分段，短週期 $F_u \to  1$。$F_u$ 不能直接用 R。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　韌性折減 $F_u$、容許韌性容量 $R_a$、$(\cdot)_m$ 修正</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="ec012979" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">21 / 106</span></div>
+<h2>$(\cdot )_m$ 修正的三段？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端乘 1 與 0.7，中間直線在 0.3、0.8 兩點接上</p>
+<div class="back" hidden>
+<p class="f">$\le  0.3$ 取原值；0.3～0.8 取 0.52x + 0.144；$\ge  0.8$ 取 0.7x</p>
+<p class="why">$x = S_{aD}/F_u$。反映遲滯消能的校準，接點連續可驗算：0.3 → 0.3、0.8 → 0.56。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　總整理：一條除法、一張流程圖、一頁公式卡</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="aa4dbd1a" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">22 / 106</span></div>
+<h2>設計地震總橫力 V？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>需求 ÷ 供給：系統超強 1.4、起始降伏放大 $\alpha_y$</p>
+<div class="back" hidden>
+<p class="f">$V = I/(1.4\alpha _y)\cdot (S_{aD}/F_u)_m\cdot W$</p>
+<p class="why">需求 ÷ 供給：1.4 是系統超強、$\alpha _y$ 是起始降伏放大。考卷印舊式時照現行式算並註明差異。<a target="_blank" rel="noopener" href="problems-view/SD-2025-1.html">2025-1</a>：30.61 kN。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　V、V*、VM：三個水準，三種目的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="af14db8d" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">23 / 106</span></div>
+<h2>中小度地震 V* 的分母？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>未折減地震力取 $1/4.2$，所以 $F_u$ 要乘回來</p>
+<div class="back" hidden>
+<p class="f">$V^* = I\cdot F_u/(4.2\alpha _y)\cdot (\cdot )_m\cdot W$；臺北盆地 $3.5\alpha _y$</p>
+<p class="why">30 年地震譜加速度約為 475 年的 1/4 左右，不准用韌性，取未折減地震力的 1/4.2（盆地 1/3.5）。記法：$R=4$ 時 $F_u=3$（盆地 2.5），恰好 V*＝V。4.2 與 3.5 是兩類工址，不是兩個週期段（<a target="_blank" rel="noopener" href="problems-view/SD-2024-3.html">2024-3</a>）。$V^*/V = F_u/3$，$F_u &gt; 3$ 時 V* 控制。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　V、V*、VM：三個水準，三種目的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U2-2" data-id="e097865f" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">24 / 106</span></div>
+<h2>最大考量地震 $V_M$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>和 $V$ 同形，換成最大考量地震的譜與 $F_{uM}$</p>
+<div class="back" hidden>
+<p class="f">$V_M = I/(1.4\alpha _y)\cdot (S_{aM}/F_{uM})_m\cdot W$，$F_{uM}$ 用 R 計</p>
+<p class="why">大震不倒，韌性用到 R，不再用 $R_a$。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　V、V*、VM：三個水準，三種目的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="f8a3db5b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">25 / 106</span></div>
+<h2>用途係數 I 的三個值？</h2>
+<div class="back" hidden>
+<p class="f">1.0／1.25／1.5</p>
+<p class="why">社會選擇，與力學無關。放在分子＝按更大的地震設計，所有檢核自動變嚴。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　V、V*、VM：三個水準，三種目的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="a4bda4f0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">26 / 106</span></div>
+<h2>經驗週期公式與係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>統計回歸，高度的 3/4 次方；最柔的系統係數最大</p>
+<div class="back" hidden>
+<p class="f">$T = C_t\cdot h_n^{3/4}$；$C_t$：鋼 0.085、RC 0.070、其他 0.050</p>
+<p class="why">統計回歸。鋼構架最柔所以係數最大。<a target="_blank" rel="noopener" href="problems-view/SD-2005-3.html">2005-3</a> 得 1.097 s。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　從 V 到樓層力：經驗週期、$F_t$、豎向分配、基底彎矩</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="2a89902d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">27 / 106</span></div>
+<h2>頂層集中力 $F_t$ 與豎向分配？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>倒三角來自第 1 振態近似；頂層集中力補高振態</p>
+<div class="back" hidden>
+<p class="f">$F_t = 0.07TV \le  0.25V$（$T \le  0.7\,\text{s}$ 為 0）；$F_x = (V - F_t)w_{x}h_x/\sum w_{i}h_i$</p>
+<p class="why">倒三角來自第 1 振態近似 $\phi  \propto  h$；$F_t$ 補高振態。$F_t$ 是從 V 挖出來，不是外加。$h_x$ 是到基面的高度，不是層高。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　從 V 到樓層力：經驗週期、$F_t$、豎向分配、基底彎矩</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U2-2" data-id="bd64dbcc" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">28 / 106</span></div>
+<h2>基底彎矩怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">$M = \sum F_i\cdot h_i$</p>
+<p class="why">不是 V × $H/2$。<a target="_blank" rel="noopener" href="problems-view/SD-2025-1.html">2025-1</a> 為 621.1 kN·m。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　從 V 到樓層力：經驗週期、$F_t$、豎向分配、基底彎矩</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="2cd49843" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">29 / 106</span></div>
+<h2>動力分析的振態數與基底剪力下限？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>振態要夠多；總量不能比靜力少太多</p>
+<div class="back" hidden>
+<p class="f">有效質量累計 $\ge  90\%$；動力基底剪力至少放大到靜力的 90%（規則）／100%（不規則）</p>
+<p class="why">振態截斷、SRSS、平滑設計譜都會偏小，動力分析可以重新分配但不能把總量做少（<a target="_blank" rel="noopener" href="problems-view/SD-2014-3.html">2014-3</a>）。例：動力 0.75V 規則建築要乘 1.2。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　動力分析程序與四項檢核：總量之外，還要管分佈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="c7d52a17" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">30 / 106</span></div>
+<h2>層間位移角限制？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>保護非結構構件，用哪個地震水準？</p>
+<div class="back" hidden>
+<p class="f">$\Delta /h \le  0.005$，以 V* 檢核</p>
+<p class="why">保護非結構構件，對應中小度地震。用設計地震 V 檢核是常見錯（<a target="_blank" rel="noopener" href="problems-view/SD-2012-3.html">2012-3</a>）。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　動力分析程序與四項檢核：總量之外，還要管分佈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="39f5c647" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">31 / 106</span></div>
+<h2>扭轉不規則的判定、放大與意外偏心？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>用位移比判；放大係數是比值的平方</p>
+<div class="back" hidden>
+<p class="f">$\delta _{\max } &gt; 1.2\delta _{avg}$；$A_x = (\delta _{\max }/1.2\delta _{avg})^2 \le  3$；$e_a = \pm 0.05D$</p>
+<p class="why">用位移比判，不是看質心剛心距離。圖面對稱也要加意外偏心：實際分佈會變，地震也有旋轉分量。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　動力分析程序與四項檢核：總量之外，還要管分佈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-2" data-id="2b14d7c2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-2.html">SD-U2-2</a><span class="st"></span><span class="num">32 / 106</span></div>
+<h2>軟弱層（強度不連續）的檢核？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>比較相鄰兩層的「強度 ÷ 需求」</p>
+<div class="back" hidden>
+<p class="f">$V_{u,i}/V_i \ge  0.8\cdot V_{u,i+1}/V_{i+1}$</p>
+<p class="why">各層強度需求比要漸進變化，防止某一層強度突然不足而集中破壞。</p>
+<a class="sec" href="textbook-SD-U2-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　動力分析程序與四項檢核：總量之外，還要管分佈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="f5110c60" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">33 / 106</span></div>
+<h2>同層柱的側力分配？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>同層側移相同，剪力照勁度分</p>
+<div class="back" hidden>
+<p class="f">$V_i = k_{i}V/\sum k$，$k = 12EI/h^3$（柱頂不轉）或 $3EI/h^3$（柱頂可轉）</p>
+<p class="why">柱剪力 $V = (M_t + M_b)/h$。勁度與 $h^3$ 成反比，不是 h。四根柱邊界相同時改成鉸接，比例仍是 $1/h^3$、分配不變（<a target="_blank" rel="noopener" href="problems-view/SD-2017-3.html">2017-3</a>：0.413V）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　側力分配：柱勁度、短柱、懸臂梁法</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U3-1" data-id="cdc86c40" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">34 / 106</span></div>
+<h2>窗台牆造成短柱，為什麼危險？</h2>
+<div class="back" hidden>
+<p class="f">有效柱高從牆頂量到梁底；高度減半勁度 8 倍、剪力需求 $V = 2M_p/h_{eff}$ 變 2 倍</p>
+<p class="why">勁度大不代表安全，剪力需求同時放大，會在撓曲降伏前先剪壞。淨高 3 → 1.2 m，容量設計剪力變 2.5 倍。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　側力分配：柱勁度、短柱、懸臂梁法</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="0b07116b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">35 / 106</span></div>
+<h2>懸臂梁法的柱軸力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>平面保持平面，軸力與距形心距離成正比</p>
+<div class="back" hidden>
+<p class="f">$N_i = M\cdot A_i\cdot d_i/\sum A_{i}d_i^2$（d 從柱形心量）</p>
+<p class="why">假設平面保持平面，軸力與距形心距離成正比，所以中柱軸力很小。檢查柱剪力和 = 外力（<a target="_blank" rel="noopener" href="problems-view/SD-2015-4.html">2015-4</a>）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　側力分配：柱勁度、短柱、懸臂梁法</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="4d82c902" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">36 / 106</span></div>
+<h2>塑性彎矩與崩塌側力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>崩塌用塑性模數；柱剪力＝兩端塑鉸彎矩和 ÷ 柱長</p>
+<div class="back" hidden>
+<p class="f">$M_p = \sigma _y\cdot Z$（方形 $b^3/4$、實心圓 $d^3/6$）；每柱 $V = \sum M_p/L$</p>
+<p class="why">崩塌用塑性 Z 不用彈性 S。固–鉸柱鉸端彎矩 0，只有一個塑鉸。勁度比 12:3 對應強度比 2:1（<a target="_blank" rel="noopener" href="problems-view/SD-2010-4.html">2010-4</a>：3 vs 4）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　塑性崩塌機構與韌性：壞在哪裡、能走多遠</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="0f857514" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">37 / 106</span></div>
+<h2>韌性比與強度折減的關係？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>等位移與等能量</p>
+<div class="back" hidden>
+<p class="f">$\mu  = \Delta _u/\Delta _y$；長週期 $R = \mu$、中週期 $R = \sqrt{2\mu  - 1}$</p>
+<p class="why">等位移與等能量。$\mu  = 1$ 時兩式都是 1。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　塑性崩塌機構與韌性：壞在哪裡、能走多遠</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="46dfd3cf" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">38 / 106</span></div>
+<h2>單筋矩形梁所需鋼筋比？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>由 $C=T$ 與 $M_n=A_sf_y(d-a/2)$ 解二次式</p>
+<div class="back" hidden>
+<p class="f">$\rho  = (0.85f'_c/f_y)[1 - \sqrt{1 - 2R_n/0.85f'_c}]$，$R_n = M_u/(\phi bd^2)$</p>
+<p class="why">由 $C = T$ 與 $M_n = A_{s}f_y(d - a/2)$ 解二次式。<a target="_blank" rel="noopener" href="problems-view/SD-2013-2.html">2013-2</a> 得 21.98 cm²。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　RC 特殊抗彎構架梁：撓曲配筋與規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="376d4511" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">39 / 106</span></div>
+<h2>特殊抗彎構架梁的撓曲規定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>梁端要能雙向反覆降伏：上限、連續筋、正負彎矩比</p>
+<div class="back" hidden>
+<p class="f">$\rho  \le  (f'_c+100)/4f_y$ 與 0.025 取小；上下各至少 2 根連續；柱面 $M_n^+ \ge  \tfrac12M_n^-$；任一斷面 ≥ ¼ 柱面最大</p>
+<p class="why">梁端是保險絲，要能雙向反覆降伏。正彎矩不能只照分析需求配。搭接不得在節點內與塑鉸區（<a target="_blank" rel="noopener" href="problems-view/SD-2022-2.html">2022-2</a>）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　RC 特殊抗彎構架梁：撓曲配筋與規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="e5a8542c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">40 / 106</span></div>
+<h2>特殊抗彎構架梁塑鉸區箍筋？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>範圍是梁深的倍數；三個間距取小</p>
+<div class="back" hidden>
+<p class="f">柱面起 2h 範圍閉合箍，第一支 $\le  5 \,\text{cm}$，間距 $\le  \min (d/4, 6d_b, 15 \,\text{cm})$</p>
+<p class="why">防主筋挫屈並圍束混凝土，不是只看剪力需求。要說得出每條規定防什麼。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　RC 特殊抗彎構架梁：撓曲配筋與規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="3b2105b1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">41 / 106</span></div>
+<h2>最大可能彎矩 $M_{pr}$ 怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>要的是保險絲強度的上限</p>
+<div class="back" hidden>
+<p class="f">鋼筋應力取 $1.25f_y$、$\phi  = 1$、用實配鋼筋</p>
+<p class="why">容量設計要的是保險絲強度的上限；乘 $\phi$ 或用 $f_y$ 反而不保守。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　容量設計：$M_{pr}$、$V_e$、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="1c602a0c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">42 / 106</span></div>
+<h2>梁的容量設計剪力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端塑鉸彎矩加重力，用淨跨</p>
+<div class="back" hidden>
+<p class="f">$V_e = \sum M_{pr}/\ell _n + w_u\cdot \ell _n/2$，兩個側移方向取大</p>
+<p class="why">用淨跨 $\ell _n$ 不是跨長。地震引致剪力 $\ge  \tfrac12V_e$ 且軸力小時 $V_c$ 取 0（<a target="_blank" rel="noopener" href="problems-view/SD-2013-2.html">2013-2</a>：32.06 tf，D13@12）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　容量設計：$M_{pr}$、$V_e$、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="90955b6e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">43 / 106</span></div>
+<h2>強柱弱梁？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>接頭兩側的標稱彎矩和，柱比梁多幾成？</p>
+<div class="back" hidden>
+<p class="f">$\sum M_{nc} \ge  1.2\sum M_{nb}$</p>
+<p class="why">讓塑鉸出現在梁端形成梁機構，柱維持完整。是 1.2 不是 1.0。容量剪力則避免柱在撓曲降伏前剪壞（<a target="_blank" rel="noopener" href="problems-view/SD-2007-4.html">2007-4</a>）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　容量設計：$M_{pr}$、$V_e$、強柱弱梁</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U3-1" data-id="25e98b2a" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">44 / 106</span></div>
+<h2>螺箍筋體積比？</h2>
+<div class="back" hidden>
+<p class="f">$\rho _s \ge  0.45(A_g/A_c - 1)f'_c/f_{yt}$ 且 $\ge  0.12f'_c/f_{yt}$</p>
+<p class="why">保護層剝落的損失＝圍束增益：側壓 $f_2 = \rho _{s}f_{yt}/2$，增益 $4.1f_{2}A_c$。兩式取大；$A_c$ 量到螺箍外緣（<a target="_blank" rel="noopener" href="problems-view/SD-2009-4.html">2009-4</a>：1.399%）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　柱的圍束：螺箍筋體積比</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-1" data-id="856c6ff7" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">45 / 106</span></div>
+<h2>側推分析的側力分布指數 k？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>週期越長，高層分到越多</p>
+<div class="back" hidden>
+<p class="f">$F_i \propto  w_{i}h_i^k$；$k = 0$ 均勻、1 倒三角、2 上重；週期 1～2 s 間內插</p>
+<p class="why">$T = 1\,\text{s}$ 以下 $k = 1$，2 s 以上 $k = 2$，$T = 1.5\,\text{s}$ 時 1.25。<a target="_blank" rel="noopener" href="problems-view/SD-2022-4.html">2022-4</a> 考五種分布。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　側推分析、位移角、極限層剪力強度</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U3-1" data-id="6d7b3a0c" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">46 / 106</span></div>
+<h2>側推容量曲線能直接和反應譜比較嗎？</h2>
+<div class="back" hidden>
+<p class="f">不能，先換軸：$S_a = (V/W)/\alpha _1$、$S_d = \delta _{roof}/(PF_1\cdot \phi _{roof})$</p>
+<p class="why">由 $V = M^{eff}S_a$ 與 $\delta  = \Gamma \phi \cdot S_d$ 換成單自由度的譜座標。$\alpha _1$ 是第 1 振態有效質量比。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　側推分析、位移角、極限層剪力強度</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U3-1" data-id="8f894158" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U3-1.html">SD-U3-1</a><span class="st"></span><span class="num">47 / 106</span></div>
+<h2>容量設計是什麼意思？</h2>
+<div class="back" hidden>
+<p class="f">先選定延性破壞位置（梁端撓曲），以它的最大強度 $M_{pr}$ 去設計不允許破壞的部分</p>
+<p class="why">例：$V_e$ 由 $M_{pr}$ 推、$\sum M_{nc} \ge  1.2\sum M_{nb}$。耐震設計就是決定哪裡先壞、怎麼壞（<a target="_blank" rel="noopener" href="problems-view/SD-2025-4.html">2025-4</a>）。</p>
+<a class="sec" href="textbook-SD-U3-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　容量設計：$M_{pr}$、$V_e$、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="68220144" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">48 / 106</span></div>
+<h2>柱的側向勁度四個係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>懸臂 $FL^3/3EI$；柱頂不轉時切成兩段 $h/2$ 懸臂</p>
+<div class="back" hidden>
+<p class="f">柱頂不可轉 $12EI/h^3$；柱頂可轉（懸臂）$3EI/L^3$；簡支梁中點 $48EI/L^3$</p>
+<p class="why">懸臂 $FL^3/3EI \to  3$；柱頂不轉反曲點在中央，兩段 $h/2$ 懸臂串接 $1/(1/24 + 1/24) = 12$。h 加倍勁度剩 1/8，頂端放鬆剩 1/4。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　單自由度的三種寫法與柱的側向勁度</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-2" data-id="3173e74f" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">49 / 106</span></div>
+<h2>同層柱與上下串接的勁度怎麼合？</h2>
+<div class="back" hidden>
+<p class="f">同層並聯勁度相加；串聯柔度相加</p>
+<p class="why">一樓一根固–固、一根固–鉸：$12 + 3 = 15EI/h^3$（<a target="_blank" rel="noopener" href="problems-view/SD-2005-2.html">2005-2</a>）。串聯一定比最軟的還軟。柱頂鉸接不能用 12。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　單自由度的三種寫法與柱的側向勁度</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-2" data-id="71a1f1be" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">50 / 106</span></div>
+<h2>落下質量題的位移基準？</h2>
+<div class="back" hidden>
+<p class="f">從靜平衡量就消掉 mg、初始位移 $-\delta _{st}$；從原位置量就保留 mg</p>
+<p class="why">二選一，不能混。從原位置量：$m\ddot{u} + ku = mg$、$u_0 = 0$、$\dot{u}_0 = \sqrt{2gh}$，最大位移只差一個 $\delta _{st}$ 的平移。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　單自由度的三種寫法與柱的側向勁度</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="83095def" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">51 / 106</span></div>
+<h2>剛性桿的動能？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>平移加繞質心轉動</p>
+<div class="back" hidden>
+<p class="f">$T = \tfrac12m\cdot \bar{v}^2 + \tfrac12I_G\cdot \dot{\theta }^2$</p>
+<p class="why">只寫平移動能是 <a target="_blank" rel="noopener" href="problems-view/SD-2024-2.html">2024-2</a> 的錯。M 元素總和 = 總質量可檢查。以質心與 $\theta$ 為自由度時 $M = \operatorname{diag}(m, mL^2/12)$，無交叉項。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剛體系統：轉動慣量、Lagrange、倒擺</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="64d67b90" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">52 / 106</span></div>
+<h2>常用轉動慣量？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\int r^2\,dm$；換軸用平行軸定理</p>
+<div class="back" hidden>
+<p class="f">細桿繞質心 $mL^2/12$、繞端點 $mL^2/3$；矩形板 $m(a^2 + b^2)/12$；平行軸 $I_G + md^2$</p>
+<p class="why">由 $\int r^2 dm$。繞端點仍用 $mL^2/12$ 是常見錯。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剛體系統：轉動慣量、Lagrange、倒擺</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="fbe05fde" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">53 / 106</span></div>
+<h2>倒擺的等效勁度與穩定條件？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>重力在倒擺裡是負勁度</p>
+<div class="back" hidden>
+<p class="f">$k_{eff} = kL^2 - mgL$；穩定需 $k &gt; mg/L$，$\omega ^2 = k/m - g/L$</p>
+<p class="why">重力在倒擺裡是負勁度，從靜平衡量也消不掉（<a target="_blank" rel="noopener" href="problems-view/SD-2010-1.html">2010-1</a>）。$k = mg/L$ 時 $\omega  = 0$，中性平衡。$g = 0$ 回到純彈簧。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剛體系統：轉動慣量、Lagrange、倒擺</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="ea6d9593" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">54 / 106</span></div>
+<h2>Lagrange 方程？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>動能與位能先寫好，再對每個 $q$ 微分</p>
+<div class="back" hidden>
+<p class="f">$d/dt(\partial T/\partial \dot{q}) - \partial T/\partial q + \partial V/\partial q = Q$</p>
+<p class="why">$M_{ij} = \partial ^2T/\partial \dot{q}_i\partial \dot{q}_j$、K 是 V 的二次微分，Q 由虛功。和慣性力法互相驗算。虛功力矩項的正負號要分別畫 $\delta u_1 = 1$、$\delta u_2 = 1$ 判斷。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　剛體系統：轉動慣量、Lagrange、倒擺</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="df54dd90" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">55 / 106</span></div>
+<h2>剪力屋勁度矩陣怎麼組？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>推一層、抓住其餘，抓住的力就是勁度</p>
+<div class="back" hidden>
+<p class="f">推第 j 層一單位、其餘抓住，抓住的力就是 $K_{ij}$；相鄰層取負號</p>
+<p class="why">$k_1 = 2k$、$k_2 = k$ 時 $K = [3k, -k$; −k, k]。頂層對角只有 $k_{top}$。檢查：對稱、K{1} 只剩接地彈簧。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　勁度與質量矩陣：推一格、看要多少力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="9892c788" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">56 / 106</span></div>
+<h2>沒有慣量的轉角自由度怎麼處理？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>沒有加速度項，任何時刻都是靜力平衡</p>
+<div class="back" hidden>
+<p class="f">靜態濃縮：$K^* = K_{tt} - K_{t0}K_{00}^{-1}K_{0t}$</p>
+<p class="why">它的方程沒有加速度項，任何時刻都是靜力平衡，不是獨立動力自由度。動力自由度數 = 有慣量的自由度數。門形構架檢查：梁硬 24、梁軟 6。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　勁度與質量矩陣：推一格、看要多少力</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U1-2" data-id="59955c1a" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">57 / 106</span></div>
+<h2>剛性樓版何時會扭轉耦合？</h2>
+<div class="back" hidden>
+<p class="f">剛心與質心不重合（勁度不對稱）時，平移與扭轉耦合</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SD-2003-4.html">2003-4</a> 四柱若相同，K 的非對角項為 0，不耦合。勁度不對稱就不能忽略扭轉。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　勁度與質量矩陣：推一格、看要多少力</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U1-2" data-id="baa14ec9" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">58 / 106</span></div>
+<h2>多自由度地震運動方程與影響向量？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$\iota$＝地面動一單位、結構不變形時各自由度動多少</p>
+<div class="back" hidden>
+<p class="f">$M\ddot{u} + C\dot{u} + Ku = -M\iota \cdot \ddot{u}_g$；剪力屋 $\iota$ 全為 1</p>
+<p class="why">$\iota  =$ 地面動一單位、結構不變形時各自由度動多少。對角地震取單位向量在各自由度方向的分量，不是 {1,1,1}。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　地震與基礎運動：選對量測基準</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="38927d2f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">59 / 106</span></div>
+<h2>路面不平的車輛激振頻率與共振車速？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每秒經過幾個波？再乘 $2\pi$</p>
+<div class="back" hidden>
+<p class="f">$\bar{\omega } = 2\pi v/L$；共振 $v = f_n\cdot L$</p>
+<p class="why">每秒經過的波數等於自然頻率。寫成 $v/L$ 少了 $2\pi$。偏心質量激振力 $m_{0}e\Omega ^2\sin \Omega t$；電梯等速上升 $m\ddot{u} + ku = kvt$，特解要配初速條件。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　地震與基礎運動：選對量測基準</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="65e81596" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">60 / 106</span></div>
+<h2>廣義座標的 m*、k*、p*？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>動能是速度平方，彎曲能是曲率平方</p>
+<div class="back" hidden>
+<p class="f">$m^* = \int m\psi ^2 + \sum M\psi ^2$；$k^* = \int EI\psi ''^2 + \sum k\psi ^2$；$p^* = \int p\psi$</p>
+<p class="why">動能是速度平方，所以 m* 用 $\psi ^2$。集中質量別漏，中點質量代 $\psi (L/2)$。重量要除 g。<a target="_blank" rel="noopener" href="problems-view/SD-2009-1.html">2009-1</a>：$33mL/140$、$3EI/L^3$、$3pL/8$。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　廣義座標與 Rayleigh 法：猜一個形狀，無限變成一</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-2" data-id="ec13edec" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">61 / 106</span></div>
+<h2>懸臂的假設形狀要滿足什麼？</h2>
+<div class="back" hidden>
+<p class="f">$\psi (0) = 0$ 且 $\psi '(0) = 0$（幾何邊界）</p>
+<p class="why">只滿足 $\psi (0) = 0$ 不夠。形狀越不像真實振態，Rayleigh 商越偏高：$x^2/L^2$ 的曲率處處相同，誤差大（<a target="_blank" rel="noopener" href="problems-view/SD-2017-4.html">2017-4</a>）。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　廣義座標與 Rayleigh 法：猜一個形狀，無限變成一</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="25e2d7b3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">62 / 106</span></div>
+<h2>Rayleigh 法的結果是上界還是下界？哪種形狀最準？</h2>
+<div class="back" hidden>
+<p class="f">永遠是上界（≥ 精確值）；用自重撓度當形狀最準</p>
+<p class="why">慣性力分布 $\omega ^2m\phi$ 與重量分布相似，自重撓度最接近振態。算出低於精確值就是算錯。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　廣義座標與 Rayleigh 法：猜一個形狀，無限變成一</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="1942c026" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">63 / 106</span></div>
+<h2>軸壓對頻率的影響？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>軸壓做負功，降低勁度</p>
+<div class="back" hidden>
+<p class="f">$k_G^* = -N\int \psi '^2$；$T = T_0/\sqrt{1 - N/N_{cr}}$</p>
+<p class="why">軸壓做負功降低勁度，$N \to  N_{cr}$ 時 T → ∞（<a target="_blank" rel="noopener" href="problems-view/SD-2002-2.html">2002-2</a>）。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　廣義座標與 Rayleigh 法：猜一個形狀，無限變成一</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-2" data-id="8279199c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-2.html">SD-U1-2</a><span class="st"></span><span class="num">64 / 106</span></div>
+<h2>簡支均佈質量梁的自然頻率？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>半波長是 $L/n$，頻率 ∝ 波數平方</p>
+<div class="back" hidden>
+<p class="f">$\omega _n = (n^2\pi ^2/L^2)\sqrt{EI/\bar{m}}$，頻率比 1:4:9</p>
+<p class="why">由 $\bar{m}\ddot{w} + EIw'''' = p$ 分離變數。均佈荷重的模態力 $2p_{0}L/\pi$，偶數振態為 0（對稱荷重不激發反對稱振態）。</p>
+<a class="sec" href="textbook-SD-U1-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　廣義座標與 Rayleigh 法：猜一個形狀，無限變成一</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="f7a8f99a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">65 / 106</span></div>
+<h2>隔震為什麼有效？代價是什麼？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>看譜的雙曲線段：$T$ 變大，$S_a$ 與 $S_d$ 各往哪走？</p>
+<div class="back" hidden>
+<p class="f">週期拉長：$S_a = S_{D1}/T$ 降、$S_d = S_{D1}T/4\pi ^2$ 增</p>
+<p class="why">只說降低地震力不夠，要說位移變大、靠阻尼控制、需預留間隙。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　為什麼隔震有效：譜的兩端與串聯彈簧</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="f2db4b6e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">66 / 106</span></div>
+<h2>隔震層與上部結構串聯的系統週期？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>串聯彈簧柔度相加</p>
+<div class="back" hidden>
+<p class="f">$T_{sys}^2 = T_{eD}^2 + T^2$</p>
+<p class="why">串聯彈簧柔度相加。上部剛體時 $T_{sys} = T_{eD}$。2DOF 反應譜分析時隔震振態用 $B_1$、上部振態用 $B_S$。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　為什麼隔震有效：譜的兩端與串聯彈簧</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U3-2" data-id="fe7c941b" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">67 / 106</span></div>
+<h2>高聳建築為什麼不宜隔震？</h2>
+<div class="back" hidden>
+<p class="f">週期已長效益小；高寬比大，隔震層易上浮、傾覆力矩大；風力下要不晃與隔震層要軟衝突</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SD-2011-4.html">2011-4</a>。軟弱地盤長週期地震也要小心：拉長週期可能接近地表主要週期。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　為什麼隔震有效：譜的兩端與串聯彈簧</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="400da9df" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">68 / 106</span></div>
+<h2>鉛心橡膠支承的割線勁度與迴圈面積？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>平行四邊形迴圈：特性強度 $Q$、第二勁度 $k_d$</p>
+<div class="back" hidden>
+<p class="f">$K_{eD} = Q/D + k_d$；$A_{TD} = 4Q(D - D_y)$，$Q = F_y(1 - \alpha )$</p>
+<p class="why">平行四邊形迴圈：Q 是特性強度不是 $F_y$，還要扣 $D_y$。$D = D_y$ 時面積 0。橡膠延長週期、鉛心降伏消能、初始勁度抗風。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　隔震器：鉛心橡膠（雙線性）與摩擦單擺</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="3a0bbccb" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">69 / 106</span></div>
+<h2>摩擦單擺 FPS 的週期與力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>等於半徑 $R$ 的單擺，再加摩擦</p>
+<div class="back" hidden>
+<p class="f">$T = 2\pi \sqrt{R/g}$；$F = W\cdot x/R + \mu W$</p>
+<p class="why">回復勁度 $W/R$，週期只與曲率半徑有關、與重量無關。$R = 2\,\text{m}$ 時 2.84 s。$D_y \approx  0$，$A = 4\mu WD$。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　隔震器：鉛心橡膠（雙線性）與摩擦單擺</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U3-2" data-id="4c3e8d8b" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">70 / 106</span></div>
+<h2>等值阻尼比的能量式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每圈消散的能量 ÷ 結構儲存的應變能</p>
+<div class="back" hidden>
+<p class="f">$\xi _{eq} = E_D/(4\pi E_{So})\cdot (\omega _n/\bar{\omega })$</p>
+<p class="why">黏滯代回得 $c/2m\omega _n$。非共振要乘 $\omega _n/\bar{\omega }$。$E_{So}$ 用結構（系統）勁度，不用消能器勁度。橢圓面積 $\pi ab$、矩形 4ab（a、b 為半幅）。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　等值阻尼比與 B 係數</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U3-2" data-id="3c1fcc4f" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">71 / 106</span></div>
+<h2>隔震層的等值阻尼比與 FPS 的版本？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>迴圈面積 ÷ $4\pi$ ÷ 割線勁度的應變能</p>
+<div class="back" hidden>
+<p class="f">$\xi _{eD} = A_{TD}/(2\pi K_{eD}\cdot D^2)$；FPS $\xi _e = (2/\pi )\cdot \mu /(D/R + \mu )$</p>
+<p class="why">位移變大 $\xi$ 變小（摩擦型 $\xi  \propto  1/u_0$），所以要迭代。FPS 例：$R = 2.24\,\text{m}$、$\mu  = 0.05$、$D = 0.2\,\text{m}$ 得 22.8%。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　等值阻尼比與 B 係數</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U3-2" data-id="e3a503e6" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">72 / 106</span></div>
+<h2>隔震設計位移的兩個式子？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>上部當剛體放在割線彈簧上；位移譜再除以 $B$</p>
+<div class="back" hidden>
+<p class="f">$T_{eD} = 2\pi \sqrt{W/(K_{eD}\cdot g)}$；$D_D = gS_{aD}\cdot T_{eD}^2/(4\pi ^2B)$</p>
+<p class="why">上部當剛體放在割線彈簧上。$K_{eD}$、$A_{TD}$ 要乘支承數 n。K、$\xi$ 都依 D，需迭代（<a target="_blank" rel="noopener" href="problems-view/SD-2014-2.html">2014-2</a>）。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　隔震設計程序</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U3-2" data-id="e1616d4a" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">73 / 106</span></div>
+<h2>阻尼係數 B 的典型值？</h2>
+<div class="back" hidden>
+<p class="f">5% 為 1.0；10% 為 1.25／1.33；20% 為 1.5／1.6</p>
+<p class="why">阻尼效益遞減，用法是 $S_a/B$。斜線前後兩值依週期段（短週期／長週期）選。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　等值阻尼比與 B 係數</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="99b797b3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">74 / 106</span></div>
+<h2>隔震總最大位移（含扭轉）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>剛體扭轉再加上平移，用最大考量地震</p>
+<div class="back" hidden>
+<p class="f">$D_{TM} = D_M[1 + y\cdot 12e/(b^2 + d^2)]$</p>
+<p class="why">用最大考量地震 $D_M$，不是設計地震；剛體扭轉 $ye/r^2$。30 m 方形、$e = 1.5\,\text{m}$、角落 $y = 15\,\text{m}$ 時放大 1.15。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　隔震設計程序</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U3-2" data-id="4bfa7cd9" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">75 / 106</span></div>
+<h2>上部結構有柔性時隔震層位移怎麼變？</h2>
+<div class="back" hidden>
+<p class="f">$D'_D = D_D/\sqrt{1 + (T/T_{eD})^2}$：總位移變大，隔震層分到的變小</p>
+<p class="why">串聯柔度分配。$T_{eD} = 3$、$T = 1\,\text{s}$ 時 0.949。T → 0 時 $D'_D = D_D$。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　隔震設計程序</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="95e496f8" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">76 / 106</span></div>
+<h2>斜撐黏滯阻尼器的有效阻尼係數與出力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>位移投影一次、力再投影一次</p>
+<div class="back" hidden>
+<p class="f">$c_{eff} = C\cdot \cos ^2\theta$；沿斜撐出力 $F_d = C\cdot \cos \theta \cdot \omega S_d$</p>
+<p class="why">位移、力各投影一次。30° 改 45° 阻尼比剩 2/3。水平裝設 $\theta  = 0$ 時 $c_{eff} = C$（<a target="_blank" rel="noopener" href="problems-view/SD-2018-1.html">2018-1</a>：22.3 kN·s/m）。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　消能元件：黏滯阻尼器、BRB、複合阻尼</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="09570bfa" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">77 / 106</span></div>
+<h2>速度型消能器的構件檢核要考慮哪些狀態？</h2>
+<div class="back" hidden>
+<p class="f">最大位移、最大速度、最大加速度三種情況包絡</p>
+<p class="why">阻尼力與位移相位差 90°，最大位移時阻尼力為 0，只檢核最大變位會漏掉阻尼力。BRB 是位移型，與速度無關（<a target="_blank" rel="noopener" href="problems-view/SD-2005-1.html">2005-1</a>）。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　消能元件：黏滯阻尼器、BRB、複合阻尼</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="0411c911" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">78 / 106</span></div>
+<h2>多振態的有效阻尼比怎麼加權？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>各元件依該振態吸收的應變能分配</p>
+<div class="back" hidden>
+<p class="f">$\xi _{eff,i} = \sum \xi _{j}k_j\Delta \phi ^2/\sum k_j\Delta \phi ^2$（應變能加權）</p>
+<p class="why">各元件阻尼依該振態中吸收的應變能分配。隔震振態的有效阻尼比約等於隔震層阻尼比。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　消能元件：黏滯阻尼器、BRB、複合阻尼</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U3-2" data-id="d781426d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U3-2.html">SD-U3-2</a><span class="st"></span><span class="num">79 / 106</span></div>
+<h2>TMD 的調頻與限制？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>讓主結構振幅的分子 $k_d-m_d\omega^2$ 為零</p>
+<div class="back" hidden>
+<p class="f">$\omega _d \approx  \omega _n$，$f_{opt} = 1/(1 + \mu )$</p>
+<p class="why">主結構振幅分子 $k_d - m_d\omega ^2$ 為零即調頻。窄頻，適合風振；大地震結構降伏週期變長就失調。$\mu$ 太小時吸振器行程 $F_0/k_d$ 會很大。</p>
+<a class="sec" href="textbook-SD-U3-2.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　調諧質量阻尼器（TMD）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-3" data-id="671b7354" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">80 / 106</span></div>
+<h2>規範橋梁週期式的能量來源？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$V_{\max}=T_{\max}$，$u$ 是 $w$ 作用下的靜撓度</p>
+<div class="back" hidden>
+<p class="f">$V_{\max } = \tfrac12\int w\cdot u dx$、$T_{\max } = (\omega ^2/2g)\int w\cdot u^2 dx$，兩者相等得 $\omega ^2 = g\beta /\gamma$</p>
+<p class="why">u 是載重 w 作用下的靜撓度，$\beta  = \int wu$、$\gamma  = \int wu^2$。$V_{\max }$ 的 ½ 來自力從 0 線性增加。w 是力／長，動能要用 $w/g$。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　規範週期式：能量守恆與 2.01</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U2-3" data-id="06081526" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">81 / 106</span></div>
+<h2>規範週期式的係數 2.01 從哪來？</h2>
+<div class="back" hidden>
+<p class="f">$T = 2\pi \sqrt{\gamma /\beta g} = 2.01\sqrt{\gamma /\beta }$，$2.01 = 2\pi /\sqrt{9.81}$（u 以 m 計）</p>
+<p class="why">u 以 cm 計時係數變 0.2006。式子會印，但配分在推導。剛性上構時退回 $2\pi \sqrt{m/k}$。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　規範週期式：能量守恆與 2.01</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U2-3" data-id="1f10c980" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">82 / 106</span></div>
+<h2>題目施加 2w 而不是 w 求撓度，週期怎麼算？</h2>
+<div class="back" hidden>
+<p class="f">用通式 $T = 2\pi \sqrt{\int wu'^2/(g\int pu')}$，結果等於原式乘 $1/\sqrt{2}$</p>
+<p class="why">力與質量要分開：$p = 2w$ 使撓度加倍，但質量仍是 $w/g$。直接套原式會錯（<a target="_blank" rel="noopener" href="problems-view/SD-2002-3.html">2002-3</a>）。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　規範週期式：能量守恆與 2.01</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-3" data-id="f3e5c433" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">83 / 106</span></div>
+<h2>振動單元的週期一行解？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$U_0$ 是該墩承擔的重量造成的位移</p>
+<div class="back" hidden>
+<p class="f">$U_0 = W_{\text{單元}}/k$；$T = 2\pi \sqrt{U_0/g}$</p>
+<p class="why">W 是該墩承擔的全部上構重量，相鄰兩個半跨別漏。等於 $2\pi \sqrt{M/k}$。兩支相同墩並聯時週期乘 $1/\sqrt{2}$。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　振動單元與墩柱勁度：剛性上構的一行解</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U2-3" data-id="92bf1b16" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">84 / 106</span></div>
+<h2>墩柱勁度用 3 還是 12？</h2>
+<div class="back" hidden>
+<p class="f">墩頂可轉 $3EI/L^3$；墩頂被上構鎖住不轉 $12EI/L^3$</p>
+<p class="why">看墩頂能不能轉，由支承型式與上構決定。<a target="_blank" rel="noopener" href="problems-view/SD-2010-3.html">2010-3</a> 縱向週期 $5.130L^2\sqrt{m/EI}$（曾勘誤）。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　振動單元與墩柱勁度：剛性上構的一行解</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-3" data-id="2481f4ef" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">85 / 106</span></div>
+<h2>簡支梁均佈載重的靜撓度曲線？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$EIu''''=w$，四個邊界：兩端 $u=0$、$u''=0$</p>
+<div class="back" hidden>
+<p class="f">$u = w(x^4 - 2Lx^3 + L^3x)/(24EI)$；中點 $5wL^4/384EI$</p>
+<p class="why">$EIu'''' = w$ 配四個邊界：兩端 $u = 0$ 且 $u'' = 0$（彎矩為 0），只用 $u = 0$ 不夠。$\int u dx = wL^5/120EI$。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　連續分佈：簡支梁的 β、ζ 與理論頻率比較</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SD-U2-3" data-id="a4684425" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">86 / 106</span></div>
+<h2>簡支梁規範週期與理論週期比較？</h2>
+<div class="back" hidden>
+<p class="f">規範頻率略高，週期比理論短；比值約 0.9993</p>
+<p class="why">靜撓度不是真實振態，Rayleigh 商是頻率上界。理論 $\omega _1 = (\pi ^2/L^2)\sqrt{EI/m}$。比值大於 1 就是算錯（<a target="_blank" rel="noopener" href="problems-view/SD-2024-4.html">2024-4</a>）。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　連續分佈：簡支梁的 β、ζ 與理論頻率比較</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U2-3" data-id="4df7ce0b" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">87 / 106</span></div>
+<h2>用 $\sin (\pi x/L)$ 代入規範式，週期會等於理論值嗎？</h2>
+<div class="back" hidden>
+<p class="f">會，但那時 u 就不是 w 的靜撓度，要改用一般 Rayleigh 商</p>
+<p class="why">以真實振態為形狀 Rayleigh 商就是精確值。規範用靜撓度是因為設計時不知道振態；若形狀不是 w 的撓度，$\beta$ 不再等於兩倍應變能。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　連續分佈：簡支梁的 β、ζ 與理論頻率比較</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U2-3" data-id="e0428617" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">88 / 106</span></div>
+<h2>三軸反應譜上的關係與斜率？</h2>
+<div class="back" hidden>
+<p class="f">$S_{pv} = T\cdot S_{pa}/2\pi  = 2\pi S_d/T$；log 圖上等 $S_a$、等 $S_d$ 線斜率 ±1</p>
+<p class="why">取對數判斷：等 $S_a$ 線斜率 +1、等 $S_d$ 線 −1。T → 0 時 $S_a \to$ PGA。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　三軸反應譜、規範設計譜與橋梁總橫力</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SD-U2-3" data-id="e3ae7557" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">89 / 106</span></div>
+<h2>規範設計譜 $S_{D1}/T$ 段在三軸圖上是什麼？</h2>
+<div class="back" hidden>
+<p class="f">$S_v$ 定值的水平線</p>
+<p class="why">$S_v = T\cdot S_a/2\pi  = S_{D1}g/2\pi$ 與 T 無關，對應 Newmark a–b–c–d 的速度控制段（<a target="_blank" rel="noopener" href="problems-view/SD-2018-2.html">2018-2</a>）。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　三軸反應譜、規範設計譜與橋梁總橫力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U2-3" data-id="bd433a3e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U2-3.html">SD-U2-3</a><span class="st"></span><span class="num">90 / 106</span></div>
+<h2>橋梁設計總橫力分母與建築差在哪？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>和建築同形，但橋梁冗餘度低、超強小</p>
+<div class="back" hidden>
+<p class="f">橋梁 $V = I/(1.2\alpha _y)\cdot (\cdot )_m\cdot W$；建築用 1.4</p>
+<p class="why">橋梁冗餘度低、超強小，所以分母取 1.2，照抄建築的 1.4 會低估（<a target="_blank" rel="noopener" href="problems-view/SD-2024-3.html">2024-3</a>）。</p>
+<a class="sec" href="textbook-SD-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　三軸反應譜、規範設計譜與橋梁總橫力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="149b518a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">91 / 106</span></div>
+<h2>地震時（相對座標）的運動方程？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彈簧與阻尼看相對、慣性看絕對</p>
+<div class="back" hidden>
+<p class="f">$m\cdot \ddot{u} + c\cdot \dot{u} + k\cdot u = -m\cdot \ddot{u}_g$</p>
+<p class="why">彈簧阻尼看相對、慣性看絕對：慣性力用 $\ddot{u} + \ddot{u}_g$，移項得 $-m\ddot{u}_g$。用絕對位移 x 為未知數時右端才是 $c\dot{x}_g + kx_g$。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　運動方程與自然頻率：一張自由體圖、一個圓</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="4ff6ceca" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">92 / 106</span></div>
+<h2>自然頻率、週期與阻尼比？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>阻尼比＝阻尼 ÷ 臨界阻尼 $2m\omega$</p>
+<div class="back" hidden>
+<p class="f">$\omega  = \sqrt{k/m}$、$T = 2\pi /\omega$、$\xi  = c/(2m\omega )$</p>
+<p class="why">重量要除 g 才是質量，$\omega$ 單位 1/s。臨界阻尼 $c_{cr} = 2\sqrt{mk} = 2m\omega$ 來自判別式為 0。質量增 44% 週期變 1.2 倍。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　運動方程與自然頻率：一張自由體圖、一個圓</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-1" data-id="57a1c52d" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">93 / 106</span></div>
+<h2>$\omega$ 和 f 的關係？阻尼比代數字？</h2>
+<div class="back" hidden>
+<p class="f">$\omega  = 2\pi f$（rad/s）；5% 代 0.05</p>
+<p class="why">Rayleigh 阻尼、放大因子裡都是 rad/s，Hz 直接代是常見失分。建築 $\xi$ 2～5% 時 $\omega _D/\omega$ 差不到千分之二，可取 $\omega _D \approx  \omega$。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　運動方程與自然頻率：一張自由體圖、一個圓</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="2abc7fc6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">94 / 106</span></div>
+<h2>阻尼自由振動的解？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>包絡 × 圓；正弦項由初速決定，還要補包絡的斜率</p>
+<div class="back" hidden>
+<p class="f">$u = e^{-\xi \omega t}[u_0\cdot \cos \omega _{D}t + (\dot{u}_0 + \xi \omega u_0)/\omega _D\cdot \sin \omega _{D}t]$</p>
+<p class="why">B 漏了 $\xi \omega u_0$ 是常見錯：包絡在 $t = 0$ 斜率是 $-\xi \omega u_0$，初速為 0 時正弦項也要補。$\xi  = 0$ 時回到無阻尼解。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　自由振動與阻尼：每一圈吃掉固定比例</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="f8ae964d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">95 / 106</span></div>
+<h2>對數衰減率與 j 圈後振幅比？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>相隔一圈，三角函數約掉，只剩包絡比</p>
+<div class="back" hidden>
+<p class="f">$\delta  = \ln (u_i/u_{i+1}) \approx  2\pi \xi$；j 圈後 $e^{-2\pi j\xi }$</p>
+<p class="why">相隔一圈三角函數約掉。$\xi  = 5\%$ 每圈剩 0.73，約 7～8 圈降到 10%。「振動 3 次」是 3 個完整週期，不是半週期。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　自由振動與阻尼：每一圈吃掉固定比例</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="fe0c1484" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">96 / 106</span></div>
+<h2>簡諧外力的動力放大因子與相位？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>相量三角形：水平 $k-m\bar\omega^2$、垂直 $c\bar\omega$</p>
+<div class="back" hidden>
+<p class="f">$R_d = 1/\sqrt{(1 - r^2)^2 + (2\xi r)^2}$；$\tan \phi  = 2\xi r/(1 - r^2)$</p>
+<p class="why">相量三角形：水平邊 $k - m\bar{\omega }^2$、垂直邊 $c\bar{\omega }$、斜邊 $p_0$。共振 $r = 1$ 時只剩阻尼：$R_d = 1/2\xi$、相位 90°。高頻 $R_d \approx  1/r^2$。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　簡諧外力：放大、相位、傳導、吸振——全部來自一個三角形</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="9f2b8fd2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">97 / 106</span></div>
+<h2>傳導率 TR？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>傳到地面的是彈簧力與阻尼力，互相垂直</p>
+<div class="back" hidden>
+<p class="f">$\text{TR} = \sqrt{1 + (2\xi r)^2}\cdot R_d$；無阻尼 $1/(r^2 - 1)$</p>
+<p class="why">傳到地面是彈簧力加阻尼力（互相垂直）。所有曲線都通過 $(\sqrt{2}, 1)$，因為阻尼項在分子分母約掉。$R_d$ 不是傳力比。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　簡諧外力：放大、相位、傳導、吸振——全部來自一個三角形</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-1" data-id="c2c67dd4" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">98 / 106</span></div>
+<h2>隔振時阻尼越大越好嗎？</h2>
+<div class="back" hidden>
+<p class="f">不是：$r &gt; \sqrt{2}$ 後阻尼越大 TR 越大</p>
+<p class="why">阻尼只在通過共振時有用。隔振要讓 $r &gt; \sqrt{2}$（彈簧夠軟）；$r = 0.8$ 換軟彈簧推到 1 反而共振。開關機會通過共振，所以仍需適量阻尼。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　簡諧外力：放大、相位、傳導、吸振——全部來自一個三角形</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="20d343bb" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">99 / 106</span></div>
+<h2>TMD 的最佳調頻與阻尼？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>調到結構頻率附近、略低，只跟質量比 $\mu$ 有關</p>
+<div class="back" hidden>
+<p class="f">$f_{opt} = 1/(1 + \mu )$；$\xi _{d,opt} = \sqrt{3\mu /8(1 + \mu )^3}$</p>
+<p class="why">調到結構頻率附近（最佳略低），不是調得比結構高。最佳值是 Den Hartog 結果，講義不推導，屬要背的。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　簡諧外力：放大、相位、傳導、吸振——全部來自一個三角形</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="61ed8071" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">100 / 106</span></div>
+<h2>短脈衝的反應怎麼近似？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>衝量＝動量變化，位移還來不及長</p>
+<div class="back" hidden>
+<p class="f">$\dot{u}(0+) = I/m$；$u \approx  I/(m\omega )\cdot \sin \omega t$；$t_d/T$ ≲ 0.25 才可用</p>
+<p class="why">脈衝期間速度累積到 $I/m$，位移還來不及長。$t_d/T$ 接近 1 就要分段。大阻尼要帶 $e^{-\xi \omega t}$ 找峰（<a target="_blank" rel="noopener" href="problems-view/SD-2003-2.html">2003-2</a>：0.425 → 0.285 m）。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　脈衝與一般外力：衝量，以及把外力切成一串衝量</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SD-U1-1" data-id="591cacc9" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">101 / 106</span></div>
+<h2>脈衝載重的最大位移常在哪？</h2>
+<div class="back" hidden>
+<p class="f">多半在外力結束後的自由振動段</p>
+<p class="why">外力結束時質量還有速度（<a target="_blank" rel="noopener" href="problems-view/SD-2021-2.html">2021-2</a> 為 0.51 m/s），會繼續衝到速度為 0。用 $u(t_d)$、$\dot{u}(t_d)$ 接自由振動，時間改用 $\tau  = t - t_d$。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　脈衝與一般外力：衝量，以及把外力切成一串衝量</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="41118fb6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">102 / 106</span></div>
+<h2>Duhamel 積分？突加載重放大多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>外力切成一串衝量，$\tau$ 時刻的衝量到 $t$ 只振了 $t-\tau$</p>
+<div class="back" hidden>
+<p class="f">$u = 1/(m\omega _D)\int p(\tau )e^{-\xi \omega (t-\tau )}\sin \omega _D(t - \tau )d\tau$；突加定載重最大 $2p_0/k$</p>
+<p class="why">把外力切成一串衝量疊加，$\tau$ 時刻的衝量到 t 只振了 $t - \tau$。有初始條件時要加自由振動項（<a target="_blank" rel="noopener" href="problems-view/SD-2006-1.html">2006-1</a>）。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　脈衝與一般外力：衝量，以及把外力切成一串衝量</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="daf23aeb" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">103 / 106</span></div>
+<h2>振態正交性與有效質量？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>對質量正交；有效質量總和＝總質量</p>
+<div class="back" hidden>
+<p class="f">$\phi _i^T\cdot M\cdot \phi _j = 0$；$\Gamma _n = L_n/M_n$、$M_n^{eff} = L_n^2/M_n$</p>
+<p class="why">對質量正交，少了 M 是錯的。$\sum M^{eff} =$ 總質量；規範要求取到有效質量累計 $\ge  90\%$（<a target="_blank" rel="noopener" href="problems-view/SD-2003-1.html">2003-1</a>）。$\Gamma$ 要寫明正規化。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　多自由度的基本性質：正交、參與、能量、阻尼矩陣</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="af462ea3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">104 / 106</span></div>
+<h2>Rayleigh 商估基本頻率？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$T_{\max}=V_{\max}$，用靜力 $F_i$ 造成的 $u_i$</p>
+<div class="back" hidden>
+<p class="f">$\omega ^2 \approx  \sum F_{i}u_i/\sum m_{i}u_i^2$，結果 ≥ 精確值（上界）</p>
+<p class="why">由 $T_{\max } = V_{\max }$。猜的形狀是各振態組合，商是 $\omega _n^2$ 加權平均，所以不小於 $\omega _1^2$。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　多自由度的基本性質：正交、參與、能量、阻尼矩陣</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SD-U1-1" data-id="3878b8ca" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">105 / 106</span></div>
+<h2>Rayleigh 阻尼係數（兩點同為 $\xi$）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$C=a_0M+a_1K$，兩點 $\xi$ 相同解聯立</p>
+<div class="back" hidden>
+<p class="f">$a_1 = 2\xi /(\omega _i + \omega _j)$、$a_0 = 2\xi \omega _i\omega _j/(\omega _i + \omega _j)$；$\xi _n = a_0/2\omega _n + a_1\omega _n/2$</p>
+<p class="why">$C = a_{0}M + a_{1}K$ 能讓振態解耦。$\xi (\omega )$ 呈 U 形：兩控制點之間小於指定值、外側較大（<a target="_blank" rel="noopener" href="problems-view/SD-2025-3.html">2025-3</a> 第 2 振態 4.34%）。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　多自由度的基本性質：正交、參與、能量、阻尼矩陣</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SD-U1-1" data-id="5e7fcbba" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SD-U1-1.html">SD-U1-1</a><span class="st"></span><span class="num">106 / 106</span></div>
+<h2>擬速度、擬加速度與譜位移的關係？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每多一個 $\omega$ 就是微分一次</p>
+<div class="back" hidden>
+<p class="f">$S_v = \omega S_d$、$S_a = \omega ^2S_d$</p>
+<p class="why">$S_a$ 以 g 給時先乘 9.81 再除 $\omega ^2$：$S_d = T^2S_{a}g/4\pi ^2$。T → 0 時 $S_a \to$ PGA。擬加速度在有阻尼時與最大絕對加速度略有差。</p>
+<a class="sec" href="textbook-SD-U1-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　多自由度的基本性質：正交、參與、能量、阻尼矩陣</a>
+</div>
+</article>
+<div class="done" id="done" hidden><p id="doneMsg"></p><div class="bar" id="doneBar"></div></div>
+<div class="act" id="act">
+<button id="prev" type="button" aria-label="上一張">←</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<div class="g" id="grades" hidden>
+<button type="button" class="g1" data-g="1">忘了<small>等一下再考</small></button>
+<button type="button" class="g2" data-g="2">猶豫<small>明天再考</small></button>
+<button type="button" class="g3" data-g="3">秒答<small id="g3t"></small></button>
+</div>
+<button id="next" type="button" aria-label="跳過，下一張">→</button>
+</div>
+<div class="dots" id="dots" role="group" aria-label="卡片列表"></div>
+<p class="hint">鍵盤：空白鍵翻面，1 忘了、2 猶豫、3 秒答，← → 換卡不計分，H 提示。手機可左右滑動換卡。默寫卷與速讀版印目前篩選到的卡片。</p>
+<details class="bk2"><summary>進度備份／換裝置（五科共用一份）</summary>
+<p>進度只存在這個瀏覽器。要在另一台裝置接著刷：在這裡複製或下載進度碼，到另一台的任何一頁閃卡貼上匯入。匯入是合併，同一張卡留較新的那次自評。</p>
+<div class="bar"><button id="ex" type="button" class="sm">複製進度碼</button><button id="dl" type="button" class="sm">下載成檔案</button><input id="fi" type="file" accept=".txt,text/plain" hidden><button id="fb" type="button" class="sm">從檔案匯入</button></div>
+<p><textarea id="code" aria-label="進度碼" placeholder="把另一台的進度碼貼在這裡，再按「匯入」"></textarea></p>
+<div class="bar"><button id="im" type="button" class="sm">匯入</button><span class="prog" id="bkmsg" role="status"></span></div>
+</details>
+</main>
+<div id="sheet"></div>
+<script>
+/* 閃卡進度的唯一讀寫處：閃卡頁、混考頁、起點頁都內嵌這一份（build_flashcards.py／build_start.py 產生時嵌入，勿在頁面裡另寫一份）。
+   localStorage「ew_fc_v2」＝{v:2, m:{冊:1 已遷移}, last:{冊:卡片代碼}, d:{冊:{卡片代碼:{b,d,w,g,t}}}}
+   b 熟練階（0–4）、d 到期日（1970 起的本地日數）、w 忘了的次數、g 最近一次自評（1 忘了 2 猶豫 3 秒答）、t 最後自評時間（分）。
+   卡片代碼由題目文字算出（study_links.card_id），中間增刪卡片不會錯位。 */
+var FC=(function(){
+var K='ew_fc_v2',IV=[1,3,7,14],B36=36;
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=2;['m','last','d'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+/* 舊格式（鍵＝冊名，內容＝{索引:1}）→ 新格式。索引對照用改版當天的卡序 legacy；舊鍵留著不刪。舊紀錄當作答對過兩次，3 天後複習 */
+function migrate(decks){
+  var o=load(),n=0,ch=false,t=today();
+  decks.forEach(function(k){
+    if(o.m[k.k])return;
+    var old=null;try{old=JSON.parse(localStorage.getItem(k.k))}catch(e){}
+    if(!old||typeof old!=='object')return;
+    var ids=k.old||k.ids,d=o.d[k.k]||(o.d[k.k]={});
+    Object.keys(old).forEach(function(i){var id=ids[i];if(old[i]&&id&&!d[id]){d[id]={b:2,d:t+3,w:0,g:3,t:1};n++}});
+    o.m[k.k]=1;ch=true;
+  });
+  if(ch)put(o);
+  return n;
+}
+function get(k,id){var d=load().d[k];return d&&d[id]||null}
+/* 秒答：到期（或新卡）才升一階，1→3→7→14 天；同一天重複按不會灌水。猶豫：明天。忘了：歸零、今天仍到期 */
+function grade(k,id,g){
+  var o=load(),d=o.d[k]||(o.d[k]={}),t=today(),r=d[id]||{b:0,d:0,w:0,g:0,t:0},due=!r.g||r.d<=t;
+  if(g===1){r.b=0;r.d=t;r.w++}
+  else if(g===2){if(due)r.b=Math.max(0,r.b-1);r.d=due?t+1:Math.min(r.d,t+1)}
+  else if(due){r.b=Math.min(IV.length,r.b+1);r.d=t+IV[r.b-1]}
+  r.g=g;r.t=Math.floor(Date.now()/6e4);d[id]=r;put(o);return r;
+}
+function is(r,s,t){ /* ok 已熟、due 到期、weak 弱卡（忘過、還沒回到 7 天以上間隔）、todo 還沒熟 */
+  return s==='ok'?!!r&&r.g===3:s==='due'?!!r&&r.d<=t:s==='weak'?!!r&&r.w>0&&r.b<3:!r||r.g!==3}
+function stat(k,ids){var d=load().d[k]||{},t=today(),s={n:ids.length,seen:0,ok:0,due:0,weak:0};
+  ids.forEach(function(i){var r=d[i];if(r)s.seen++;['ok','due','weak'].forEach(function(x){if(is(r,x,t))s[x]++})});return s}
+function last(k,id){var o=load();if(id===undefined)return o.last[k];if(id===null)delete o.last[k];else o.last[k]=id;put(o)}
+function clear(k){var o=load();delete o.d[k];delete o.last[k];o.m[k]=1;put(o)}
+/* 進度碼：EWFC2|冊:代碼.b.d.w.g.t,…|…|總筆數（數字為 36 進位）。五科共用同一份進度，所以匯出的是全部 */
+function dump(){var o=load(),n=0,out=['EWFC2'];
+  Object.keys(o.d).sort().forEach(function(k){var a=Object.keys(o.d[k]).map(function(i){var r=o.d[k][i];n++;
+    return [i].concat([r.b,r.d,r.w,r.g,r.t].map(function(x){return (x||0).toString(B36)})).join('.')});
+    if(a.length)out.push(k.replace(/^flashcards-/,'')+':'+a.join(','))});
+  out.push(n.toString(B36));return {code:out.join('|'),n:n}}
+/* 匯入是合併：同一張卡留最後自評的那一筆；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),n=0,got=[],t=today();
+  if(p.length<2||p[0]!=='EWFC2')return {err:'這不是閃卡進度碼（開頭應為 EWFC2）'};
+  var total=parseInt(p[p.length-1],B36);
+  for(var i=1;i<p.length-1;i++){
+    var m=/^([A-Za-z0-9-]+):(.+)$/.exec(p[i]);if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};
+    var c=m[2].split(',');
+    for(var j=0;j<c.length;j++){
+      if(!/^[0-9a-z]{4,16}(\.[0-9a-z]{1,8}){5}$/.test(c[j]))return {err:'進度碼不完整或被改過，沒有匯入'};
+      var f=c[j].split('.'),v=f.slice(1).map(function(x){return parseInt(x,B36)});
+      if(v[0]>4||v[3]<1||v[3]>3)return {err:'進度碼不完整或被改過，沒有匯入'};
+      got.push(['flashcards-'+m[1],f[0],{b:v[0],d:Math.min(v[1],t+14),w:v[2],g:v[3],t:v[4]}]);n++;
+    }
+  }
+  if(n!==total)return {err:'進度碼少了一截（應有 '+(total||0)+' 筆，只讀到 '+n+' 筆），沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(x){var d=o.d[x[0]]||(o.d[x[0]]={}),r=d[x[1]];
+    if(!r||x[2].t>r.t){if(r)x[2].w=Math.max(r.w,x[2].w);d[x[1]]=x[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:n,ch:ch};
+}
+return {migrate:migrate,get:get,grade:grade,is:is,stat:stat,last:last,clear:clear,dump:dump,restore:restore,today:today};
+})();
+
+</script>
+<script>
+(function(){
+var CFG={"review":true,"decks":[{"k":"flashcards-SD-U1-3","t":"SD-U1-3","ids":["bf6d0d64","99726fee","b28f9632","a7815a99","b5a20077","1d55dbee","52446ff4","3723282f","cee35734","d877627e","afe4cb77","988d58a5","2b204d73","14566e36","31d2ede4"]},{"k":"flashcards-SD-U2-2","t":"SD-U2-2","ids":["a1b9ac25","5f2b3482","71c03509","84732729","7ebff987","ec012979","aa4dbd1a","af14db8d","e097865f","f8a3db5b","a4bda4f0","2a89902d","bd64dbcc","2cd49843","c7d52a17","39f5c647","2b14d7c2"]},{"k":"flashcards-SD-U3-1","t":"SD-U3-1","ids":["f5110c60","cdc86c40","0b07116b","4d82c902","0f857514","46dfd3cf","376d4511","e5a8542c","3b2105b1","1c602a0c","90955b6e","25e98b2a","856c6ff7","6d7b3a0c","8f894158"]},{"k":"flashcards-SD-U1-2","t":"SD-U1-2","ids":["68220144","3173e74f","71a1f1be","83095def","64d67b90","fbe05fde","ea6d9593","df54dd90","9892c788","59955c1a","baa14ec9","38927d2f","65e81596","ec13edec","25e2d7b3","1942c026","8279199c"]},{"k":"flashcards-SD-U3-2","t":"SD-U3-2","ids":["f7a8f99a","f2db4b6e","fe7c941b","400da9df","3a0bbccb","4c3e8d8b","3c1fcc4f","e3a503e6","e1616d4a","99b797b3","4bfa7cd9","95e496f8","09570bfa","0411c911","d781426d"]},{"k":"flashcards-SD-U2-3","t":"SD-U2-3","ids":["671b7354","06081526","1f10c980","f3e5c433","92bf1b16","2481f4ef","a4684425","4df7ce0b","e0428617","e3ae7557","bd433a3e"]},{"k":"flashcards-SD-U1-1","t":"SD-U1-1","ids":["149b518a","4ff6ceca","57a1c52d","2abc7fc6","f8ae964d","fe0c1484","9f2b8fd2","c2c67dd4","20d343bb","61ed8071","591cacc9","41118fb6","daf23aeb","af462ea3","3878b8ca","5e7fcbba"]}]};
+/* CFG：review 是否混考頁；deck 本冊；decks 本科各冊（k 冊名、t 標題、ids 卡片代碼） */
+var $=function(id){return document.getElementById(id)},main=$('main');
+FC.migrate(CFG.decks);
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length;
+var C=cards.map(function(c){return {el:c,k:c.getAttribute('data-k')||CFG.deck,id:c.getAttribute('data-id'),tag:c.getAttribute('data-tag'),h2:c.querySelector('h2'),back:c.querySelector('.back')}});
+var STATE={due:'到期',weak:'弱卡',todo:'還沒熟'},SNAME=['','忘了','猶豫','秒答'];
+var tagSel={},stSel={},queue=[],pos=0,fin=false,list=false,round,limit=CFG.review?20:0,open=false;
+function rec(i){return FC.get(C[i].k,C[i].id)}
+function any(o){return Object.keys(o).some(function(k){return o[k]})}
+function ok(i){
+  if(any(tagSel)&&!tagSel[C[i].tag])return false;
+  if(!any(stSel))return true;
+  var r=rec(i),t=FC.today();return Object.keys(stSel).some(function(s){return stSel[s]&&FC.is(r,s,t)});
+}
+function picked(){return C.map(function(_,i){return i}).filter(ok)}
+/* 只渲染要看的那張，混考頁上百張也不卡 */
+function tex(el){if(el._t||!window.renderMathInElement)return;el._t=1;renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  if(CFG.review)for(i=1;i<a.length;i++)if(C[a[i]].k===C[a[i-1]].k)for(j=i+1;j<a.length;j++)if(C[a[j]].k!==C[a[i-1]].k){t=a[i];a[i]=a[j];a[j]=t;break}
+  return a}
+function start(ids,mix){
+  queue=ids||picked();if(mix)shuffle(queue);if(limit&&!ids)queue=queue.slice(0,limit);
+  pos=0;round={g:[0,0,0,0],bad:{},n:queue.length};
+  if(list){drawList();return}
+  if(queue.length)show(false);else finish();
+}
+function show(o){
+  fin=false;open=o;var i=queue[pos],c=C[i];
+  C.forEach(function(x,j){var on=j===i;x.el.hidden=!on;x.back.hidden=!(on&&o);x.el.classList.toggle('open',on&&o)});
+  tex(c.el);head(i);
+  $('done').hidden=true;$('act').hidden=false;$('flip').hidden=o;$('grades').hidden=!o;
+  $('prev').disabled=pos===0;
+  if(o){var r=rec(i),t=FC.today(),b=!r||r.d<=t?[1,3,7,14][Math.min(r?r.b:0,3)]:r.d-t;$('g3t').textContent=b+' 天後再考'}
+  if(!CFG.review)FC.last(c.k,c.id);
+  dots();prog();
+}
+function head(i){
+  var r=rec(i),s=C[i].el.querySelector('.st'),again=queue.slice(0,pos).indexOf(i)>=0;
+  s.textContent=again?'再考一次':r?'上次：'+SNAME[r.g]:'';s.setAttribute('data-g',again?1:r?r.g:0);
+  C[i].el.querySelector('.num').textContent=list?(i+1)+' / '+N:(pos+1)+' / '+queue.length;
+}
+function dots(){
+  var d=$('dots');if(CFG.review||list){d.hidden=true;return}d.hidden=false;
+  if(!d.children.length)C.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.onclick=function(){var p=queue.indexOf(i,pos);if(p<0)p=queue.indexOf(i);if(p<0){queue.splice(pos,0,i);p=pos}pos=p;show(false)};d.appendChild(b)});
+  [].forEach.call(d.children,function(b,i){var r=rec(i);b.className=(r?'g'+r.g+' ':'')+(!fin&&i===queue[pos]?'cur ':'')+(ok(i)?'':'out');
+    b.setAttribute('aria-label','第 '+(i+1)+' 張'+(r?'，上次'+SNAME[r.g]:''))});
+}
+function sum(){var s={n:0,seen:0,ok:0,due:0,weak:0};(CFG.review?CFG.decks:CFG.decks.filter(function(d){return d.k===CFG.deck})).forEach(function(d){var x=FC.stat(d.k,d.ids);Object.keys(s).forEach(function(k){s[k]+=x[k]})});return s}
+function prog(){
+  var s=sum(),p=$('prog');p.innerHTML='已熟 <b>'+s.ok+'</b> / '+s.n+(s.due?'｜到期 <b>'+s.due+'</b>':'')+(list?'｜清單 '+picked().length+' 張':fin?'':'<span class="lg">｜這一輪 '+(pos+1)+' / '+queue.length+'</span>');
+  chips(s);
+}
+function chips(s){
+  var box=$('chips');
+  if(!box.children.length){
+    Object.keys(STATE).forEach(function(k){add(k,STATE[k],stSel)});box.appendChild(document.createElement('i'));
+    var tags=C.map(function(c){return c.tag});tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){add(t,t+' '+tags.filter(function(x){return x===t}).length,tagSel)});
+    box.appendChild(document.createElement('i'));
+    var b=document.createElement('button');b.type='button';b.textContent='🔀 洗牌';b.onclick=function(){start(null,true)};box.appendChild(b);
+    if(CFG.review){var l=document.createElement('label');l.className='prog';l.innerHTML='每輪 <select class="sm"><option>10</option><option selected>20</option><option>50</option><option value="0">全部</option></select> 張';l.querySelector('select').onchange=function(){limit=+this.value;start(null,true)};box.appendChild(l)}
+  }
+  function add(k,t,sel){var b=document.createElement('button');b.type='button';b.textContent=t;b._k=k;b._s=sel;b.onclick=function(){sel[k]=!sel[k];start(null,CFG.review)};box.appendChild(b)}
+  var cnt={due:s.due,weak:s.weak,todo:s.n-s.ok};
+  [].forEach.call(box.children,function(b){if(!b._s)return;b.setAttribute('aria-pressed',b._s[b._k]?'true':'false');if(b._s===stSel)b.textContent=STATE[b._k]+' '+cnt[b._k]});
+}
+function deckStat(d){var x=FC.stat(d.k,d.ids);return '已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:'')}
+function finish(){
+  fin=true;C.forEach(function(c){c.el.hidden=true});$('act').hidden=true;$('done').hidden=false;
+  if(!CFG.review)FC.last(CFG.deck,null);
+  var g=round.g,bad=Object.keys(round.bad).map(Number),bar=$('doneBar');bar.textContent='';
+  $('doneMsg').textContent=!round.n?(any(stSel)||any(tagSel)?'目前的篩選條件下沒有卡片。':'沒有卡片。'):
+    g[1]+g[2]+g[3]?'這一輪刷完了：秒答 '+g[3]+' 次、猶豫 '+g[2]+' 次、忘了 '+g[1]+' 次。'+(bad.length?'忘了或猶豫的有 '+bad.length+' 張。':'全部秒答 🎉 到期那天再考一次，還答得出來才算真的記住。'):'看完一輪了，這次沒有自評。翻面後按「忘了／猶豫／秒答」才會排複習日。';
+  function btn(t,f,c){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=f;bar.appendChild(b)}
+  function lnk(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;bar.appendChild(a)}
+  if(bad.length)btn('只再刷這 '+bad.length+' 張',function(){start(bad,CFG.review)},'pri');
+  if(round.n)btn(CFG.review?'再抽一輪':'再刷一次',function(){start(null,CFG.review)},bad.length?'':'pri');
+  if(any(stSel)||any(tagSel))btn('清除篩選',function(){tagSel={};stSel={};$('chips').textContent='';start(null,CFG.review)},round.n?'':'pri');
+  if(!CFG.review){var i=CFG.decks.map(function(d){return d.k}).indexOf(CFG.deck),n=CFG.decks[i+1];
+    if(n)lnk('➡️ 接著刷下一冊：'+n.t+'（'+deckStat(n)+'）',n.k+'.html');
+    lnk('🔀 全科混考',CFG.reviewHref)}
+  dots();prog();
+}
+function step(d){if(fin||list)return;if(d<0&&pos===0)return;pos+=d;if(pos>=queue.length)finish();else show(false);up()}
+function up(){if(fin)return;var y=C[queue[pos]].el.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-12)}
+function grade(g){
+  if(fin||list||!open)return;var i=queue[pos],c=C[i];FC.grade(c.k,c.id,g);round.g[g]++;
+  if(g<3)round.bad[i]=1;
+  if(g===1){/* 同一輪隔 3 張再考；後面已經排了同一張就移過來，不重複 */
+    for(var j=queue.length-1;j>pos;j--)if(queue[j]===i)queue.splice(j,1);
+    queue.splice(Math.min(pos+4,queue.length),0,i);
+  }
+  step(1);
+}
+/* 清單速覽 */
+function drawList(){
+  var on={};picked().forEach(function(i){on[i]=1});
+  C.forEach(function(c,i){c.el.hidden=!on[i];c.back.hidden=true;c.el.classList.remove('open');if(on[i]){tex(c.el);head(i)}});
+  $('done').hidden=true;$('act').hidden=true;dots();prog();
+}
+function openAll(v){C.forEach(function(c){if(!c.el.hidden){c.back.hidden=!v;c.el.classList.toggle('open',v)}})}
+$('all1').onclick=function(){openAll(true)};$('all0').onclick=function(){openAll(false)};
+$('mode').onclick=function(){list=!list;main.classList.toggle('list',list);this.setAttribute('aria-pressed',list?'true':'false');this.innerHTML=list?'🃏 <span class="lg">回</span>卡片<span class="lg">模式</span>':'☰ 清單<span class="lg">速覽</span>';$('listbar').hidden=!list;start(null,CFG.review)};
+/* 點卡片任何地方翻面；反白文字、點連結或按鈕時不翻 */
+C.forEach(function(c){
+  c.el.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||String(window.getSelection&&getSelection())||swiped)return;
+    var isOpen=c.el.classList.contains('open');
+    if(isOpen&&!e.target.closest('h2'))return;
+    if(list){c.back.hidden=isOpen;c.el.classList.toggle('open',!isOpen)}else show(!isOpen);
+  });
+  var hb=c.el.querySelector('.hintbtn');
+  if(hb)hb.onclick=function(){var t=c.el.querySelector('.hinttx');t.hidden=!t.hidden;hb.setAttribute('aria-expanded',!t.hidden)};
+});
+/* 左右滑動換卡；從螢幕邊緣開始的滑動留給系統返回手勢，長公式自己能捲時不攔 */
+var sx=null,sy=0,swiped=false;
+main.addEventListener('touchstart',function(e){sx=null;if(list||fin||e.touches.length!==1||!e.target.closest('.card'))return;
+  var f=e.target.closest('.f');if(f&&f.scrollWidth>f.clientWidth+2)return;
+  var t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)/2&&!String(getSelection())){swiped=true;setTimeout(function(){swiped=false},350);step(dx<0?1:-1)}},{passive:true});
+$('flip').onclick=function(){show(true)};
+$('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+[].forEach.call($('grades').children,function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
+/* 滑鼠點過的按鈕不留焦點，空白鍵才會繼續翻面 */
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&e.detail>0)b.blur()});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a,summary'))return;
+  if(list||fin)return;
+  if(e.key===' '){e.preventDefault();show(!open)}
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='1'||e.key==='2'||e.key==='3')grade(+e.key);
+  else if(e.key==='h'||e.key==='H'){var b=C[queue[pos]].el.querySelector('.hintbtn');if(b)b.click()}
+});
+/* 深淺色：第一次依系統，按過就記住 */
+$('theme').onclick=function(){var r=document.documentElement,now=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=now==='dark'?'light':'dark';
+  r.setAttribute('data-theme',t);try{localStorage.setItem('ew_fc_theme',t)}catch(e){}};
+/* 列印：單冊印篩選到的卡，混考頁印這一輪抽到的卡 */
+function sheet(quiz){
+  var ids=(CFG.review&&!list?queue.filter(function(x,i){return queue.indexOf(x)===i}):picked()),box=$('sheet'),h=document.querySelector('header h1').textContent;
+  if(!ids.length)ids=C.map(function(_,i){return i});
+  ids.forEach(function(i){tex(C[i].el)});
+  var q=function(i){return C[i].h2.innerHTML},f=function(i){return C[i].back.querySelector('.f').innerHTML},w=function(i){return C[i].back.querySelector('.why').innerHTML};
+  if(!quiz)box.innerHTML='<h1>'+h+'<span>共 '+ids.length+' 張</span></h1>'+ids.map(function(i,n){return '<div class="ps"><b>'+(n+1)+'.［'+C[i].tag+'］'+q(i)+'</b><p class="f">'+f(i)+'</p><p class="why">'+w(i)+'</p></div>'}).join('');
+  else{var mm=Math.max(12,Math.min(26,Math.floor(2580/ids.length)/10-1.2));
+    box.innerHTML='<h1>'+h+'　默寫卷<span>日期＿＿＿＿　答對＿＿／'+ids.length+'</span></h1>'+ids.map(function(i,n){return '<div class="pq" style="min-height:'+mm+'mm"><div>'+(n+1)+'. '+q(i)+'</div><div class="w"></div></div>'}).join('')+
+    '<div class="pa"><h1>答案</h1>'+ids.map(function(i,n){return '<div class="r"><b>'+(n+1)+'</b><div>'+f(i)+'</div></div>'}).join('')+'</div>'}
+}
+var ready=false;
+function print(quiz){sheet(quiz);ready=true;window.print()}
+$('p1').onclick=function(){print(false)};$('p2').onclick=function(){print(true)};
+addEventListener('beforeprint',function(){if(!ready)sheet(false)});
+addEventListener('afterprint',function(){ready=false;$('sheet').textContent=''});
+/* 進度備份 */
+function msg(t){$('bkmsg').textContent=t}
+$('ex').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}$('code').value=x.code;$('code').select();
+  var done=function(){msg('已複製 '+x.n+' 張卡的進度')},no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.code).then(done,no);else no()};
+$('dl').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}var a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([x.code],{type:'text/plain'}));
+  a.download='閃卡進度-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載 '+x.n+' 張卡的進度')};
+function imp(s){var r=FC.restore(s);if(r.err){msg(r.err);return}msg('讀到 '+r.n+' 張，更新 '+r.ch+' 張');if(list)drawList();else if(fin)finish();else show(open)}
+$('im').onclick=function(){imp($('code').value)};
+$('fb').onclick=function(){$('fi').click()};
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);this.value=''};
+if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
+/* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
+var h=location.hash.slice(1),s0=sum();
+if(STATE[h])stSel[h]=true;
+else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
+var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
+start(null,CFG.review);
+if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
+  var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
+function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
+})();
+</script>
+</body>
+</html>

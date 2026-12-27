@@ -118,6 +118,7 @@
 - 全內嵌 SVG 圖解，**一律由程式依範例數值繪製**（腳本存 `study/figs-src/lecture-XX-Un-m/`，可重跑）+ 本機 KaTeX（`study/assets/katex/`，離線可讀）
 - 兩種模式：新建講義／改版既有講義（Step 10：截圖盤點 → 勘誤對帳 → 重繪 → PDF 重出 → log）
 - 精選題附覆蓋率分析，並**誠實列出未涵蓋的考點群**
+- 閱讀功能（目錄、⚡急救版、範例遮罩、自測打卡、計時、點圖放大）由 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js` 提供，跑 `add_material_links.py XX` 即帶入，不必寫在頁面裡
 - PDF 走 MathJax→SVG + WeasyPrint（沙盒無 Chromium，此為唯一可行路徑）
 
 **跨科目：** 六科（SS/RC/SA/SD/SM/MM）結構相同，同一份 skill 通用。
@@ -154,9 +155,9 @@
 
 **做法：** 讀來源教材全文 → 選卡（只收來源有的內容，數字逐一對回原文）→ 寫 `study/data/flashcards-<名稱>.json` → 根目錄 `python scripts/build_flashcards.py XX/study/data/flashcards-<名稱>.json`（`--repo XX --all --check` 只檢查）
 
-**輸出：** `study/flashcards-<名稱>.html`（單頁自足、離線可開；可標記記住、只看未記住、洗牌）＋資料檔
+**輸出：** `study/flashcards-<名稱>.html`（單頁自足、離線可開；忘了／猶豫／秒答自評與間隔複習、清單速覽、默寫卷列印、進度碼）、`study/flashcards-XX-review.html`（全科混考）＋資料檔
 
-**附帶檔案：** `unit-flashcards/`（`scripts/build_flashcards.py`、`assets/flashcards_template.html`，與根目錄 `scripts/` 同一份的備份）
+**附帶檔案：** `unit-flashcards/`（`scripts/` 的 `build_flashcards.py`、`study_links.py`、`flashcards_store.js`、`flashcards_legacy.json` 與 `assets/flashcards_template.html`，與根目錄 `scripts/` 同一份的備份）
 
 **跨科目：** 五科通用；科目名與單元名讀 `syllabus_taxonomy.json`。第一份：`SS/study/flashcards-SS-U1-1-tension.html`
 

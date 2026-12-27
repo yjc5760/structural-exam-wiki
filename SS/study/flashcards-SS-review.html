@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 由 scripts/build_flashcards.py 彙整 SS/study/data/flashcards-*.json 產生，勿手改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SS 全科混考衝刺｜鋼結構設計</title>
+<script>try{var th=localStorage.getItem('ew_fc_theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<style>
+/* 閃卡（數學式以 KaTeX 渲染）：正面是問題，翻面是答案＋理由。單冊頁與全科混考頁共用本樣板，由 scripts/build_flashcards.py 從 study/data/flashcards-*.json 產生，勿手改。標籤色：必背紅、陷阱橘、別賭琥珀、檢查／種子／自推紫、其餘綠。 */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a30;--mut:#5b6e78;--bd:#d9e0e4;--ac:#2e7d32;--ac-soft:#e8f5e9;--key:#6a1b9a;--key-soft:#f3e5f5;--trap:#b84300;--trap-soft:#ffede3;--bet:#7d5a00;--bet-soft:#fdf3d0;--must:#b71c1c;--must-soft:#ffebee;
+--body:"Microsoft JhengHei","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#141a17;--card:#1e2622;--ink:#e6ece8;--mut:#9aaba3;--bd:#33403a;--ac:#7cc47f;--ac-soft:#1f3323;--key:#cf9be0;--key-soft:#33243a;--trap:#ff9e66;--trap-soft:#40261a;--bet:#e6c35c;--bet-soft:#39301a;--must:#ef8a8a;--must-soft:#3d2020}}
+*{box-sizing:border-box}
+html{overscroll-behavior-x:none}
+[hidden]{display:none!important}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:1.3rem;line-height:1.4}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+a{color:var(--ac)}
+header .bk{font-size:.85rem;display:inline-block;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+button,select{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:700}
+.sm{font-size:.85rem;padding:5px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font-size:.85rem;padding:4px 12px;border-radius:16px}
+.chips i{width:1px;height:20px;background:var(--bd)}
+.prog{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ac)}
+.prog a{margin-left:6px;cursor:pointer}
+.card{--c:var(--ac);background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.must{--c:var(--must);--s:var(--must-soft)}.card.trap{--c:var(--trap);--s:var(--trap-soft)}.card.bet{--c:var(--bet);--s:var(--bet-soft)}.card.key{--c:var(--key);--s:var(--key-soft)}.card.oth{--c:var(--ac);--s:var(--ac-soft)}
+.card{touch-action:pan-y pinch-zoom}
+.card:not(.open){cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.85rem;color:var(--mut)}
+.top .num{margin-left:auto;font-variant-numeric:tabular-nums}
+.tg{padding:1px 10px;border-radius:12px;font-weight:700;background:var(--s);color:var(--c)}
+.st{font-weight:700}
+.st[data-g="1"]{color:var(--must)}.st[data-g="2"]{color:var(--bet)}.st[data-g="3"]{color:var(--ac)}
+.card h2{margin:0;font-size:1.3rem;line-height:1.5;text-wrap:balance;cursor:pointer}
+.hintbtn{align-self:flex-start;font-size:.85rem;padding:4px 12px}
+.hinttx{margin:0;color:var(--key);background:var(--key-soft);border-radius:8px;padding:6px 12px;font-size:.95rem}
+.back{display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--bd);padding-top:14px}
+.back p{margin:0;max-width:40em}
+.back .f{background:var(--ac-soft);border-left:5px solid var(--ac);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden}
+.back .sec{font-size:.88rem}
+.back p,.card h2{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}
+.card h2 .katex{font-size:1.02em}
+.back .f .katex{font-size:1.12em}
+/* 操作列：桌機接在卡片下方，手機固定在螢幕底部 */
+.act{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.act .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act button{min-height:52px;padding:4px 6px;font-size:1.02rem}
+.act .g button{font-weight:700;line-height:1.3}
+.act small{display:block;font-size:.72rem;font-weight:400;opacity:.85}
+.g1{color:var(--must)!important;background:var(--must-soft)!important;border-color:var(--must)!important}
+.g2{color:var(--bet)!important;background:var(--bet-soft)!important;border-color:var(--bet)!important}
+.g3{color:var(--ac)!important;background:var(--ac-soft)!important;border-color:var(--ac)!important}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:.8rem;color:var(--mut)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
+.dots button.out{opacity:.35}
+.done{background:var(--ac-soft);border:1px solid var(--ac);border-radius:12px;padding:20px 22px}
+.done p{margin:0 0 12px}
+.done .bar a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);text-decoration:none;font-size:.95rem}
+.hint{color:var(--mut);font-size:.85rem;margin:0}
+details.bk2{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:8px 14px;font-size:.92rem}
+details.bk2 summary{cursor:pointer}
+details.bk2 p{margin:8px 0}
+textarea{width:100%;min-height:74px;font:12px/1.5 Consolas,monospace;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;word-break:break-all}
+/* 清單速覽 */
+main.list{gap:10px}
+main.list .card{padding:10px 14px;gap:6px;border-top-width:1px;border-left:6px solid var(--c)}
+main.list .card h2{font-size:1.02rem;text-wrap:wrap}
+main.list .back{padding-top:8px;gap:6px}
+main.list .back .f{font-size:1rem;padding:5px 10px}
+main.list .back .why{font-size:.88rem;color:var(--mut)}
+main.list .hintbtn,main.list .hinttx{display:none}
+main.list .card:not(.open) h2::after{content:"點一下看答案";display:block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px dashed var(--bd);border-radius:6px;text-align:center;margin-top:4px}
+@media (max-width:720px){
+main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.act{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd);grid-template-columns:48px 1fr 48px}
+main:not(.list) .card{min-height:38vh;padding:16px}
+/* 手機上卡片先出現：標題區收成幾行、篩選列排到卡片下面 */
+.lg{display:none}
+header p{font-size:.8rem;line-height:1.5}
+.links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.bar .sm{padding:5px 9px}
+main:not(.list) .chips{order:1}
+main:not(.list) .dots,main:not(.list) .hint{order:2}
+main:not(.list) .bk2{order:3}
+.card h2{font-size:1.2rem}
+}
+#sheet{display:none}
+@media print{
+@page{size:A4;margin:10mm 11mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+main{display:none!important}
+#sheet{display:block}
+#sheet a{color:inherit;text-decoration:none}
+#sheet h1{font-size:13pt;margin:0 0 2mm;display:flex;gap:8mm;align-items:baseline}
+#sheet h1 span{font-size:9.5pt;font-weight:400;margin-left:auto}
+.ps{break-inside:avoid;border-top:.3mm solid #999;padding:1.5mm 0}
+.ps p{margin:.6mm 0}
+.ps .f{font-weight:700;padding-left:2mm;border-left:1mm solid #2e7d32}
+.ps .why{font-size:9.5pt;color:#333}
+.pq{display:grid;grid-template-columns:43% 1fr;gap:3mm;break-inside:avoid;margin-bottom:1.2mm;font-size:10pt;line-height:1.4}
+.pq .w{border:.25mm solid #888;border-radius:1mm}
+.pa{break-before:page}
+.pa .r{display:grid;grid-template-columns:8mm 1fr;break-inside:avoid;border-bottom:.2mm solid #ccc;padding:.8mm 0;font-size:9.5pt}
+#sheet .katex{font-size:1.02em}
+}
+</style>
+</head>
+<body>
+<main id="main">
+<header>
+<a class="bk" href="../start.html">← 從這裡開始（SS 學習路徑）</a><br>
+<h1>SS 全科閃卡混考衝刺</h1>
+<p>鋼結構設計｜10 冊 170 張混在一起抽。考卷不照章節出，先判斷這題屬於哪個單元也是考點。有到期或忘過的卡先考，沒有就抽「必背＋陷阱」。</p>
+<nav class="links"><a href="flashcards-SS-U1-1-tension.html">🃏 SS-U1-1 拉力篇</a><a href="flashcards-SS-U1-1-compression.html">🃏 SS-U1-1 壓力篇</a><a href="flashcards-SS-U1-2-flexure.html">🃏 SS-U1-2 撓曲強度篇</a><a href="flashcards-SS-U1-2-shear.html">🃏 SS-U1-2 剪力・使用性・延伸篇</a><a href="flashcards-SS-U1-4-calc.html">🃏 SS-U1-4 計算篇</a><a href="flashcards-SS-U1-4-concept.html">🃏 SS-U1-4 概念篇</a><a href="flashcards-SS-U1-3-amplification.html">🃏 SS-U1-3 放大篇</a><a href="flashcards-SS-U1-3-interaction.html">🃏 SS-U1-3 互制篇</a><a href="flashcards-SS-U2-3.html">🃏 SS-U2-3</a><a href="flashcards-SS-U2-1.html">🃏 SS-U2-1</a></nav>
+</header>
+<div class="bar">
+<span class="prog" id="prog" aria-live="polite"></span>
+<span class="sp"></span>
+<button id="mode" type="button" class="sm" aria-pressed="false">☰ 清單<span class="lg">速覽</span></button>
+<button id="p1" type="button" class="sm" title="列印速讀版：題目＋答案＋理由" aria-label="列印速讀版">🖨️ <span class="lg">速讀版</span></button>
+<button id="p2" type="button" class="sm" title="列印默寫卷：題目＋手寫空格，答案印在最後一頁" aria-label="列印默寫卷">✍️ <span class="lg">默寫卷</span></button>
+<button id="theme" type="button" class="sm" aria-label="切換深色／淺色">🌓</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="篩選（可複選）"></div>
+<div class="bar" id="listbar" hidden><button id="all1" type="button" class="sm">全部顯示答案</button><button id="all0" type="button" class="sm">全部遮住</button></div>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="b6c35673" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">1 / 170</span></div>
+<h2>LRFD 拉力桿件的設計強度（全斷面降伏與淨斷面斷裂）怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>長的桿身怕伸長、短的孔區只怕斷；兩個極限狀態取小</p>
+<div class="back" hidden>
+<p class="f">$\phi P_n = \min ( 0.90\cdot F_y\cdot A_g , 0.75\cdot F_u\cdot A_e )$</p>
+<p class="why">長區段（桿身）怕伸長，用 $F_y$ 配 $A_g$；短區段（孔那排）只怕斷，用 $F_u$ 配 $A_e$。降伏有預警給 0.90，斷裂無預警給 0.75。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　拉力桿件的兩種主要破壞：GSY、NSF 與 φ 值</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="60662bce" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">2 / 170</span></div>
+<h2>ASD 拉力構材的兩個容許應力與配對面積是？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>把 LRFD 的兩式各除以 1.5</p>
+<div class="back" hidden>
+<p class="f">$0.6F_y$ 配 $A_g$；$0.5F_u$ 配 $A_e$</p>
+<p class="why">ASD 就是 LRFD ÷ 1.5：$0.90F_y \div  1.5 = 0.6F_y$（毛斷面）；$0.75F_u \div  1.5 = 0.5F_u$（有效淨斷面）。配對不變。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　拉力桿件的兩種主要破壞：GSY、NSF 與 φ 值</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="3044f957" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">3 / 170</span></div>
+<h2>為什麼全斷面降伏用 $F_y$，淨斷面斷裂卻用 $F_u$？</h2>
+<div class="back" hidden>
+<p class="f">判準是變形量：桿身長，一降伏就伸長好幾公分；孔區短，降伏也只伸長幾 mm</p>
+<p class="why">伸長量 = 應變 × 降伏區長度。桿身整根伸長，結構已不能用，到 $F_y$ 就算壞；孔區只有幾公分長，可以等到真的拉斷（$F_u$）。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　拉力桿件的兩種主要破壞：GSY、NSF 與 φ 值</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="965b8d2e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">4 / 170</span></div>
+<h2>M20 螺栓（標準孔），計算淨斷面時每個孔的扣除寬是多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>螺栓直徑加兩個 0.15：孔徑間隙與孔緣損傷</p>
+<div class="back" hidden>
+<p class="f">2.3 cm</p>
+<p class="why">扣除寬 = 螺栓直徑 + 0.3 cm（孔徑間隙 0.15 + 孔緣損傷 0.15）。題目若直接給孔徑或「扣除寬」，不要重複加。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　淨斷面 $A_n$：孔要扣多少、斜線要補多少</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-tension" data-id="f58a44fa" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">5 / 170</span></div>
+<h2>錯列螺栓的鋸齒路徑，每一段斜線要補回多少淨寬？（s：沿受力方向間距；g：規距）</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>斜線比直線多走約 $s^2/2g$，但斜線上有剪應力，只算一半</p>
+<div class="back" hidden>
+<p class="f">$s^2 / 4g$</p>
+<p class="why">斜線比直線多走約 $s^2/2g$，但斜線上有剪應力，只算一半，得 $s^2/4g$。檢查：s→0（兩孔並排）不該補任何東西。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　淨斷面 $A_n$：孔要扣多少、斜線要補多少</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-tension" data-id="49388226" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">6 / 170</span></div>
+<h2>剪力遲滯公式 $U = 1 - \bar{x}/L$ 中，x̄ 與 L 各怎麼量？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>力從連接面進來，要橫移到形心，只有接合長度可以走</p>
+<div class="back" hidden>
+<p class="f">x̄：連接面到構材形心；L：第一顆到最後一顆螺栓（銲接為縱向銲長）</p>
+<p class="why">力從連接面進來，要橫移 x̄ 才到形心，只有接合長度 L 可以走。L 不含端距；圓管不可量成周長。規範本文（§4.3）用表列 U＝0.90／0.85／0.75；此公式出自解說，且 $U \le 0.9$。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剪力遲滯 $U$：力也要走路</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="f7a2874f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">7 / 170</span></div>
+<h2>銲接接合的拉桿沒有螺栓孔，有效淨面積 $A_e$ 是？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>沒有孔只代表 $A_n=A_g$，力還是要「走路」</p>
+<div class="back" hidden>
+<p class="f">$A_e = U\cdot A_g$（仍要乘 U）</p>
+<p class="why">沒有孔只代表 $A_n = A_g$。只要不是全斷面所有元件都被接住，力仍要「走路」，剪力遲滯照樣存在。U 是幾何問題，不是有沒有孔的問題。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剪力遲滯 $U$：力也要走路</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="e0536b4f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">8 / 170</span></div>
+<h2>單一板片以兩側縱向銲接合，銲長 l、板寬 w。U 怎麼取？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>看銲長與板寬的比 $l/w$，三段：2、1.5、1</p>
+<div class="back" hidden>
+<p class="f">$l \ge  2w$：1.00；$l \ge  1.5w$：0.87；$l \ge  w$：0.75；$l &lt; w$ 不允許</p>
+<p class="why">板片沒有偏心 x̄，不能套公式；力從兩側銲道往板中央走，所以看 $l/w$。<a target="_blank" rel="noopener" href="problems-view/SS-2025-2.html">SS-2025-2</a>（整卷零公式）考的就是這張表，$l \ge  w$ 就是答案的限制。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　剪力遲滯 $U$：力也要走路</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-1-tension" data-id="8c585e93" data-tag="種子" hidden>
+<div class="top"><span class="tg">種子</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">9 / 170</span></div>
+<h2>鋼結構規範裡到處出現的 0.6（剪力強度 $\approx  0.6 \times$ 拉力強度）從哪裡來？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>純剪的主應力是 $+\tau$ 與 $-\tau$，代入 von Mises</p>
+<div class="back" hidden>
+<p class="f">純剪代入 von Mises：$3\tau ^2 = F_y^2$，$\tau _y = F_y/\sqrt{3} \approx  0.577F_y$</p>
+<p class="why">純剪的主應力是 $+\tau$ 與 $-\tau$，代入 $\sigma _{1}^2 - \sigma _{1}\sigma _{2} + \sigma _{2}^2 = F_y^2$ 得 $3\tau ^2 = F_y^2$。規範把同一個 0.6 也用在斷裂（$0.6F_u$）。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　塊狀剪力：一整塊被撕下來</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-tension" data-id="794c5324" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">10 / 170</span></div>
+<h2>塊狀剪力：剪力面經過 n 顆螺栓、拉力面走到自由邊（單排）。各扣幾個孔？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩個面相交在最內側那顆孔的中心，那個孔被各分一半</p>
+<div class="back" hidden>
+<p class="f">剪力面 n − 0.5 個；拉力面 0.5 個</p>
+<p class="why">兩個面在最內側那顆螺栓的孔中心相交，那個孔被各分一半。先畫塊體再數孔就不會錯。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　塊狀剪力：一整塊被撕下來</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-tension" data-id="3c66cbbe" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">11 / 170</span></div>
+<h2>LRFD 塊狀剪力強度怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>斷裂強度較大的面先斷，另一面只到降伏；上限是兩面都斷</p>
+<div class="back" hidden>
+<p class="f">$F_uA_{nt} \ge 0.6F_uA_{nv}$：$0.6F_yA_{gv}+F_uA_{nt}$；否則 $0.6F_uA_{nv}+F_yA_{gt}$；上限 $0.6F_uA_{nv}+F_uA_{nt}$</p>
+<p class="why">極限 §10.4。斷裂強度較大的那個面先斷（$F_u$ 配淨面積），另一面只到降伏（$F_y$ 配毛面積）；上限是兩面都斷。撕裂型破壞，$\phi  = 0.75$。AISC 360 含 $U_{bs}$ 的單一式只在題目指定 AISC 時用。ASD 為 $0.30\cdot F_u\cdot A_{nv} + 0.50\cdot F_u\cdot A_{nt}$。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　塊狀剪力：一整塊被撕下來</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-1-tension" data-id="37ab26f6" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">12 / 170</span></div>
+<h2>降伏與斷裂誰控制的臨界比 $A_e/A_g$ 是多少？A36 的值？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>令降伏與斷裂兩式相等，解 $A_e/A_g$</p>
+<div class="back" hidden>
+<p class="f">$1.2\cdot F_y/F_u$；A36 為 0.738</p>
+<p class="why">令 $0.75\cdot F_u\cdot A_e = 0.90\cdot F_y\cdot A_g$。$A_e/A_g$ 小於臨界比是斷裂控制，大於是降伏控制。A572 Gr.50 為 0.924，所以高強度鋼的接頭更關鍵。ASD 的臨界比相同。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　拉力桿件的兩種主要破壞：GSY、NSF 與 φ 值</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-1-tension" data-id="16ce4b5a" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">13 / 170</span></div>
+<h2>同一題算出 LRFD 與 ASD 的拉力強度，兩者比值應該是多少？</h2>
+<div class="back" hidden>
+<p class="f">降伏、斷裂恰為 1.5；塊狀剪力若小於 1.5 代表上限式控制</p>
+<p class="why">降伏與斷裂兩式都是 LRFD ÷ 1.5。塊狀剪力的 ASD 式沒有上限式，LRFD 由剪力面降伏控制時比值會小於 1.5（講義範例為 1.41），不是算錯。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　塊狀剪力：一整塊被撕下來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-tension" data-id="5814b343" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-tension.html">SS-U1-1 拉力篇</a><span class="st"></span><span class="num">14 / 170</span></div>
+<h2>拉力構材的 $L/r \le  300$ 是什麼性質的規定？</h2>
+<div class="back" hidden>
+<p class="f">構造規定：防止晃動、振動與運送吊裝變形，與強度無關</p>
+<p class="why">受拉時擾動會被軸力自己拉回，拉桿不會挫屈，所以強度公式裡沒有長度 L。</p>
+<a class="sec" href="textbook-SS-U1-1-tension.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　拉與壓的根本差別：擾動之後，力幫你還是害你</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="dade2295" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">15 / 170</span></div>
+<h2>Euler 挫屈應力 $F_e$ 怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切開微彎的柱寫 $Py=-EIy''$，兩端為零的最小解是半個正弦波</p>
+<div class="back" hidden>
+<p class="f">$F_e = \pi ^2E / (KL/r)^2$（$P_e = \pi ^2EI/(KL)^2$，$r = \sqrt{I/A}$）</p>
+<p class="why">切開微彎柱：$Py = -EIy''$，兩端為零的最小解是半個正弦波 $kL = \pi$。除以 A 並令 $I = Ar^2$ 即得應力式。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　挫屈的本質：Euler 從一張自由體圖長出來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="7041229e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">16 / 170</span></div>
+<h2>強軸、弱軸的 $KL/r$ 怎麼取？弱軸被側撐分段時呢？</h2>
+<div class="back" hidden>
+<p class="f">兩軸各自算，取最大；分段側撐逐段算取最大</p>
+<p class="why">兩個平面的端部條件與側撐位置常不同（<a target="_blank" rel="noopener" href="problems-view/SS-2013-3.html">SS-2013-3</a> 連柱底固鉸都相反）。側撐只縮短垂直於它那一方向的半波長；講義範例就是強軸控制。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　挫屈的本質：Euler 從一張自由體圖長出來</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="7e708f02" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">17 / 170</span></div>
+<h2>四種理想端部的理論 K 值與設計 K 值？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$K$ ＝ 兩反曲點距離 ÷ $L$；真實固接會轉一點，設計值往哪邊調？</p>
+<div class="back" hidden>
+<p class="f">固固 0.5→0.65；固鉸 0.7→0.80；鉸鉸 1.0→1.0；固自由 2.0→2.1</p>
+<p class="why">$K =$ 兩反曲點距離 ÷ L。真實固接會轉，反曲點外移，凡含固接的都往上調；鉸接已最鬆不調。題目問理論值就答理論值。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　有效長度 $K$：把每一根柱都翻譯成「兩端鉸接」</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-compression" data-id="e06a6a62" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">18 / 170</span></div>
+<h2>對位圖的 G 怎麼定義？基礎固接、鉸接各取多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>柱想轉的力氣 ÷ 梁擋得住的力氣；真實基礎不會完全不轉，也不會完全自由</p>
+<div class="back" hidden>
+<p class="f">$G = \sum (I_c/L_c) / \sum (I_b/L_b)$；基礎固接 $G = 1.0$，鉸接 $G = 10$</p>
+<p class="why">分子柱、分母梁：柱想轉的力氣 ÷ 梁擋得住的力氣。G 大 → 節點像鉸 → K 大。不是 0 與 ∞，真實基礎不會完全不轉或完全自由。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　有效長度 $K$：把每一根柱都翻譯成「兩端鉸接」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="58c5e426" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">19 / 170</span></div>
+<h2>梁遠端條件修正（乘在 $I_b/L_b$ 上）：無側移與有側移各是多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>對位圖假設的梁勁度：無側移 $2EI/L$、有側移 $6EI/L$；拿實際遠端的勁度去除</p>
+<div class="back" hidden>
+<p class="f">無側移：遠端鉸 ×1.5、固 ×2.0；有側移：遠端鉸 ×½、固 ×⅔</p>
+<p class="why">對位圖假設無側移梁勁度 $2EI/L$、有側移 $6EI/L$；實際遠端鉸 $3EI/L$、固 $4EI/L$，相除即得。無側移都 $&gt; 1$、有側移都 $&lt; 1$。25 年從未印出。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　有效長度 $K$：把每一根柱都翻譯成「兩端鉸接」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="3734b7ad" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">20 / 170</span></div>
+<h2>有殘留應力時，比例限與切線模數的非彈性分支怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>殘留壓應力區先降伏，只剩彈性核心 $I_e$ 提供勁度</p>
+<div class="back" hidden>
+<p class="f">比例限 $= F_y - \sigma _{rc}$；$F_{cr}/F_y = (I_e/I)/\lambda ^2$</p>
+<p class="why">殘留壓應力區先降伏，降伏區不再提供勁度，拉回力矩只剩彈性核心 $EI_e$。$\lambda$ 用原斷面 r，$I_e/I$ 放分子。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　殘留應力與切線模數：為什麼真實的柱永遠比 Euler 弱</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-1-compression" data-id="bb5f2696" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">21 / 170</span></div>
+<h2>殘留應力為什麼只傷中等長度的柱？弱軸為什麼比強軸慘？</h2>
+<div class="back" hidden>
+<p class="f">短柱終點都是 $F_y$、長柱來不及降伏；先降伏的翼板端離弱軸最遠</p>
+<p class="why">只有挫屈應力落在比例限與 $F_y$ 之間的柱有效勁度被吃掉（$\lambda _c \approx  1$）。弱軸 $I \propto$ 翼板寬度³，強軸主項 $bt_f\cdot \bar{y}^2$ 只約與寬度一次方成正比。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　殘留應力與切線模數：為什麼真實的柱永遠比 Euler 弱</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-compression" data-id="5d7dcbbd" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">22 / 170</span></div>
+<h2>$\lambda _c$ 的定義？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>由 $\lambda_c^2=F_y/F_e$ 代入 Euler 式，看 $\pi$ 落在哪</p>
+<div class="back" hidden>
+<p class="f">$\lambda _c = (KL/r\pi )\cdot \sqrt{F_y/E}$</p>
+<p class="why">由種子 $\lambda _c^2 = F_y/F_e$ 代入 Euler 推出，$\pi$ 自然在分母。漏 $\pi$ 會讓 $\lambda _c$ 大三倍多。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-compression" data-id="f76b95ab" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">23 / 170</span></div>
+<h2>LRFD 柱強度 $F_{cr}$ 的兩段式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彈性段是 Euler 打 0.877 折；非彈性段的指數由兩段在分界處連續反推</p>
+<div class="back" hidden>
+<p class="f">$\lambda _c \le  1.5$：$0.658^{\lambda _c^2}\cdot F_y$；$\lambda _c &gt; 1.5$：$(0.877/\lambda _c^2)\cdot F_y$</p>
+<p class="why">彈性段是 Euler 打 0.877 折（初始彎曲）。0.658 由兩段在 1.5 連續反推：$0.877/2.25 = 0.390$，$0.390^{1/2.25} = 0.658$。指數是 $\lambda _c$ 的平方。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="e2c0ea52" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">24 / 170</span></div>
+<h2>$\lambda _c = 1.5$ 的物理意義？對應 A36、A572 Gr.50 的 $KL/r$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>把 $\lambda_c=1.5$ 代回 $F_e=F_y/\lambda_c^2$，再和比例限比</p>
+<div class="back" hidden>
+<p class="f">$F_e = 0.444F_y$，低於比例限 $\tfrac12F_y$；A36 約 134，A572 Gr.50 約 113</p>
+<p class="why">比 1.5 更細長的柱在全斷面彈性時就挫屈，用 Euler。$KL/r = 1.5\pi \sqrt{E/F_y}$，A36 的 $\sqrt{E/F_y} = 28.4$。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="84a49f16" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">25 / 170</span></div>
+<h2>LRFD 壓力構材設計強度怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>挫屈介於降伏 0.90 與斷裂 0.75 之間；孔裡塞著螺栓照樣傳壓</p>
+<div class="back" hidden>
+<p class="f">$\phi _{c}P_n = 0.85\cdot F_{cr}\cdot A_g$（不扣螺栓孔）</p>
+<p class="why">挫屈介於降伏 0.90 與斷裂 0.75 之間，取 0.85。孔裡塞著螺栓照樣傳壓，所以用 $A_g$。考卷 25 年只兩年印過 0.85。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-compression" data-id="3d286999" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">26 / 170</span></div>
+<h2>ASD 的 $C_c$ 怎麼定義？A36 的值？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>CRC 假設殘留壓應力是 $F_y$ 的一半，令 Euler 應力等於它</p>
+<div class="back" hidden>
+<p class="f">$C_c = \sqrt{2\pi ^2E/F_y}$；A36 為 126.4</p>
+<p class="why">CRC 假設殘留壓應力 $0.5F_y$，令 Euler 應力 $= \tfrac12F_y$ 解出。$C_c$ 是彈性分界，不是細長比上限（上限是 $KL/r \le  200$）。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-1-compression" data-id="1298a54a" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">27 / 170</span></div>
+<h2>ASD 容許壓應力 $F_a$ 的兩段式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>拋物線頂端在 $F_y$ 且平、在 $C_c$ 處剩一半；長柱段是 Euler 除以安全係數</p>
+<div class="back" hidden>
+<p class="f">$KL/r \le  C_c$：$[1 - (KL/r)^2/2C_c^2]F_y \div  \text{FS}$；$KL/r &gt; C_c$：$12\pi ^2E / 23(KL/r)^2$</p>
+<p class="why">拋物線頂端在 $F_y$ 且平、在 $C_c$ 等於 $\tfrac12F_y$。FS 由 5/3 爬到 23/12（$= 5/3 + 1/4$），中間 $5/3 + (3x - x^3)/8$，$x = (KL/r)/C_c$。考卷常不標哪條用在哪段。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-1-compression" data-id="7eed255b" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">28 / 170</span></div>
+<h2>題目給 D、L 服務載重，LRFD 與 ASD 各拿什麼載重跟強度比？</h2>
+<div class="back" hidden>
+<p class="f">LRFD 比 1.2D + 1.6L；ASD 比 D + L</p>
+<p class="why">LRFD 放大載重、強度乘 $\phi _c$；ASD 載重不放大、強度除 FS。動筆前先在草稿紙最上面寫「本題用 LRFD／ASD」。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-1-compression" data-id="d371c27d" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">29 / 170</span></div>
+<h2>同一根柱 LRFD 的 $\phi _{c}P_n$ 與 ASD 的 $P_a$，比值應落在多少？</h2>
+<div class="back" hidden>
+<p class="f">1.39～1.47</p>
+<p class="why">跟載重無關，可拿來驗算。跑到 1.2 或 1.7 一定有一邊錯，最常見是 $\phi _c$ 用 0.9 或 0.658 的指數忘了平方。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　柱強度曲線：規範兩條「天書」是怎麼畫出來的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-1-compression" data-id="6d5a5a27" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-1-compression.html">SS-U1-1 壓力篇</a><span class="st"></span><span class="num">30 / 170</span></div>
+<h2>寬厚比上限 $\lambda _r$：H 型鋼翼板與腹板（受壓構材）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>板的 Euler 令 $F_{cr}=F_y$，寬厚比 $\propto\sqrt{E/F_y}$；翼板一邊自由、腹板兩邊支承</p>
+<div class="back" hidden>
+<p class="f">翼板 $b_f/2t_f \le  0.56\sqrt{E/F_y}$；腹板 $h/t_w \le  1.49\sqrt{E/F_y}$</p>
+<p class="why">板版 Euler 令 $F_{cr} = F_y$ 得 $0.95\sqrt{k}\cdot \sqrt{E/F_y}$，非加勁 $k \approx  0.425$、加勁 $k \approx  4$，理論 0.62／1.90，規範打折。英制 95／253（$\div \sqrt{F_y}$ ksi）是同一組數。先查寬厚比再算整體挫屈。</p>
+<a class="sec" href="textbook-SS-U1-1-compression.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　局部挫屈與寬厚比：同一套 Euler，換成一塊板</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="29d19204" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">31 / 170</span></div>
+<h2>$M_y$ 與 $M_p$ 怎麼寫？差在哪？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>外緣剛降伏是三角形應力塊；全斷面降伏是矩形應力塊</p>
+<div class="back" hidden>
+<p class="f">$M_y = F_y\cdot S_x$（三角形應力塊）；$M_p = F_y\cdot Z_x$（矩形應力塊）</p>
+<p class="why">應變是斜線、應力被 $F_y$ 截平。外緣剛降伏是三角形，全斷面降伏是上下兩塊長方形。25 年考卷一次都沒印過這兩行。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　斷面的本錢</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-2-flexure" data-id="23b005f9" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">32 / 170</span></div>
+<h2>形狀因子 $f = Z/S$：矩形與 H 型鋼強軸各約多少？</h2>
+<div class="back" hidden>
+<p class="f">矩形 1.5；H 型鋼強軸 1.10～1.18</p>
+<p class="why">H 型鋼面積集中在翼板，外緣降伏時翼板幾乎已到頂。算完 H 型鋼 $Z_x/S_x$ 不在 1.10～1.18，多半是 Z 漏了腹板或 S 用成 $I/d$。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　斷面的本錢</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="ffc1461c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">33 / 170</span></div>
+<h2>非對稱斷面的 PNA 與 ENA 各由什麼條件決定？$Z_x$ 怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彈性看一次矩為零；全塑性時應力都是 $F_y$，軸力為零代表什麼？</p>
+<div class="back" hidden>
+<p class="f">ENA：一次矩為零（過形心）；PNA：$A_{\text{壓}} = A_{\text{拉}} = A/2$；$Z_x = (A/2)(\bar{y}_{\text{壓}} + \bar{y}_{\text{拉}})$</p>
+<p class="why">全塑性時上下應力都是 $F_y$，軸力為零即面積各半。算 S 用 ENA、算 Z 用 PNA，混用是 <a target="_blank" rel="noopener" href="problems-view/SS-2023-3.html">SS-2023-3</a> 的主要失分點。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　斷面的本錢</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-2-flexure" data-id="bd7905e6" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">34 / 170</span></div>
+<h2>非對稱斷面 $M_y$ 該用哪個 S？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>離 ENA 較遠的一緣應力最大、最先到 $F_y$</p>
+<div class="back" hidden>
+<p class="f">$S_{\min } = I_x / c_{\max }$（離 ENA 較遠那一緣）</p>
+<p class="why">離 ENA 較遠的一緣應力最大、最先到 $F_y$。<a target="_blank" rel="noopener" href="problems-view/SS-2023-3.html">SS-2023-3</a> 下緣 $c = 63.75 \,\text{cm}$ 控制。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　斷面的本錢</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-2-flexure" data-id="b740a8f7" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">35 / 170</span></div>
+<h2>殘留應力 $F_r$ 會不會扣進 $M_p$？</h2>
+<div class="back" hidden>
+<p class="f">不會；只出現在 $M_r = (F_y - F_r)S_x$</p>
+<p class="why">殘留應力自我平衡，只讓某些纖維提早降伏（影響第一次降伏）；全斷面都到 $\pm F_y$ 時已被洗平。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　斷面的本錢</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-2-flexure" data-id="8e86cbe3" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">36 / 170</span></div>
+<h2>梁的寬厚比界限（$F_y$ 以 tf/cm² 計）：翼板 $b_f/2t_f$ 與腹板 $h/t_w$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>係數已吃進 $E$、$F_y$ 用 tf/cm²；形式都是「係數 ÷ $\sqrt{F_y}$」，翼板 $\lambda_r$ 要扣殘留應力</p>
+<div class="back" hidden>
+<p class="f">翼板 $\lambda_p=17/\sqrt{F_y}$、$\lambda_r=37/\sqrt{F_y-F_r}$（銲接 $28/\sqrt{F_{yw}-F_r}$）；腹板 $170/\sqrt{F_y}$、$260/\sqrt{F_y}$</p>
+<p class="why">極限表 4.5-1（容許表 4.5-1 梁翼板 $\lambda_r$ 為 $25/\sqrt{F_y}$）。係數已吃進 E，$F_y$ 須用 tf/cm²。LRFD 翼板 $\lambda _r$ 要扣殘餘應力 $F_r$（熱軋 0.7、銲接 1.16 tf/cm²）；$25/\sqrt{F_y}$ 是受純壓翼板與 ASD 梁翼板的值，別混用。翼板分母是 $2t_f$（外伸肢寬 $b_f/2$）。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　局部挫屈與斷面分類：板太薄，斷面連 $M_p$ 的資格都沒有</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-2-flexure" data-id="52c57810" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">37 / 170</span></div>
+<h2>梁腹板與柱腹板的寬厚比限值為什麼差很多？翼板為什麼相同？</h2>
+<div class="back" hidden>
+<p class="f">梁腹板一半受拉 $k \approx  23.9$；柱腹板全寬受壓 $k = 4.0$；翼板兩者都是一邊自由的外伸肢</p>
+<p class="why">限值 $\propto  \sqrt{k}$。受拉區會拉住受壓區，所以梁腹板可薄很多（260 對 68）。<a target="_blank" rel="noopener" href="problems-view/SS-2016-1.html">SS-2016-1</a> 直接問這題。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　局部挫屈與斷面分類：板太薄，斷面連 $M_p$ 的資格都沒有</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="3b6f14dc" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">38 / 170</span></div>
+<h2>非結實翼板（FLB）的 $M_n$ 內插式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>兩端點 $(\lambda_p,M_p)$、$(\lambda_r,M_r)$ 拉直線</p>
+<div class="back" hidden>
+<p class="f">$M_n = M_p - (M_p - M_r)\cdot (\lambda  - \lambda _p)/(\lambda _r - \lambda _p)$</p>
+<p class="why">兩端點 $(\lambda _p, M_p)$、$(\lambda _r, M_r)$ 拉直線。代 $\lambda _p$ 得 $M_p$、代 $\lambda _r$ 得 $M_r$；分母寫成 $\lambda _r - \lambda$ 就是印錯。FLB 與 LTB 要各算取小。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　局部挫屈與斷面分類：板太薄，斷面連 $M_p$ 的資格都沒有</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="3ecbad80" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">39 / 170</span></div>
+<h2>弱軸彎曲要不要檢核 LTB？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>挫屈往較軟的方向逃；弱軸彎曲時側向是哪一軸？</p>
+<div class="back" hidden>
+<p class="f">不用；$M_{ny} = \min (F_y\cdot Z_y, 1.5F_y\cdot S_y)$</p>
+<p class="why">挫屈往較軟的方向逃。弱軸彎曲時「側向」是強軸，硬很多，無處可逃。圓管、方管同理沒有 LTB。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　LTB 的物理：壓翼板是一根「側向的柱」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="a84286e2" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">40 / 170</span></div>
+<h2>LRFD 的 LTB 三區段判斷式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>平台＋直線＋曲線，用 $L_p$、$L_r$ 分界；別忘了 $C_b$ 與上限</p>
+<div class="back" hidden>
+<p class="f">$\le  L_p$：$M_p$；$L_p$～$L_r$：$C_b \times$ 兩點直線；$&gt; L_r$：$C_b\cdot M_{cr}$；皆 $\le  M_p$</p>
+<p class="why">直線是 $M_p - (M_p - M_r)(L_b - L_p)/(L_r - L_p)$。平台＋直線＋曲線取小，和 FLB 同骨架。三段分岔判斷 25 年從沒印過，答案卷第一行先寫 $L_p$、$L_b$、$L_r$ 的大小關係。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　LTB 三區段：$L_p$、$L_r$ 與中間那條直線</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-2-flexure" data-id="3cb27074" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">41 / 170</span></div>
+<h2>$C_b$ 乘在哪幾區？乘完有什麼上限？</h2>
+<div class="back" hidden>
+<p class="f">只乘非彈性區與彈性區；乘完 $M_n \le  M_p$</p>
+<p class="why">塑性區本來就是 $M_p$，不乘。<a target="_blank" rel="noopener" href="problems-view/SS-2024-3.html">SS-2024-3</a>：$1.316 \times  6523 = 8583 &gt; M_p = 7285$，取 $M_p$。紅利只能補到滿分。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　LTB 三區段：$L_p$、$L_r$ 與中間那條直線</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-2-flexure" data-id="119d603c" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">42 / 170</span></div>
+<h2>LTB 右端點 $M_r$ 與 $F_L$ 怎麼取？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>外緣第一次降伏，殘留壓應力讓它提早</p>
+<div class="back" hidden>
+<p class="f">$M_r = F_L\cdot S_x$，$F_L = \min (F_{yf} - F_r, F_{yw})$</p>
+<p class="why">$M_r$ 是外緣第一次降伏，殘留壓應力讓它提早，所以扣 $F_r$。$L_r$ 就是令 $M_{cr} = M_r$ 解出的長度。熱軋 $F_r$ 約 0.7、銲接約 1.16 tf/cm²（考卷多會給）。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　LTB 三區段：$L_p$、$L_r$ 與中間那條直線</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="e0dae090" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">43 / 170</span></div>
+<h2>現行台灣規範 §7.2 的 $C_b$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>二次式，變數是 $M_1/M_2$；均勻彎矩（單曲率取負）要代出 1.0</p>
+<div class="back" hidden>
+<p class="f">$C_b = 1.75 + 1.05(M_1/M_2) + 0.3(M_1/M_2)^2 \le 2.3$；段內任一點彎矩 $\ge M_2$ 或懸臂取 $1.0$</p>
+<p class="why">雙曲率 $M_1/M_2$ 取正、單曲率取負：均勻彎矩代出 1.0（最不利）。AISC 四分點式 $12.5M_{\max}/(2.5M_{\max}+3M_A+4M_B+3M_C) \le 3.0$ 只在題目指定 AISC 或作對照時用。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　$C_b$：彎矩梯度是免費的紅利</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="aaed290a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">44 / 170</span></div>
+<h2>撓曲 $\phi _b$ 是多少？什麼時候不乘？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彎曲破壞前有大變形預警，和拉力降伏同級</p>
+<div class="back" hidden>
+<p class="f">$\phi _b = 0.90$；題目問「標稱強度 $M_n$」不乘</p>
+<p class="why">彎曲破壞前有大變形預警，與拉力降伏同級（柱只有 0.85）。先求 $M_n$（含 $C_b$、$\le  M_p$），最後才乘。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　LTB 三區段：$L_p$、$L_r$ 與中間那條直線</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-flexure" data-id="ddfde941" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">45 / 170</span></div>
+<h2>ASD 撓曲容許應力怎麼分段（$L_c$；$L_u$ 是什麼）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>短的一段是 0.6 乘形狀因子紅利 1.1；長的一段有翹曲、扭轉兩式</p>
+<div class="back" hidden>
+<p class="f">$L_b\le L_c$：$0.66F_y$；$L_b&gt;L_c$：兩式取大且 $\le 0.6F_y$（容許 §7.2.3）</p>
+<p class="why">$L_u$ 是 AISC 手冊用語（兩式取大恰為 $0.6F_y$ 的長度），規範本身只用 $L_c$ 分兩段。$0.66 = 0.6 \times  1.1$（形狀因子紅利打成 10%）。兩式是 $12000C_b/(L/r_T)^2$（翼板當柱，$12000 = \pi ^2E/1.67$）與 $840C_b/(Ld/A_f)$（扭轉）。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　ASD 版本：換一套符號，同一個故事——以及它和 LRFD 差在哪</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-2-flexure" data-id="ce56d0e4" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">46 / 170</span></div>
+<h2>ASD 長梁的兩條 $F_b$ 式為什麼取大值？</h2>
+<div class="back" hidden>
+<p class="f">真實 $M_{cr} = \sqrt{M_{\text{翹}}^2 + M_{\text{扭}}^2} \ge$ 任一條，取較強那條仍偏安全</p>
+<p class="why">兩條拉回路徑同時抵抗。取小等於假裝強的那條不存在，過度保守；相加會高估。<a target="_blank" rel="noopener" href="problems-view/SS-2008-1.html">SS-2008-1</a> 題幹直接問。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　ASD 版本：換一套符號，同一個故事——以及它和 LRFD 差在哪</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-2-flexure" data-id="e58dba2a" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U1-2-flexure.html">SS-U1-2 撓曲強度篇</a><span class="st"></span><span class="num">47 / 170</span></div>
+<h2>「ASD $\approx$ LRFD ÷ 1.5」在梁上什麼時候可以拿來自我檢查？</h2>
+<div class="back" hidden>
+<p class="f">只在塑性區（差 3～5%）；LTB 區不行</p>
+<p class="why">LTB 區 ASD 只取一條拉回路徑、非彈性段用拋物線，H700 在 $L_b = 5\,\text{m}$ 時只有 LRFD÷1.5 的 79%，兩套要各算。</p>
+<a class="sec" href="textbook-SS-U1-2-flexure.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　ASD 版本：換一套符號，同一個故事——以及它和 LRFD 差在哪</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="4072c888" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">48 / 170</span></div>
+<h2>腹板夠厚時的標稱剪力強度與 $\phi _v$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>腹板近似純剪，用 von Mises 的剪力降伏應力</p>
+<div class="back" hidden>
+<p class="f">$V_n = 0.6F_{yw}\cdot A_w$，$A_w = d\cdot t_w$；$\phi _v = 0.90$</p>
+<p class="why">腹板近似純剪，von Mises $\tau _y = F_y/\sqrt{3} \approx  0.6F_y$。用平均剪應力即可，$VQ/It$ 峰值只大約 15%，延性腹板會重分配。用 $h\cdot t_w$ 偏保守。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　腹板剪力：$0.6F_y$ 又出現了，再加上剪力挫屈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="4b624749" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">49 / 170</span></div>
+<h2>腹板剪力三段的兩個分界（$h/t_w$）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>非彈性段是 $50\sqrt{k_v/F_y}/(h/t_w)$；令它等於 1 得一個，等於彈性段得另一個</p>
+<div class="back" hidden>
+<p class="f">$50\sqrt{k_v/F_y}$（降伏止）與 $62\sqrt{k_v/F_y}$（非彈性止）</p>
+<p class="why">非彈性段是 0.8 倍降伏與彈性挫屈的幾何平均，$C_v = 50\sqrt{k_v/F_y}/(h/t_w)$；令它 $= 1$ 得 50，令它 = 彈性段得 62。在 62 處兩式都 $\approx  0.806$。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　腹板剪力：$0.6F_y$ 又出現了，再加上剪力挫屈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="88dce28b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">50 / 170</span></div>
+<h2>腹板彈性剪力挫屈段的 $V_n$？1860 從哪來？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>板的 Euler 換成剪應力：$\pi^2E/12(1-\nu^2)$</p>
+<div class="back" hidden>
+<p class="f">$V_n = 1860k_v/(h/t_w)^2 \cdot  A_w$</p>
+<p class="why">板的 Euler 換成剪應力：$\pi ^2E/12(1 - \nu ^2) = \pi ^2 \times  2040/10.92 = 1844 \approx  1860$。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　腹板剪力：$0.6F_y$ 又出現了，再加上剪力挫屈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="b60b42f1" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">51 / 170</span></div>
+<h2>剪力挫屈係數 $k_v$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>正方形板格 $k_v=10$，無加勁為 5；中間與 $a/h$ 平方成反比</p>
+<div class="back" hidden>
+<p class="f">$k_v = 5 + 5/(a/h)^2$；無加勁或 $a/h &gt; 3$ 取 5</p>
+<p class="why">板格越接近正方形越難挫屈：正方形 $k_v = 10$，比無加勁加倍。$a/h &gt; 3$ 時加勁板太遠沒作用。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　腹板剪力：$0.6F_y$ 又出現了，再加上剪力挫屈</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-2-shear" data-id="24d39315" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">52 / 170</span></div>
+<h2>張力場效應哪個板格不能用？</h2>
+<div class="back" hidden>
+<p class="f">端板格（只能用 $0.6F_y\cdot A_w\cdot C_v$）</p>
+<p class="why">拉力帶的水平分力要靠相鄰板格或剛性端部平衡；端板格外側沒有東西拉住，桁架作用不成立。張力場也需要中間加勁板當壓桿。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　腹板剪力：$0.6F_y$ 又出現了，再加上剪力挫屈</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="e5aa1cbe" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">53 / 170</span></div>
+<h2>剪力流 q 與剪應力 $\tau$ 怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切一小段 $dx$，兩端彎曲合力差 $dM\cdot Q/I$ 由切面剪力補</p>
+<div class="back" hidden>
+<p class="f">$q = VQ/I$；$\tau  = VQ/(I\cdot t)$</p>
+<p class="why">切一刀取 dx 小段，兩端彎曲合力差 $dF = dM\cdot Q/I$ 由切面剪力補；$dM/dx = V$。外緣 $Q = 0$、純彎段 $V = 0$ 都不必傳力。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　剪力流 $VQ/I$：上下彎曲力差多少，就要剪力補多少</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-2-shear" data-id="f724e3f0" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">54 / 170</span></div>
+<h2>蓋板斷續銲：Q 與 I 各用什麼？每段要傳多少力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先問切的是哪個面，再問中性軸有沒有因為加蓋板而移動</p>
+<div class="back" hidden>
+<p class="f">$Q =$ 蓋板面積 × 蓋板形心到組合 ENA 距離；I 用組合斷面；每段傳 q·s</p>
+<p class="why">切在要接合的那個面（蓋板與翼板間），只算切下那塊。蓋板讓 ENA 上移，所以 I 要重算。s 是間距，由長 L 的銲道承擔；雙面銲強度 ×2。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　剪力流 $VQ/I$：上下彎曲力差多少，就要剪力補多少</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="ad2be735" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">55 / 170</span></div>
+<h2>簡支梁跨中撓度：全跨均佈、跨中集中、三分點各 P？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>彎矩面積法：半跨 $M/EI$ 面積 × 形心到支承距離</p>
+<div class="back" hidden>
+<p class="f">$5wL^4/384EI$；$PL^3/48EI$；$23PL^3/648EI$</p>
+<p class="why">彎矩面積法：半跨 $M/EI$ 面積 × 形心到支承距離。三分點係數 0.0355 介於「2P 全集中」0.0417 與「2P 全均佈」0.026 之間。25 年零次印出。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　撓度與整梁設計：強度過關，不代表這根梁能用</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="53db632c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">56 / 170</span></div>
+<h2>活載重撓度限制？用什麼載重算？</h2>
+<div class="back" hidden>
+<p class="f">$\Delta _L \le  L/360$；用工作載重的活載重（不乘係數）</p>
+<p class="why">防天花板、隔間裂縫的經驗值；靜載重撓度可用預拱抵銷。撓度 $\propto  1/EI$，高強度鋼救不了，要加大 I。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　撓度與整梁設計：強度過關，不代表這根梁能用</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="1fbeddc5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">57 / 170</span></div>
+<h2>完全側撐梁選斷面的第一步？選完要再檢查什麼？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先假設完全側撐，$M_n=M_p$</p>
+<div class="back" hidden>
+<p class="f">$Z_{x,req} \ge  M_u/(\phi _b\cdot F_y)$；再檢查 $L_b \le  L_p$ 與結實</p>
+<p class="why">$M_n = M_p$ 的前提是結實且 $L_b \le  L_p$，否則走 LTB 三區段重算。之後還要檢核剪力、撓度三條線，差 1% 也算不夠。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　撓度與整梁設計：強度過關，不代表這根梁能用</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="fe9c947d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">58 / 170</span></div>
+<h2>H 型鋼弱軸的標稱彎矩強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>翼板像兩塊直立矩形，$Z/S$ 接近 1.5；側向是強軸</p>
+<div class="back" hidden>
+<p class="f">$M_{ny} = \min (F_y\cdot Z_y, 1.5F_y\cdot S_y)$，不檢核 LTB</p>
+<p class="why">翼板像兩塊直立矩形，$Z/S$ 接近 1.5，加上腹板常略大於 1.5（H700 為 1.566），所以被 1.5 截平，避免使用載重下外緣先降伏。ASD 對應 $F_{by} = 0.75F_y$。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　弱軸與雙軸彎曲：沒有 LTB，但有 $1.5F_yS_y$ 的上限</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="6e638a25" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">59 / 170</span></div>
+<h2>雙軸彎曲互制式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>直線互制：兩軸的比值相加</p>
+<div class="back" hidden>
+<p class="f">$M_{ux}/\phi _{b}M_{nx} + M_{uy}/\phi _{b}M_{ny} \le  1.0$</p>
+<p class="why">直線在真實外凸互制曲線內側，偏安全。強軸那項照 LTB 三區段（含 $C_b$），只有弱軸不算 LTB。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　弱軸與雙軸彎曲：沒有 LTB，但有 $1.5F_yS_y$ 的上限</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-2-shear" data-id="966fa751" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">60 / 170</span></div>
+<h2><a target="_blank" rel="noopener" href="problems-view/SS-2014-3.html">SS-2014-3</a>「沿全長承受均勻雙向彎矩」，$C_b$ 取多少？</h2>
+<div class="back" hidden>
+<p class="f">$C_b = 1.0$</p>
+<p class="why">題意是彎矩沿全長均勻，不是均佈載重（那是 1.136）。題意判讀錯會讓互制比從 0.715 變 0.664。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　弱軸與雙軸彎曲：沒有 LTB，但有 $1.5F_yS_y$ 的上限</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="69b7ebaf" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">61 / 170</span></div>
+<h2>合成梁塑性應力法：怎麼判斷 PNA 在版內？在版內時 a 與 $M_n$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>先比鋼梁全拉與混凝土版全壓誰大；力臂從鋼梁形心量到壓力塊中心</p>
+<div class="back" hidden>
+<p class="f">$A_{s}F_y \le  0.85f'_c\cdot b_e\cdot t_s$ 則在版內；$a = A_{s}F_y/(0.85f'_c\cdot b_e)$，$M_n = T(d/2 + t_s - a/2)$</p>
+<p class="why">鋼梁全拉、版只受壓，水平力 $C = T$。力臂是鋼梁形心到壓力塊中心。$f'_c$ 要換成 tf/cm²（$210 \,\text{kgf/cm}^2 = 0.21$）。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　合成梁：混凝土版一起出力，還是同一張「應力塊」</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-2-shear" data-id="0b577e34" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">62 / 170</span></div>
+<h2>合成梁 PNA 落在鋼梁內時，鋼的受壓部分力 $C_s$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>鋼從拉變壓，一出一進，差額只要一半</p>
+<div class="back" hidden>
+<p class="f">$C_s = (A_{s}F_y - C_{\max })/2$，$C_{\max } = 0.85f'_c\cdot b_e\cdot t_s$</p>
+<p class="why">平衡 $C_{\max } + C_s = A_{s}F_y - C_s$。鋼那一部分從拉變壓、一出一進，所以差額只要一半。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　合成梁：混凝土版一起出力，還是同一張「應力塊」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-2-shear" data-id="3726c851" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-2-shear.html">SS-U1-2 剪力・使用性・延伸篇</a><span class="st"></span><span class="num">63 / 170</span></div>
+<h2>一端固定一端簡支、均佈載重的崩塌載重與跨內塑鉸位置？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>虛功 $\sum P\delta=\sum M_p\theta$，對塑鉸位置取最小</p>
+<div class="back" hidden>
+<p class="f">$w_u = 11.66M_p/L^2$；塑鉸距簡支端 0.414L</p>
+<p class="why">虛功 $\sum P\delta  = \sum M_p\theta$，對塑鉸位置 x 取最小得 $(6 + 4\sqrt{2})$。錨點：簡支 8、兩端固定 16，一固一簡介於中間偏下。簡支端不放塑鉸。</p>
+<a class="sec" href="textbook-SS-U1-2-shear.html#ch13" target="_blank" rel="noopener">📖 回教科書 第 13 章　塑性分析（精簡）：虛功法與崩塌機構</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="719c8065" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">64 / 170</span></div>
+<h2>螺栓拉力接合的極限狀態清單怎麼列？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>沿著力走：構材 → 孔 → 螺栓 → 接合板，一站一站列</p>
+<div class="back" hidden>
+<p class="f">沿力走：構材降伏、淨斷面斷裂、塊剪、孔壁承壓、螺栓剪斷；接合板再走一次，取最小</p>
+<p class="why">力一站一站換手，最弱一站決定強度。25 年考卷從沒印過清單，閱卷給分主要在流程；<a target="_blank" rel="noopener" href="problems-view/SS-2012-4.html">SS-2012-4</a> 控制的是板的剪力斷裂，不是螺栓。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　換手鏈：極限狀態清單與 φ 的排序</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="12e9e6e9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">65 / 170</span></div>
+<h2>接合裡的三個 $\phi$ 值？ASD 怎麼換算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>破壞前預警越明顯，$\phi$ 越大；ASD 用 $1.5/\phi$</p>
+<div class="back" hidden>
+<p class="f">斷裂型 0.75、降伏型 0.90、摩阻滑動 1.0；$\Omega  = 1.5/\phi$</p>
+<p class="why">破壞前預警越明顯、後果越輕，$\phi$ 越大；滑動不是倒塌，滑後還能承壓。$1.2D + 1.6L \approx  1.5(D + L)$，所以 ASD $\approx$ LRFD ÷ 1.5。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　換手鏈：極限狀態清單與 φ 的排序</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-4-calc" data-id="b040a59d" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">66 / 170</span></div>
+<h2>承壓型螺栓的標稱剪應力 $F_{nv}$：螺紋在剪力面（N）與不在（X）？</h2>
+<div class="back" hidden>
+<p class="f">X：$0.5F_u$（A325 為 4.20 tf/cm²）；N：$0.4F_u$（3.36 tf/cm²）</p>
+<p class="why">起點 $0.6F_u$（純剪），長接頭受力不均打約 0.83 折得 0.5；切到螺紋面積再打 0.8 折得 0.4。$\phi R_n = 0.75F_{nv}\cdot A_b\cdot m$，m 是剪力面數。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　螺栓：剪斷、承壓、剪出（範例 A：SS-2012-4 剪力板）</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-4-calc" data-id="69cddd6e" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">67 / 170</span></div>
+<h2>孔壁承壓的 LRFD 強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>螺栓前方的塞子有兩條剪出面，各 $0.6F_u$；另有孔變形的上限</p>
+<div class="back" hidden>
+<p class="f">$\phi R_n = 0.75 \times  \min (1.2L_c\cdot t\cdot F_u, 2.4d\cdot t\cdot F_u)$</p>
+<p class="why">螺栓前方的塞子有兩條剪出面：$2 \times  0.6F_u \times  L_c\cdot t = 1.2L_{c}tF_u$。2.4 是孔變形約 6 mm 的試驗上限。$L_c$ 是到孔邊的淨距，不是到孔中心。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　螺栓：剪斷、承壓、剪出（範例 A：SS-2012-4 剪力板）</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-4-calc" data-id="f9e44bea" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">68 / 170</span></div>
+<h2>為什麼慣用的螺栓間距是 3d？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>令承壓兩式相等，得 $L_c$，再換成間距</p>
+<div class="back" hidden>
+<p class="f">承壓兩式交於 $L_c = 2d$，內部孔 $L_c \approx  s - d$，所以 $s \approx  3d$ 剛好用滿上限</p>
+<p class="why">邊距 1.5d 時邊緣孔 $L_c \approx  d$，強度只有內部孔的一半。最小間距：極限設計法 §10.3.11 不得小於 3d；8/3 d 是容許應力法 §10.3.9 的一般下限。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　螺栓：剪斷、承壓、剪出（範例 A：SS-2012-4 剪力板）</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-4-calc" data-id="09df6bd5" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">69 / 170</span></div>
+<h2>計算淨面積時的孔徑取多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>標準孔比螺栓大 1.5 mm，孔緣損傷再加 1.5 mm</p>
+<div class="back" hidden>
+<p class="f">d + 3 mm</p>
+<p class="why">標準孔 $= d + 1.5$ mm（表 10.3-5），扣孔寬再加 1.5 mm（§4.2：標稱孔徑加 1.5 mm），合計 $d + 3$ mm。承壓 $L_c$ 則用實際孔徑 $d_h$。考卷有給孔徑就照考卷。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　螺栓：剪斷、承壓、剪出（範例 A：SS-2012-4 剪力板）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="e8e17c62" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">70 / 170</span></div>
+<h2>接合板的剪力降伏與剪力斷裂？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>降伏配毛面積、斷裂配淨面積，都乘 0.6</p>
+<div class="back" hidden>
+<p class="f">降伏 $0.90 \times  0.6F_y\cdot A_{gv}$；斷裂 $0.75 \times  0.6F_u\cdot A_{nv}$</p>
+<p class="why">降伏配毛面積、斷裂配淨面積。$A_{nv}/A_{gv} &lt; 1.2F_y/F_u$（A36 約 0.74）時斷裂控制。ASD 剪力斷裂 $0.30F_u$，但剪力降伏規範是 $0.40F_y$（不是 ÷1.5 的 0.36）。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　螺栓：剪斷、承壓、剪出（範例 A：SS-2012-4 剪力板）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="2f22167c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">71 / 170</span></div>
+<h2>摩阻型螺栓的滑動強度與 $\phi$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>摩擦力 $=\mu\times$ 夾緊力；實際預拉力平均比規定大 13%</p>
+<div class="back" hidden>
+<p class="f">$R_{str} = 1.13\mu \cdot T_b\cdot N_s\cdot N_b$，$\phi  = 1.0$（標準孔）</p>
+<p class="why">摩擦 $= \mu  \times$ 夾緊力；實際預拉力平均比規定大 13%。台灣規範清除銹皮塗護膜 $\mu  \ge  0.33$。每顆反而只有承壓型 N 的約 68%，買的是不滑。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　摩阻型 vs 承壓型：同一顆螺栓，兩種傳力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="f59bc454" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">72 / 170</span></div>
+<h2>高強度螺栓的最小預拉力 $T_b$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>最小抗拉強度打折，面積用螺紋處</p>
+<div class="back" hidden>
+<p class="f">查表 10.3-1：$T_b =$ 螺栓最小抗拉強度的 0.7 倍（約 $0.70F_u\cdot A_t$）</p>
+<p class="why">$A_t$ 是螺紋處有效面積（表列值以約 $0.75A_b$ 計）。乘 $A_b$ 會高估約 33%。F10T：M20 16.5 tf、M22 19.9 tf、M24 23.7 tf（表 10.3-1）；A325 見表 C10.3-1（3/4 in 12.7 tf、7/8 in 17.7 tf）。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　摩阻型 vs 承壓型：同一顆螺栓，兩種傳力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="54f500ad" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">73 / 170</span></div>
+<h2>摩阻型與承壓型螺栓可以和銲接共同分擔載重嗎？</h2>
+<div class="back" hidden>
+<p class="f">摩阻型可以，承壓型不可（10.1.8）；先鎖螺栓、後銲接</p>
+<p class="why">要在同一變位下同時出力。摩阻型滑動前和銲道一樣硬；承壓型要先滑過約 2 mm 孔隙，銲道早已吃滿。<a target="_blank" rel="noopener" href="problems-view/SS-2021-4.html">SS-2021-4</a> 勘誤前題解答成「不可以」。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　摩阻型 vs 承壓型：同一顆螺栓，兩種傳力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="d600791a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">74 / 170</span></div>
+<h2>填角銲有效喉厚與 LRFD／ASD 強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>45° 喉面 $w/\sqrt2$；純剪 0.6 倍</p>
+<div class="back" hidden>
+<p class="f">$t_e = 0.707w$；LRFD $0.75 \times  0.6F_{EXX} \times  t_e\cdot L$；ASD $0.30F_{EXX} \times  t_e\cdot L$</p>
+<p class="why">從根部到斜面最短路徑 $w/(\cos \theta  + \sin \theta )$ 在 45° 為 $w/\sqrt{2}$。題目給的是 w 還是 $t_e$ 要先看清楚（<a target="_blank" rel="noopener" href="problems-view/SS-2017-4.html">SS-2017-4</a> 直接給 $t_e$）。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　銲道：0.707、0.45 與 0.30、開槽銲、銲腳與長度規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="cae96e84" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">75 / 170</span></div>
+<h2>填角銲最小銲腳表？看哪塊板？沿板緣最大銲腳？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>看厚板，每級分界 6、12、19；最大銲腳要留下板角才看得出來</p>
+<div class="back" hidden>
+<p class="f">較厚板 $t\le6$：3；$\le12$：5；$\le19$：6；$\le38$：8 mm；最大：$t&gt;6$ 時 $t-1.5$ mm，$t\le6$ 時 $\le t$</p>
+<p class="why">極限表 10.2-4、§10.2.2。厚板吸熱快，銲道太小冷太快會淬硬冷裂；板角要留下來才看得出銲腳。<a target="_blank" rel="noopener" href="problems-view/SS-2024-2.html">SS-2024-2</a> 強度只需 3.4 mm，但 20 mm 板最小值 8 mm 控制。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　銲道：0.707、0.45 與 0.30、開槽銲、銲腳與長度規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="522e02db" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">76 / 170</span></div>
+<h2>全滲透開槽銲（CJP）要不要檢核銲道？</h2>
+<div class="back" hidden>
+<p class="f">不用；使用相稱銲材時與母材同強度，檢核母材即可</p>
+<p class="why">銲道厚度等於板厚，喉面就是母材斷面。PJP 則依表 10.2-5：平行銲軸剪應力 $\phi = 0.75$、垂直有效面積拉應力 $\phi = 0.80$，皆 $0.6F_{EXX} \times$ 有效喉厚；根部未熔透像預存裂縫。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　銲道：0.707、0.45 與 0.30、開槽銲、銲腳與長度規定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="bc2771bd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">77 / 170</span></div>
+<h2>偏心螺栓群的彈性向量法？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>板繞形心剛體轉動，螺栓力 $\propto r$ 且垂直 $r$</p>
+<div class="back" hidden>
+<p class="f">$R_V = P/n$；$R_M = M\cdot r/I_p$，$I_p = \sum (x^2 + y^2)$；分量相加再取向量和</p>
+<p class="why">板繞形心剛體轉動，螺栓力 $\propto  r$、垂直 r，力矩平衡得 $k = M/I_p$。$M = P \times$ 形心到力線垂直距離，斜向力可拆分量各自取矩帶正負。四次考、105 分，考卷一次都沒印。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　偏心螺栓群：彈性向量法</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-4-calc" data-id="60c8e11d" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">78 / 170</span></div>
+<h2>偏心接合的控制點怎麼找？</h2>
+<div class="back" hidden>
+<p class="f">先找最外圈，再找扭矩剪力與直接剪力最同向的那一點</p>
+<p class="why">$R_M \propto  r$ 所以最大在最外圈；等距點有好幾個時看方向。<a target="_blank" rel="noopener" href="problems-view/SS-2002-4.html">SS-2002-4</a> 四角等距，只有右下角 7.28 tf 控制；<a target="_blank" rel="noopener" href="problems-view/SS-2004-3.html">SS-2004-3</a> 是下水平銲右端。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　偏心螺栓群：彈性向量法</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="15a35aae" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">79 / 170</span></div>
+<h2>偏心銲縫群的形心與 J？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>把銲道當成寬度 1 的線：每段自身項加平行軸項</p>
+<div class="back" hidden>
+<p class="f">形心用長度加權；$J = \sum (L^3/12 + L\cdot d^2)$，單位 $\text{cm}^3$</p>
+<p class="why">把銲道當寬度 1 的線，n → L、$\sum r^2 \to  \int r^2dL$。喉厚放在強度那邊，不要乘進 J。<a target="_blank" rel="noopener" href="problems-view/SS-2017-4.html">SS-2017-4</a> ⊏ 形 $\bar{x} = b^2/(2b + d) = 10 \,\text{cm}$，e 要從形心量（80 不是 90）。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　偏心銲縫群：線圖、形心、J、控制點（範例 B：SS-2017-4）</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="e36c4016" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">80 / 170</span></div>
+<h2>梁接頭彎矩怎麼分給翼板與腹板？翼板力偶多大？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>平面保持平面，同一曲率：$M_i=EI_i\kappa$；力臂是兩翼板中心距</p>
+<div class="back" hidden>
+<p class="f">$M_f/M_w = I_f/I_w$；$F_f = M_f/(d - t_f)$</p>
+<p class="why">平面保持平面，全斷面同一曲率，$M_i = EI_i\kappa$。力臂是兩翼板中心距 $d - t_f$，不是 d。另一種簡化是翼板傳全部 M、腹板只傳 V，要寫明採哪個。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　梁的接合：翼板力偶、腹板分擔、組合應力、剪力流</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-calc" data-id="8968550c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">81 / 170</span></div>
+<h2>銲道同時受彎矩與剪力的組合應力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>喉面應力當向量相加</p>
+<div class="back" hidden>
+<p class="f">$f_r = \sqrt{f_x^2 + f_y^2} \le$ 銲道強度</p>
+<p class="why">銲道強度以喉面剪應力定義，各方向應力當向量相加；$\sqrt{\sigma ^2 + 3\tau ^2}$ 是母材用的。<a target="_blank" rel="noopener" href="problems-view/SS-2018-3.html">SS-2018-3</a> 漏掉剪力造成的 $\tau _{w2} = 30.4$ 就會低估。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　梁的接合：翼板力偶、腹板分擔、組合應力、剪力流</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-4-calc" data-id="99c99168" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-4-calc.html">SS-U1-4 計算篇</a><span class="st"></span><span class="num">82 / 170</span></div>
+<h2>蓋板斷續銲的剪力流 q 與每段長度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切一段蓋板，兩端壓力差由銲道補；中性軸已經上移</p>
+<div class="back" hidden>
+<p class="f">$q = VQ/I$（Q、I 用組合斷面）；每段長 $L = q\cdot s \div$ 每 cm 銲道強度</p>
+<p class="why">切一段蓋板，兩端壓力差 $V\cdot \Delta x\cdot Q/I$ 由銲道補。加蓋板後中性軸上移，用原 H 型鋼形心算 Q 會高估 71%（<a target="_blank" rel="noopener" href="problems-view/SS-2019-4.html">SS-2019-4</a>）。</p>
+<a class="sec" href="textbook-SS-U1-4-calc.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　梁的接合：翼板力偶、腹板分擔、組合應力、剪力流</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-4-concept" data-id="e200643e" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">83 / 170</span></div>
+<h2>耐震接頭設計的「保險絲」原則一句話？</h2>
+<div class="back" hidden>
+<p class="f">指定梁端塑鉸先降伏；其他每一環 ≥ 保險絲真的能出的力</p>
+<p class="why">大地震一定進入非彈性，問題是哪裡先降伏。梁降伏會大量轉動消能又不讓樓垮；強柱弱梁、隔板、節點域、銲道都要比它強。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="4b92f2d8" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">84 / 170</span></div>
+<h2>箱型柱的連續板（內橫隔板）有什麼功能？缺少時會怎樣？</h2>
+<div class="back" hidden>
+<p class="f">分散梁翼板集中力到柱斷面、提高節點域勁度；缺少則柱壁面外彎曲、CJP 根部脆斷、節點域過度剪力變形</p>
+<p class="why">梁彎矩到柱面變成翼板力偶 $M/(d - t_f)$，柱壁是薄板面外很軟。隔板放在翼板正對面，把力導到柱另一側與側壁。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="43182e1c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">85 / 170</span></div>
+<h2>節點域的剪力需求與最小厚度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>切出柱腹板：翼板力偶減柱剪力；厚度門檻看節點域的深加寬</p>
+<div class="back" hidden>
+<p class="f">$V_u = \sum M_{pb}/(d_b - t_f) - V_c$；$t_z \ge  (d_z + w_z)/90$</p>
+<p class="why">切出柱腹板，上緣被拉、下緣被推，扣柱剪力即純剪。節點域可降伏消能但不能剪力挫屈，不足加補強板。分母是 90，不是 70 或 100。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="63cb3a06" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">86 / 170</span></div>
+<h2>強柱弱梁的要求？梁要用什麼強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>柱側扣軸力、梁側乘超強係數</p>
+<div class="back" hidden>
+<p class="f">$\sum Z_c(F_{yc}-P_{uc}/A_g) \ge 1.25\sum Z_bF_{yb}$（極限 13.6-3）；1.25 反映梁的材料超強</p>
+<p class="why">塑鉸出在柱上會層崩塌。柱側要扣軸力。梁不乘 1.25、只用標稱值會讓柱「看起來」比較強，實際柱先降伏。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="30f65f05" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">87 / 170</span></div>
+<h2>RBS 削弱式接頭的幾何範圍？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>離柱面約半個翼寬開始削，削約一個梁深長</p>
+<div class="back" hidden>
+<p class="f">$a = 0.5$～$0.75b_f$；$b = 0.65$～0.85d；每側削 $c \le  0.25b_f$</p>
+<p class="why">離柱面約半個翼寬開始削、削約一個梁深長。塑鉸在削弱區形成，斜線外推回柱面約 0.90～$0.95M_p$（§13.6.1 解說；$0.8M_p$ 是 AISC 可降到的值），保護柱面銲道；本國仍要求接頭達 $M_p$ 以上。側撐放在削弱段之外。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-4-concept" data-id="70f889c7" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">88 / 170</span></div>
+<h2>補強式與削弱式接頭的共同原理？補強式的代價？</h2>
+<div class="back" hidden>
+<p class="f">都把塑鉸移離柱面銲道；補強式柱面需求反而 $&gt; M_p$（約 $1.15M_p$）</p>
+<p class="why">梁端彎矩是斜線，塑鉸越遠柱面越大。削弱式降低塑鉸處強度；補強式加強柱面使塑鉸在補強區末端形成，強柱弱梁更難滿足。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="a2445c6d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">89 / 170</span></div>
+<h2>本國規範（13.6.1）接頭要求的塑性轉角？怎麼驗證？</h2>
+<div class="back" hidden>
+<p class="f">$\theta _p \ge  0.03 \,\text{rad}$；以反復載重試驗彎矩為試驗強度 90% 時的最大轉角驗證</p>
+<p class="why">轉得動還要撐得住。0.04 rad、$0.8M_p$ 是 AISC 341 的數字，題目說依本國規範不要答成那組（勘誤前題解錯過）。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="0c4850f9" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">90 / 170</span></div>
+<h2>塑鉸區側撐：哪些翼板要撐？間距與強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>間距與 $r_y$ 成正比、與 $F_y$ 成反比；力是翼板降伏力的 2%</p>
+<div class="back" hidden>
+<p class="f">上下翼板都要撐；$L_b \le  170r_y/F_y$；每處強度 $\ge  0.02F_y\cdot b_f\cdot t_f$</p>
+<p class="why">塑鉸處受壓翼板已降伏易側向扭轉挫屈，一挫屈彎矩就掉。地震往復上下翼板輪流受壓。$r_y$ 用 cm、$F_y$ 用 tf/cm²，分母是 $F_y$ 不開根號（極限 §13.6.7）。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="51af3c2a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">91 / 170</span></div>
+<h2>SN490B 與 A572 Gr.50 的差別？</h2>
+<div class="back" hidden>
+<p class="f">SN490B：$F_y = 325$～445 MPa（有上限）、降伏比 $\le  0.80$、Charpy $\ge  27 J$（0°C）；A572 只有下限</p>
+<p class="why">上限讓梁強度可預測（強柱弱梁算得準）、降伏比留 25% 硬化餘裕讓塑鉸轉得夠、韌性防脆斷。A572 實際 $F_y$ 可能高很多，保險絲太粗。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="62ae3415" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">92 / 170</span></div>
+<h2>箱型柱鋼板多厚要用 SN-C？為什麼？</h2>
+<div class="back" hidden>
+<p class="f">板厚大於 40 mm 用 SN400C／SN490C（§13.2.1 本文；解說寫 40 mm 以上含）（Z 向斷面收縮率 $\ge  25\%$）</p>
+<p class="why">梁翼 CJP 的收縮與拉力沿柱板板厚方向，軋延夾雜物平行板面，厚板易層狀撕裂。只答「40 mm」不夠，要講層狀撕裂與 Z 向。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　耐震梁柱接頭：保險絲要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="2849cd9a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">93 / 170</span></div>
+<h2>填角銲的設計破壞面與強度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>最短喉面在 45°</p>
+<div class="back" hidden>
+<p class="f">45° 有效喉面 $t_e = 0.707w$，剪力強度 $0.6F_{EXX}$</p>
+<p class="why">LRFD $0.75 \times  0.6F_{EXX}\cdot t_e\cdot L$；ASD $0.30F_{EXX}\cdot t_e\cdot L$。答「銲接破壞形式」時，要再按位置寫根部、趾部、HAZ、母材、層狀撕裂、內部瑕疵。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　銲接為什麼會壞：沿著斷面找七個位置</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-4-concept" data-id="ed4f75af" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">94 / 170</span></div>
+<h2>氫致冷裂為什麼叫延遲裂縫？對檢驗有什麼影響？</h2>
+<div class="back" hidden>
+<p class="f">氫要時間擴散到應力集中處，銲後數小時到數天才裂；最終 NDT 要延遲一段時間再做</p>
+<p class="why">因果鏈：銲條吸水 → 電弧拆成氫 → 溶進銲道與 HAZ → 跑到硬脆處裂開。對策：低氫銲條烘乾、溼度高不銲、預熱。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch11" target="_blank" rel="noopener">📖 回教科書 第 11 章　銲接為什麼會壞：沿著斷面找七個位置</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="759b6aaf" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">95 / 170</span></div>
+<h2>SMAW、SAW、FCAW、ESW 各是什麼？各靠什麼保護熔池？</h2>
+<div class="back" hidden>
+<p class="f">被覆電弧銲（藥皮）、潛弧銲（顆粒銲藥）、包藥銲線電弧銲（藥芯）、電熱熔渣銲（熔渣）</p>
+<p class="why">SAW 用於工廠平銲厚板；FCAW 工地全位置；ESW 一次銲完箱型柱內橫隔板，但熱輸入極大 → HAZ 晶粒粗大。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　施工與檢測：名詞、數字與「為什麼」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="949c420f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">96 / 170</span></div>
+<h2>內部面狀瑕疵（裂縫、未熔合）用 RT 還是 UT？</h2>
+<div class="back" hidden>
+<p class="f">UT（超音波）</p>
+<p class="why">超音波碰到面會強烈反射；RT 靠厚度差，看體積型的氣孔、夾渣。PT 看表面開口、MT 看表面與近表面（鐵磁性）。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　施工與檢測：名詞、數字與「為什麼」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="f5ca9839" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">97 / 170</span></div>
+<h2>Single V 與 Single Bevel 開槽差在哪？</h2>
+<div class="back" hidden>
+<p class="f">Single V 兩片母材都開斜角（對接）；Single Bevel 只有一片開斜角（T 形、角接）</p>
+<p class="why">數幾片母材開斜角即可。梁翼板接柱面屬 T 形，用 Single Bevel，加工少但根部較難熔透。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　施工與檢測：名詞、數字與「為什麼」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="c0fbc29a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">98 / 170</span></div>
+<h2>高強度螺栓孔中心距下限與最小預拉力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>螺栓間距讓承壓用滿上限；預拉力是最小抗拉強度打折</p>
+<div class="back" hidden>
+<p class="f">中心距：極限 §10.3.11 $\ge3d$（容許 §10.3.9 一般 $\tfrac83d$）；預拉力 $=0.70\times$ 最小抗拉強度（表 10.3-1）</p>
+<p class="why">容許應力法沿力方向且 $F_p$ 依式 10.3-1 取用時也是 $3d$。3d 讓內部螺栓承壓用滿上限。預拉力夾緊 → 摩擦傳力不滑、提高勁度、改善疲勞；留餘裕給鬆弛與外加拉力。</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　施工與檢測：名詞、數字與「為什麼」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-4-concept" data-id="1512b73a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-4-concept.html">SS-U1-4 概念篇</a><span class="st"></span><span class="num">99 / 170</span></div>
+<h2>工地銲接的溼度與風速門檻？</h2>
+<div class="back" hidden>
+<p class="f">雨中嚴禁施銲；表面受潮且相對溼度 $&gt; 85\%$ 須先烘乾除溼；氣體遮護銲風速 $&gt; 2$ m/s 須設防風設施</p>
+<p class="why">水 → 氫 → 氫致冷裂；風 → 遮護氣體吹散 → 氣孔，所以氣體遮護銲最嚴。（掩弧銲 SAW 10 m/s 是公共工程綱要規範的值）</p>
+<a class="sec" href="textbook-SS-U1-4-concept.html#ch12" target="_blank" rel="noopener">📖 回教科書 第 12 章　施工與檢測：名詞、數字與「為什麼」</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-3-amplification" data-id="9c49d2ee" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">100 / 170</span></div>
+<h2>$P-\delta$ 與 $P-\Delta$ 各放大哪一份彎矩？用哪個係數？</h2>
+<div class="back" hidden>
+<p class="f">$P-\delta$（柱身鼓出）放大 $M_{nt}$，用 $B_1$；$P-\Delta$（整層側移）放大 $M_{lt}$，用 $B_2$</p>
+<p class="why">$P-\delta$ 多出的彎矩在柱中段，是一根柱自己的事；$P-\Delta$ 多出的在柱端，是整層所有柱一起側移。兩者要各放大各的。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　內力為什麼會長大：P-δ 與 P-Δ</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-3-amplification" data-id="e90d641f" data-tag="種子" hidden>
+<div class="top"><span class="tg">種子</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">101 / 170</span></div>
+<h2>放大係數為什麼是 $1/(1 - \alpha )$，不是 $1 + \alpha$？（$\alpha  = P/P_e$）</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每多彎一輪，只多前一輪的 $\alpha$ 倍：等比級數</p>
+<div class="back" hidden>
+<p class="f">每多彎一輪只多前一輪的 $\alpha$ 倍，$1 + \alpha  + \alpha ^2 +$ … $= 1/(1 - \alpha )$</p>
+<p class="why">$1 + \alpha$ 只算了一輪。$\alpha  = 0.5$ 時放大 2 倍，只算一輪會低估 25%；$\alpha  \to  1$ 時趨向無限大，就是 Euler 挫屈。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　放大係數 $1/(1-P/P_e)$：一條幾何級數</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-3-amplification" data-id="cfcc4686" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">102 / 170</span></div>
+<h2>$P_{e1}$ 的捷徑式（題目已有 $\lambda _c$ 時）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>由 $\lambda_c^2=F_y/F_e$ 移項，再乘面積</p>
+<div class="back" hidden>
+<p class="f">$P_{e1} = A_g\cdot F_y / \lambda _c^2$</p>
+<p class="why">由 $\lambda _c^2 = F_y/F_e$ 移項再乘面積。但 $\lambda _c$ 要用彎曲平面、$K = 1$ 的那個，不是算柱強度時控制的 $\lambda _c$。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　內力為什麼會長大：P-δ 與 P-Δ</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="dbd03779" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">103 / 170</span></div>
+<h2>$B_1$ 用的 $P_{e1}$，K 取多少？I 取哪一軸？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$B_1$ 管的是兩端不動、柱身鼓出的半個正弦波</p>
+<div class="back" hidden>
+<p class="f">$K = 1$（$K \le  1.0$）；I 取被放大彎矩那一軸（彎曲平面）</p>
+<p class="why">$B_1$ 管兩端不動、柱身在兩端間鼓出的半個正弦波。題目給的 $K_x = 1.79$、1.8 是算 $\phi _{c}P_n$ 用的，拿來算 $P_{e1}$ 是 <a target="_blank" rel="noopener" href="problems-view/SS-2014-4.html">SS-2014-4</a>、<a target="_blank" rel="noopener" href="problems-view/SS-2020-3.html">SS-2020-3</a> 的舊錯。雙軸要算兩個 $P_{e1}$。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-3-amplification" data-id="b10eba83" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">104 / 170</span></div>
+<h2>$B_2$ 的側移角版公式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>樓層勁度 $\sum H/\Delta_{oh}$；重力搭上側移相當於多一個側力 $\sum P\Delta/L$</p>
+<div class="back" hidden>
+<p class="f">$B_2 = 1 / [1 - \sum P_u\cdot \Delta _{oh} / (\sum H\cdot L)]$</p>
+<p class="why">樓層勁度 $k = \sum H/\Delta _{oh}$，重力搭上側移相當多一個側力 $\sum P\Delta /L$，每輪比例 $\sum P/(kL)$。也就是「重力搭便車的傾倒力矩 ÷ 側力本身的傾倒力矩」。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　放大係數 $1/(1-P/P_e)$：一條幾何級數</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-amplification" data-id="0afa2bce" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">105 / 170</span></div>
+<h2>$B_2$ 分子的 $\sum P_u$ 與分母的 $\sum P_{eK}$ 各加哪些柱？</h2>
+<div class="back" hidden>
+<p class="f">$\sum P_u$：整層所有柱（含靠桿）；$\sum P_{eK}$：只加抗側力柱，K 用有側移對位圖</p>
+<p class="why">每根柱頂的重量都搭上側移；但只有抗側力柱提供拉回勁度。<a target="_blank" rel="noopener" href="problems-view/SS-2014-4.html">SS-2014-4</a> 用本柱 2050 kN 代 9000 kN，$B_2$ 會從 1.081 掉到 1.017。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　$B_2$ 與 $M_{nt}/M_{lt}$：拆兩次、各放大各的</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-3-amplification" data-id="bac44bab" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">106 / 170</span></div>
+<h2>ASD 的 $F'_e$ 怎麼寫？為什麼是 12/23？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>Euler 應力除以細長柱的安全係數 23/12</p>
+<div class="back" hidden>
+<p class="f">$F'_e = 12\pi ^2E / 23(KL_b/r_b)^2$</p>
+<p class="why">$f_a$ 是工作應力，要乘回細長柱安全係數 23/12 才到破壞水準：$\alpha  = (23/12)f_a/F_e = f_a/F'_e$。下標 b 是彎曲平面，不是算 $F_a$ 時取的較大 $KL/r$。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　放大係數 $1/(1-P/P_e)$：一條幾何級數</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="2c0e9ba7" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">107 / 170</span></div>
+<h2>$M_1/M_2$ 的正負號規則？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>反轉向＝一個弧＝最危險，要讓 $C_m$ 變大</p>
+<div class="back" hidden>
+<p class="f">$|M_1| \le  |M_2|$；單曲率為負、雙曲率為正</p>
+<p class="why">記法：反轉向＝一個弧＝危險＝負號，$C_m$ 才會大（$0.6 - 0.4 \times  (-1) = 1.0$）。25 年從沒印過，七年都要用。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-amplification" data-id="f5f8fdd2" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">108 / 170</span></div>
+<h2>兩端外加力偶箭頭同為順時針，是單曲率還是雙曲率？</h2>
+<div class="back" hidden>
+<p class="f">雙曲率（$M_1/M_2$ 為正）</p>
+<p class="why">內力彎矩 $M(x) = (C_A + C_B)x/L - C_A$，同轉向時從 $-C_A$ 走到 $+C_A$，中間變號。<a target="_blank" rel="noopener" href="problems-view/SS-2014-4.html">SS-2014-4</a>、<a target="_blank" rel="noopener" href="problems-view/SS-2003-4.html">SS-2003-4</a> 都在這裡翻過車。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-3-amplification" data-id="1b5959af" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">109 / 170</span></div>
+<h2>ASD（及 AISC）無側移、無橫向載重時的 $C_m$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>直線，兩個端點：均勻彎矩 1.0、完全反對稱 0.2</p>
+<div class="back" hidden>
+<p class="f">$C_m = 0.6 - 0.4(M_1/M_2)$</p>
+<p class="why">Austin 簡化直線：均勻彎矩 −1 → 1.0、完全反對稱 +1 → 0.2。單曲率時撓曲最大與彎矩最大重疊，最危險。台灣 LRFD 不用此式：$B_1$ 依式 (8.2-3) $\frac{0.64}{1-P_u/P_{e1}}[1-M_1/M_2]+0.32M_1/M_2\ge1.0$，已含端彎矩比。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="382ec960" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">110 / 170</span></div>
+<h2>ASD 的 $C_m$ 三款怎麼選？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>問兩件事：柱端能不能側移？兩端之間有沒有橫載？</p>
+<div class="back" hidden>
+<p class="f">可側移 0.85（ASD）；有側撐無橫載 $0.6 - 0.4M_1/M_2$；有橫載：端部束制 0.85、未束制 1.0</p>
+<p class="why">兩個問題：柱端能不能側移？兩端間有沒有橫向載重？有橫載又簡支時一階與撓曲最大都在中間，不能打折。台灣 LRFD 不用 $C_m$：無橫載用式 (8.2-3)；有橫載時 $B_1 = 0.85/(1 - P_u/P_{e1})$（端部束制）或 $1.0/(1 - P_u/P_{e1})$（未束制），皆 $\ge 1.0$。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="95610d18" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">111 / 170</span></div>
+<h2>$B_1$ 算出小於 1 怎麼辦？ASD 怎麼處理同一件事？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>端部被撐住不位移，軸力沒有力臂</p>
+<div class="back" hidden>
+<p class="f">取 $B_1 = 1.0$；ASD 穩定式不設下限，改由不放大的強度式管端部</p>
+<p class="why">端部被撐住不位移，軸力沒力臂，端部彎矩就是一階 $M_2$，不會變小。<a target="_blank" rel="noopener" href="problems-view/SS-2014-4.html">SS-2014-4</a> 若照乘 0.358，$M_u$ 會少 22%。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-amplification" data-id="5c52eb51" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">112 / 170</span></div>
+<h2>ASD 的 $C_m \ge  0.4$ 下限現在還用嗎？</h2>
+<div class="back" hidden>
+<p class="f">不用（1986 年起取消）</p>
+<p class="why">那是從梁 LTB 的 $C_b \le  2.3$ 倒數借來的，不適用於彎矩放大。<a target="_blank" rel="noopener" href="problems-view/SS-2004-4.html">SS-2004-4</a> 考的就是「為何不再採用」。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　$C_m$ 與 $M_1/M_2$ 的符號：$B_1$ 完整版</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="cbaa5473" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">113 / 170</span></div>
+<h2>LRFD 梁柱的設計彎矩 $M_u$ 怎麼組合？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>不側移的一份、側移的一份，先各放大再相加</p>
+<div class="back" hidden>
+<p class="f">$M_u = B_1\cdot M_{nt} + B_2\cdot M_{lt}$（兩端各算取大）</p>
+<p class="why">原結構＝加假想支撐只放重力（$M_{nt}$）＋拿掉支撐只側移（$M_{lt}$），一階可疊加，各放大各的最後才加。先加再放大是錯的。25 年零次印出。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　$B_2$ 與 $M_{nt}/M_{lt}$：拆兩次、各放大各的</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-3-amplification" data-id="7ea598e0" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">114 / 170</span></div>
+<h2>有斜撐構架與「重力直接壓柱軸、構架對稱」各剩哪一項？</h2>
+<div class="back" hidden>
+<p class="f">有斜撐：$M_{lt} = 0$，只剩 $B_1$；重力壓柱軸對稱：$M_{nt} = 0$，只剩 $B_2$</p>
+<p class="why">有斜撐時柱頂本來就不能側移；<a target="_blank" rel="noopener" href="problems-view/SS-2013-4.html">SS-2013-4</a> 的 P 作用在柱軸、梁對 B 對稱，B 不轉動，$M_{nt} = 0$，$B_1$ 取下限 1.0。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　$B_2$ 與 $M_{nt}/M_{lt}$：拆兩次、各放大各的</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-amplification" data-id="43d1f4cd" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">115 / 170</span></div>
+<h2>有側移構架、梁遠端鉸接或固接，梁的 $I/L$ 乘多少？無側移呢？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>對位圖假設：有側移 $6EI/L$、無側移 $2EI/L$；實際遠端鉸 $3EI/L$、固 $4EI/L$</p>
+<div class="back" hidden>
+<p class="f">有側移：鉸 ×½、固 ×⅔；無側移：鉸 ×1.5、固 ×2</p>
+<p class="why">有側移對位圖假設梁 S 形 $6EI/L$，無側移假設單弧 $2EI/L$；實際遠端鉸 $3EI/L$、固 $4EI/L$。<a target="_blank" rel="noopener" href="problems-view/SS-2013-4.html">SS-2013-4</a> 做了 ×½ 才得 $G_B = 1.5$、$K = 2.01$。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　有效長度 $K$、對位圖與 $G$ 值</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-3-amplification" data-id="8f9d7895" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SS-U1-3-amplification.html">SS-U1-3 放大篇</a><span class="st"></span><span class="num">116 / 170</span></div>
+<h2>萊梅厥公式 K' 在沒有靠桿時退化成什麼？</h2>
+<div class="back" hidden>
+<p class="f">$K' = K$（對位圖的值）</p>
+<p class="why">$K' = \sqrt{(P_e/P_i)(\sum P/\sum P_{eK})}$，來自整層同比例放大到倒。沒有靠桿時 $\sum P = P_i$、$\sum P_{eK} = P_e/K^2$，代入即回到 K。靠桿越多抗側力柱 K' 越大。</p>
+<a class="sec" href="textbook-SS-U1-3-amplification.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　有效長度 $K$、對位圖與 $G$ 值</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="92a83226" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">117 / 170</span></div>
+<h2>梁柱互制式裡柱與梁各用哪個 $\phi$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>誰比較會突然壞，$\phi$ 就越小：挫屈還是降伏？</p>
+<div class="back" hidden>
+<p class="f">柱 $\phi _c = 0.85$；梁 $\phi _b = 0.90$</p>
+<p class="why">誰比較會突然壞 $\phi$ 越小：斷裂 $0.75 &lt;$ 挫屈 $0.85 &lt;$ 降伏 0.90。考卷 P-M 式只寫 $\phi P_n$、$\phi M_n$，從不提醒兩個不同；統一用 0.9 會高估柱容量約 6%。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　容量的兩條腿：$\phi_cP_n$ 與 $\phi_bM_n$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-interaction" data-id="1c8afd42" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">118 / 170</span></div>
+<h2>同一根梁柱的三個 K 各用在哪？</h2>
+<div class="back" hidden>
+<p class="f">$\phi _{c}P_n$：題給 K（兩軸 $KL/r$ 取大）；$B_1$ 的 $P_{e1}$：$K = 1$；$B_2$ 的 $P_{eK}$：有側移對位圖</p>
+<p class="why">柱強度管整根柱往哪倒；$B_1$ 管兩端不動的 $P-\delta$；$B_2$ 管整層側移挫屈。三種變形，三個 K。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　容量的兩條腿：$\phi_cP_n$ 與 $\phi_bM_n$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="496353c5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">119 / 170</span></div>
+<h2>結實且充分側撐時梁柱的 $M_n$？弱軸呢？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>全斷面降伏的力偶；弱軸另有上限</p>
+<div class="back" hidden>
+<p class="f">$M_{nx} = F_y\cdot Z_x$；$M_{ny} = \min (F_y\cdot Z_y, 1.5F_y\cdot S_y)$</p>
+<p class="why">全斷面降伏的力偶。$F_{y}S$ 只是初始降伏，少 10～35%。<a target="_blank" rel="noopener" href="problems-view/SS-2020-3.html">SS-2020-3</a> 的 H400×400 $Z_y/S_y = 1.511$，弱軸由上限控制。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　容量的兩條腿：$\phi_cP_n$ 與 $\phi_bM_n$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="c4eb6a3d" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">120 / 170</span></div>
+<h2>LRFD 的 P-M 互制圖三個折點？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>三點：純軸力、折點、純彎；折點的軸力比就是分界值</p>
+<div class="back" hidden>
+<p class="f">A(0, 1)、B(0.9, 0.2)、C(1, 0)（橫軸 M 比、縱軸 P 比）</p>
+<p class="why">記住三點就能連出兩段式、分界與斜率。高軸力段斜率 −8/9 較平、低軸力段 −2 較陡；<a target="_blank" rel="noopener" href="problems-view/SS-2009-1.html">SS-2009-1</a> 舊解就是把斜率畫反。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　LRFD 互制：0.2、8/9 的幾何意義</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U1-3-interaction" data-id="085ec04b" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">121 / 170</span></div>
+<h2>LRFD 梁柱互制兩段式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>用三個折點 $(0,1)$、$(0.9,0.2)$、$(1,0)$ 連出兩段直線</p>
+<div class="back" hidden>
+<p class="f">$P_u/\phi _{c}P_n \ge  0.2$：$P/\phi P + (8/9)\sum M/\phi M \le  1$；$&lt; 0.2$：$P/2\phi P + \sum M/\phi M \le  1$</p>
+<p class="why">上段過 A、B 斜率 −8/9；下段過 B、C 斜率 −2。兩式在 $y = 0.2$ 都得 $x = 0.9$，接得上。8/9 與 1/2 是校準值（Kanchanalai），0.2、0.9 是它們的交點。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　LRFD 互制：0.2、8/9 的幾何意義</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-3-interaction" data-id="79480972" data-tag="觀念" hidden>
+<div class="top"><span class="tg">觀念</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">122 / 170</span></div>
+<h2>為什麼「兩端點連直線」一定安全？下段又為什麼放寬？</h2>
+<div class="back" hidden>
+<p class="f">真實 P-M 容量曲線外凸，連線在曲線內；但低軸力時彎矩幾乎不折減</p>
+<p class="why">直線在低軸力區過度保守，所以下段改用 $P/2 + M = 1$。這就是種子「利用率相加 $\le  1$」。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　LRFD 互制：0.2、8/9 的幾何意義</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-interaction" data-id="872c6440" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">123 / 170</span></div>
+<h2>互制式的分界 0.2 比的是什麼？代進去的彎矩是哪一個？</h2>
+<div class="back" hidden>
+<p class="f">比 $P_u/\phi _{c}P_n$（含挫屈）；彎矩用放大後的 $M_u$（乘過 $B_1$、$B_2$）</p>
+<p class="why">不是 $P_u/P_y$、也不是 0.5。軸力不放大，彎矩要放大。雙軸時兩軸比直接相加，不是取大。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　LRFD 互制：0.2、8/9 的幾何意義</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U1-3-interaction" data-id="ea37fa14" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">124 / 170</span></div>
+<h2>雙軸反求題：已知軸力比 y，兩軸彎矩比總額最多多少？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>由上段式 $P+(8/9)\sum M\le1$ 移項</p>
+<div class="back" hidden>
+<p class="f">$\sum M_u/\phi _{b}M_n \le  (9/8)(1 - P_u/\phi _{c}P_n)$</p>
+<p class="why">由上段式移項。<a target="_blank" rel="noopener" href="problems-view/SS-2020-3.html">SS-2020-3</a>：$(9/8)(1 - 0.612) = 0.437$，扣強軸 0.117 剩 0.320；題目要工作彎矩時還要除回 1.6。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch8" target="_blank" rel="noopener">📖 回教科書 第 8 章　LRFD 互制：0.2、8/9 的幾何意義</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="e1299081" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">125 / 170</span></div>
+<h2>ASD 梁柱為什麼穩定式與強度式兩式都要驗？</h2>
+<div class="back" hidden>
+<p class="f">最大組合可能在中段（有放大、會挫屈）或端部（不放大、不挫屈）</p>
+<p class="why">穩定式管中段：$f_a/F_a + C_{m}f_b/[(1 - f_a/F'_e)F_b]$；強度式管端部：$f_a/0.6F_y + f_b/F_b$。LRFD 以 $B_1 \ge  1.0$ 一條管兩處。<a target="_blank" rel="noopener" href="problems-view/SS-2003-4.html">SS-2003-4</a> 穩定式 0.595 OK，強度式 1.140 N.G.。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　ASD 互制三式，與 LRFD 的換算</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-interaction" data-id="bd719c3d" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">126 / 170</span></div>
+<h2>ASD 強度式的軸力除以什麼？要不要乘 $C_m$ 放大？</h2>
+<div class="back" hidden>
+<p class="f">除以 $0.6F_y$；不放大</p>
+<p class="why">端部被撐住不會挫屈，只檢核斷面降伏，降伏容許應力 $F_y/1.67 = 0.6F_y$。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　ASD 互制三式，與 LRFD 的換算</a>
+</div>
+</article>
+<article class="card oth" data-k="flashcards-SS-U1-3-interaction" data-id="c9264bb4" data-tag="會給" hidden>
+<div class="top"><span class="tg">會給</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">127 / 170</span></div>
+<h2>ASD 什麼時候可以用不放大的簡化互制式？</h2>
+<div class="back" hidden>
+<p class="f">$f_a/F_a \le  0.15$</p>
+<p class="why">此時放大最多約 $1/0.85 = 1.18$ 倍，又被通常小於 1 的 $C_m$ 抵銷。超過 0.15 必須用完整兩式。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　ASD 互制三式，與 LRFD 的換算</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="6e59001e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">128 / 170</span></div>
+<h2>ASD 強軸與弱軸結實斷面的容許彎曲應力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$F_y$ × 形狀因子 ÷ 1.67；強軸約 1.1、弱軸取 1.25</p>
+<div class="back" hidden>
+<p class="f">$F_{bx} = 0.66F_y$；$F_{by} = 0.75F_y$</p>
+<p class="why">記法：$F_y \times$ 形狀因子 ÷ 1.67，強軸 $Z/S \approx  1.1$、弱軸打折取 1.25。92 年 <a target="_blank" rel="noopener" href="problems-view/SS-2003-4.html">SS-2003-4</a> 沒印，要自己寫。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　容量的兩條腿：$\phi_cP_n$ 與 $\phi_bM_n$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U1-3-interaction" data-id="9966f09b" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">129 / 170</span></div>
+<h2>ASD 梁柱分段檢核時要注意哪一段？</h2>
+<div class="back" hidden>
+<p class="f">沒有軸力的段也要檢核，可能彎矩更大而控制</p>
+<p class="why"><a target="_blank" rel="noopener" href="problems-view/SS-2019-3.html">SS-2019-3</a> BC 段兩式 0.376、0.324，真正控制的是無軸力的 AB 段純彎 0.456。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch9" target="_blank" rel="noopener">📖 回教科書 第 9 章　ASD 互制三式，與 LRFD 的換算</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="d53d20ca" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">130 / 170</span></div>
+<h2>直接分析法的假想水平力 $N_i$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>施工容許柱傾斜 $L/500$，把重力的傾倒力矩換成水平力</p>
+<div class="back" hidden>
+<p class="f">$N_i = 0.002\cdot Y_i$（$Y_i$ 為該層重力載重）</p>
+<p class="why">施工容許柱傾斜 $L/500$，重力搭上偏移的傾倒力矩 $YL/500 = N_{i}L$。不是用構材軸力 $P_r$；ASD 時要先乘 1.6。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　規範延伸（精簡）：直接分析法、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="3b6465a3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">131 / 170</span></div>
+<h2>直接分析法的勁度折減？$\tau _b$ 怎麼取？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>一律乘 0.8；$\tau_b$ 是 CRC 柱曲線移項得到的拋物線</p>
+<div class="back" hidden>
+<p class="f">$EI^* = 0.8\tau _b\cdot EI$、$EA^* = 0.8EA$；$\alpha P_r \le  0.5P_y$ 時 $\tau _b = 1$，否則 4p(1 − p)</p>
+<p class="why">0.8 是校準值一律乘。$\tau _b$ 是 CRC 柱曲線 $p = 1 - F_y/4F_e$ 移項得 $E_t/E = 4p(1 - p)$。二階分析已含放大，不再乘 $B_1$、$B_2$，柱強度用 $K = 1$。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　規範延伸（精簡）：直接分析法、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="000c4f72" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">132 / 170</span></div>
+<h2>直接分析法的 ASD 載重為什麼乘 1.6？</h2>
+<div class="back" hidden>
+<p class="f">二階效應非線性，要把載重拉回強度位階再分析；(1.2D + 1.6L)/(D + L) 取上限 1.6</p>
+<p class="why">在工作載重下分析再乘安全係數會低估破壞時的放大。1.6 是載重倍數，不是安全係數 $\Omega$（AISC 360-05 曾用 1.5）。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　規範延伸（精簡）：直接分析法、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U1-3-interaction" data-id="544c54f6" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U1-3-interaction.html">SS-U1-3 互制篇</a><span class="st"></span><span class="num">133 / 170</span></div>
+<h2>我國規範強柱弱梁式（13.6-3）？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>柱側要扣軸壓佔掉的降伏應力；梁側乘超強係數</p>
+<div class="back" hidden>
+<p class="f">$\sum Z_c(F_{yc} - P_{uc}/A_g) \ge  1.25\sum Z_b\cdot F_{yb}$</p>
+<p class="why">柱側用直線互制扣掉軸壓佔掉的降伏應力；梁側乘 1.25 是梁超強與應變硬化。1.25 放在梁側，不要寫成 AISC 341 的 $1.1R_y$ 版本（<a target="_blank" rel="noopener" href="problems-view/SS-2009-1.html">SS-2009-1</a> 舊解錯過）。</p>
+<a class="sec" href="textbook-SS-U1-3-interaction.html#ch10" target="_blank" rel="noopener">📖 回教科書 第 10 章　規範延伸（精簡）：直接分析法、強柱弱梁</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="c55daa69" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">134 / 170</span></div>
+<h2>填角銲最小銲腳尺寸看哪片板？數值？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>厚板像散熱器；每級分界 6、12、19 mm</p>
+<div class="back" hidden>
+<p class="f">看較厚板：$\le 6\to 3$、$\le 12\to 5$、$\le 19\to 6$、$&gt;19\to 8 \,\text{mm}$（表 4.1-1）</p>
+<p class="why">小銲道熱少，厚板像大散熱器把熱吸走，HAZ 淬硬、對氫敏感。最大銲腳反過來看薄板板緣（$t &gt; 6$ 時 $t - 1.5$ mm，§10.2.2），方向與理由都不同。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　熱循環：銲接是一次小型鑄造＋淬火</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="ca8296d4" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">135 / 170</span></div>
+<h2>預熱溫度表 4.2-2 乙類（低氫系）一列怎麼寫？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>板越厚散熱越快；分界 19、38、64 mm</p>
+<div class="back" hidden>
+<p class="f">3～19 不需、19～38 為 10、38～64 為 66、$&gt;64$ 為 110 °C</p>
+<p class="why">板越厚散熱越快（S1）；非低氫系（甲）與 570 級（丙）各高一級。預熱既防淬硬也讓氫逸出，兩個理由都寫。母材低於 0°C 先熱到 21°C。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　熱循環：銲接是一次小型鑄造＋淬火</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="c7383e3e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">136 / 170</span></div>
+<h2>碳當量 IIW 式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>碳最兇，其餘元素分三組，分母越大效果越弱</p>
+<div class="back" hidden>
+<p class="f">$C_{eq} = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15$</p>
+<p class="why">分母越大效果越弱，碳最兇。$C_{eq}$ 越高越易淬硬、越要預熱，約 0.44% 以上銲接性明顯變差（<a target="_blank" rel="noopener" href="problems-view/SS-2017-1.html">SS-2017-1</a> 選鋼）。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　熱循環：銲接是一次小型鑄造＋淬火</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U2-3" data-id="98ff4bb5" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">137 / 170</span></div>
+<h2>ESW 熱輸入大有什麼問題？用什麼檢測？</h2>
+<div class="back" hidden>
+<p class="f">HAZ 變寬、晶粒粗化、韌性下降；箱型柱內橫隔板 ESW 以 UT 全長檢測</p>
+<p class="why">熱太多也不行：HAZ 寬度 ∝ √熱輸入，高溫停留越久晶粒越粗。銲道在梁翼力流上又封在柱內看不到。規範沒有入熱上限數字，答機制＋對策。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　熱循環：銲接是一次小型鑄造＋淬火</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="83424c36" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">138 / 170</span></div>
+<h2>氫致冷裂的三要素？</h2>
+<div class="back" hidden>
+<p class="f">擴散氫＋硬脆組織＋拉應力，缺一不裂</p>
+<p class="why">銲條烘乾、溼度高不銲拆氫；預熱、低碳當量拆硬脆；銲接順序拆拉應力。數小時到數天後才出現，所以叫延遲裂縫，檢驗不宜銲完立即判定。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　氫致冷裂：三角形拿掉一角就安全</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="0ab00aaa" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">139 / 170</span></div>
+<h2>銲條銲藥為什麼要乾燥？怎麼管理？</h2>
+<div class="back" hidden>
+<p class="f">防氫致冷裂；低氫系烘乾 EXXXX 260～430°C 2 h、EXXXX-X 370～430°C 1 h，曝露 4 h 內用完</p>
+<p class="why">施工表 4.4-1、4.4-2；烘後保持 120°C。水在電弧中分解出氫溶入熔池。只答「受潮產生氣孔、電弧不穩」是次因，<a target="_blank" rel="noopener" href="problems-view/SS-2002-1.html">SS-2002-1</a> 題解視為不完整。逾時要重新烘乾。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　氫致冷裂：三角形拿掉一角就安全</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="0d488d2b" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">140 / 170</span></div>
+<h2>最小有效長 4w 與回銲 4w 差在哪？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>一個是下限、一個是上限；回銲太長會束制剪力接合的轉動</p>
+<div class="back" hidden>
+<p class="f">填角銲有效長 $\ge  4w$（下限）；回銲 $2w \le  \ell  \le  4w$（上限）；斷續銲每段 $\ge  \max (4w, 40 \,\text{mm})$</p>
+<p class="why">回銲把起弧缺陷搬離受力轉角；太長會束制簡支梁角鋼剪力接合的轉動，誘發端彎矩（<a target="_blank" rel="noopener" href="problems-view/SS-2016-2.html">SS-2016-2</a> 的「不適用」）。國內有效長含端彎不扣。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　銲道幾何與力流：先找會斷的那一刀</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U2-3" data-id="7eacc149" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">141 / 170</span></div>
+<h2>螺栓中心距 3d 怎麼推？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>令撕出 $1.2(s-d)tF_u$ 等於承壓 $2.4dtF_u$</p>
+<div class="back" hidden>
+<p class="f">撕出 $1.2(s - d)tF_u =$ 承壓 $2.4dtF_u \to  s = 3d$</p>
+<p class="why">間距再小就由撕出控制、浪費螺栓。極限設計法 §10.3.11 一律不得小於 3d；容許應力法 §10.3.9 一般下限 8/3 d，沿力方向且 $F_p$ 依式 10.3-1 時 3d。最小邊距條文是表 10.3-7 表列值（M20 剪斷邊 32 mm、軋壓邊 25 mm），1.5d 只是解說的概略值。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　銲道幾何與力流：先找會斷的那一刀</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="42a362be" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">142 / 170</span></div>
+<h2>NDT 的 2×2 表？</h2>
+<div class="back" hidden>
+<p class="f">表面外觀 VT；表面細裂縫 MT／PT；內部體積型 RT；內部面積型 UT</p>
+<p class="why">RT 量厚度差，裂縫沒厚度又可能和射線平行而漏看；UT 量界面反射，平面缺陷正對時回波最強。所以 CJP 用 UT。填角銲斷面厚度連續變化，幾乎不用 RT。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　非破壞檢測：瑕疵的形狀決定用哪種波</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="a991ca6a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">143 / 170</span></div>
+<h2>高強度螺栓最小預拉力？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>最小抗拉強度打折，不是填角銲的 0.60</p>
+<div class="back" hidden>
+<p class="f">$T_0 =$ 螺栓最小抗拉強度 × 0.70，查表 10.3-1（F10T M22 = 19.9 tf ≈ 195 kN）</p>
+<p class="why">表列值以螺紋處有效面積（約 $0.75A_b$）計；誤用全斷面 $A_b$ 高估約 33%。0.60 是填角銲 $0.60F_{EXX}$，別混。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　高強度螺栓：一切都在守護夾緊力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="2e661ffc" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">144 / 170</span></div>
+<h2><a target="_blank" rel="noopener" href="problems-view/SS-2004-1.html">SS-2004-1</a>：板面不密接、孔對不上怎麼處理？</h2>
+<div class="back" hidden>
+<p class="f">板厚差 $\ge  1 \,\text{mm}$ 加墊片；沖梢鐵鎚 $&lt; 2.5\,\text{kg}$，鉸孔後 ≤ 設計孔 + 2 mm</p>
+<p class="why">縫會讓鎖緊力被拿去壓彎板，接觸面夾緊力不足。墊片同材質、同表面處理並被螺栓貫通。擴孔後孔徑超過設計孔徑 2 mm 時應補銲，經檢測合格後重新鑽孔（施工 §5.3.1）。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　高強度螺栓：一切都在守護夾緊力</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U2-3" data-id="cbaaa5dc" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">145 / 170</span></div>
+<h2>用過的高強度螺栓可以再用嗎？為什麼？</h2>
+<div class="back" hidden>
+<p class="f">不可（施工 §5.3.1）；解說：預拉力已超過其降伏拉力，拆後產生永久變形，再裝塑性變形量加大、安全度不足</p>
+<p class="why">這是單調塑性耗損，不是疲勞。次因是螺紋潤滑改變使扭力係數 K 偏移。RCSC 對未鍍鋅 A325 有限度允許，國內一律不准。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　高強度螺栓：一切都在守護夾緊力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="d5b70a37" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">146 / 170</span></div>
+<h2>哪種螺栓可與銲接共同分擔載重？</h2>
+<div class="back" hidden>
+<p class="f">只有摩阻型，且先鎖螺栓再銲接</p>
+<p class="why">摩阻型滑動前即以摩擦出力，和銲道在同一變形範圍（變形相容）；承壓型要先滑過孔隙才出力，那時銲道已到頂，須全由銲接承擔。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　高強度螺栓：一切都在守護夾緊力</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="bc43f836" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">147 / 170</span></div>
+<h2>熱浸鍍鋅的原理（兩層）與規格？</h2>
+<div class="back" hidden>
+<p class="f">屏蔽＋犧牲陽極（Zn −0.76 V 比 Fe −0.44 V 負）；約 450°C 浸鋅、鍍層 $\ge  85 \mu m$</p>
+<p class="why">破損處鋅先腐蝕、鐵當陰極受保護，這是和油漆的根本差別。只答屏蔽失一半。流程：脫脂 → 酸洗 → 水洗 → 助熔劑 → 乾燥 → 浸鋅。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　防蝕：拆掉腐蝕電池</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="278629c5" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">148 / 170</span></div>
+<h2>表面處理等級：一般塗裝與金屬噴塗？</h2>
+<div class="back" hidden>
+<p class="f">塗裝 Sa 2½（施工 §7.2.2 解說：最普遍）；金屬噴塗一般要求 Sa 3（施工規範未規定）</p>
+<p class="why">噴塗附著靠機械咬合，要求最嚴。§7.4.2：表面處理完成後 4 小時內塗防銹底漆。銹蝕等級 A 最輕（黑皮完整）、D 最重（全面坑蝕），別寫反。粗糙度 25～$75 \mu m$。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　防蝕：拆掉腐蝕電池</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="b330d2ca" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">149 / 170</span></div>
+<h2>§7.4.4 不得塗裝的四個條件？</h2>
+<div class="back" hidden>
+<p class="f">氣溫 $\le  5^\circ\text{C}$；$\text{RH} \ge  85\%$；鋼面未高於露點 3°C；鋼面 $\ge  50^\circ\text{C}$；下雨、強風、結露</p>
+<p class="why">低溫硬化慢；高溼與露點都在防鋼面結露把水封在膜下；高溫溶劑急揮發起泡。露點條件常溫下約 82～84% 就先咬住，不是重複。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　防蝕：拆掉腐蝕電池</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="30dc414f" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">150 / 170</span></div>
+<h2>§7.4.5 五類不予塗裝部位？</h2>
+<div class="back" hidden>
+<p class="f">工地銲接部位及兩側各 100 mm；摩阻式螺栓接合面；埋入混凝土部分；軸件滾輪等密著或迴轉面；密閉空間內露面</p>
+<p class="why">兩個 100 mm 方向相反：工地銲接兩側不塗，埋件距混凝土表面 100 mm 內仍要塗。承壓式螺栓面可以塗。迴轉面最常漏。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　防蝕：拆掉腐蝕電池</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="fe162a3a" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">151 / 170</span></div>
+<h2>節點域最小厚度？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>（深＋寬）÷ 某個數；門檻訂在彈性挫屈遠高於降伏之處</p>
+<div class="back" hidden>
+<p class="f">$t_z \ge  (d_z + w_z)/90$</p>
+<p class="why">節點域要剪力降伏消能且來回大變形後不剪力挫屈，所以門檻訂在彈性挫屈遠高於降伏之處。分母 90，不是 70 或 100；不足加加厚板。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　耐震構架的加嚴：弱環要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-3" data-id="f30ef047" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">152 / 170</span></div>
+<h2>箱型柱板厚多少要用 SN-C？為什麼？</h2>
+<div class="back" hidden>
+<p class="f">板厚大於 40 mm 用 SN400C／SN490C；C 級保證 Z 向斷面收縮率 $\ge25\%$</p>
+<p class="why">§13.2.1 本文「大於 40mm」，解說寫「40mm 以上（含）」；<a target="_blank" rel="noopener" href="problems-view/SS-2009-2.html">SS-2009-2</a> 問「大於或等於」答 40 mm 並註明。軋延夾雜物平行板面，板厚方向延性最差；梁翼 CJP 收縮與拉力沿板厚方向，易層狀撕裂。B 級＝Charpy＋降伏比上限，C＝B＋Z 向。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　耐震構架的加嚴：弱環要由你指定</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U2-3" data-id="e26ed95e" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U2-3.html">SS-U2-3</a><span class="st"></span><span class="num">153 / 170</span></div>
+<h2>Charpy 27 J 的兩個試驗溫度？</h2>
+<div class="back" hidden>
+<p class="f">SN-B／C 母材 0°C；耐震梁柱接頭 CJP 銲材 −29°C</p>
+<p class="why">銲道與 HAZ 是鏈中最脆的環，要求更嚴。降伏比 $F_y/F_u \le  0.80$ 讓塑鉸有硬化餘裕，也限制材料過強。</p>
+<a class="sec" href="textbook-SS-U2-3.html#ch7" target="_blank" rel="noopener">📖 回教科書 第 7 章　耐震構架的加嚴：弱環要由你指定</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="512747bf" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">154 / 170</span></div>
+<h2>彈性中性軸 ENA 由什麼條件決定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>純彎沒有軸力，彈性應力 ∝ 距離</p>
+<div class="back" hidden>
+<p class="f">一次矩為零：$\bar{y} = \sum A_i\cdot y_i / \sum A_i$（形心）</p>
+<p class="why">純彎無軸力 $\int \sigma dA = 0$，彈性應力 ∝ 距離，所以 $\int (y - y_n)dA = 0$。非對稱斷面要先求形心，不能取 $H/2$（<a target="_blank" rel="noopener" href="problems-view/SS-2010-1.html">SS-2010-1</a> 形心在 3.5 不在 4.0）。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　從 $M_y$ 開始：最外緣的那一根纖維先降伏</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="d9a971f3" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">155 / 170</span></div>
+<h2>非對稱斷面的 $M_y$ 怎麼取？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>應變是直線，哪一緣先降伏？</p>
+<div class="back" hidden>
+<p class="f">$M_y = F_y\cdot S_{\min } = F_y\cdot I_x/c_{\max }$</p>
+<p class="why">應變是直線，離 ENA 遠的那一緣先降伏，和受壓受拉無關。用較小的 c 會高估 $M_y$，不安全。<a target="_blank" rel="noopener" href="problems-view/SS-2023-3.html">2023-3</a> 底緣先降伏，<a target="_blank" rel="noopener" href="problems-view/SS-2010-1.html">2010-1</a> 頂緣先降伏。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　從 $M_y$ 開始：最外緣的那一根纖維先降伏</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U2-1" data-id="545c7985" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">156 / 170</span></div>
+<h2>平行軸定理算 $I_x$ 最常漏哪一項？</h2>
+<div class="back" hidden>
+<p class="f">腹板自身的 $t_w\cdot h_w^3/12$</p>
+<p class="why">翼板幾乎全靠 $Ad^2$，腹板幾乎全靠自身項，占 I 的 13～17%。中間項 $2d\int y'dA$ 因對自身形心一次矩為零而消失。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch1" target="_blank" rel="noopener">📖 回教科書 第 1 章　從 $M_y$ 開始：最外緣的那一根纖維先降伏</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="a736f965" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">157 / 170</span></div>
+<h2>塑性中性軸 PNA 由什麼條件決定？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>全塑化時應力都是 $F_y$，$C=T$ 剩下什麼條件？</p>
+<div class="back" hidden>
+<p class="f">$A_{above} = A_{below} = A/2$（等面積）</p>
+<p class="why">全塑化時應力都是 $F_y$，$C = T$ 讓 $F_y$ 消掉，只剩面積相等。非對稱時 PNA 比 ENA 更偏向肉多的一側。先比翼板面積與 $A/2$，再決定 PNA 在哪一塊。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　用完整個斷面：PNA、$Z$ 與 $M_p$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="95ab5237" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">158 / 170</span></div>
+<h2>塑性模數 Z 與 $M_p$？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>上下各一半面積的合力組成力偶</p>
+<div class="back" hidden>
+<p class="f">$Z = \sum A_i\cdot |y_i - y_{PNA}| = (A/2)(\bar{y}_t + \bar{y}_c)$；$M_p = F_y\cdot Z$</p>
+<p class="why">上下各一半面積的合力 $C = T = F_{y}A/2$ 組成力偶。腹板要在 PNA 切成兩段各自取矩。不用 I。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　用完整個斷面：PNA、$Z$ 與 $M_p$</a>
+</div>
+</article>
+<article class="card trap" data-k="flashcards-SS-U2-1" data-id="adc1338b" data-tag="陷阱" hidden>
+<div class="top"><span class="tg">陷阱</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">159 / 170</span></div>
+<h2>用 ENA 代替 PNA 算 Z 會怎樣？</h2>
+<div class="back" hidden>
+<p class="f">$C \ne  T$，斷面憑空多出軸力；T 型（<a target="_blank" rel="noopener" href="problems-view/SS-2005-4.html">SS-2005-4</a>）Z 高估 26%</p>
+<p class="why">H 型差不到 1%，容易誤以為無妨，但閱卷看你用哪條軸。T 型 PNA 甚至跑進翼板（距頂 1.942 cm）。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch2" target="_blank" rel="noopener">📖 回教科書 第 2 章　用完整個斷面：PNA、$Z$ 與 $M_p$</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="40151f72" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">160 / 170</span></div>
+<h2>雙對稱 H 型強軸 $Z_x$ 的封閉式？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>翼板力偶（力臂＝兩翼板中心距）＋腹板矩形 $bh^2/4$</p>
+<div class="back" hidden>
+<p class="f">$Z_x = b_f\cdot t_f\cdot (d - t_f) + t_w\cdot h_w^2/4$，$h_w = d - 2t_f$</p>
+<p class="why">翼板力偶的力臂是兩翼板中心距 $d - t_f$；腹板就是矩形 $bh^2/4$。$t_w \to  0$ 時 f → 1。非對稱斷面不能套，要逐塊算。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　封閉式與形狀因子：H 型、矩形、圓、圓管</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="fd255673" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">161 / 170</span></div>
+<h2>圓管的 Z 與 S？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$Z$ 可以外減內；$S$ 要先把 $I$ 相減再除以外半徑</p>
+<div class="back" hidden>
+<p class="f">$Z = (D^3 - d^3)/6$；$S = \pi (D^4 - d^4)/(32D)$</p>
+<p class="why">同一條軸上的一次矩可以外減內；S 要先 I 相減再除以外徑 $D/2$，不能 $S_{\text{外}} - S_{\text{內}}$。實心圓 $Z = D^3/6$（半圓形心 $4R/3\pi$）。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　封閉式與形狀因子：H 型、矩形、圓、圓管</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U2-1" data-id="5c912cea" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">162 / 170</span></div>
+<h2>形狀因子 $f = Z/S$ 的典型值？</h2>
+<div class="back" hidden>
+<p class="f">矩形 1.5；實心圓 1.70；H 型強軸 1.10～1.18；圓管落在 1.273～1.698</p>
+<p class="why">f 只看形狀：彈性時中性軸附近偷懶的材料越多，f 越大。T 型、階梯斷面 1.6～1.8。算完不在附近，多半是 Z 用了 ENA 或 S 用了 $c_{\min }$。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch3" target="_blank" rel="noopener">📖 回教科書 第 3 章　封閉式與形狀因子：H 型、矩形、圓、圓管</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="c5c12c81" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">163 / 170</span></div>
+<h2>塑性鉸和普通鉸差在哪？</h2>
+<div class="back" hidden>
+<p class="f">塑性鉸傳 $M_p$（不是 0）、在 $M_p$ 下持續轉動、只單向，卸載恢復彈性</p>
+<p class="why">把 M–$\phi$ 曲線理想化成先斜後平。H 型塑性區只有約 0.11L，所以可視為一點。申論題一定要點出「傳 $M_p$」。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　塑性鉸與崩塌機構：從「斷面用完」到「結構會動」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="e15bbc2c" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">164 / 170</span></div>
+<h2>完全崩塌機構需要幾個塑性鉸？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>每個鉸拿掉一個束制，最後還要多一個才會動</p>
+<div class="back" hidden>
+<p class="f">靜不定度 n + 1</p>
+<p class="why">每個鉸拿掉一個束制：n 個變靜定，再 1 個變機構。簡支 1、固端-簡支 2、兩端固定 3。連續梁常先發生局部機構（少於 n + 1）。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　塑性鉸與崩塌機構：從「斷面用完」到「結構會動」</a>
+</div>
+</article>
+<article class="card bet" data-k="flashcards-SS-U2-1" data-id="d866e53f" data-tag="別賭" hidden>
+<div class="top"><span class="tg">別賭</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">165 / 170</span></div>
+<h2>塑性分析成立的兩個前提？</h2>
+<div class="back" hidden>
+<p class="f">結實斷面（$\lambda  \le  \lambda _p$）與充分側撐（不先 LTB）</p>
+<p class="why">鉸必須在 $M_p$ 下一直轉，彎矩才能重分配；局部挫屈或 LTB 會讓彎矩掉下來，崩塌載重到不了。<a target="_blank" rel="noopener" href="problems-view/SS-2021-3.html">SS-2021-3</a> $L_b = 12\,\text{m}$ 必須先加側撐。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch4" target="_blank" rel="noopener">📖 回教科書 第 4 章　塑性鉸與崩塌機構：從「斷面用完」到「結構會動」</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="68c06af0" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">166 / 170</span></div>
+<h2>虛功法的方程式？內功怎麼算？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>外力做的功＝塑鉸吸收的功</p>
+<div class="back" hidden>
+<p class="f">$\sum P_i\cdot \delta _i = \sum M_p\cdot \theta _j$；每個鉸的 $M_p\theta$ 一律取正</p>
+<p class="why">剛桿不吸收能量，只有塑性鉸在 $M_p$ 下轉動吸收功；簡支端 $M = 0$ 不算。均佈載重外功 $= w \times$ 位移圖面積（$wL\delta /2$）。$\delta$ 兩邊會消掉。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　虛功法：讓結構動一下，算一筆能量帳</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U2-1" data-id="a37f7020" data-tag="自推" hidden>
+<div class="top"><span class="tg">自推</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">167 / 170</span></div>
+<h2>四種基本梁的崩塌載重係數？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>數鉸、數 $\theta$，每種一行等式</p>
+<div class="back" hidden>
+<p class="f">簡支均佈 8、兩端固定均佈 16（$\times M_p/L^2$）；固端-簡支跨中 P 為 6、兩端固定跨中 P 為 8（$\times M_p/L$）</p>
+<p class="why">都是數鉸、數 $\theta$ 列一行等式。束制越多越強，這組數字就是夾擠檢查的上下界。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　虛功法：讓結構動一下，算一筆能量帳</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="0e497063" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">168 / 170</span></div>
+<h2>固端-簡支梁全跨均佈：崩塌載重與跨內鉸位置？</h2>
+<button type="button" class="hintbtn" aria-expanded="false">💡 提示</button>
+<p class="hinttx" hidden>$w_u(x)=(2M_p/L)(1/x+2/(L-x))$，對 $x$ 取最小</p>
+<div class="back" hidden>
+<p class="f">$w_u = 11.66M_p/L^2$；鉸距簡支端 0.414L</p>
+<p class="why">$w_u(x) = (2M_p/L)(1/x + 2/(L - x))$，微分得 $L - x = \sqrt{2}x$，值 $6 + 4\sqrt{2}$。鉸放跨中得 12，高估 2.9%（不安全）。距固端量是 0.586L，同一點。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch5" target="_blank" rel="noopener">📖 回教科書 第 5 章　虛功法：讓結構動一下，算一筆能量帳</a>
+</div>
+</article>
+<article class="card must" data-k="flashcards-SS-U2-1" data-id="2858760e" data-tag="必背" hidden>
+<div class="top"><span class="tg">必背</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">169 / 170</span></div>
+<h2>上限定理與下限定理？</h2>
+<div class="back" hidden>
+<p class="f">機構法（平衡＋機構）$\ge  w_u \ge$ 靜力法（平衡＋處處 $|M| \le  M_p$）</p>
+<p class="why">猜錯的機構可能讓別處彎矩超過 $M_p$，所以是上限，取最小；靜力法還沒保證成為機構，是下限，取最大。兩者相等即唯一解。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　答案為什麼可信：上下限定理、彎矩圖檢查、換構型與規範</a>
+</div>
+</article>
+<article class="card key" data-k="flashcards-SS-U2-1" data-id="b7b36604" data-tag="檢查" hidden>
+<div class="top"><span class="tg">檢查</span><a href="flashcards-SS-U2-1.html">SS-U2-1</a><span class="st"></span><span class="num">170 / 170</span></div>
+<h2>機構法算完怎麼確認是正解？</h2>
+<div class="back" hidden>
+<p class="f">畫崩塌彎矩圖，處處 $|M| \le  M_p$</p>
+<p class="why">固端-簡支正解的跨內最大彎矩點（剪力為零處）恰在 0.414L 且等於 $M_p$。鉸放跨中時 0.417L 處達 $1.042M_p$，違反降伏條件。</p>
+<a class="sec" href="textbook-SS-U2-1.html#ch6" target="_blank" rel="noopener">📖 回教科書 第 6 章　答案為什麼可信：上下限定理、彎矩圖檢查、換構型與規範</a>
+</div>
+</article>
+<div class="done" id="done" hidden><p id="doneMsg"></p><div class="bar" id="doneBar"></div></div>
+<div class="act" id="act">
+<button id="prev" type="button" aria-label="上一張">←</button>
+<button id="flip" type="button" class="pri">看答案</button>
+<div class="g" id="grades" hidden>
+<button type="button" class="g1" data-g="1">忘了<small>等一下再考</small></button>
+<button type="button" class="g2" data-g="2">猶豫<small>明天再考</small></button>
+<button type="button" class="g3" data-g="3">秒答<small id="g3t"></small></button>
+</div>
+<button id="next" type="button" aria-label="跳過，下一張">→</button>
+</div>
+<div class="dots" id="dots" role="group" aria-label="卡片列表"></div>
+<p class="hint">鍵盤：空白鍵翻面，1 忘了、2 猶豫、3 秒答，← → 換卡不計分，H 提示。手機可左右滑動換卡。默寫卷與速讀版印目前篩選到的卡片。</p>
+<details class="bk2"><summary>進度備份／換裝置（五科共用一份）</summary>
+<p>進度只存在這個瀏覽器。要在另一台裝置接著刷：在這裡複製或下載進度碼，到另一台的任何一頁閃卡貼上匯入。匯入是合併，同一張卡留較新的那次自評。</p>
+<div class="bar"><button id="ex" type="button" class="sm">複製進度碼</button><button id="dl" type="button" class="sm">下載成檔案</button><input id="fi" type="file" accept=".txt,text/plain" hidden><button id="fb" type="button" class="sm">從檔案匯入</button></div>
+<p><textarea id="code" aria-label="進度碼" placeholder="把另一台的進度碼貼在這裡，再按「匯入」"></textarea></p>
+<div class="bar"><button id="im" type="button" class="sm">匯入</button><span class="prog" id="bkmsg" role="status"></span></div>
+</details>
+</main>
+<div id="sheet"></div>
+<script>
+/* 閃卡進度的唯一讀寫處：閃卡頁、混考頁、起點頁都內嵌這一份（build_flashcards.py／build_start.py 產生時嵌入，勿在頁面裡另寫一份）。
+   localStorage「ew_fc_v2」＝{v:2, m:{冊:1 已遷移}, last:{冊:卡片代碼}, d:{冊:{卡片代碼:{b,d,w,g,t}}}}
+   b 熟練階（0–4）、d 到期日（1970 起的本地日數）、w 忘了的次數、g 最近一次自評（1 忘了 2 猶豫 3 秒答）、t 最後自評時間（分）。
+   卡片代碼由題目文字算出（study_links.card_id），中間增刪卡片不會錯位。 */
+var FC=(function(){
+var K='ew_fc_v2',IV=[1,3,7,14],B36=36;
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=2;['m','last','d'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+/* 舊格式（鍵＝冊名，內容＝{索引:1}）→ 新格式。索引對照用改版當天的卡序 legacy；舊鍵留著不刪。舊紀錄當作答對過兩次，3 天後複習 */
+function migrate(decks){
+  var o=load(),n=0,ch=false,t=today();
+  decks.forEach(function(k){
+    if(o.m[k.k])return;
+    var old=null;try{old=JSON.parse(localStorage.getItem(k.k))}catch(e){}
+    if(!old||typeof old!=='object')return;
+    var ids=k.old||k.ids,d=o.d[k.k]||(o.d[k.k]={});
+    Object.keys(old).forEach(function(i){var id=ids[i];if(old[i]&&id&&!d[id]){d[id]={b:2,d:t+3,w:0,g:3,t:1};n++}});
+    o.m[k.k]=1;ch=true;
+  });
+  if(ch)put(o);
+  return n;
+}
+function get(k,id){var d=load().d[k];return d&&d[id]||null}
+/* 秒答：到期（或新卡）才升一階，1→3→7→14 天；同一天重複按不會灌水。猶豫：明天。忘了：歸零、今天仍到期 */
+function grade(k,id,g){
+  var o=load(),d=o.d[k]||(o.d[k]={}),t=today(),r=d[id]||{b:0,d:0,w:0,g:0,t:0},due=!r.g||r.d<=t;
+  if(g===1){r.b=0;r.d=t;r.w++}
+  else if(g===2){if(due)r.b=Math.max(0,r.b-1);r.d=due?t+1:Math.min(r.d,t+1)}
+  else if(due){r.b=Math.min(IV.length,r.b+1);r.d=t+IV[r.b-1]}
+  r.g=g;r.t=Math.floor(Date.now()/6e4);d[id]=r;put(o);return r;
+}
+function is(r,s,t){ /* ok 已熟、due 到期、weak 弱卡（忘過、還沒回到 7 天以上間隔）、todo 還沒熟 */
+  return s==='ok'?!!r&&r.g===3:s==='due'?!!r&&r.d<=t:s==='weak'?!!r&&r.w>0&&r.b<3:!r||r.g!==3}
+function stat(k,ids){var d=load().d[k]||{},t=today(),s={n:ids.length,seen:0,ok:0,due:0,weak:0};
+  ids.forEach(function(i){var r=d[i];if(r)s.seen++;['ok','due','weak'].forEach(function(x){if(is(r,x,t))s[x]++})});return s}
+function last(k,id){var o=load();if(id===undefined)return o.last[k];if(id===null)delete o.last[k];else o.last[k]=id;put(o)}
+function clear(k){var o=load();delete o.d[k];delete o.last[k];o.m[k]=1;put(o)}
+/* 進度碼：EWFC2|冊:代碼.b.d.w.g.t,…|…|總筆數（數字為 36 進位）。五科共用同一份進度，所以匯出的是全部 */
+function dump(){var o=load(),n=0,out=['EWFC2'];
+  Object.keys(o.d).sort().forEach(function(k){var a=Object.keys(o.d[k]).map(function(i){var r=o.d[k][i];n++;
+    return [i].concat([r.b,r.d,r.w,r.g,r.t].map(function(x){return (x||0).toString(B36)})).join('.')});
+    if(a.length)out.push(k.replace(/^flashcards-/,'')+':'+a.join(','))});
+  out.push(n.toString(B36));return {code:out.join('|'),n:n}}
+/* 匯入是合併：同一張卡留最後自評的那一筆；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),n=0,got=[],t=today();
+  if(p.length<2||p[0]!=='EWFC2')return {err:'這不是閃卡進度碼（開頭應為 EWFC2）'};
+  var total=parseInt(p[p.length-1],B36);
+  for(var i=1;i<p.length-1;i++){
+    var m=/^([A-Za-z0-9-]+):(.+)$/.exec(p[i]);if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};
+    var c=m[2].split(',');
+    for(var j=0;j<c.length;j++){
+      if(!/^[0-9a-z]{4,16}(\.[0-9a-z]{1,8}){5}$/.test(c[j]))return {err:'進度碼不完整或被改過，沒有匯入'};
+      var f=c[j].split('.'),v=f.slice(1).map(function(x){return parseInt(x,B36)});
+      if(v[0]>4||v[3]<1||v[3]>3)return {err:'進度碼不完整或被改過，沒有匯入'};
+      got.push(['flashcards-'+m[1],f[0],{b:v[0],d:Math.min(v[1],t+14),w:v[2],g:v[3],t:v[4]}]);n++;
+    }
+  }
+  if(n!==total)return {err:'進度碼少了一截（應有 '+(total||0)+' 筆，只讀到 '+n+' 筆），沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(x){var d=o.d[x[0]]||(o.d[x[0]]={}),r=d[x[1]];
+    if(!r||x[2].t>r.t){if(r)x[2].w=Math.max(r.w,x[2].w);d[x[1]]=x[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:n,ch:ch};
+}
+return {migrate:migrate,get:get,grade:grade,is:is,stat:stat,last:last,clear:clear,dump:dump,restore:restore,today:today};
+})();
+
+</script>
+<script>
+(function(){
+var CFG={"review":true,"decks":[{"k":"flashcards-SS-U1-1-tension","t":"SS-U1-1 拉力篇","ids":["b6c35673","60662bce","3044f957","965b8d2e","f58a44fa","49388226","f7a2874f","e0536b4f","8c585e93","794c5324","3c66cbbe","37ab26f6","16ce4b5a","5814b343"]},{"k":"flashcards-SS-U1-1-compression","t":"SS-U1-1 壓力篇","ids":["dade2295","7041229e","7e708f02","e06a6a62","58c5e426","3734b7ad","bb5f2696","5d7dcbbd","f76b95ab","e2c0ea52","84a49f16","3d286999","1298a54a","7eed255b","d371c27d","6d5a5a27"]},{"k":"flashcards-SS-U1-2-flexure","t":"SS-U1-2 撓曲強度篇","ids":["29d19204","23b005f9","ffc1461c","bd7905e6","b740a8f7","8e86cbe3","52c57810","3b6f14dc","3ecbad80","a84286e2","3cb27074","119d603c","e0dae090","aaed290a","ddfde941","ce56d0e4","e58dba2a"]},{"k":"flashcards-SS-U1-2-shear","t":"SS-U1-2 剪力・使用性・延伸篇","ids":["4072c888","4b624749","88dce28b","b60b42f1","24d39315","e5aa1cbe","f724e3f0","ad2be735","53db632c","1fbeddc5","fe9c947d","6e638a25","966fa751","69b7ebaf","0b577e34","3726c851"]},{"k":"flashcards-SS-U1-4-calc","t":"SS-U1-4 計算篇","ids":["719c8065","12e9e6e9","b040a59d","69cddd6e","f9e44bea","09df6bd5","e8e17c62","2f22167c","f59bc454","54f500ad","d600791a","cae96e84","522e02db","bc2771bd","60c8e11d","15a35aae","e36c4016","8968550c","99c99168"]},{"k":"flashcards-SS-U1-4-concept","t":"SS-U1-4 概念篇","ids":["e200643e","4b92f2d8","43182e1c","63cb3a06","30f65f05","70f889c7","a2445c6d","0c4850f9","51af3c2a","62ae3415","2849cd9a","ed4f75af","759b6aaf","949c420f","f5ca9839","c0fbc29a","1512b73a"]},{"k":"flashcards-SS-U1-3-amplification","t":"SS-U1-3 放大篇","ids":["9c49d2ee","e90d641f","cfcc4686","dbd03779","b10eba83","0afa2bce","bac44bab","2c0e9ba7","f5f8fdd2","1b5959af","382ec960","95610d18","5c52eb51","cbaa5473","7ea598e0","43d1f4cd","8f9d7895"]},{"k":"flashcards-SS-U1-3-interaction","t":"SS-U1-3 互制篇","ids":["92a83226","1c8afd42","496353c5","c4eb6a3d","085ec04b","79480972","872c6440","ea37fa14","e1299081","bd719c3d","c9264bb4","6e59001e","9966f09b","d53d20ca","3b6465a3","000c4f72","544c54f6"]},{"k":"flashcards-SS-U2-3","t":"SS-U2-3","ids":["c55daa69","ca8296d4","c7383e3e","98ff4bb5","83424c36","0ab00aaa","0d488d2b","7eacc149","42a362be","a991ca6a","2e661ffc","cbaaa5dc","d5b70a37","bc43f836","278629c5","b330d2ca","30dc414f","fe162a3a","f30ef047","e26ed95e"]},{"k":"flashcards-SS-U2-1","t":"SS-U2-1","ids":["512747bf","d9a971f3","545c7985","a736f965","95ab5237","adc1338b","40151f72","fd255673","5c912cea","c5c12c81","e15bbc2c","d866e53f","68c06af0","a37f7020","0e497063","2858760e","b7b36604"]}]};
+/* CFG：review 是否混考頁；deck 本冊；decks 本科各冊（k 冊名、t 標題、ids 卡片代碼） */
+var $=function(id){return document.getElementById(id)},main=$('main');
+FC.migrate(CFG.decks);
+var cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length;
+var C=cards.map(function(c){return {el:c,k:c.getAttribute('data-k')||CFG.deck,id:c.getAttribute('data-id'),tag:c.getAttribute('data-tag'),h2:c.querySelector('h2'),back:c.querySelector('.back')}});
+var STATE={due:'到期',weak:'弱卡',todo:'還沒熟'},SNAME=['','忘了','猶豫','秒答'];
+var tagSel={},stSel={},queue=[],pos=0,fin=false,list=false,round,limit=CFG.review?20:0,open=false;
+function rec(i){return FC.get(C[i].k,C[i].id)}
+function any(o){return Object.keys(o).some(function(k){return o[k]})}
+function ok(i){
+  if(any(tagSel)&&!tagSel[C[i].tag])return false;
+  if(!any(stSel))return true;
+  var r=rec(i),t=FC.today();return Object.keys(stSel).some(function(s){return stSel[s]&&FC.is(r,s,t)});
+}
+function picked(){return C.map(function(_,i){return i}).filter(ok)}
+/* 只渲染要看的那張，混考頁上百張也不卡 */
+function tex(el){if(el._t||!window.renderMathInElement)return;el._t=1;renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  if(CFG.review)for(i=1;i<a.length;i++)if(C[a[i]].k===C[a[i-1]].k)for(j=i+1;j<a.length;j++)if(C[a[j]].k!==C[a[i-1]].k){t=a[i];a[i]=a[j];a[j]=t;break}
+  return a}
+function start(ids,mix){
+  queue=ids||picked();if(mix)shuffle(queue);if(limit&&!ids)queue=queue.slice(0,limit);
+  pos=0;round={g:[0,0,0,0],bad:{},n:queue.length};
+  if(list){drawList();return}
+  if(queue.length)show(false);else finish();
+}
+function show(o){
+  fin=false;open=o;var i=queue[pos],c=C[i];
+  C.forEach(function(x,j){var on=j===i;x.el.hidden=!on;x.back.hidden=!(on&&o);x.el.classList.toggle('open',on&&o)});
+  tex(c.el);head(i);
+  $('done').hidden=true;$('act').hidden=false;$('flip').hidden=o;$('grades').hidden=!o;
+  $('prev').disabled=pos===0;
+  if(o){var r=rec(i),t=FC.today(),b=!r||r.d<=t?[1,3,7,14][Math.min(r?r.b:0,3)]:r.d-t;$('g3t').textContent=b+' 天後再考'}
+  if(!CFG.review)FC.last(c.k,c.id);
+  dots();prog();
+}
+function head(i){
+  var r=rec(i),s=C[i].el.querySelector('.st'),again=queue.slice(0,pos).indexOf(i)>=0;
+  s.textContent=again?'再考一次':r?'上次：'+SNAME[r.g]:'';s.setAttribute('data-g',again?1:r?r.g:0);
+  C[i].el.querySelector('.num').textContent=list?(i+1)+' / '+N:(pos+1)+' / '+queue.length;
+}
+function dots(){
+  var d=$('dots');if(CFG.review||list){d.hidden=true;return}d.hidden=false;
+  if(!d.children.length)C.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.onclick=function(){var p=queue.indexOf(i,pos);if(p<0)p=queue.indexOf(i);if(p<0){queue.splice(pos,0,i);p=pos}pos=p;show(false)};d.appendChild(b)});
+  [].forEach.call(d.children,function(b,i){var r=rec(i);b.className=(r?'g'+r.g+' ':'')+(!fin&&i===queue[pos]?'cur ':'')+(ok(i)?'':'out');
+    b.setAttribute('aria-label','第 '+(i+1)+' 張'+(r?'，上次'+SNAME[r.g]:''))});
+}
+function sum(){var s={n:0,seen:0,ok:0,due:0,weak:0};(CFG.review?CFG.decks:CFG.decks.filter(function(d){return d.k===CFG.deck})).forEach(function(d){var x=FC.stat(d.k,d.ids);Object.keys(s).forEach(function(k){s[k]+=x[k]})});return s}
+function prog(){
+  var s=sum(),p=$('prog');p.innerHTML='已熟 <b>'+s.ok+'</b> / '+s.n+(s.due?'｜到期 <b>'+s.due+'</b>':'')+(list?'｜清單 '+picked().length+' 張':fin?'':'<span class="lg">｜這一輪 '+(pos+1)+' / '+queue.length+'</span>');
+  chips(s);
+}
+function chips(s){
+  var box=$('chips');
+  if(!box.children.length){
+    Object.keys(STATE).forEach(function(k){add(k,STATE[k],stSel)});box.appendChild(document.createElement('i'));
+    var tags=C.map(function(c){return c.tag});tags.filter(function(t,i){return tags.indexOf(t)===i}).forEach(function(t){add(t,t+' '+tags.filter(function(x){return x===t}).length,tagSel)});
+    box.appendChild(document.createElement('i'));
+    var b=document.createElement('button');b.type='button';b.textContent='🔀 洗牌';b.onclick=function(){start(null,true)};box.appendChild(b);
+    if(CFG.review){var l=document.createElement('label');l.className='prog';l.innerHTML='每輪 <select class="sm"><option>10</option><option selected>20</option><option>50</option><option value="0">全部</option></select> 張';l.querySelector('select').onchange=function(){limit=+this.value;start(null,true)};box.appendChild(l)}
+  }
+  function add(k,t,sel){var b=document.createElement('button');b.type='button';b.textContent=t;b._k=k;b._s=sel;b.onclick=function(){sel[k]=!sel[k];start(null,CFG.review)};box.appendChild(b)}
+  var cnt={due:s.due,weak:s.weak,todo:s.n-s.ok};
+  [].forEach.call(box.children,function(b){if(!b._s)return;b.setAttribute('aria-pressed',b._s[b._k]?'true':'false');if(b._s===stSel)b.textContent=STATE[b._k]+' '+cnt[b._k]});
+}
+function deckStat(d){var x=FC.stat(d.k,d.ids);return '已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:'')}
+function finish(){
+  fin=true;C.forEach(function(c){c.el.hidden=true});$('act').hidden=true;$('done').hidden=false;
+  if(!CFG.review)FC.last(CFG.deck,null);
+  var g=round.g,bad=Object.keys(round.bad).map(Number),bar=$('doneBar');bar.textContent='';
+  $('doneMsg').textContent=!round.n?(any(stSel)||any(tagSel)?'目前的篩選條件下沒有卡片。':'沒有卡片。'):
+    g[1]+g[2]+g[3]?'這一輪刷完了：秒答 '+g[3]+' 次、猶豫 '+g[2]+' 次、忘了 '+g[1]+' 次。'+(bad.length?'忘了或猶豫的有 '+bad.length+' 張。':'全部秒答 🎉 到期那天再考一次，還答得出來才算真的記住。'):'看完一輪了，這次沒有自評。翻面後按「忘了／猶豫／秒答」才會排複習日。';
+  function btn(t,f,c){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=f;bar.appendChild(b)}
+  function lnk(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;bar.appendChild(a)}
+  if(bad.length)btn('只再刷這 '+bad.length+' 張',function(){start(bad,CFG.review)},'pri');
+  if(round.n)btn(CFG.review?'再抽一輪':'再刷一次',function(){start(null,CFG.review)},bad.length?'':'pri');
+  if(any(stSel)||any(tagSel))btn('清除篩選',function(){tagSel={};stSel={};$('chips').textContent='';start(null,CFG.review)},round.n?'':'pri');
+  if(!CFG.review){var i=CFG.decks.map(function(d){return d.k}).indexOf(CFG.deck),n=CFG.decks[i+1];
+    if(n)lnk('➡️ 接著刷下一冊：'+n.t+'（'+deckStat(n)+'）',n.k+'.html');
+    lnk('🔀 全科混考',CFG.reviewHref)}
+  dots();prog();
+}
+function step(d){if(fin||list)return;if(d<0&&pos===0)return;pos+=d;if(pos>=queue.length)finish();else show(false);up()}
+function up(){if(fin)return;var y=C[queue[pos]].el.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-12)}
+function grade(g){
+  if(fin||list||!open)return;var i=queue[pos],c=C[i];FC.grade(c.k,c.id,g);round.g[g]++;
+  if(g<3)round.bad[i]=1;
+  if(g===1){/* 同一輪隔 3 張再考；後面已經排了同一張就移過來，不重複 */
+    for(var j=queue.length-1;j>pos;j--)if(queue[j]===i)queue.splice(j,1);
+    queue.splice(Math.min(pos+4,queue.length),0,i);
+  }
+  step(1);
+}
+/* 清單速覽 */
+function drawList(){
+  var on={};picked().forEach(function(i){on[i]=1});
+  C.forEach(function(c,i){c.el.hidden=!on[i];c.back.hidden=true;c.el.classList.remove('open');if(on[i]){tex(c.el);head(i)}});
+  $('done').hidden=true;$('act').hidden=true;dots();prog();
+}
+function openAll(v){C.forEach(function(c){if(!c.el.hidden){c.back.hidden=!v;c.el.classList.toggle('open',v)}})}
+$('all1').onclick=function(){openAll(true)};$('all0').onclick=function(){openAll(false)};
+$('mode').onclick=function(){list=!list;main.classList.toggle('list',list);this.setAttribute('aria-pressed',list?'true':'false');this.innerHTML=list?'🃏 <span class="lg">回</span>卡片<span class="lg">模式</span>':'☰ 清單<span class="lg">速覽</span>';$('listbar').hidden=!list;start(null,CFG.review)};
+/* 點卡片任何地方翻面；反白文字、點連結或按鈕時不翻 */
+C.forEach(function(c){
+  c.el.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||String(window.getSelection&&getSelection())||swiped)return;
+    var isOpen=c.el.classList.contains('open');
+    if(isOpen&&!e.target.closest('h2'))return;
+    if(list){c.back.hidden=isOpen;c.el.classList.toggle('open',!isOpen)}else show(!isOpen);
+  });
+  var hb=c.el.querySelector('.hintbtn');
+  if(hb)hb.onclick=function(){var t=c.el.querySelector('.hinttx');t.hidden=!t.hidden;hb.setAttribute('aria-expanded',!t.hidden)};
+});
+/* 左右滑動換卡；從螢幕邊緣開始的滑動留給系統返回手勢，長公式自己能捲時不攔 */
+var sx=null,sy=0,swiped=false;
+main.addEventListener('touchstart',function(e){sx=null;if(list||fin||e.touches.length!==1||!e.target.closest('.card'))return;
+  var f=e.target.closest('.f');if(f&&f.scrollWidth>f.clientWidth+2)return;
+  var t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)/2&&!String(getSelection())){swiped=true;setTimeout(function(){swiped=false},350);step(dx<0?1:-1)}},{passive:true});
+$('flip').onclick=function(){show(true)};
+$('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+[].forEach.call($('grades').children,function(b){b.onclick=function(){grade(+b.getAttribute('data-g'))}});
+/* 滑鼠點過的按鈕不留焦點，空白鍵才會繼續翻面 */
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&e.detail>0)b.blur()});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a,summary'))return;
+  if(list||fin)return;
+  if(e.key===' '){e.preventDefault();show(!open)}
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='1'||e.key==='2'||e.key==='3')grade(+e.key);
+  else if(e.key==='h'||e.key==='H'){var b=C[queue[pos]].el.querySelector('.hintbtn');if(b)b.click()}
+});
+/* 深淺色：第一次依系統，按過就記住 */
+$('theme').onclick=function(){var r=document.documentElement,now=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=now==='dark'?'light':'dark';
+  r.setAttribute('data-theme',t);try{localStorage.setItem('ew_fc_theme',t)}catch(e){}};
+/* 列印：單冊印篩選到的卡，混考頁印這一輪抽到的卡 */
+function sheet(quiz){
+  var ids=(CFG.review&&!list?queue.filter(function(x,i){return queue.indexOf(x)===i}):picked()),box=$('sheet'),h=document.querySelector('header h1').textContent;
+  if(!ids.length)ids=C.map(function(_,i){return i});
+  ids.forEach(function(i){tex(C[i].el)});
+  var q=function(i){return C[i].h2.innerHTML},f=function(i){return C[i].back.querySelector('.f').innerHTML},w=function(i){return C[i].back.querySelector('.why').innerHTML};
+  if(!quiz)box.innerHTML='<h1>'+h+'<span>共 '+ids.length+' 張</span></h1>'+ids.map(function(i,n){return '<div class="ps"><b>'+(n+1)+'.［'+C[i].tag+'］'+q(i)+'</b><p class="f">'+f(i)+'</p><p class="why">'+w(i)+'</p></div>'}).join('');
+  else{var mm=Math.max(12,Math.min(26,Math.floor(2580/ids.length)/10-1.2));
+    box.innerHTML='<h1>'+h+'　默寫卷<span>日期＿＿＿＿　答對＿＿／'+ids.length+'</span></h1>'+ids.map(function(i,n){return '<div class="pq" style="min-height:'+mm+'mm"><div>'+(n+1)+'. '+q(i)+'</div><div class="w"></div></div>'}).join('')+
+    '<div class="pa"><h1>答案</h1>'+ids.map(function(i,n){return '<div class="r"><b>'+(n+1)+'</b><div>'+f(i)+'</div></div>'}).join('')+'</div>'}
+}
+var ready=false;
+function print(quiz){sheet(quiz);ready=true;window.print()}
+$('p1').onclick=function(){print(false)};$('p2').onclick=function(){print(true)};
+addEventListener('beforeprint',function(){if(!ready)sheet(false)});
+addEventListener('afterprint',function(){ready=false;$('sheet').textContent=''});
+/* 進度備份 */
+function msg(t){$('bkmsg').textContent=t}
+$('ex').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}$('code').value=x.code;$('code').select();
+  var done=function(){msg('已複製 '+x.n+' 張卡的進度')},no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.code).then(done,no);else no()};
+$('dl').onclick=function(){var x=FC.dump();if(!x.n){msg('還沒有任何自評紀錄');return}var a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([x.code],{type:'text/plain'}));
+  a.download='閃卡進度-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載 '+x.n+' 張卡的進度')};
+function imp(s){var r=FC.restore(s);if(r.err){msg(r.err);return}msg('讀到 '+r.n+' 張，更新 '+r.ch+' 張');if(list)drawList();else if(fin)finish();else show(open)}
+$('im').onclick=function(){imp($('code').value)};
+$('fb').onclick=function(){$('fi').click()};
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);this.value=''};
+if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
+/* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
+var h=location.hash.slice(1),s0=sum();
+if(STATE[h])stSel[h]=true;
+else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
+var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
+start(null,CFG.review);
+if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
+  var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
+function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
+})();
+</script>
+</body>
+</html>

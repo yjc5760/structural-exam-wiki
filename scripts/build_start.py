@@ -59,6 +59,7 @@ class Site:
                 u.setdefault(k, [])
         self.g = self.cfg["global"]
         self.missing = []
+        self.lec = study_links.lecture_meta(repo)   # 講義的自我檢測代碼與精選題（2026-12-27 起）
 
     # ---------- 檢查相對連結是否存在 ----------
     def check(self, href):
@@ -71,6 +72,20 @@ class Site:
         """練習卷 PDF（考卷原題＋作答紙）連結；沒有就空字串（2026-12-25 起）"""
         f = study_links.practice_pdf(self.repo, qid)
         return f' {a("study/" + f, "🖨️ 練習卷", "pr", ext=True)}' if f else ""
+
+    @staticmethod
+    def mark(qid):
+        return f'<small class="xq" data-q="{escape(qid)}"></small>'
+
+    def lecture_line(self, u):
+        """觀念講義＋考前急救版；.lcp 由頁尾 JS 依瀏覽器紀錄填「上次讀到／自測／精選題」"""
+        h = u.get("lecture", "")
+        if not h:
+            return ""
+        if u["id"] not in self.lec:
+            return li(h, "觀念講義（網頁）")
+        return (f"<li>{a(h, '觀念講義（網頁）')} ・ {a(h + '#quick', '⚡ 考前急救版')}"
+                f'<small class="lcp" data-u="{u["id"]}"></small></li>')
 
     def unit_block(self, i, u):
         c = self.check
@@ -90,9 +105,11 @@ class Site:
         fc = u["flashcards"]
         for _, h in fc:
             c(h)
+        # 每冊後面的 .fcp 由頁尾的 JS 依瀏覽器紀錄填「已熟／到期」（2026-12-27 起）
+        fcp = lambda h: f' <small class="fcp" data-d="{escape(Path(h).stem)}"></small>'  # noqa: E731
         fc_line = ("" if not fc else
-                   f"<li>{a(fc[0][1], '閃卡：必記重點自我測驗')}</li>" if len(fc) == 1 else
-                   f"<li>閃卡（必記重點自我測驗）：{inline_links(fc)}</li>")
+                   f"<li>{a(fc[0][1], '閃卡：必記重點自我測驗')}{fcp(fc[0][1])}</li>" if len(fc) == 1 else
+                   f"<li>閃卡（必記重點自我測驗）：{' ・ '.join(a(h, escape(t)) + fcp(h) for t, h in fc)}</li>")
         tv = [list(x) for x in u["textbook_videos"]]
         heads = {t.split(" ", 1)[0] for t, _ in tv if " " in t}
         if len(tv) > 1 and len(heads) == 1 and all(" " in t for t, _ in tv):
@@ -114,11 +131,11 @@ class Site:
             vid_line = f"<li>{inline_links(vids)}</li>" if vids else ""
         sols = ""
         if u["solutions"]:
-            sols = "".join(f'<li>{a(h, f"<span class=qid>{escape(q)}</span> {escape(t)}")}{self.practice(q)}</li>'
+            sols = "".join(f'<li>{a(h, f"<span class=qid>{escape(q)}</span> {escape(t)}")}{self.practice(q)}{self.mark(q)}</li>'
                            for q, t, h in u["solutions"])
         if u["practice"]:   # 有影片的題目不重列；兩者並存時只補沒有影片的精選題
             has = {x[0] for x in u["solutions"]}
-            sols += "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}{self.practice(q)}</li>'
+            sols += "".join(f'<li>{a(c(h), f"<span class=qid>{escape(q)}</span> {escape(t)}（解析頁）")}{self.practice(q)}{self.mark(q)}</li>'
                            for q, t, h in u["practice"] if q not in has)
         if u["solutions"] or u["practice"]:   # 沒有影片／精選題的練習卷另列，避免找不到
             shown = {x[0] for x in u["solutions"] + u["practice"]}
@@ -149,7 +166,7 @@ class Site:
       <ul>{li(overview, '單元總覽：考什麼、哪些公式要背') or '<li>單元總覽製作中</li>'}</ul>
       <h4><span class="dot d2"></span>懂原理 <small>文字或影片選一種</small></h4>
       <ul>
-        {li(u.get('lecture', ''), '觀念講義（網頁）')}
+        {self.lecture_line(u)}
         {vid_line}
         {vh_line}
         {li(u.get('slides_pdf', ''), '講義簡報 PDF')}
@@ -222,6 +239,61 @@ class Site:
         rows.append((lab(last + 1, weeks), "總複習", "重看各單元總覽的「必背公式」，限時重寫錯過的題目，用 AI 改卷找出還沒補起來的盲點"))
         return "".join(f"<tr><td>{escape(x)}</td><td>{escape(y)}</td><td>{escape(z)}</td></tr>" for x, y, z in rows)
 
+    # ---------- 閃卡進度 ----------
+    def flashcards(self):
+        """回傳 (單元區上方的混考入口, 頁尾 JS)。進度讀寫共用 flashcards_store.js；沒有閃卡就兩個空字串"""
+        decks = study_links.flashcard_decks(self.repo)
+        store = next((p for p in (HERE / "flashcards_store.js", HERE.parent / "assets/flashcards_store.js") if p.exists()), None)
+        if not decks or not store:
+            return "", ""
+        href = self.check(f"study/flashcards-{self.subj}-review.html")
+        n = sum(len(d["ids"]) for d in decks)
+        tip = (f'\n  <div class="tip" style="margin-bottom:12px"><b>閃卡複習</b>　<span id="fcsum">全科 {len(decks)} 冊 {n} 張</span>　'
+               f'{a(href, "🔀 全科混考衝刺")}</div>')
+        js = ("<script>\n" + store.read_text(encoding="utf-8").strip() + "\n(function(){\nvar D=" + study_links.js(decks) + ",HREF=" + study_links.js(href) + r""";
+function draw(){
+  FC.migrate(D);var S={},n=0,ok=0,due=0,seen=0;
+  D.forEach(function(d){var x=S[d.k]=FC.stat(d.k,d.ids);n+=x.n;ok+=x.ok;due+=x.due;seen+=x.seen});
+  document.querySelectorAll('.fcp').forEach(function(e){var x=S[e.getAttribute('data-d')];if(!x)return;
+    e.textContent=x.seen?'已熟 '+x.ok+'/'+x.n+(x.due?'｜到期 '+x.due:''):x.n+' 張'});
+  var b=document.getElementById('fcsum');b.textContent='全科 '+D.length+' 冊 '+n+' 張'+(seen?'，已熟 '+ok+' 張':'')+(due?'，':'');
+  if(due){var l=document.createElement('a');l.href=HREF+'#due';l.textContent='今天到期 '+due+' 張';b.appendChild(l)}
+}
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
+})();
+</script>
+""")
+        return tip, js
+
+    # ---------- 講義進度 ----------
+    def lectures(self):
+        """回傳 (單元區上方的作戰摘要, 頁尾 JS)。進度讀寫共用 lecture_store.js；沒有講義就兩個空字串"""
+        store = next((p for p in (HERE / "lecture_store.js", HERE.parent / "assets/lecture_store.js") if p.exists()), None)
+        M = {u["id"]: self.lec[u["id"]] for u in self.units if u["id"] in self.lec}
+        if not M or not store:
+            return "", ""
+        n = len({q for m in M.values() for q in m["x"]})
+        tip = (f'\n  <div class="tip" style="margin-bottom:12px"><b>講義與精選題</b>　<span id="lcsum">{len(M)} 份講義，精選 {n} 題。'
+               "在講義裡打卡後，這裡會列出還沒寫和卡關的題</span></div>")
+        js = ("<script>\n" + store.read_text(encoding="utf-8").strip() + "\n(function(){\nvar M=" + study_links.js(M) + r""";
+function draw(){
+  var X={},tot=0,ok=0,bad=0,any=false,next='';
+  Object.keys(M).forEach(function(u){var m=M[u],s=LC.stat(u,m.q,m.x),t=[];
+    if(s.pos)t.push('上次讀到「'+(m.n[s.pos.s]||'')+'」');
+    if(s.qok+s.qbad)t.push('自測 '+s.qok+'/'+s.qn+(s.qbad?'，卡住 '+s.qbad:''));
+    if(s.xok+s.xbad)t.push('精選題寫對 '+s.xok+'/'+s.xn+(s.xbad?'，卡關 '+s.xbad:''));
+    if(t.length)any=true;m.x.forEach(function(q){X[q]=LC.x(q)});
+    var e=document.querySelector('.lcp[data-u="'+u+'"]');if(e)e.textContent=t.length?'　'+t.join('｜'):''});
+  Object.keys(X).forEach(function(q){tot++;if(X[q]===2)ok++;if(X[q]===1)bad++});
+  document.querySelectorAll('.xq').forEach(function(e){var g=LC.x(e.getAttribute('data-q'));e.textContent=g?(g===2?' ✅ 寫對':' ⚠️ 卡關'):''});
+  if(any)document.getElementById('lcsum').textContent='精選 '+tot+' 題：寫對 '+ok+'、卡關待重練 '+bad+'、未寫 '+(tot-ok-bad);
+}
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
+})();
+</script>
+""")
+        return tip, js
+
     # ---------- 整頁 ----------
     def build(self):
         g, S, N = self.g, self.subj, self.subj_name
@@ -253,6 +325,8 @@ class Site:
         topics = g.get("topic_videos", [])
         topic_html = (f"""
   <div class="tip"><b>跨單元主題影片</b>　{inline_links(topics)}</div>""" if topics else "")
+        fc_tip, fc_js = self.flashcards()
+        lc_tip, lc_js = self.lectures()
         fb = a(feedback, "回報") if feedback else "回報"
         gc = g.get("goatcounter", "")
         gc_html = (f'<script data-goatcounter="https://{escape(gc)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
@@ -277,6 +351,8 @@ class Site:
 .feat{{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px}}
 .feat b{{display:block;font-size:16px;margin-bottom:2px}}
 .feat p{{margin:0;color:var(--muted);font-size:14px;line-height:1.6}}
+.fcp,.xq{{color:var(--muted);white-space:nowrap}}
+.lcp{{color:var(--muted)}}
 </style>
 </head>
 <body>
@@ -328,7 +404,7 @@ class Site:
 
 <section id="units">
   <h2>各單元教材</h2>
-  <p class="sub">依建議讀書順序排列，點開即可看到該單元全部教材。</p>
+  <p class="sub">依建議讀書順序排列，點開即可看到該單元全部教材。</p>{lc_tip}{fc_tip}
   {units_html}{topic_html}
 </section>
 
@@ -367,7 +443,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   ['w8','w12'].forEach(id => document.getElementById(id).hidden = id !== b.dataset.t);
 }}));
 </script>
-{gc_html}
+{lc_js}{fc_js}{gc_html}
 </body>
 </html>
 """

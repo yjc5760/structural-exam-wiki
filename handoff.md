@@ -117,6 +117,14 @@
 - 逐項核對後改 65 題題解；答案改變的主要是 `RC-2002-3`、`RC-2003-4`、`RC-2016-1`、`RC-2018-4`、`RC-2024-2`（改剪力控制 7.37 tf/m）、`RC-2025-2`（5 腳 D13@15）。`RC-2023-2` 退回 `unverified`，RC 目前 verified 0 題。
 - 新增 21 支 `verify_RC-*.py`、題目頁 65 頁、講義 U1-1／U1-2／U3-2／U3-3、教科書與單元總覽 U1-1／U2-1／U3-2／U3-3、閃卡 U3-2／U3-3 與 `kb/` 同步（細目見 `RC/wiki/queries/log.md`）。
 
+### 5. 五科閃卡複習功能升級（`FLASHCARD-REVIEW`，2026-12-27，未 commit）
+- 38 份 619 張：題號連結、忘了／猶豫／秒答間隔複習、清單速覽、默寫卷列印、手機操作列、深淺色、進度碼；新增五份 `flashcards-XX-review.html` 全科混考頁，`start.html` 顯示已熟與到期。
+- 新增 `scripts/flashcards_store.js`、`scripts/flashcards_legacy.json`（凍結，不可更新）；資料檔加 `sec`、`hint`。題目改字要加 `"id"` 保留進度，規則見 `skills/unit-flashcards/SKILL.md`。
+
+### 6. 五科觀念講義閱讀功能升級（`LECTURE-REVIEW`，2026-12-27，未 commit）
+- 37 份講義：目錄與進度、`§x.y` 可點、⚡ 急救版、範例遮罩、自測與精選題打卡、25 分鐘計時、考點表篩選、點圖放大、進度碼；影片連結補到導覽列與精選題；`start.html` 顯示講義進度。不做深色模式。PDF 不必重印。
+- 樣式與功能只改 `scripts/lecture.css`、`lecture_store.js`、`lecture_app.js`，再跑 `add_material_links.py XX` 同步五科。自我檢測題目改字要保留 `data-k`，規則見 `skills/unit-lecture/SKILL.md`。
+
 ---
 
 ## 六、下一步建議
