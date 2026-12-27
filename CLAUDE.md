@@ -117,6 +117,7 @@ Cowork 查詢、稽核、盲解報告、卡關紀錄            ──→ XX/wik
 │   ├── study_links.py          ← 教材、解題影片、練習卷的對照（共用模組，其他產生器匯入；影片以 start-links.json 為準）
 │   ├── render_problem_view.py  ← 題解 .md → study/problems-view/（--fix-ui XX：全科補手機／列印樣式與頁首工具列）
 │   ├── build_unit_page.py ＋ unit_page_template.html ← 單元總覽
+│   ├── unit_store.js           ← 公式默寫紀錄讀寫（嵌進單元總覽與起點頁，唯一正本）；考題打卡共用 lecture_store.js
 │   ├── build_frequency.py      ← 全科出題頻率熱圖
 │   ├── build_start.py ＋ parse_links.py ＋ start.css ← 起點頁
 │   ├── build_flashcards.py ＋ flashcards_template.html ← 單元純文字閃卡與全科混考頁

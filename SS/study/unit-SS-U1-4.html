@@ -25,6 +25,9 @@ nav a{font-size:.8rem;text-decoration:none;color:var(--ac);background:var(--ac2)
 nav a:hover{background:#d3e3fd}
 nav a.ext{background:#f3e5f5;color:#6a1b9a}
 section{margin:34px 0}
+section,h3,.fc,.qrow{scroll-margin-top:calc(var(--nh,56px) + 12px)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.eq:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 h2{font-size:1.3rem;margin:0 0 6px;padding-left:11px;border-left:6px solid var(--ac);color:#0d47a1}
 h2 small{font-size:.8rem;color:var(--mut);font-weight:400;margin-left:6px}
 h3{font-size:1.04rem;margin:26px 0 8px;color:#37474f;padding-bottom:4px;border-bottom:2px solid var(--ac2)}
@@ -66,7 +69,9 @@ td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:no
 .cat b{display:block;font-size:.98rem}.cat span{font-size:.8rem;color:var(--mut)}
 .chartbox{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:12px}
 .chartbox h4{margin:0 0 6px;font-size:.88rem;color:var(--mut);font-weight:600}
-.chartbox canvas{width:100%;height:auto;display:block}
+.chartbox{position:relative}.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .yb{cursor:pointer;outline:none}.chartbox .yb .hit{fill:transparent}.chartbox .yb:hover .hit,.chartbox .yb:focus-visible .hit{fill:rgba(21,101,192,.1)}
+#btip{position:absolute;z-index:5;pointer-events:none;background:#263238;color:#fff;border-radius:8px;padding:7px 11px;font-size:.78rem;line-height:1.6;width:max-content;max-width:min(300px,92%)}
 .legend-s{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#455a64;margin-top:6px}
 
 /* §2 formula */
@@ -97,9 +102,9 @@ blockquote{margin:8px 0;padding:8px 14px;background:#fafbfc;border-left:4px soli
 .recallbar button.on{background:var(--ac);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
 .fc,.qrow>*{min-width:0}
-.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;scroll-margin-top:70px;transition:box-shadow .3s}
+.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;transition:box-shadow .3s}
 .fc.must{border-left-color:var(--must)}.fc.half{border-left-color:var(--half)}.fc.give{border-left-color:var(--give)}
-.fc.flash{box-shadow:0 0 0 3px #90caf9}
+.fc.flash,.qrow.flash{box-shadow:0 0 0 3px #90caf9}
 .fc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
 .fc .nm{font-weight:700;font-size:1rem}
 .tag{font-size:.71rem;font-weight:700;border-radius:14px;padding:2px 9px;white-space:nowrap}
@@ -135,9 +140,34 @@ body.recall .fc.rev .meta .katex{filter:none}
 .strat h4{margin:16px 0 4px;font-size:.98rem;color:#37474f}
 .strat p{margin:0 0 6px;font-size:.9rem;color:#455a64}
 
+/* 進度、急救、返回（2026-12-27）；.lx 只在螢幕上出現 */
+.lx button,.b-sos{font:600 .8rem/1.5 inherit;font-family:inherit;cursor:pointer;color:#37474f;background:#fff;border:1px solid #cfd8dc;border-radius:14px;padding:3px 11px}
+.lx button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.war{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.86rem}
+.war a{margin-left:auto;font-size:.8rem}
+.btnbar .b-vid{background:#ffebee;color:#b71c1c;border:1px solid #ef9a9a}
+.b-sos{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.86rem;border-radius:6px;padding:5px 14px}
+.b-sos[aria-expanded=true]{background:#fff;color:#bf360c}
+.sos{background:#fff8f0;border:1px solid #ffb74d;border-left:6px solid #e65100;border-radius:12px;padding:12px 16px;margin:12px 0 0;font-size:.9rem}
+.sos h3{margin:14px 0 6px;border:0;padding:0;font-size:.96rem;color:#bf360c;display:flex;gap:10px;align-items:center}.sos h3:first-child{margin-top:0}.sos h3 button{margin-left:auto}
+.sos ul{margin:0;padding-left:20px}.sos li{margin:5px 0}.sos li .chips{display:inline-flex;margin-left:6px;vertical-align:middle}
+.sos .run{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.9rem;padding:6px 16px;margin-top:12px}.sos small{color:#6d4c41;display:block;margin-top:6px}
+.spr{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:7px 13px;margin:0 0 10px;font-size:.85rem}.spr button{margin-left:8px}
+.back{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;gap:2px;background:#0d47a1;border-radius:22px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.back button{background:none;border:0;color:#fff;font-size:.9rem;padding:6px 13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg{display:inline-block;font-size:.74rem;font-weight:600;border-radius:12px;padding:1px 9px;margin-bottom:2px;background:#eceff1;color:#455a64}
+.bdg.hot{background:#ffe0b2;color:#a63a00}.bdg.cold{background:#e1f5fe;color:#01579b}
+.mk{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}.fc[data-g="1"] .mk,.fc[data-g="2"] .mk,body.recall .fc.rev .mk{display:flex}
+.mk button[data-g="1"][aria-pressed=true]{background:#bf360c;border-color:#bf360c}.mk button[data-g="2"][aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.more{margin-top:7px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 14px}.more a{text-decoration:none}
+.tk{display:block;margin-top:4px}.lx.tk{font:600 .72rem/1.5 inherit;font-family:inherit;cursor:pointer;border:1px solid #cfd8dc;background:#fff;color:#546e7a;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.tk[data-g="1"]{background:#fff3e0;border-color:#ffb74d;color:#a63a00}.tk[data-g="2"]{background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20}
+.filters input{font:inherit;font-size:.82rem;border:1px solid #cfd8dc;border-radius:16px;padding:4px 13px;width:230px;max-width:100%}
+.count button{font:inherit;font-size:.78rem;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:14px;padding:1px 10px;margin-left:8px;cursor:pointer}
+
 /* §3 question table */
-.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
-.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
+.qhead{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
+.qrow{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
 .qrow.sec{background:#fafafa;border-style:dashed;border-left-style:solid}
 .qrow .id a{font-weight:700;text-decoration:none}
 .qrow .id .sub{display:block;font-size:.72rem;color:var(--mut);font-weight:400}
@@ -162,7 +192,10 @@ body.recall .fc.rev .meta .katex{filter:none}
  .qrow .sum,.qrow .chips{grid-column:1/-1}
  header h1{font-size:1.3rem}
  .cards{grid-template-columns:1fr}
- .pos .go{margin-left:0}
+ .pos .go,.war a{margin-left:0}
+ nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:0 0 auto}
+ .filters input{font-size:16px;width:calc(100vw - 64px)}
+ .tk{margin-top:2px}
  .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
  .katex-display>.katex{display:block}
  .filters .fg{max-width:100%}
@@ -170,14 +203,14 @@ body.recall .fc.rev .meta .katex{filter:none}
 }
 footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#78909c;font-size:.78rem}
 @media print{
- nav,.filters,.recallbar,.btnbar,.pos .go{display:none!important}
+ nav,.filters,.recallbar,.btnbar,.pos .go,.lx,.count button{display:none!important}
  body{background:#fff}header{padding:14px 0;color:#000;background:none;border-bottom:2px solid #0d47a1}
  header .eyebrow,header p{opacity:1} header code{color:#0d47a1;background:#eef3f8}
  section{break-inside:auto}.fc,.qrow,.chartbox,tr{break-inside:avoid}
  body.recall .fc .eq>*{visibility:visible}body.recall .fc .eq::after{display:none}
  #mx{font-size:7pt;min-width:0}
  .cards{grid-template-columns:1fr 1fr;gap:8px}.fc{padding:8px 10px}.fc .eq{font-size:.8em}.fc .meta{font-size:.78rem}
- .qrow{padding:6px 10px;margin-bottom:4px}.chartbox{display:none}.cats{grid-template-columns:1fr 1fr}
+ .qrow{padding:6px 10px;margin-bottom:4px}.chartbox .hit{display:none}.cats{grid-template-columns:1fr 1fr}
 }
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .chip.gv{color:var(--give);border-color:#bcdfc6;background:#fff;border-style:dashed}
@@ -209,15 +242,20 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="pos"><div class="k"><b>#3</b><span>全科出題排名（7 子項）</span></div><div class="k"><b>20</b><span>主考點題數（＋副考點 10）</span></div><div class="k"><b>14/25</b><span>有出題的考年</span></div><div class="k"><b>3/6</b><span>近 6 考年（2021–26）共 3 題</span></div>
   <a class="go" href="frequency-SS.html#s-heat">在全科熱圖看這一列 →</a>
 </div>
+<div class="war lx" id="war" role="status"></div>
 <div class="btnbar">
+  <button class="b-sos" id="sosBtn" type="button" aria-expanded="false" aria-controls="sos">⚡ 考前急救（只剩三天）</button>
   <a class="b-lec" href="lecture-SS-U1-4.html">觀念講義 📘</a>
   <a class="b-lecp" href="lecture-SS-U1-4.pdf" target="_blank">講義 PDF 🖨️</a>
   <a class="b-tb" href="textbook-SS-U1-4-calc.html">教科書：計算篇 📗</a>
   <a class="b-tb" href="textbook-SS-U1-4-concept.html">教科書：概念篇 📗</a>
   <a class="b-fc" href="flashcards-SS-U1-4-calc.html">閃卡：計算篇 🃏</a>
   <a class="b-fc" href="flashcards-SS-U1-4-concept.html">閃卡：概念篇 🃏</a>
+  <a class="b-vid" href="https://youtu.be/qTE5S43Ii-0" target="_blank" rel="noopener">🎬 觀念動畫</a>
+  <a class="b-vid" href="https://youtu.be/_EwPT6FnUXw" target="_blank" rel="noopener">🎬 公式記憶片</a>
   <a class="b-pdf" href="unit-SS-U1-4.pdf" target="_blank">本頁 PDF 🖨️</a>
 </div>
+<div class="sos lx" id="sos" hidden></div>
 
 <!-- ============================================================ 一 -->
 <section id="s1">
@@ -231,7 +269,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <thead><tr><th>考點結構</th><th class="num">前段</th><th class="num">後段</th><th class="num">變化</th><th>解讀</th></tr></thead>
 <tbody><tr><td><span class="dot" style="background:#c62828"></span> 🔥 銲接強度與剪力流</td><td class="num">0</td><td class="num">2</td><td class="num up">▲ +2</td><td>前段從未單獨考過「非偏心」的銲道強度計算；2018-3（接頭銲道 ASD 檢核）與 2019-4（斷續銲剪力流）<b>連續兩年出現</b>，是新開的題型</td></tr><tr><td><span class="dot" style="background:#f57c00"></span> 🔩 螺栓與接合端極限狀態</td><td class="num">1</td><td class="num">2</td><td class="num up">▲ +1</td><td>2004-2 →2012-4、2020-4，題型從「拉力構材續接」擴到「梁腹續接／剪力板」；同群的 2003-3、2021-2 題目本體是拉力構材，2026-10-30 改列 U1-1 主考點、本單元副考點</td></tr><tr><td><span class="dot" style="background:#2e7d32"></span> 📘 機制／破壞模式／施工概念</td><td class="num">2</td><td class="num">3</td><td class="num up">▲ +1</td><td>從「名詞解釋型」（2006-2 FCAW、2009-4 SAW／UT）轉成「機制申論型」（2017-2 摩阻傳遞機制、2021-4 混合接合、2023-4 銲接破壞形式），答題要寫因果鏈而非背縮寫</td></tr><tr><td><span class="dot" style="background:#1565c0"></span> 🏗️ 梁柱接頭與耐震細部</td><td class="num">2</td><td class="num">3</td><td class="num up">▲ +1</td><td>前段 2006-5、2009-2（節點域 t<sub>z</sub>／SN-C／EBF 加勁條）；後段 2012-2（塑性轉角＋塑鉸區側撐）、2020-1（補強式／削弱式接頭）、2024-4 三題——2009-2、2012-2、2020-1 原歸耐震設計或施工要求，2026-10-30 改列本單元主考點，<b>這個考點不但沒消失，後段還升溫</b></td></tr><tr><td><span class="dot" style="background:#8e24aa"></span> 🌀 偏心接合（彈性向量法）</td><td class="num">4</td><td class="num">1</td><td class="num down">▼ −3</td><td>2002-4、2004-3、2005-3、2007-1 <b>四題全擠在前八年</b>；後段只有 2017-4 一題，<b>已空窗 9 年</b>。這是本單元最大的結構變化</td></tr></tbody>
 </table></div>
-<div class="chartbox"><h4>年度分布（主考點 20 題，依考點結構堆疊）</h4><canvas id="cvBar" width="1000" height="230"></canvas><div class="legend-s" id="barLg"></div></div>
+<div class="chartbox"><h4>年度分布（主考點 20 題，依考點結構堆疊）</h4><div id="bar"></div><div id="btip" class="lx" hidden></div><div class="legend-s" id="barLg"></div><p class="ynote lx" style="margin:4px 0 0">滑到柱子上看當年題號，點一下在第三節只列那一年。</p></div>
 <div class="note">📌 <b>一句話</b>：這個單元的重心從「<b>把偏心接合算出來（形心、J、向量疊加）</b>」漂到「<b>把接合為什麼會壞說清楚（機制、破壞模式、施工瑕疵）</b>」。
 若你的複習時間依「歷史總題數」分配，會高估偏心接合的計算演練、低估概念申論的答題骨架——近 6 考年（2021–2026）<b>3 題主考點全是純概念題</b>，而偏心接合在同期一題都沒有。</div>
 
@@ -309,6 +347,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <p class="lead">每張卡底下列出「考了卻沒給」的<b>題號</b>（灰色＝副考點題），點題號開解析；點「看這幾題」會在第三節篩出用到這條的題目。</p>
 <div class="filters" id="flt"></div>
 <div class="recallbar"><button id="rcToggle" type="button">🙈 回想模式：關</button><span id="rcInfo"></span><button id="rcReset" type="button" hidden>全部蓋回</button></div>
+<div class="spr lx" hidden></div>
 <div class="cards" id="cards"></div>
 
 <details id="mxBox"><summary>逐年證據表：25 考年 × 公式欄（展開）</summary><div class="db">
@@ -396,12 +435,19 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="filters" id="qflt">
   <div class="fg" id="qfCat"><b>考點群</b></div>
   <div class="fg" id="qfPri"><b>範圍</b></div>
-  <div class="fg"><b>用到公式</b><select id="qfF"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfTg"><b>快篩</b></div>
+  <div class="fg" id="qfSt"><b>我的進度</b></div>
+  <div class="fg"><b>題型</b><select id="qfTy" aria-label="題型"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfDmBox"><b id="qfDmL">設計法</b><select id="qfDm" aria-label="設計法"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>用到公式</b><select id="qfF" aria-label="用到公式"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>🔎</b><input id="qfKw" type="search" placeholder="搜題目、考點、公式（空格＝都要有）" aria-label="題目關鍵字搜尋"></div>
+  <div class="fg" id="qfOrd"><b>排序</b></div>
 </div>
+<div class="spr lx" hidden></div>
 <p class="count" id="qcount"></p>
 <div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）、✅ 已驗證。本單元目前沒有 verificationStatus＝verified 的題目。</div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">題號下的打卡按一下切換：未寫 → 卡關 → 獨立寫對，和觀念講義的精選題共用同一份紀錄。</span></div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -421,9 +467,89 @@ SS-U1-4 單元總覽｜由 <code>scripts/build_unit_page.py</code> 從 <code>stu
 相對於舊版給／背分界頁「考了卻沒給」年份的更正（逐題核對題解後，年份改由每題的公式標籤推出）：全斷面降伏與淨斷面斷裂兩式（補 2004）；塊狀剪力雙式與 φ = 0.75（刪 2023、2024）；螺栓孔承壓強度（刪 2004、2020）；最小預拉力 Tb = 0.7 Fu At（刪 2021）；填角銲設計強度（LRFD）（補 2005）；有效喉厚 te = 0.707 w（補 2005）；ASD 填角銲容許應力 Fw = 0.3 FEXX（刪 2005）；銲腳尺寸上下限（刪 2007、2019、補 2018）；填角銲有效長度與斷續銲構造規定（刪 2024）；開槽銲（CJP / PJP）設計強度（刪 2012）；螺栓群極慣性矩 Ip（刪 2004、2017）；銲縫群（線圖）極慣性矩（刪 2005）；銲縫群形心（長度加權）（刪 2005、補 2004、2007）；控制點的判斷規則（不一定是最遠點）（刪 2005）；翼板力偶與腹板分擔彎矩（刪 2012、2024、補 2020）；銲道組合應力檢核（補 2004）；續接之最小接合強度規定（刪 2004）；NDT 方法與瑕疵的對應（補 2023）。<br><b>2026-11-20 修正（全頁正確性檢查）</b>：<code>SS-2005-3</code> 已於 2026-11-01 勘誤改為 ASD，前段設計法表改為 LRFD 1、ASD 4；<code>SS-2004-2</code> 補標「螺栓孔承壓強度」（題解 §4.6 以 \(1.2F_udt\)、\(LF_u/2d\) 檢核，與該卡「考了沒給」敘述一致）；副考點數 8 → 9（索引 2026-11-15 新增 2016-2），總題數 28 → 29、考年 18 → 19；F17 補註「本單元題解沒有直接套用」。<br>2026-12-03 加入 115 年考卷：本單元無主考點新題，新增副考點 SS-2026-1（主考點 U1-1；螺栓接合拉力桿件）。公式用途依題解原文標 U 替代表、兩極限狀態、孔徑＝螺栓直徑＋3 mm、塊狀剪力、極限狀態清單。<b>給／背等級更正</b>：「U 值替代表」原列「通常會給」，115 年考了沒給，降為「別賭」，印出年份填 92、94、96、104 年（與 U1-1 同卡一致）。近 6 考年改為 2021–2026（主考點 3 題，2020-1、2020-4 移出）。115 年考卷印出：第二題翼板 λp＝16/√Fy、λr＝25/√Fy 與腹板 λr＝68/√Fy；第三題 Cb 四分點式、Lp、Lr、FL、Mr、Mn 兩式、B1 與梁柱寬厚比界限（含腹板 λp 的軸力修正）及斷面性質表（依四題題目正本 §2，已確認）；設參考公式區次數 20 → 21（25 年中）。卷首註：「題目所列之計算公式僅供參考應自負確認與勘誤責任，另視設計需求可自行假設適用的條件等」。命題風險空窗各 +1。SS-2026-1 目前為 unverified。
 </footer>
 </main>
+<div class="back lx" id="back" hidden><button type="button" id="backGo"></button><button type="button" id="backX" aria-label="關閉返回鈕">✕</button></div>
 
 <script>
-const D={"Q": [{"id": "SS-2002-4", "cl": "E", "sum": "偏心螺栓群彈性向量法檢核（3:4 斜向載重、承壓型 A325X）", "ty": "計算", "f": [7, 8, 11, 21, 22, 25], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2003-3", "cl": "B", "sum": "雙角鋼—WT 雙剪螺栓數量；WT—柱 8 栓拉剪互制", "ty": "計算", "f": [0, 2, 6, 7, 8, 12], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2004-2", "cl": "B", "sum": "拉力構材續接：摩阻型螺栓數與連接板設計（內連接板寬度限制 M20）", "ty": "計算", "f": [2, 7, 8, 9, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2004-3", "cl": "E", "sum": "托架角形（┌、└）填角銲群偏心（1:1 斜向 Pu 朝柱）", "ty": "計算", "f": [13, 14, 21, 23, 24, 25, 27], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2005-3", "cl": "E", "sum": "箱形牛腿銲道群（上翼板＋腹板、下翼板無銲）ASD 求 P：彎矩＋剪力＋扭矩合成", "ty": "計算", "f": [14, 15, 21, 27], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2006-2", "cl": "Q", "sum": "預拉力意義、塊狀剪力、FCAW 與工地銲接限制", "ty": "說明", "f": [5, 9, 10, 34, 35], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2006-5", "cl": "J", "sum": "箱型柱—H 梁抗彎接頭細部與連續板功能", "ty": "繪圖", "f": [19, 26, 28], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2007-1", "cl": "E", "sum": "不等肢角鋼平衡銲道設計 a、b（含 U 值折減）", "ty": "計算", "f": [2, 14, 15, 24], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2009-4", "cl": "Q", "sum": "開槽銲型式、SAW／UT 名詞、螺栓間距與預拉力", "ty": "說明", "f": [10, 11, 19, 35, 36], "pri": 1, "secCat": "", "ver": 0, "video": [["銲接與高拉力螺栓", "https://youtu.be/kKQWCGDvgyg"]], "pr": "", "dm": "概念題"}, {"id": "SS-2012-4", "cl": "B", "sum": "梁柱接頭剪力板：板厚、螺栓數與配置設計", "ty": "計算", "f": [5, 6, 7, 8, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2017-2", "cl": "Q", "sum": "摩阻型螺栓剪力傳遞機制與極限狀態定義", "ty": "說明", "f": [9, 10], "pri": 1, "secCat": "", "ver": 0, "video": [["摩阻型螺栓接合", "https://youtu.be/gAAvoECp0fk"]], "pr": "practice/SS-2017-2-practice.pdf", "dm": "概念題"}, {"id": "SS-2017-4", "cl": "E", "sum": "偏心填角銲托架反求可承受最大 Pu", "ty": "計算", "f": [13, 21, 23, 24, 25, 27], "pri": 1, "secCat": "", "ver": 0, "video": [["偏心U形銲縫群", "https://youtu.be/5jZRoS3V70k"]], "pr": "practice/SS-2017-4-practice.pdf", "dm": "LRFD"}, {"id": "SS-2018-3", "cl": "W", "sum": "箱型柱—H 梁接頭銲道尺寸 ASD 檢核（翼／腹分擔）", "ty": "計算", "f": [14, 15, 16, 26, 27], "pri": 1, "secCat": "", "ver": 0, "video": [["箱型柱-H梁接頭填角銲檢核", "https://youtu.be/H4yjoRyUW-4"]], "pr": "practice/SS-2018-3-practice.pdf", "dm": "ASD"}, {"id": "SS-2019-4", "cl": "W", "sum": "蓋板斷續銲：由剪力流求所需銲道長度", "ty": "計算", "f": [13, 14, 18, 30], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2020-4", "cl": "B", "sum": "梁腹板四鈑續接：螺栓尺寸與續接鈑厚設計", "ty": "計算", "f": [7, 8, 11, 26, 29], "pri": 1, "secCat": "", "ver": 0, "video": [["梁腹板續接", "https://youtu.be/ozO-ofntGrE"]], "pr": "practice/SS-2020-4-practice.pdf", "dm": "ASD"}, {"id": "SS-2021-2", "cl": "B", "sum": "填角銲疊接拉力斷裂／塊狀剪力與 0.6Fy 意義", "ty": "說明", "f": [5, 6, 20], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2021-4", "cl": "Q", "sum": "摩阻型螺栓可否與銲接共同分擔載重", "ty": "說明", "f": [9], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2023-4", "cl": "Q", "sum": "銲接接合的破壞形式（銲道／母材／HAZ）", "ty": "說明", "f": [19, 20, 36], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2024-4", "cl": "J", "sum": "梁柱接頭三種銲接的破壞模式與檢測要求", "ty": "說明", "f": [19, 31, 33, 35, 36], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2003-1", "cl": "B", "sum": "塊狀剪力撕裂說明（五小題之一）", "ty": "說明", "f": [5], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2005-1", "cl": "B", "sum": "等肢角鋼螺栓接合：U 值、淨斷面、塊狀剪力", "ty": "計算", "f": [0, 2, 4, 5, 6, 7, 8], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [["單角鋼拉力桿件", "https://youtu.be/ybm1gNFO_s0"]], "pr": "practice/SS-2005-1-practice.pdf", "dm": "LRFD"}, {"id": "SS-2012-2", "cl": "J", "sum": "韌性構架接頭塑性轉角需求與塑鉸區側撐", "ty": "說明", "f": [31, 32], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2015-2", "cl": "B", "sum": "雙槽鋼填角銲接合的剪力遲滯與塊狀剪力", "ty": "計算", "f": [0, 2, 3, 4, 5, 6, 13, 14, 16], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [["雙槽鋼拉力桿與填角銲", "https://youtu.be/HNwcaz3QKKU"]], "pr": "practice/SS-2015-2-practice.pdf", "dm": "LRFD"}, {"id": "SS-2020-1", "cl": "J", "sum": "補強式與削弱式（RBS）接頭的力學原理", "ty": "說明", "f": [31], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2022-2", "cl": "B", "sum": "插銷鉸接板的有效淨面積、剪力斷裂與承壓", "ty": "計算", "f": [2], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2024-2", "cl": "B", "sum": "圓管 HSS 縱向填角銲的剪力遲滯 U 與銲道設計", "ty": "計算", "f": [1, 2, 6, 13, 14, 16], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2009-2", "cl": "J", "sum": "節點域腹板厚度、厚板 SN-C 鋼材與 EBF 加勁條", "ty": "說明", "f": [28, 33], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2014-2", "cl": "J", "sum": "SN490B 與 A572 Gr.50 差異及對梁柱接頭行為的影響", "ty": "說明", "f": [33], "pri": 0, "secCat": "U2-2 鋼結構材料特性", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2016-2", "cl": "W", "sum": "回銲（end return）的定義與適用／不適用時機（填角銲端部細節）", "ty": "說明", "f": [18], "pri": 0, "secCat": "U2-3 設計規範對施工之要求", "ver": 0, "video": [["回銲(繞角銲)", "https://youtu.be/Mp3TA-kSXT4"]], "pr": "practice/SS-2016-2-practice.pdf", "dm": "概念題"}, {"id": "SS-2026-1", "cl": "B", "sum": "（副考點，主 U1-1）M20 螺栓接合 H 型鋼拉力桿件：孔徑 23 mm、U＝0.90、全斷面降伏／淨斷面斷裂／四條邊緣板條塊狀撕裂三項取小", "ty": "計算", "f": [0, 2, 4, 5, 6], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}], "F": [{"g": "拉力接合端", "lv": "half", "nm": "U 值替代表（0.90 / 0.85 / 0.75）", "sh": "U 替代表", "c": 0, "eq": "$$A_e=U\\,A_n\\;;\\qquad U=0.90\\,/\\,0.85\\,/\\,0.75\\ (\\text{依斷面與每行螺栓數})$$", "meta": "92、94、104 年把整段條文原文印出（含「翼板寬與深比不小於 2/3」「每行不少於 3 根」的判定條件）；96 年直接在題目內文寫 <b>U = 0.85<\/b>。115 年以前四次全給；<b>115 年 <code>SS-2026-1<\/code>（副考點）第一次考了沒給<\/b>——\\(U=0.90\\) 的數字與條件都要自己寫，本卡由「通常會給」降為「別賭」（與 U1-1 同一張卡的等級一致）。要背的是<b>怎麼對號入座<\/b>，不是數字。", "ok": [2003, 2005, 2007, 2015]}, {"g": "拉力接合端", "lv": "half", "nm": "U = 1 − x̄/L 定義式與 x̄ 的取法", "sh": "U=1−x̄/L", "c": 0, "eq": "$$U=1-\\frac{\\bar{x}}{L}\\le 1.0\\;;\\qquad \\bar{x}=\\text{接合面到斷面形心的垂直距離}$$", "meta": "<b>25 年只有 113 年（2024）印過這條定義式<\/b>，而且連 \\(\\bar{x}=D/\\pi\\)（半圓管形心）都一併給了。其餘年份只給表值 —— 問題是表值涵蓋不到的斷面（113 年圓管、96 年不等肢角鋼 <code>SS-2007-1<\/code>）就非用定義式不可。式子只有一行，直接背。", "ok": [2024]}, {"g": "拉力接合端", "lv": "must", "nm": "全斷面降伏與淨斷面斷裂兩式", "sh": "Tn 兩式", "c": 1, "eq": "$$\\phi_t T_n=0.90\\,F_yA_g \\qquad ; \\qquad \\phi_t T_n=0.75\\,F_uA_e$$", "meta": "92 年（\\(P_n=F_yA_g,\\phi_t=0.9\\)／\\(P_n=F_uA_e,\\phi_t=0.75\\)）與 104 年（\\(T_{ds}\\) 兩式）有給。但 94 年 <code>SS-2005-1<\/code> 叫你算 \\(\\phi P_n\\)、113 年 <code>SS-2024-2<\/code> 叫你算 \\(\\phi_tT_n\\)、111 年 <code>SS-2022-2<\/code> 明寫「除受拉全斷面降伏，亦應考慮下列極限狀態」<b>卻只給後面那幾條<\/b> —— 三次考了沒給。\\(\\phi\\) 一個 0.9 一個 0.75，寫反就整題錯。115 年 <code>SS-2026-1<\/code>（副考點）題目寫「試計算設計強度 \\(\\phi_tT_n\\)」，兩式同樣沒給。", "ok": [2003, 2015]}, {"g": "拉力接合端", "lv": "half", "nm": "交錯螺栓孔淨寬（s²/4g 修正）", "sh": "s²/4g", "c": 0, "eq": "$$w_n=w_g-\\sum d_h+\\sum \\frac{s^2}{4g}$$", "meta": "只有 104 年印過。U1-4 的螺栓題多半是單列或矩形排列用不到，但一旦出現交錯（zig-zag）配置就必須自己寫 —— 而且要記得<b>每一段斜線各加一次<\/b> \\(s^2/4g\\)，並取所有可能破壞路徑的最小淨寬。", "ok": [2015]}, {"g": "拉力接合端", "lv": "half", "nm": "計算用孔徑 = 螺栓直徑 + 3 mm", "sh": "孔徑 +3mm", "c": 0, "eq": "$$d_h=d_b+3\\ \\text{mm}\\quad(\\text{標準孔}\\ d_b+1.5\\ \\text{mm}\\ \\text{再加}\\ 1.5\\ \\text{mm})$$", "meta": "92 年寫「計算時必須扣除之螺栓孔徑為 22 mm」（\\(d_b=19\\)）、94 年寫「螺栓孔直徑為 23.5 mm」、113 年寫「半圓孔徑 = 22 mm」—— <b>三次都是直接給數字，不是給規則<\/b>。104 年 <code>SS-2015-2<\/code> 只說「直徑 2.5 cm 的 A325」，孔徑要自己補。式子一行，別省。115 年 <code>SS-2026-1<\/code>（副考點）只寫「M20 螺栓」，連數字都沒給——第一次真的要用這條規則（標稱孔徑 21.5＋1.5＝23 mm）。", "ok": [2003, 2005, 2024]}, {"g": "拉力接合端", "lv": "must", "nm": "塊狀剪力雙式與 φ = 0.75", "sh": "塊狀剪力", "c": 2, "eq": "$$\\phi R_n=\\phi\\left[0.6F_uA_{nv}+F_uA_{nt}\\right]\\ \\ \\text{或}\\ \\ \\phi\\left[0.6F_yA_{gv}+F_uA_{nt}\\right]\\;,\\quad \\text{擇一且}\\le\\phi\\left[0.6F_uA_{nv}+F_uA_{nt}\\right]$$", "meta": "104、110 年有給（110 年連 \\(\\phi=0.75\\) 都寫出來）。但 92 年 <code>SS-2003-1<\/code>①、94 年 <code>SS-2005-1<\/code>、95 年 <code>SS-2006-2<\/code>②、101 年 <code>SS-2012-4<\/code> 、115 年 <code>SS-2026-1<\/code>（副考點）都用到卻沒給。注意兩式是<b>擇一取小<\/b>不是取大；台灣版沒有 AISC 的 \\(U_{bs}\\)（不對稱塊體取 0.5），題目若引 AISC 要自己補。", "ok": [2015, 2021]}, {"g": "拉力接合端", "lv": "must", "nm": "極限狀態清單與取小值（流程骨架）", "sh": "極限狀態清單", "c": 3, "eq": "$$\\phi R_n=\\min\\{\\text{螺栓剪斷},\\ \\text{孔壁承壓},\\ \\phi_tF_uA_e,\\ \\phi_tF_yA_g,\\ \\text{塊狀剪力}\\}$$", "meta": "沒有數學符號，卻是配分最重的一項。<b>25 年一次都沒印過。<\/b>113 年 <code>SS-2024-2<\/code>(1) 明寫「請詳述可能之極限狀態種類」—— 直接測這份清單；94 年 <code>SS-2005-1<\/code>、104 年 <code>SS-2015-2<\/code> 也是漏一站就少一段分。銲接接合的版本是三站：銲喉剪斷 → 母材（銲道邊）剪斷 → 構材本體。115 年 <code>SS-2026-1<\/code>（副考點）題目只問 \\(\\phi_tT_n\\)，但端部塊狀撕裂（258.9 tf）才是最低的一站。", "ok": []}, {"g": "螺栓", "lv": "give", "nm": "承壓型螺栓剪力強度", "sh": "螺栓剪力", "c": 4, "eq": "$$\\phi R_n=0.75\\,F_{nv}A_b\\,m\\quad(F_{nv}:\\ \\text{A325-N}=3.36,\\ \\text{A325-X}=4.20\\ \\mathrm{tf/cm^2})$$", "meta": "91、93 年給 ASD 容許應力全表；92 年給 LRFD 標稱強度表含 \\(\\phi=0.75\\)；94 年題目內文給 4.2 tf/cm²、101 年給 330 MPa、109 年給 \\(F_{va}=2.8\\) tf/cm²（A490）。<b>六次全給<\/b>，沒有例外。要背的是判斷：螺紋在不在剪力平面（N 或 X）、單剪還是雙剪（\\(m\\)）。"}, {"g": "螺栓", "lv": "half", "nm": "螺栓孔承壓強度", "sh": "孔壁承壓", "c": 5, "eq": "$$R_n=1.2L_ctF_u\\le 2.4\\,d\\,t\\,F_u\\ (\\text{LRFD})\\;;\\qquad F_p=1.2F_u\\ (\\text{ASD})$$", "meta": "91 年給 ASD 三條 \\(F_p\\)（含長槽孔 1.0\\(F_u\\)、邊距不足 \\(LF_u/2d\\)）；92 年給 LRFD 全套分支；94 年給 \\(R_n=2.4dtF_u\\)；101 年給 \\(1.2L_ctF_u\\le2.4dtF_u\\)。本單元用到它的 <code>SS-2002-4<\/code>、<code>SS-2003-3<\/code>、<code>SS-2005-1<\/code>、<code>SS-2012-4<\/code> 當年都有印；93 年 <code>SS-2004-2<\/code>、109 年 <code>SS-2020-4<\/code> 當年沒印（\\(F_u\\) 也要自己假設），而且<b>梁腹板承壓<\/b>正是該題主答取法的決定因素：全部螺栓力壓在 14 mm 腹板上，不能除以剪力面數。記住上限 \\(2.4dtF_u\\) 這一條就能過大半。", "ok": [2002, 2003, 2005, 2012]}, {"g": "螺栓", "lv": "must", "nm": "摩阻型（滑動臨界）滑動強度", "sh": "摩阻滑動", "c": 6, "eq": "$$R_{str}=1.13\\,\\mu\\,T_b\\,N_s\\,N_b\\;;\\qquad \\phi=1.0\\ (\\text{標準孔})$$", "meta": "91、93 年只是在 ASD 容許應力表裡列出摩阻型的容許剪應力（標準孔／擴大孔／長槽孔四欄），<b>不是這條式子<\/b>。95 年第二題①（預拉力的意義）、106 年 <code>SS-2017-2<\/code>（傳遞機制與極限狀態定義）、110 年 <code>SS-2021-4<\/code>（能否與銲接共同分擔）三次都是申論，要你講出 1.13、\\(\\mu\\)、\\(T_b\\)、\\(N_s\\) 各代表什麼 —— 考卷一次都沒印。", "ok": [2002, 2004]}, {"g": "螺栓", "lv": "must", "nm": "最小預拉力 Tb = 0.7 Fu At", "sh": "預拉力 Tb", "c": 6, "eq": "$$T_b\\ge 0.70\\,F_u\\,A_t\\quad(\\text{螺栓標稱抗拉強度的 }70\\%)$$", "meta": "98 年 <code>SS-2009-4<\/code>⑤<b>就是直接問「最小預拉力應達到多少倍的 <\/b>\\(F_u\\)<b>」<\/b>，95 年 <code>SS-2006-2<\/code> 問「施加預拉力的意義」，106 年 <code>SS-2017-2<\/code> 的摩阻型申論也繞著它轉。三次考到，<b>零次印出<\/b>。順便記住施拉方法：扭矩控制法、螺帽旋轉法、直接張力指示器、扭剪型（TC）螺栓。", "ok": []}, {"g": "螺栓", "lv": "half", "nm": "螺栓間距與邊距規定", "sh": "間距邊距", "c": 12, "eq": "$$s\\ge 3d_b\\ (\\text{極限 §10.3.11；容許一般 }2\\tfrac{2}{3}d_b)\\;;\\qquad L_e\\ge\\text{表 10.3-7}\\ (\\approx1.5d_b)\\;;\\qquad s_{\\max}=\\min(24t,\\ 30\\ \\mathrm{cm})$$", "meta": "91–94 年這四年都把「\\(L_e\\gt 1.5d\\)、心距 \\(\\gt 3d\\)」寫進題目當<b>已知條件<\/b>（因為要你套用承壓公式的分支）。但 98 年改成<b>問你<\/b>「相鄰螺栓孔中心距不得小於幾倍直徑」，101、109 年則要你實際配置螺栓卻不給規定。給法從「送你」變成「考你」，別再當作一定會給。<br>規範原文：極限設計法 §10.3.11 一律 \\(3d\\)（不是「慣用」）；\\(2\\tfrac23d\\) 是容許應力法 §10.3.9 的一般下限；最小邊距是表 10.3-7 表列值（M20 剪斷邊 32、軋壓邊 25 mm），\\(1.5d\\) 只見於解說。", "ok": [2002, 2003, 2004, 2005]}, {"g": "螺栓", "lv": "give", "nm": "螺栓拉剪互制（承壓型）", "sh": "拉剪互制", "c": 4, "eq": "$$F_t=8.2-1.9f_v\\le 6.3\\ \\mathrm{tf/cm^2}\\ (\\text{A325})$$", "meta": "25 年只在 92 年考過一次，而且整條連同 \\(\\phi=0.75\\) 印在背面表格裡。冷門且有給先例，<b>優先順序放最後<\/b>；真要背就記住形式（線性削減）而非係數。"}, {"g": "銲接", "lv": "half", "nm": "填角銲設計強度（LRFD）", "sh": "填角銲 LRFD", "c": 7, "eq": "$$\\phi R_n=0.75\\times 0.6F_{EXX}\\times A_w\\;,\\qquad A_w=t_e\\,L$$", "meta": "93 年印出規範表 10.2.5 全表（母材／銲材、\\(\\phi=0.75\\)、\\(0.6F_{EXX}\\)）；104、106、108 年也都給。<b>唯一的破口是 113 年 <code>SS-2024-2<\/code>(2)：要你設計銲道尺寸，卻一條銲道強度式都沒印<\/b>（只印了 U 值與最小銲腳表）。式子短，別賭。", "ok": [2004, 2015, 2017, 2019]}, {"g": "銲接", "lv": "must", "nm": "有效喉厚 te = 0.707 w", "sh": "喉厚 0.707w", "c": 8, "eq": "$$t_e=0.707\\,w=\\frac{w}{\\sqrt{2}}\\quad(\\text{等腳填角銲，}45^\\circ\\text{ 最小截面})$$", "meta": "<b>本單元最值得背的一條。<\/b>只有 107 年間接出現（\\(S_w=2\\times 6/\\sqrt{2}\\times 388^2/6\\) 這個算式裡的 \\(6/\\sqrt{2}\\)）。104 年給了 \\(\\phi R_n=(0.75)(0.6F_{EXX})(t)(L)\\)，<b>給的是喉厚 t，卻要你反算銲腳 w<\/b>；113 年給了最小銲腳尺寸表，同樣要你設計 \\(w\\)；93、96、108 年也都停在銲腳。<b>兩次以上在同一個缺口出題，不是巧合。<\/b>", "ok": [2018]}, {"g": "銲接", "lv": "must", "nm": "ASD 填角銲容許應力 Fw = 0.3 FEXX", "sh": "ASD Fw=0.3", "c": 7, "eq": "$$F_w=0.30\\,F_{EXX}\\quad(\\text{E70XX}:\\ 0.3\\times 4.9=1.47\\ \\mathrm{tf/cm^2})$$", "meta": "107 年是唯一給了值的一年（\\(f_a=90.5\\) N/mm²，直接寫在題目裡）。96 年 <code>SS-2007-1<\/code> 是 ASD 銲接設計，<b>只給銲材強度，那個 0.3 要自己補上<\/b>。順帶記住它與 LRFD 的關係：\\(0.75\\times0.6=0.45\\)，\\(0.45/1.5\\approx0.3\\)。94 年 <code>SS-2005-3<\/code>（箱形牛腿銲道群）同樣是 ASD、同樣沒給 0.3。", "ok": [2018]}, {"g": "銲接", "lv": "must", "nm": "銲腳尺寸上下限", "sh": "銲腳上下限", "c": 9, "eq": "$$w_{\\min}:\\ t\\le 6\\!\\to\\!3,\\ 6\\lt t\\le 12\\!\\to\\!5,\\ 12\\lt t\\le 19\\!\\to\\!6,\\ 19\\lt t\\le 38\\!\\to\\!8\\ (\\mathrm{mm})$$", "meta": "113 年<b>以圖片嵌入<\/b>印出這張最小尺寸表（文字抽取看不到，轉圖目視才發現）。除此之外 25 年再無第二次。而<b>最大尺寸規定從未印過<\/b>：沿板緣施銲時，板厚 \\(t\\le 6\\) mm 不大於 \\(t\\)，\\(t\\gt 6\\) mm 取 \\(w=t-1.5\\) mm（極限 §10.2.2）。104 年 <code>SS-2015-2<\/code>、107 年 <code>SS-2018-3<\/code>（反算所需銲腳）題解都要拿它檢核，當年沒印。", "ok": [2024]}, {"g": "銲接", "lv": "give", "nm": "縱向填角銲的剪力遲滯折減 U = 3L²/(3L²+w²)", "sh": "U=3L²式", "c": 0, "eq": "$$U=\\frac{3L^2}{3L^2+w^2}\\qquad(\\text{僅有縱向銲道、無橫向銲道時})$$", "meta": "113 年 <code>SS-2024-2<\/code> 考圓管縱向填角銲時完整印出。這是 AISC D3 的特例條款，25 年只出現這一次而且有給。<b>但要認得它的觸發條件<\/b>：只有縱向銲、沒有橫向銲，且 \\(L\\ge w\\)（\\(w\\) 是兩條銲道的橫向間距，不是銲腳）。（本單元題解沒有直接套用此式；113 年 SS-2024-2 印出但題解確認圓管不適用，改用 \\(U=1-\\bar x/L\\)。）"}, {"g": "銲接", "lv": "must", "nm": "填角銲有效長度與斷續銲構造規定", "sh": "有效長度", "c": 9, "eq": "$$L_{\\text{eff}}\\ge 4w\\ \\text{且}\\ \\ge 40\\ \\mathrm{mm}\\;;\\qquad L\\gt 100w\\ \\text{時需折減}\\;;\\qquad \\text{回銲長}\\ge 2w$$", "meta": "108 年 <code>SS-2019-4<\/code> 整題就是求斷續銲道長度 \\(L\\)，<b>算出來的值最後往往由這條下限控制而不是由強度控制<\/b>，考卷只給了 \\(\\phi 0.6F_{EXX}\\)。105 年（2016）第二題（U2-3）還專門考「回銲（end return）」的定義與適用時機 —— 那年整張零公式。", "ok": []}, {"g": "銲接", "lv": "must", "nm": "開槽銲（CJP / PJP）設計強度", "sh": "開槽銲", "c": 7, "eq": "$$\\text{CJP}:\\ \\phi R_n=0.90F_yA_{BM}\\ (\\text{與母材同強度})\\;;\\qquad \\text{PJP}:\\ \\phi=0.75\\ (\\text{剪})\\ /\\ 0.80\\ (\\text{垂直拉}),\\ 0.60F_{EXX}\\ (\\text{表 10.2-5})$$", "meta": "「全滲透銲與母材同強度，不必另行檢核銲道」這句話 <b>25 年沒有任何一年印過<\/b>。95 年 <code>SS-2006-5<\/code>（箱型柱 CJP）、98 年 <code>SS-2009-4<\/code>①（畫 Single V 與 Single Bevel 的差別）、112 年 <code>SS-2023-4<\/code>、113 年 <code>SS-2024-4<\/code>（CJP 的破壞模式）都要用到。", "ok": []}, {"g": "銲接", "lv": "must", "nm": "0.6 的來源（von Mises）與方向性折減", "sh": "0.6 來源", "c": 7, "eq": "$$\\tau_y=\\frac{F_y}{\\sqrt{3}}=0.577F_y\\approx 0.6F_y\\;;\\qquad \\text{規範忽略}\\ (1.0+0.5\\sin^{1.5}\\theta)\\ \\text{的方向增強}$$", "meta": "110 年 <code>SS-2021-2<\/code> <b>白紙黑字要求「請詳細說明式(1)中 <\/b>\\(0.6F_yA_{gv}\\)<b> 之 <\/b>\\(0.6F_y\\)<b> 所代表之意義」<\/b> —— 那一年印了塊剪式，卻沒印它為什麼是 0.6。112 年 <code>SS-2023-4<\/code>（銲接破壞形式）也需要這個概念來解釋銲喉為何比母材先破壞。這是純觀念題的送分點。", "ok": []}, {"g": "偏心接合", "lv": "must", "nm": "彈性向量法：直接剪力 + 扭矩剪力疊加", "sh": "向量法", "c": 10, "eq": "$$M=P\\,e\\;;\\quad R_V=\\frac{P}{n}\\;;\\quad R_M=\\frac{M\\,r_i}{I_p}\\;;\\quad R_{\\max}=\\sqrt{(R_{Vx}+R_{Mx})^2+(R_{Vy}+R_{My})^2}$$", "meta": "<b>91、93、94、106 四年、四題、合計 105 分，四次全部零公式。<\/b>91 年 <code>SS-2002-4<\/code>（偏心螺栓群 ASD）、93 年 <code>SS-2004-3<\/code>（托架填角銲 LRFD）、94 年 <code>SS-2005-3<\/code>（牛腿箱型斷面 ASD）、106 年 <code>SS-2017-4<\/code>（托架 LRFD）。考卷給的只有材料強度與螺栓／銲道容許值，方法本身完全靠自己。這是本單元 CP 值最高的背誦標的。", "ok": []}, {"g": "偏心接合", "lv": "must", "nm": "螺栓群極慣性矩 Ip", "sh": "螺栓群 Ip", "c": 10, "eq": "$$I_p=\\sum\\left(x_i^2+y_i^2\\right)\\qquad(\\text{座標以螺栓群形心為原點})$$", "meta": "91 年 <code>SS-2002-4<\/code> 考偏心螺栓群，沒給。注意兩件事：<b>①<\/b> 螺栓不等距或排列不對稱時，形心要先用 \\(\\bar{x}=\\sum x_i/n\\) 算過；<b>②<\/b> \\(I_p\\) 要含<b>全部<\/b> \\(n\\) 根螺栓，只算單邊是常見錯誤。93、106 年那兩題偏心接合是銲道群，用的是下一張卡。", "ok": []}, {"g": "偏心接合", "lv": "must", "nm": "銲縫群（線圖）極慣性矩", "sh": "銲縫群 Ip", "c": 8, "eq": "$$I_p=\\sum\\left(I_x+I_y\\right)\\;;\\quad \\text{水平段}\\ \\frac{b^3}{12}+b\\bar{y}^2\\;;\\quad \\text{垂直段}\\ \\frac{d^3}{12}+d\\bar{x}^2$$", "meta": "107 年是唯一「幫你算好」的一年（直接給銲喉斷面模數 \\(S_w=212.9\\) cm³）。93 年 <code>SS-2004-3<\/code>、106 年 <code>SS-2017-4<\/code> 都要你自己建線圖。關鍵觀念：<b>把銲道當成寬度 1 的線<\/b>，所以 \\(I_p\\) 的單位是 cm³ 不是 cm⁴，最後再乘有效喉厚 \\(0.707w\\) 換回力。", "ok": [2018]}, {"g": "偏心接合", "lv": "must", "nm": "銲縫群形心（長度加權）", "sh": "銲縫形心", "c": 10, "eq": "$$\\bar{x}=\\frac{\\sum L_i x_i}{\\sum L_i}\\;,\\qquad \\bar{y}=\\frac{\\sum L_i y_i}{\\sum L_i}$$", "meta": "C 形、L 形銲道的形心不在幾何中心，而偏心距 \\(e\\) 是「外力作用線到<b>形心<\/b>的距離」—— 形心算錯，後面全錯。93 年 <code>SS-2004-3<\/code>、96 年 <code>SS-2007-1<\/code>（角鋼形心）、106 年 <code>SS-2017-4<\/code> 的 L 形銲道都卡在這一步。是<b>長度<\/b>加權不是面積加權。", "ok": []}, {"g": "偏心接合", "lv": "must", "nm": "控制點的判斷規則（不一定是最遠點）", "sh": "控制點", "c": 10, "eq": "$$\\text{控制點}=\\arg\\max_i\\left|\\vec{R}_V+\\vec{R}_{M,i}\\right|\\ne \\arg\\max_i r_i$$", "meta": "沒有數學符號的部分才是扣分主因：\\(R_M\\) 與 \\(r_i\\) 成正比，但方向垂直於 \\(r_i\\)；<b>只有當 <\/b>\\(R_M\\)<b> 與 <\/b>\\(R_V\\)<b> 方向夾角小時合力才最大<\/b>。<code>SS-2002-4<\/code>、<code>SS-2004-3<\/code>、<code>SS-2017-4<\/code> 三題都要你指出哪一根螺栓／哪一點是臨界，三次都沒給規則。實務上要把 2～3 個候選點都算過再比。", "ok": []}, {"g": "梁柱接頭", "lv": "must", "nm": "翼板力偶與腹板分擔彎矩", "sh": "翼板力偶", "c": 11, "eq": "$$M=M_f+M_w\\;;\\qquad F_f=\\frac{M_f}{d-t_f}\\;;\\qquad \\frac{M_f}{M_w}=\\frac{I_f}{I_w}$$", "meta": "107 年 <code>SS-2018-3<\/code> 把 \\(M_f=124.5\\) kNm 與 \\(M_w=25.5\\) kNm <b>直接分好給你<\/b>，但「怎麼分」與翼板那一半的 \\(F_f=M_f/(d-t_f)\\) 都沒給 —— 而翼板銲道通常是配分較重的一半。95 年 <code>SS-2006-5<\/code> 要說明翼板以力偶 \\(M=T\\times d\\) 傳彎矩，109 年 <code>SS-2020-4<\/code> 的四鈑續接要自己判斷分工（主答：翼板鈑承擔 \\(M\\)、腹板鈑承擔 \\(V\\) 與偏心 \\(V\\cdot e\\)；另一派用 \\(I_w/I_x\\) 分給腹板，但所需螺栓過不了腹板承壓），兩年都沒給。", "ok": [2018]}, {"g": "梁柱接頭", "lv": "must", "nm": "銲道組合應力檢核", "sh": "組合應力", "c": 11, "eq": "$$f_r=\\sqrt{f_x^2+f_y^2+f_z^2}\\le F_w\\quad(\\text{ASD})\\;;\\qquad \\text{或}\\ \\sqrt{\\sigma^2+3\\tau^2}\\le F_w$$", "meta": "94 年 <code>SS-2005-3<\/code>、106 年 <code>SS-2017-4<\/code>、107 年 <code>SS-2018-3<\/code> 三題都要把「直接剪力 + 彎矩拉應力」或「垂直 + 水平分量」合成後再比對容許值。<b>三次都沒給合成方式。<\/b>台灣規範採<b>向量平方和開根<\/b>（不分正應力剪應力），這一點常被 von Mises 的寫法混淆。", "ok": []}, {"g": "梁柱接頭", "lv": "must", "nm": "節點域（Panel Zone）腹板最小厚度", "sh": "節點域 tz", "c": 11, "eq": "$$t_z\\ge\\frac{d_z+w_z}{90}\\qquad(d_z:\\ \\text{梁深},\\ w_z:\\ \\text{柱深})$$", "meta": "本單元是 95 年 <code>SS-2006-5<\/code> 問連續板的功能與缺少連續板的破壞情形；98 年第二題（<code>SS-2009-2<\/code>，屬 U2-3）更是<b>直接問<\/b>「韌性抗彎矩構架 H 型梁柱腹板交會區的 \\(t_z\\) 應滿足何種最小厚度限制」。兩題都考到、考卷一次都沒印。順便記住節點域剪力需求 \\(V_u=\\sum M_{pb}/(d_b-t_f)-V_c\\)。", "ok": []}, {"g": "梁柱接頭", "lv": "half", "nm": "續接之最小接合強度規定", "sh": "續接 50%", "c": 11, "eq": "$$R_{\\text{接合}}\\ge 0.5\\,R_{\\text{構材}}\\quad(\\text{梁續接不得小於構材強度之一半})$$", "meta": "109 年 <code>SS-2020-4<\/code> 把這條規定<b>寫進題幹<\/b>（「規範規定：梁續接之接合強度不得小於梁桿件強度之一半」）—— 因為它是整題的設計依據，不給就沒法解。給不給看它是不是題目的必要條件；本單元其他續接題（93 年 <code>SS-2004-2<\/code>）的題解沒有用到這條。", "ok": [2020]}, {"g": "梁柱接頭", "lv": "must", "nm": "剪力流 q = VQ/I（蓋板銲道與斷續銲間距）", "sh": "剪力流 VQ/I", "c": 11, "eq": "$$q=\\frac{VQ}{I}\\;;\\qquad s=\\frac{2\\,\\phi R_{n,\\text{每段}}}{q}\\quad(\\text{雙側銲})$$", "meta": "108 年 <code>SS-2019-4<\/code>（H 型鋼上翼板加銲蓋板、斷續銲）<b>整題就是這一條<\/b>，而該年的參考公式只有一行「\\(\\phi 0.6F_{EXX}\\)，\\(\\phi=0.75\\)」。\\(Q\\) 是蓋板對中性軸的一次矩 \\(A_{\\text{蓋板}}\\bar{y}\\)、\\(I\\) 是<b>組合後<\/b>的慣性矩，兩個都要自己算 —— 這才是這題的真正難度。", "ok": []}, {"g": "梁柱接頭", "lv": "must", "nm": "耐震接頭：強柱弱梁與塑鉸外移", "sh": "強柱弱梁", "c": 11, "eq": "$$\\frac{\\sum Z_c(F_{yc}-P_{uc}/A_g)}{\\sum Z_bF_{yb}}\\ge 1.25\\;;\\qquad \\text{RBS}\\ \\text{削弱}\\ \\ 0.5b_f\\!\\le\\! a\\!\\le\\!0.75b_f,\\ 0.65d\\!\\le\\! b\\!\\le\\!0.85d$$", "meta": "109 年 <code>SS-2020-1<\/code>（補強式 vs 削弱式接頭的力學原理）、101 年 <code>SS-2012-2<\/code>（塑鉸區側撐）、113 年 <code>SS-2024-4<\/code>（梁柱接頭潛在破壞模式）三次考到，<b>零次給任何數字<\/b>。要能講出 Northridge 之後的兩條路：把接頭補強（蓋板、肋板）或把梁削弱（RBS 犬骨），目的都是<b>讓塑鉸離開銲道熱影響區<\/b>。", "ok": []}, {"g": "構造施工", "lv": "must", "nm": "塑性轉角需求（SMRF 0.03 rad）", "sh": "塑性轉角", "c": 12, "eq": "$$\\theta_p\\ge 0.03\\ \\mathrm{rad}\\ (\\text{韌性抗彎矩構架，規範 13.6.1})\\;;\\qquad \\text{以反復載重試驗彎矩強度 }90\\%\\text{ 對應之轉角為準}$$", "meta": "101 年 <code>SS-2012-2<\/code>① 直接問「韌性抗彎矩構架接頭所需的塑性轉角需求規定」。純記憶題，考卷不可能給。本國規範 13.6.1：\\(\\theta_p\\) 取 0.03 弧度（或非線性動力分析最大值加 0.005、或 \\(1.1(R-1)\\theta_E\\)），以試驗中彎矩強度 90% 對應之最大轉角驗證；AISC 341 的 0.04 rad 與 \\(0.8M_p\\) 是美國寫法，不要混答。同一題②還要畫塑鉸區側撐：上下翼板都撐，間距 \\(L_b\\le 170r_y/F_y\\)（13.6.7），側撐強度 \\(\\ge 2\\%\\,F_yb_ft_f\\)。", "ok": []}, {"g": "構造施工", "lv": "must", "nm": "箱型柱鋼板厚度與 SN 鋼材等級規定", "sh": "SN 鋼材", "c": 12, "eq": "$$t\\ge 40\\ \\mathrm{mm}\\ \\Rightarrow\\ \\text{須用 SN400C / SN490C}\\ (\\text{含板厚方向}\\ Z\\ \\text{向性能})$$", "meta": "98 年第二題（<code>SS-2009-2<\/code>，屬 U2-3）直接問「箱型鋼柱之鋼板厚度大於或等於多少 mm 時應使用 SN400C／SN490C」，113 年 <code>SS-2024-4<\/code> 問層狀撕裂（lamellar tearing）的預防 —— 兩題同一個知識點的兩面。C 級的關鍵是<b>板厚方向斷面縮率 <\/b>\\(\\ge 25\\%\\)，用來抵抗層狀撕裂。105 年第五題（U2-2）還考過 SN490B 與 SN490C 的降伏比規定（\\(\\le 80\\%\\)）與 Charpy 值。", "ok": []}, {"g": "構造施工", "lv": "must", "nm": "工地銲接環境限制", "sh": "工地環境", "c": 12, "eq": "$$\\begin{array}{c}\\text{雨中嚴禁施銲；表面受潮且相對溼度}\\gt 85\\%\\ \\Rightarrow\\ \\text{先烘乾除溼}\\\\ \\text{氣體遮護銲（GMAW/GTAW/EGW/FCAW-G）風速}\\gt 2\\ \\mathrm{m/s}\\ \\Rightarrow\\ \\text{須設防風設施}\\end{array}$$", "meta": "95 年 <code>SS-2006-2<\/code>④ 直接問「在何種相對溼度與多大風速之下不得進行工地現場銲接」—— 而那一年整張考卷零公式。另外 91 年第一題（U1-2 兼 U2-3）也考過「銲條與銲藥要保持乾燥的原因」（防止氫氣進入銲道造成氫致裂縫 / 冷裂）。這類數字沒有任何推導可言，只能記。<br><b>勘誤（2026-12-21）<\/b>：舊版此卡寫「相對溼度 &gt; 90%、風速 &gt; 5 m/s（氣體遮護 2 m/s）」，依使用者對照施工規範原文更正為 85%／氣體遮護銲 2 m/s；5 m/s 無規範依據，10 m/s 是公共工程綱要規範對掩弧銲（SAW）的值。", "ok": []}, {"g": "構造施工", "lv": "must", "nm": "銲接方法縮寫（SMAW / SAW / FCAW / ESW）", "sh": "銲法縮寫", "c": 12, "eq": "$$\\text{SMAW 被覆電弧}\\;;\\ \\text{SAW 潛弧}\\;;\\ \\text{FCAW 包藥銲線}\\;;\\ \\text{ESW 電熱熔渣}$$", "meta": "95 年問 FCAW 全名與中譯、98 年問 SAW、113 年 <code>SS-2024-4<\/code> 考電熱熔渣銲（ESW）在箱型柱隔板的應用與其<b>高輸入熱造成 HAZ 粗晶脆化<\/b>的問題。三年三次，全是送分或全失分。記各自的適用位置：SAW 工廠平銲長銲道、FCAW 工地全位置、ESW 厚板垂直一次成型。", "ok": []}, {"g": "構造施工", "lv": "must", "nm": "NDT 方法與瑕疵的對應", "sh": "NDT 對應", "c": 12, "eq": "$$\\text{VT 外觀}\\;;\\ \\text{PT 表面開口}\\;;\\ \\text{MT 表面／近表面}\\;;\\ \\text{RT 內部體積型}\\;;\\ \\text{UT 內部面狀型（裂縫、未熔合）}$$", "meta": "本單元是 98 年 <code>SS-2009-4<\/code> 問 UT 全名、113 年 <code>SS-2024-4<\/code> 問檢測方式；U2-3 另外考了兩次：110 年 <code>SS-2021-1<\/code> 給四種瑕疵要你各配一種檢測法（25 分整題）、111 年 <code>SS-2022-3<\/code> 問韌性抗彎鋼構架的重要銲接部位與所需 NDT。<b>跨兩單元四年四次，全部零提示。<\/b>關鍵判斷：<b>面狀（裂縫、未熔合、層狀撕裂）用 UT，體積狀（氣孔、夾渣）用 RT<\/b> —— 這一句能答對這四題的一大半。", "ok": []}], "clusters": {"B": {"icon": "🔩", "name": "螺栓與接合端極限狀態", "desc": "螺栓剪力／承壓、摩阻型、淨斷面斷裂、剪力遲滯 U、塊狀剪力、續接鈑設計", "color": "#f57c00"}, "E": {"icon": "🌀", "name": "偏心接合（彈性向量法）", "desc": "銲道／螺栓群形心、極慣性矩 J、扭矩分量向量疊加、托架與牛腿", "color": "#8e24aa"}, "W": {"icon": "🔥", "name": "銲接強度與剪力流", "desc": "填角銲喉厚 0.707、銲道容許應力、斷續銲、水平剪力流 VQ/I", "color": "#c62828"}, "J": {"icon": "🏗️", "name": "梁柱接頭與耐震細部", "desc": "連續板、節點域、CJP 銲、RBS 削弱式／蓋板補強式、塑鉸區側撐", "color": "#1565c0"}, "Q": {"icon": "📘", "name": "機制／破壞模式／施工概念", "desc": "預拉力與夾緊力、摩阻 vs 承壓、銲接破壞形式、HAZ、NDT、工地銲接限制", "color": "#2e7d32"}}, "MXR": {"2002": "ASD 螺栓容許應力全表＋三條 \\(F_p\\) 承壓式；<b>偏心彈性向量法整套未給<\/b>", "2003": "給法最慷慨的一年：\\(A_e=UA_n\\)、U 表、承壓全套分支、\\(\\phi_t\\) 兩值、拉剪互制", "2004": "給規範表 10.2.5 銲接設計強度；托架偏心銲一條方法都沒有", "2005": "給 U 表與 \\(2.4dtF_u\\)；ASD 銲道容許應力與偏心法皆缺", "2006": "<b>整張零公式<\/b>，而該年兩題都是 U1-4（螺栓施工＋梁柱接頭）", "2007": "題目內文給 \\(U=0.85\\) 與銲材 \\(F_u=4.9\\)；第三頁公式集<b>全是梁柱與挫屈<\/b>", "2008": "參考公式最齊的一年之一，但<b>沒有一條與接合有關<\/b>", "2009": "<b>零公式<\/b>；整題五小問全是構造與施工規定的數字", "2010": "參考公式集僅柱與梁", "2011": "參考公式集僅柱、梁、穩定", "2012": "給 \\(R_n=1.2L_ctF_u\\le2.4dtF_u\\) 與螺栓標稱剪力 330 MPa；<b>\\(\\phi\\)、剪力板降伏／斷裂、塊剪皆無<\/b>", "2013": "對位圖與萊梅厥公式（皆為影像頁）", "2014": "僅 \\(C_b\\) 與 P-M 互制式", "2015": "接合公式最完整的一年：U 表、\\(T_{ds}\\) 兩式、塊剪雙式、填角銲 —— <b>但喉厚 \\(0.707w\\) 沒給卻要你求 \\(w\\)<\/b>", "2016": "考回銲（end return）觀念，整張零公式", "2017": "給 \\(\\phi 0.6F_{EXX}\\)、\\(\\phi=0.75\\) 與有效喉厚 10 mm（繞過 0.707）；偏心法未給", "2018": "把 \\(S_w\\)、\\(\\tau_{w1}\\)、\\(f_a=90.5\\) 全算好；<b>但彎矩怎麼分成翼板／腹板沒給<\/b>", "2019": "僅一行「\\(\\phi 0.6F_{EXX}\\)，\\(\\phi=0.75\\)」；剪力流 \\(VQ/I\\) 與斷續銲構造規定皆無", "2020": "題內給 \\(F_{va}=2.8\\) 與續接強度規定；第 3 頁參考資料<b>全是柱與梁柱<\/b>", "2021": "塊剪雙式印兩次（題內＋參考區）並寫明 \\(\\phi=0.75\\)；卻要你解釋 \\(0.6F_y\\) 的意義", "2022": "插銷接合三式（\\(F_u(2tb_e)\\)、\\(0.6F_uA_{sf}\\)、\\(1.8F_yA_{pb}\\)）為冷門特例，全斷面降伏那條反而沒給", "2023": "<b>U1-4 零公式<\/b>（申論題：銲接接合的破壞形式）", "2024": "給 \\(U=1-\\bar{x}/L\\)、\\(\\bar{x}=D/\\pi\\)、\\(U=3L^2/(3L^2+w^2)\\) 與<b>最小銲腳尺寸表（圖片嵌入）<\/b>；銲道強度式全無", "2025": "<b>整張考卷零參考公式<\/b>", "2026": "第一題（副）螺栓接合拉力桿件：<b>零公式<\/b>——孔徑、U、\\(\\phi_t\\)、塊狀撕裂、螺栓間距規定全沒給；同卷只印寬厚比與 LTB／\\(B_1\\) 公式（第二、三題），與接合無關"}, "mxCols": ["\\(A_n\\) · \\(U\\) · \\(A_e\\)", "\\(T_n\\) 兩式", "塊剪雙式", "極限狀態清單", "螺栓剪力", "螺栓承壓", "摩阻 · 預拉力", "銲道強度", "喉厚 \\(0.707w\\) · 銲線斷面", "銲腳 · 銲長", "偏心向量法", "梁柱接頭", "構造 · 施工"], "base": [], "baseShort": "", "mxNote": "", "refAreaYears": 21, "NY": 25, "giveCol": false};
+/* 講義進度的唯一讀寫處：併入各科 study/assets/lecture.js（add_material_links.py），也嵌進起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_lec_v1」＝{v:1, u:{單元:{s,p,t}}, q:{單元:{自測代碼:{g,t}}}, x:{題號:{g,t}}}
+   u 上次讀到：s 節 id、p 全頁百分比；q 自我檢測：g 1 卡住 2 講得出來；x 精選題：g 1 卡關 2 寫對；t 最後更新（分）。
+   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。 */
+var LC=(function(){
+var K='ew_lec_v1',B=36;
+function now(){return Math.floor(Date.now()/6e4)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;['u','q','x'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function set(m,k,g){if(g)m[k]={g:g,t:now()};else delete m[k]}
+function pos(u,s,p){var o=load();if(s===undefined)return o.u[u]||null;o.u[u]={s:s,p:p,t:now()};put(o)}
+function q(u,k,g){var o=load(),m=o.q[u]||(o.q[u]={});if(g===undefined)return m[k]?m[k].g:0;set(m,k,g);put(o)}
+function x(id,g){var o=load();if(g===undefined)return o.x[id]?o.x[id].g:0;set(o.x,id,g);put(o)}
+/* 單元小計。keys 自測代碼、ids 精選題號 */
+function stat(u,keys,ids){var o=load(),m=o.q[u]||{},r={pos:o.u[u]||null,qn:keys.length,qok:0,qbad:0,xn:ids.length,xok:0,xbad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)r.qok++;else r.qbad++}});
+  ids.forEach(function(i){if(o.x[i]){if(o.x[i].g===2)r.xok++;else r.xbad++}});return r}
+function clear(u,ids){var o=load();delete o.u[u];delete o.q[u];ids.forEach(function(i){delete o.x[i]});put(o)}
+/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[],n36=function(v){return (v||0).toString(B)};
+  Object.keys(o.u).sort().forEach(function(u){var r=o.u[u];a.push(['u',u,r.s,n36(r.p),n36(r.t)].join('.'))});
+  Object.keys(o.q).sort().forEach(function(u){Object.keys(o.q[u]).forEach(function(k){var r=o.q[u][k];a.push(['q',u,k,n36(r.g),n36(r.t)].join('.'))})});
+  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].join('.'))});
+  return {code:['EWLC1'].concat(a,n36(a.length)).join('|'),n:a.length}}
+/* 匯入是合併：同一項留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),bad={err:'進度碼不完整或被改過，沒有匯入'},got=[];
+  if(p[0]==='EWFC2')return {err:'這是閃卡的進度碼，請到閃卡頁匯入'};
+  if(p.length<2||p[0]!=='EWLC1')return {err:'這不是講義進度碼（開頭應為 EWLC1）'};
+  for(var i=1;i<p.length-1;i++){
+    var m=/^u\.([A-Z]{2}-U\d+-\d+)\.(s\d+[a-z]?)\.([0-9a-z]{1,2})\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['u',m[1],{s:m[2],p:Math.min(100,parseInt(m[3],B)),t:parseInt(m[4],B)}]);continue}
+    m=/^q\.([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['q',m[2],{g:+m[3],t:parseInt(m[4],B)},m[1]]);continue}
+    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return bad;
+    got.push(['x',m[1],{g:+m[2],t:parseInt(m[3],B)}]);
+  }
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=r[0]==='q'?(o.q[r[3]]||(o.q[r[3]]={})):o[r[0]];if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+})();
+/* 單元總覽公式默寫紀錄的唯一讀寫處：嵌進單元總覽（build_unit_page.py）與起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_un_v1」＝{v:1, f:{單元:{公式代碼:{g,t}}}}：g 1 寫錯待重背 2 默寫正確；t 最後更新（分）。
+   公式代碼由公式名稱算出（study_links.formula_id）。考題打卡不在這裡：與講義共用 ew_lec_v1（lecture_store.js 的 LC.x），同一題只有一份紀錄。 */
+var UN=(function(){
+var K='ew_un_v1',B=36;
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;if(!o.f||typeof o.f!=='object')o.f={};return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function f(u,k,g){var o=load(),m=o.f[u]||(o.f[u]={});if(g===undefined)return m[k]?m[k].g:0;
+  if(g)m[k]={g:g,t:Math.floor(Date.now()/6e4)};else delete m[k];put(o)}
+function stat(u,keys){var m=load().f[u]||{},s={n:keys.length,ok:0,bad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)s.ok++;else s.bad++}});return s}
+/* 進度碼：EWUN1|單元.代碼.g.時間|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[];
+  Object.keys(o.f).sort().forEach(function(u){Object.keys(o.f[u]).forEach(function(k){var r=o.f[u][k];a.push([u,k,r.g,(r.t||0).toString(B)].join('.'))})});
+  return {code:['EWUN1'].concat(a,a.length.toString(B)).join('|'),n:a.length}}
+/* 匯入是合併：同一條留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),got=[];
+  if(p.length<2||p[0]!=='EWUN1')return {err:'這不是單元總覽進度碼（開頭應為 EWUN1）'};
+  for(var i=1;i<p.length-1;i++){var m=/^([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};got.push([m[1],m[2],{g:+m[3],t:parseInt(m[4],B)}])}
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=o.f[r[0]]||(o.f[r[0]]={});if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {f:f,stat:stat,dump:dump,restore:restore};
+})();
+</script>
+<script>
+const UNIT="SS-U1-4", D={"Q": [{"id": "SS-2002-4", "cl": "E", "sum": "偏心螺栓群彈性向量法檢核（3:4 斜向載重、承壓型 A325X）", "ty": "計算", "f": [7, 8, 11, 21, 22, 25], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2003-3", "cl": "B", "sum": "雙角鋼—WT 雙剪螺栓數量；WT—柱 8 栓拉剪互制", "ty": "計算", "f": [0, 2, 6, 7, 8, 12], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2004-2", "cl": "B", "sum": "拉力構材續接：摩阻型螺栓數與連接板設計（內連接板寬度限制 M20）", "ty": "計算", "f": [2, 7, 8, 9, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2004-3", "cl": "E", "sum": "托架角形（┌、└）填角銲群偏心（1:1 斜向 Pu 朝柱）", "ty": "計算", "f": [13, 14, 21, 23, 24, 25, 27], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2005-3", "cl": "E", "sum": "箱形牛腿銲道群（上翼板＋腹板、下翼板無銲）ASD 求 P：彎矩＋剪力＋扭矩合成", "ty": "計算", "f": [14, 15, 21, 27], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2006-2", "cl": "Q", "sum": "預拉力意義、塊狀剪力、FCAW 與工地銲接限制", "ty": "說明", "f": [5, 9, 10, 34, 35], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2006-5", "cl": "J", "sum": "箱型柱—H 梁抗彎接頭細部與連續板功能", "ty": "繪圖", "f": [19, 26, 28], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2007-1", "cl": "E", "sum": "不等肢角鋼平衡銲道設計 a、b（含 U 值折減）", "ty": "計算", "f": [2, 14, 15, 24], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2009-4", "cl": "Q", "sum": "開槽銲型式、SAW／UT 名詞、螺栓間距與預拉力", "ty": "說明", "f": [10, 11, 19, 35, 36], "pri": 1, "secCat": "", "ver": 0, "video": [["銲接與高拉力螺栓", "https://youtu.be/kKQWCGDvgyg"]], "pr": "", "dm": "概念題"}, {"id": "SS-2012-4", "cl": "B", "sum": "梁柱接頭剪力板：板厚、螺栓數與配置設計", "ty": "計算", "f": [5, 6, 7, 8, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2017-2", "cl": "Q", "sum": "摩阻型螺栓剪力傳遞機制與極限狀態定義", "ty": "說明", "f": [9, 10], "pri": 1, "secCat": "", "ver": 0, "video": [["摩阻型螺栓接合", "https://youtu.be/gAAvoECp0fk"]], "pr": "practice/SS-2017-2-practice.pdf", "dm": "概念題"}, {"id": "SS-2017-4", "cl": "E", "sum": "偏心填角銲托架反求可承受最大 Pu", "ty": "計算", "f": [13, 21, 23, 24, 25, 27], "pri": 1, "secCat": "", "ver": 0, "video": [["偏心U形銲縫群", "https://youtu.be/5jZRoS3V70k"]], "pr": "practice/SS-2017-4-practice.pdf", "dm": "LRFD"}, {"id": "SS-2018-3", "cl": "W", "sum": "箱型柱—H 梁接頭銲道尺寸 ASD 檢核（翼／腹分擔）", "ty": "計算", "f": [14, 15, 16, 26, 27], "pri": 1, "secCat": "", "ver": 0, "video": [["箱型柱-H梁接頭填角銲檢核", "https://youtu.be/H4yjoRyUW-4"]], "pr": "practice/SS-2018-3-practice.pdf", "dm": "ASD"}, {"id": "SS-2019-4", "cl": "W", "sum": "蓋板斷續銲：由剪力流求所需銲道長度", "ty": "計算", "f": [13, 14, 18, 30], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2020-4", "cl": "B", "sum": "梁腹板四鈑續接：螺栓尺寸與續接鈑厚設計", "ty": "計算", "f": [7, 8, 11, 26, 29], "pri": 1, "secCat": "", "ver": 0, "video": [["梁腹板續接", "https://youtu.be/ozO-ofntGrE"]], "pr": "practice/SS-2020-4-practice.pdf", "dm": "ASD"}, {"id": "SS-2021-2", "cl": "B", "sum": "填角銲疊接拉力斷裂／塊狀剪力與 0.6Fy 意義", "ty": "說明", "f": [5, 6, 20], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2021-4", "cl": "Q", "sum": "摩阻型螺栓可否與銲接共同分擔載重", "ty": "說明", "f": [9], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2023-4", "cl": "Q", "sum": "銲接接合的破壞形式（銲道／母材／HAZ）", "ty": "說明", "f": [19, 20, 36], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2024-4", "cl": "J", "sum": "梁柱接頭三種銲接的破壞模式與檢測要求", "ty": "說明", "f": [19, 31, 33, 35, 36], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2003-1", "cl": "B", "sum": "塊狀剪力撕裂說明（五小題之一）", "ty": "說明", "f": [5], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2005-1", "cl": "B", "sum": "等肢角鋼螺栓接合：U 值、淨斷面、塊狀剪力", "ty": "計算", "f": [0, 2, 4, 5, 6, 7, 8], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [["單角鋼拉力桿件", "https://youtu.be/ybm1gNFO_s0"]], "pr": "practice/SS-2005-1-practice.pdf", "dm": "LRFD"}, {"id": "SS-2012-2", "cl": "J", "sum": "韌性構架接頭塑性轉角需求與塑鉸區側撐", "ty": "說明", "f": [31, 32], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2015-2", "cl": "B", "sum": "雙槽鋼填角銲接合的剪力遲滯與塊狀剪力", "ty": "計算", "f": [0, 2, 3, 4, 5, 6, 13, 14, 16], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [["雙槽鋼拉力桿與填角銲", "https://youtu.be/HNwcaz3QKKU"]], "pr": "practice/SS-2015-2-practice.pdf", "dm": "LRFD"}, {"id": "SS-2020-1", "cl": "J", "sum": "補強式與削弱式（RBS）接頭的力學原理", "ty": "說明", "f": [31], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2022-2", "cl": "B", "sum": "插銷鉸接板的有效淨面積、剪力斷裂與承壓", "ty": "計算", "f": [2], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "ASD"}, {"id": "SS-2024-2", "cl": "B", "sum": "圓管 HSS 縱向填角銲的剪力遲滯 U 與銲道設計", "ty": "計算", "f": [1, 2, 6, 13, 14, 16], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}, {"id": "SS-2009-2", "cl": "J", "sum": "節點域腹板厚度、厚板 SN-C 鋼材與 EBF 加勁條", "ty": "說明", "f": [28, 33], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2014-2", "cl": "J", "sum": "SN490B 與 A572 Gr.50 差異及對梁柱接頭行為的影響", "ty": "說明", "f": [33], "pri": 0, "secCat": "U2-2 鋼結構材料特性", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2016-2", "cl": "W", "sum": "回銲（end return）的定義與適用／不適用時機（填角銲端部細節）", "ty": "說明", "f": [18], "pri": 0, "secCat": "U2-3 設計規範對施工之要求", "ver": 0, "video": [["回銲(繞角銲)", "https://youtu.be/Mp3TA-kSXT4"]], "pr": "practice/SS-2016-2-practice.pdf", "dm": "概念題"}, {"id": "SS-2026-1", "cl": "B", "sum": "（副考點，主 U1-1）M20 螺栓接合 H 型鋼拉力桿件：孔徑 23 mm、U＝0.90、全斷面降伏／淨斷面斷裂／四條邊緣板條塊狀撕裂三項取小", "ty": "計算", "f": [0, 2, 4, 5, 6], "pri": 0, "secCat": "U1-1 拉力及壓力桿件", "ver": 0, "video": [], "pr": "", "dm": "LRFD"}], "F": [{"g": "拉力接合端", "lv": "half", "nm": "U 值替代表（0.90 / 0.85 / 0.75）", "sh": "U 替代表", "c": 0, "eq": "$$A_e=U\\,A_n\\;;\\qquad U=0.90\\,/\\,0.85\\,/\\,0.75\\ (\\text{依斷面與每行螺栓數})$$", "meta": "92、94、104 年把整段條文原文印出（含「翼板寬與深比不小於 2/3」「每行不少於 3 根」的判定條件）；96 年直接在題目內文寫 <b>U = 0.85<\/b>。115 年以前四次全給；<b>115 年 <code>SS-2026-1<\/code>（副考點）第一次考了沒給<\/b>——\\(U=0.90\\) 的數字與條件都要自己寫，本卡由「通常會給」降為「別賭」（與 U1-1 同一張卡的等級一致）。要背的是<b>怎麼對號入座<\/b>，不是數字。", "ok": [2003, 2005, 2007, 2015], "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "6fbbb9a0"}, {"g": "拉力接合端", "lv": "half", "nm": "U = 1 − x̄/L 定義式與 x̄ 的取法", "sh": "U=1−x̄/L", "c": 0, "eq": "$$U=1-\\frac{\\bar{x}}{L}\\le 1.0\\;;\\qquad \\bar{x}=\\text{接合面到斷面形心的垂直距離}$$", "meta": "<b>25 年只有 113 年（2024）印過這條定義式<\/b>，而且連 \\(\\bar{x}=D/\\pi\\)（半圓管形心）都一併給了。其餘年份只給表值 —— 問題是表值涵蓋不到的斷面（113 年圓管、96 年不等肢角鋼 <code>SS-2007-1<\/code>）就非用定義式不可。式子只有一行，直接背。", "ok": [2024], "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "8ce426d2"}, {"g": "拉力接合端", "lv": "must", "nm": "全斷面降伏與淨斷面斷裂兩式", "sh": "Tn 兩式", "c": 1, "eq": "$$\\phi_t T_n=0.90\\,F_yA_g \\qquad ; \\qquad \\phi_t T_n=0.75\\,F_uA_e$$", "meta": "92 年（\\(P_n=F_yA_g,\\phi_t=0.9\\)／\\(P_n=F_uA_e,\\phi_t=0.75\\)）與 104 年（\\(T_{ds}\\) 兩式）有給。但 94 年 <code>SS-2005-1<\/code> 叫你算 \\(\\phi P_n\\)、113 年 <code>SS-2024-2<\/code> 叫你算 \\(\\phi_tT_n\\)、111 年 <code>SS-2022-2<\/code> 明寫「除受拉全斷面降伏，亦應考慮下列極限狀態」<b>卻只給後面那幾條<\/b> —— 三次考了沒給。\\(\\phi\\) 一個 0.9 一個 0.75，寫反就整題錯。115 年 <code>SS-2026-1<\/code>（副考點）題目寫「試計算設計強度 \\(\\phi_tT_n\\)」，兩式同樣沒給。", "ok": [2003, 2015], "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "75be16f0"}, {"g": "拉力接合端", "lv": "half", "nm": "交錯螺栓孔淨寬（s²/4g 修正）", "sh": "s²/4g", "c": 0, "eq": "$$w_n=w_g-\\sum d_h+\\sum \\frac{s^2}{4g}$$", "meta": "只有 104 年印過。U1-4 的螺栓題多半是單列或矩形排列用不到，但一旦出現交錯（zig-zag）配置就必須自己寫 —— 而且要記得<b>每一段斜線各加一次<\/b> \\(s^2/4g\\)，並取所有可能破壞路徑的最小淨寬。", "ok": [2015], "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "8fea25ea"}, {"g": "拉力接合端", "lv": "half", "nm": "計算用孔徑 = 螺栓直徑 + 3 mm", "sh": "孔徑 +3mm", "c": 0, "eq": "$$d_h=d_b+3\\ \\text{mm}\\quad(\\text{標準孔}\\ d_b+1.5\\ \\text{mm}\\ \\text{再加}\\ 1.5\\ \\text{mm})$$", "meta": "92 年寫「計算時必須扣除之螺栓孔徑為 22 mm」（\\(d_b=19\\)）、94 年寫「螺栓孔直徑為 23.5 mm」、113 年寫「半圓孔徑 = 22 mm」—— <b>三次都是直接給數字，不是給規則<\/b>。104 年 <code>SS-2015-2<\/code> 只說「直徑 2.5 cm 的 A325」，孔徑要自己補。式子一行，別省。115 年 <code>SS-2026-1<\/code>（副考點）只寫「M20 螺栓」，連數字都沒給——第一次真的要用這條規則（標稱孔徑 21.5＋1.5＝23 mm）。", "ok": [2003, 2005, 2024], "tb": ["textbook-SS-U1-4-calc.html#ch2", "教科書第 2 章"], "k": "e4e8f756", "fc": ["flashcards-SS-U1-4-calc.html#c=b040a59d,69cddd6e,f9e44bea,09df6bd5,e8e17c62", 5]}, {"g": "拉力接合端", "lv": "must", "nm": "塊狀剪力雙式與 φ = 0.75", "sh": "塊狀剪力", "c": 2, "eq": "$$\\phi R_n=\\phi\\left[0.6F_uA_{nv}+F_uA_{nt}\\right]\\ \\ \\text{或}\\ \\ \\phi\\left[0.6F_yA_{gv}+F_uA_{nt}\\right]\\;,\\quad \\text{擇一且}\\le\\phi\\left[0.6F_uA_{nv}+F_uA_{nt}\\right]$$", "meta": "104、110 年有給（110 年連 \\(\\phi=0.75\\) 都寫出來）。但 92 年 <code>SS-2003-1<\/code>①、94 年 <code>SS-2005-1<\/code>、95 年 <code>SS-2006-2<\/code>②、101 年 <code>SS-2012-4<\/code> 、115 年 <code>SS-2026-1<\/code>（副考點）都用到卻沒給。注意兩式是<b>擇一取小<\/b>不是取大；台灣版沒有 AISC 的 \\(U_{bs}\\)（不對稱塊體取 0.5），題目若引 AISC 要自己補。", "ok": [2015, 2021], "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "5d8fb2d4"}, {"g": "拉力接合端", "lv": "must", "nm": "極限狀態清單與取小值（流程骨架）", "sh": "極限狀態清單", "c": 3, "eq": "$$\\phi R_n=\\min\\{\\text{螺栓剪斷},\\ \\text{孔壁承壓},\\ \\phi_tF_uA_e,\\ \\phi_tF_yA_g,\\ \\text{塊狀剪力}\\}$$", "meta": "沒有數學符號，卻是配分最重的一項。<b>25 年一次都沒印過。<\/b>113 年 <code>SS-2024-2<\/code>(1) 明寫「請詳述可能之極限狀態種類」—— 直接測這份清單；94 年 <code>SS-2005-1<\/code>、104 年 <code>SS-2015-2<\/code> 也是漏一站就少一段分。銲接接合的版本是三站：銲喉剪斷 → 母材（銲道邊）剪斷 → 構材本體。115 年 <code>SS-2026-1<\/code>（副考點）題目只問 \\(\\phi_tT_n\\)，但端部塊狀撕裂（258.9 tf）才是最低的一站。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch1", "教科書第 1 章"], "k": "0d0fc326", "fc": ["flashcards-SS-U1-4-calc.html#c=719c8065,12e9e6e9", 2]}, {"g": "螺栓", "lv": "give", "nm": "承壓型螺栓剪力強度", "sh": "螺栓剪力", "c": 4, "eq": "$$\\phi R_n=0.75\\,F_{nv}A_b\\,m\\quad(F_{nv}:\\ \\text{A325-N}=3.36,\\ \\text{A325-X}=4.20\\ \\mathrm{tf/cm^2})$$", "meta": "91、93 年給 ASD 容許應力全表；92 年給 LRFD 標稱強度表含 \\(\\phi=0.75\\)；94 年題目內文給 4.2 tf/cm²、101 年給 330 MPa、109 年給 \\(F_{va}=2.8\\) tf/cm²（A490）。<b>六次全給<\/b>，沒有例外。要背的是判斷：螺紋在不在剪力平面（N 或 X）、單剪還是雙剪（\\(m\\)）。", "tb": ["textbook-SS-U1-4-calc.html#ch2", "教科書第 2 章"], "k": "e559d626", "fc": ["flashcards-SS-U1-4-calc.html#c=b040a59d,69cddd6e,f9e44bea,09df6bd5,e8e17c62", 5]}, {"g": "螺栓", "lv": "half", "nm": "螺栓孔承壓強度", "sh": "孔壁承壓", "c": 5, "eq": "$$R_n=1.2L_ctF_u\\le 2.4\\,d\\,t\\,F_u\\ (\\text{LRFD})\\;;\\qquad F_p=1.2F_u\\ (\\text{ASD})$$", "meta": "91 年給 ASD 三條 \\(F_p\\)（含長槽孔 1.0\\(F_u\\)、邊距不足 \\(LF_u/2d\\)）；92 年給 LRFD 全套分支；94 年給 \\(R_n=2.4dtF_u\\)；101 年給 \\(1.2L_ctF_u\\le2.4dtF_u\\)。本單元用到它的 <code>SS-2002-4<\/code>、<code>SS-2003-3<\/code>、<code>SS-2005-1<\/code>、<code>SS-2012-4<\/code> 當年都有印；93 年 <code>SS-2004-2<\/code>、109 年 <code>SS-2020-4<\/code> 當年沒印（\\(F_u\\) 也要自己假設），而且<b>梁腹板承壓<\/b>正是該題主答取法的決定因素：全部螺栓力壓在 14 mm 腹板上，不能除以剪力面數。記住上限 \\(2.4dtF_u\\) 這一條就能過大半。", "ok": [2002, 2003, 2005, 2012], "tb": ["textbook-SS-U1-4-calc.html#ch2", "教科書第 2 章"], "k": "aa967de4", "fc": ["flashcards-SS-U1-4-calc.html#c=b040a59d,69cddd6e,f9e44bea,09df6bd5,e8e17c62", 5]}, {"g": "螺栓", "lv": "must", "nm": "摩阻型（滑動臨界）滑動強度", "sh": "摩阻滑動", "c": 6, "eq": "$$R_{str}=1.13\\,\\mu\\,T_b\\,N_s\\,N_b\\;;\\qquad \\phi=1.0\\ (\\text{標準孔})$$", "meta": "91、93 年只是在 ASD 容許應力表裡列出摩阻型的容許剪應力（標準孔／擴大孔／長槽孔四欄），<b>不是這條式子<\/b>。95 年第二題①（預拉力的意義）、106 年 <code>SS-2017-2<\/code>（傳遞機制與極限狀態定義）、110 年 <code>SS-2021-4<\/code>（能否與銲接共同分擔）三次都是申論，要你講出 1.13、\\(\\mu\\)、\\(T_b\\)、\\(N_s\\) 各代表什麼 —— 考卷一次都沒印。", "ok": [2002, 2004], "tb": ["textbook-SS-U1-4-calc.html#ch4", "教科書第 4 章"], "k": "7479163c", "fc": ["flashcards-SS-U1-4-calc.html#c=2f22167c,f59bc454,54f500ad", 3]}, {"g": "螺栓", "lv": "must", "nm": "最小預拉力 Tb = 0.7 Fu At", "sh": "預拉力 Tb", "c": 6, "eq": "$$T_b\\ge 0.70\\,F_u\\,A_t\\quad(\\text{螺栓標稱抗拉強度的 }70\\%)$$", "meta": "98 年 <code>SS-2009-4<\/code>⑤<b>就是直接問「最小預拉力應達到多少倍的 <\/b>\\(F_u\\)<b>」<\/b>，95 年 <code>SS-2006-2<\/code> 問「施加預拉力的意義」，106 年 <code>SS-2017-2<\/code> 的摩阻型申論也繞著它轉。三次考到，<b>零次印出<\/b>。順便記住施拉方法：扭矩控制法、螺帽旋轉法、直接張力指示器、扭剪型（TC）螺栓。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch4", "教科書第 4 章"], "k": "b7c94ad3", "fc": ["flashcards-SS-U1-4-calc.html#c=2f22167c,f59bc454,54f500ad", 3]}, {"g": "螺栓", "lv": "half", "nm": "螺栓間距與邊距規定", "sh": "間距邊距", "c": 12, "eq": "$$s\\ge 3d_b\\ (\\text{極限 §10.3.11；容許一般 }2\\tfrac{2}{3}d_b)\\;;\\qquad L_e\\ge\\text{表 10.3-7}\\ (\\approx1.5d_b)\\;;\\qquad s_{\\max}=\\min(24t,\\ 30\\ \\mathrm{cm})$$", "meta": "91–94 年這四年都把「\\(L_e\\gt 1.5d\\)、心距 \\(\\gt 3d\\)」寫進題目當<b>已知條件<\/b>（因為要你套用承壓公式的分支）。但 98 年改成<b>問你<\/b>「相鄰螺栓孔中心距不得小於幾倍直徑」，101、109 年則要你實際配置螺栓卻不給規定。給法從「送你」變成「考你」，別再當作一定會給。<br>規範原文：極限設計法 §10.3.11 一律 \\(3d\\)（不是「慣用」）；\\(2\\tfrac23d\\) 是容許應力法 §10.3.9 的一般下限；最小邊距是表 10.3-7 表列值（M20 剪斷邊 32、軋壓邊 25 mm），\\(1.5d\\) 只見於解說。", "ok": [2002, 2003, 2004, 2005], "tb": ["textbook-SS-U1-4-calc.html#ch2", "教科書第 2 章"], "k": "dc1af70f", "fc": ["flashcards-SS-U1-4-calc.html#c=b040a59d,69cddd6e,f9e44bea,09df6bd5,e8e17c62", 5]}, {"g": "螺栓", "lv": "give", "nm": "螺栓拉剪互制（承壓型）", "sh": "拉剪互制", "c": 4, "eq": "$$F_t=8.2-1.9f_v\\le 6.3\\ \\mathrm{tf/cm^2}\\ (\\text{A325})$$", "meta": "25 年只在 92 年考過一次，而且整條連同 \\(\\phi=0.75\\) 印在背面表格裡。冷門且有給先例，<b>優先順序放最後<\/b>；真要背就記住形式（線性削減）而非係數。", "tb": ["textbook-SS-U1-4-calc.html#ch2", "教科書第 2 章"], "k": "85f840a6", "fc": ["flashcards-SS-U1-4-calc.html#c=b040a59d,69cddd6e,f9e44bea,09df6bd5,e8e17c62", 5]}, {"g": "銲接", "lv": "half", "nm": "填角銲設計強度（LRFD）", "sh": "填角銲 LRFD", "c": 7, "eq": "$$\\phi R_n=0.75\\times 0.6F_{EXX}\\times A_w\\;,\\qquad A_w=t_e\\,L$$", "meta": "93 年印出規範表 10.2.5 全表（母材／銲材、\\(\\phi=0.75\\)、\\(0.6F_{EXX}\\)）；104、106、108 年也都給。<b>唯一的破口是 113 年 <code>SS-2024-2<\/code>(2)：要你設計銲道尺寸，卻一條銲道強度式都沒印<\/b>（只印了 U 值與最小銲腳表）。式子短，別賭。", "ok": [2004, 2015, 2017, 2019], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "1a19322e", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "must", "nm": "有效喉厚 te = 0.707 w", "sh": "喉厚 0.707w", "c": 8, "eq": "$$t_e=0.707\\,w=\\frac{w}{\\sqrt{2}}\\quad(\\text{等腳填角銲，}45^\\circ\\text{ 最小截面})$$", "meta": "<b>本單元最值得背的一條。<\/b>只有 107 年間接出現（\\(S_w=2\\times 6/\\sqrt{2}\\times 388^2/6\\) 這個算式裡的 \\(6/\\sqrt{2}\\)）。104 年給了 \\(\\phi R_n=(0.75)(0.6F_{EXX})(t)(L)\\)，<b>給的是喉厚 t，卻要你反算銲腳 w<\/b>；113 年給了最小銲腳尺寸表，同樣要你設計 \\(w\\)；93、96、108 年也都停在銲腳。<b>兩次以上在同一個缺口出題，不是巧合。<\/b>", "ok": [2018], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "58720824", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "must", "nm": "ASD 填角銲容許應力 Fw = 0.3 FEXX", "sh": "ASD Fw=0.3", "c": 7, "eq": "$$F_w=0.30\\,F_{EXX}\\quad(\\text{E70XX}:\\ 0.3\\times 4.9=1.47\\ \\mathrm{tf/cm^2})$$", "meta": "107 年是唯一給了值的一年（\\(f_a=90.5\\) N/mm²，直接寫在題目裡）。96 年 <code>SS-2007-1<\/code> 是 ASD 銲接設計，<b>只給銲材強度，那個 0.3 要自己補上<\/b>。順帶記住它與 LRFD 的關係：\\(0.75\\times0.6=0.45\\)，\\(0.45/1.5\\approx0.3\\)。94 年 <code>SS-2005-3<\/code>（箱形牛腿銲道群）同樣是 ASD、同樣沒給 0.3。", "ok": [2018], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "f3852998", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "must", "nm": "銲腳尺寸上下限", "sh": "銲腳上下限", "c": 9, "eq": "$$w_{\\min}:\\ t\\le 6\\!\\to\\!3,\\ 6\\lt t\\le 12\\!\\to\\!5,\\ 12\\lt t\\le 19\\!\\to\\!6,\\ 19\\lt t\\le 38\\!\\to\\!8\\ (\\mathrm{mm})$$", "meta": "113 年<b>以圖片嵌入<\/b>印出這張最小尺寸表（文字抽取看不到，轉圖目視才發現）。除此之外 25 年再無第二次。而<b>最大尺寸規定從未印過<\/b>：沿板緣施銲時，板厚 \\(t\\le 6\\) mm 不大於 \\(t\\)，\\(t\\gt 6\\) mm 取 \\(w=t-1.5\\) mm（極限 §10.2.2）。104 年 <code>SS-2015-2<\/code>、107 年 <code>SS-2018-3<\/code>（反算所需銲腳）題解都要拿它檢核，當年沒印。", "ok": [2024], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "be45e4d6", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "give", "nm": "縱向填角銲的剪力遲滯折減 U = 3L²/(3L²+w²)", "sh": "U=3L²式", "c": 0, "eq": "$$U=\\frac{3L^2}{3L^2+w^2}\\qquad(\\text{僅有縱向銲道、無橫向銲道時})$$", "meta": "113 年 <code>SS-2024-2<\/code> 考圓管縱向填角銲時完整印出。這是 AISC D3 的特例條款，25 年只出現這一次而且有給。<b>但要認得它的觸發條件<\/b>：只有縱向銲、沒有橫向銲，且 \\(L\\ge w\\)（\\(w\\) 是兩條銲道的橫向間距，不是銲腳）。（本單元題解沒有直接套用此式；113 年 SS-2024-2 印出但題解確認圓管不適用，改用 \\(U=1-\\bar x/L\\)。）", "tb": ["textbook-SS-U1-4-calc.html#ch3", "教科書第 3 章"], "k": "3885f20c"}, {"g": "銲接", "lv": "must", "nm": "填角銲有效長度與斷續銲構造規定", "sh": "有效長度", "c": 9, "eq": "$$L_{\\text{eff}}\\ge 4w\\ \\text{且}\\ \\ge 40\\ \\mathrm{mm}\\;;\\qquad L\\gt 100w\\ \\text{時需折減}\\;;\\qquad \\text{回銲長}\\ge 2w$$", "meta": "108 年 <code>SS-2019-4<\/code> 整題就是求斷續銲道長度 \\(L\\)，<b>算出來的值最後往往由這條下限控制而不是由強度控制<\/b>，考卷只給了 \\(\\phi 0.6F_{EXX}\\)。105 年（2016）第二題（U2-3）還專門考「回銲（end return）」的定義與適用時機 —— 那年整張零公式。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "11b3796c", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "must", "nm": "開槽銲（CJP / PJP）設計強度", "sh": "開槽銲", "c": 7, "eq": "$$\\text{CJP}:\\ \\phi R_n=0.90F_yA_{BM}\\ (\\text{與母材同強度})\\;;\\qquad \\text{PJP}:\\ \\phi=0.75\\ (\\text{剪})\\ /\\ 0.80\\ (\\text{垂直拉}),\\ 0.60F_{EXX}\\ (\\text{表 10.2-5})$$", "meta": "「全滲透銲與母材同強度，不必另行檢核銲道」這句話 <b>25 年沒有任何一年印過<\/b>。95 年 <code>SS-2006-5<\/code>（箱型柱 CJP）、98 年 <code>SS-2009-4<\/code>①（畫 Single V 與 Single Bevel 的差別）、112 年 <code>SS-2023-4<\/code>、113 年 <code>SS-2024-4<\/code>（CJP 的破壞模式）都要用到。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "42d266e6", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "銲接", "lv": "must", "nm": "0.6 的來源（von Mises）與方向性折減", "sh": "0.6 來源", "c": 7, "eq": "$$\\tau_y=\\frac{F_y}{\\sqrt{3}}=0.577F_y\\approx 0.6F_y\\;;\\qquad \\text{規範忽略}\\ (1.0+0.5\\sin^{1.5}\\theta)\\ \\text{的方向增強}$$", "meta": "110 年 <code>SS-2021-2<\/code> <b>白紙黑字要求「請詳細說明式(1)中 <\/b>\\(0.6F_yA_{gv}\\)<b> 之 <\/b>\\(0.6F_y\\)<b> 所代表之意義」<\/b> —— 那一年印了塊剪式，卻沒印它為什麼是 0.6。112 年 <code>SS-2023-4<\/code>（銲接破壞形式）也需要這個概念來解釋銲喉為何比母材先破壞。這是純觀念題的送分點。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch5", "教科書第 5 章"], "k": "f083df33", "fc": ["flashcards-SS-U1-4-calc.html#c=d600791a,cae96e84,522e02db", 3]}, {"g": "偏心接合", "lv": "must", "nm": "彈性向量法：直接剪力 + 扭矩剪力疊加", "sh": "向量法", "c": 10, "eq": "$$M=P\\,e\\;;\\quad R_V=\\frac{P}{n}\\;;\\quad R_M=\\frac{M\\,r_i}{I_p}\\;;\\quad R_{\\max}=\\sqrt{(R_{Vx}+R_{Mx})^2+(R_{Vy}+R_{My})^2}$$", "meta": "<b>91、93、94、106 四年、四題、合計 105 分，四次全部零公式。<\/b>91 年 <code>SS-2002-4<\/code>（偏心螺栓群 ASD）、93 年 <code>SS-2004-3<\/code>（托架填角銲 LRFD）、94 年 <code>SS-2005-3<\/code>（牛腿箱型斷面 ASD）、106 年 <code>SS-2017-4<\/code>（托架 LRFD）。考卷給的只有材料強度與螺栓／銲道容許值，方法本身完全靠自己。這是本單元 CP 值最高的背誦標的。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch6", "教科書第 6 章"], "k": "1874a347", "fc": ["flashcards-SS-U1-4-calc.html#c=bc2771bd,60c8e11d", 2]}, {"g": "偏心接合", "lv": "must", "nm": "螺栓群極慣性矩 Ip", "sh": "螺栓群 Ip", "c": 10, "eq": "$$I_p=\\sum\\left(x_i^2+y_i^2\\right)\\qquad(\\text{座標以螺栓群形心為原點})$$", "meta": "91 年 <code>SS-2002-4<\/code> 考偏心螺栓群，沒給。注意兩件事：<b>①<\/b> 螺栓不等距或排列不對稱時，形心要先用 \\(\\bar{x}=\\sum x_i/n\\) 算過；<b>②<\/b> \\(I_p\\) 要含<b>全部<\/b> \\(n\\) 根螺栓，只算單邊是常見錯誤。93、106 年那兩題偏心接合是銲道群，用的是下一張卡。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch6", "教科書第 6 章"], "k": "4e94a9ad", "fc": ["flashcards-SS-U1-4-calc.html#c=bc2771bd,60c8e11d", 2]}, {"g": "偏心接合", "lv": "must", "nm": "銲縫群（線圖）極慣性矩", "sh": "銲縫群 Ip", "c": 8, "eq": "$$I_p=\\sum\\left(I_x+I_y\\right)\\;;\\quad \\text{水平段}\\ \\frac{b^3}{12}+b\\bar{y}^2\\;;\\quad \\text{垂直段}\\ \\frac{d^3}{12}+d\\bar{x}^2$$", "meta": "107 年是唯一「幫你算好」的一年（直接給銲喉斷面模數 \\(S_w=212.9\\) cm³）。93 年 <code>SS-2004-3<\/code>、106 年 <code>SS-2017-4<\/code> 都要你自己建線圖。關鍵觀念：<b>把銲道當成寬度 1 的線<\/b>，所以 \\(I_p\\) 的單位是 cm³ 不是 cm⁴，最後再乘有效喉厚 \\(0.707w\\) 換回力。", "ok": [2018], "tb": ["textbook-SS-U1-4-calc.html#ch7", "教科書第 7 章"], "k": "d08e7c80", "fc": ["flashcards-SS-U1-4-calc.html#c=15a35aae", 1]}, {"g": "偏心接合", "lv": "must", "nm": "銲縫群形心（長度加權）", "sh": "銲縫形心", "c": 10, "eq": "$$\\bar{x}=\\frac{\\sum L_i x_i}{\\sum L_i}\\;,\\qquad \\bar{y}=\\frac{\\sum L_i y_i}{\\sum L_i}$$", "meta": "C 形、L 形銲道的形心不在幾何中心，而偏心距 \\(e\\) 是「外力作用線到<b>形心<\/b>的距離」—— 形心算錯，後面全錯。93 年 <code>SS-2004-3<\/code>、96 年 <code>SS-2007-1<\/code>（角鋼形心）、106 年 <code>SS-2017-4<\/code> 的 L 形銲道都卡在這一步。是<b>長度<\/b>加權不是面積加權。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch7", "教科書第 7 章"], "k": "4a41deff", "fc": ["flashcards-SS-U1-4-calc.html#c=15a35aae", 1]}, {"g": "偏心接合", "lv": "must", "nm": "控制點的判斷規則（不一定是最遠點）", "sh": "控制點", "c": 10, "eq": "$$\\text{控制點}=\\arg\\max_i\\left|\\vec{R}_V+\\vec{R}_{M,i}\\right|\\ne \\arg\\max_i r_i$$", "meta": "沒有數學符號的部分才是扣分主因：\\(R_M\\) 與 \\(r_i\\) 成正比，但方向垂直於 \\(r_i\\)；<b>只有當 <\/b>\\(R_M\\)<b> 與 <\/b>\\(R_V\\)<b> 方向夾角小時合力才最大<\/b>。<code>SS-2002-4<\/code>、<code>SS-2004-3<\/code>、<code>SS-2017-4<\/code> 三題都要你指出哪一根螺栓／哪一點是臨界，三次都沒給規則。實務上要把 2～3 個候選點都算過再比。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch6", "教科書第 6 章"], "k": "9d388877", "fc": ["flashcards-SS-U1-4-calc.html#c=bc2771bd,60c8e11d", 2]}, {"g": "梁柱接頭", "lv": "must", "nm": "翼板力偶與腹板分擔彎矩", "sh": "翼板力偶", "c": 11, "eq": "$$M=M_f+M_w\\;;\\qquad F_f=\\frac{M_f}{d-t_f}\\;;\\qquad \\frac{M_f}{M_w}=\\frac{I_f}{I_w}$$", "meta": "107 年 <code>SS-2018-3<\/code> 把 \\(M_f=124.5\\) kNm 與 \\(M_w=25.5\\) kNm <b>直接分好給你<\/b>，但「怎麼分」與翼板那一半的 \\(F_f=M_f/(d-t_f)\\) 都沒給 —— 而翼板銲道通常是配分較重的一半。95 年 <code>SS-2006-5<\/code> 要說明翼板以力偶 \\(M=T\\times d\\) 傳彎矩，109 年 <code>SS-2020-4<\/code> 的四鈑續接要自己判斷分工（主答：翼板鈑承擔 \\(M\\)、腹板鈑承擔 \\(V\\) 與偏心 \\(V\\cdot e\\)；另一派用 \\(I_w/I_x\\) 分給腹板，但所需螺栓過不了腹板承壓），兩年都沒給。", "ok": [2018], "tb": ["textbook-SS-U1-4-calc.html#ch8", "教科書第 8 章"], "k": "579fdf25", "fc": ["flashcards-SS-U1-4-calc.html#c=e36c4016,8968550c,99c99168", 3]}, {"g": "梁柱接頭", "lv": "must", "nm": "銲道組合應力檢核", "sh": "組合應力", "c": 11, "eq": "$$f_r=\\sqrt{f_x^2+f_y^2+f_z^2}\\le F_w\\quad(\\text{ASD})\\;;\\qquad \\text{或}\\ \\sqrt{\\sigma^2+3\\tau^2}\\le F_w$$", "meta": "94 年 <code>SS-2005-3<\/code>、106 年 <code>SS-2017-4<\/code>、107 年 <code>SS-2018-3<\/code> 三題都要把「直接剪力 + 彎矩拉應力」或「垂直 + 水平分量」合成後再比對容許值。<b>三次都沒給合成方式。<\/b>台灣規範採<b>向量平方和開根<\/b>（不分正應力剪應力），這一點常被 von Mises 的寫法混淆。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch8", "教科書第 8 章"], "k": "484e2241", "fc": ["flashcards-SS-U1-4-calc.html#c=e36c4016,8968550c,99c99168", 3]}, {"g": "梁柱接頭", "lv": "must", "nm": "節點域（Panel Zone）腹板最小厚度", "sh": "節點域 tz", "c": 11, "eq": "$$t_z\\ge\\frac{d_z+w_z}{90}\\qquad(d_z:\\ \\text{梁深},\\ w_z:\\ \\text{柱深})$$", "meta": "本單元是 95 年 <code>SS-2006-5<\/code> 問連續板的功能與缺少連續板的破壞情形；98 年第二題（<code>SS-2009-2<\/code>，屬 U2-3）更是<b>直接問<\/b>「韌性抗彎矩構架 H 型梁柱腹板交會區的 \\(t_z\\) 應滿足何種最小厚度限制」。兩題都考到、考卷一次都沒印。順便記住節點域剪力需求 \\(V_u=\\sum M_{pb}/(d_b-t_f)-V_c\\)。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch10", "教科書第 10 章"], "k": "2d920c63", "fc": ["flashcards-SS-U1-4-concept.html#c=e200643e,4b92f2d8,43182e1c,63cb3a06,30f65f05,70f889c7,a2445c6d,0c4850f9,51af3c2a,62ae3415", 10]}, {"g": "梁柱接頭", "lv": "half", "nm": "續接之最小接合強度規定", "sh": "續接 50%", "c": 11, "eq": "$$R_{\\text{接合}}\\ge 0.5\\,R_{\\text{構材}}\\quad(\\text{梁續接不得小於構材強度之一半})$$", "meta": "109 年 <code>SS-2020-4<\/code> 把這條規定<b>寫進題幹<\/b>（「規範規定：梁續接之接合強度不得小於梁桿件強度之一半」）—— 因為它是整題的設計依據，不給就沒法解。給不給看它是不是題目的必要條件；本單元其他續接題（93 年 <code>SS-2004-2<\/code>）的題解沒有用到這條。", "ok": [2020], "tb": ["textbook-SS-U1-4-calc.html#ch1", "教科書第 1 章"], "k": "3b7935d6", "fc": ["flashcards-SS-U1-4-calc.html#c=719c8065,12e9e6e9", 2]}, {"g": "梁柱接頭", "lv": "must", "nm": "剪力流 q = VQ/I（蓋板銲道與斷續銲間距）", "sh": "剪力流 VQ/I", "c": 11, "eq": "$$q=\\frac{VQ}{I}\\;;\\qquad s=\\frac{2\\,\\phi R_{n,\\text{每段}}}{q}\\quad(\\text{雙側銲})$$", "meta": "108 年 <code>SS-2019-4<\/code>（H 型鋼上翼板加銲蓋板、斷續銲）<b>整題就是這一條<\/b>，而該年的參考公式只有一行「\\(\\phi 0.6F_{EXX}\\)，\\(\\phi=0.75\\)」。\\(Q\\) 是蓋板對中性軸的一次矩 \\(A_{\\text{蓋板}}\\bar{y}\\)、\\(I\\) 是<b>組合後<\/b>的慣性矩，兩個都要自己算 —— 這才是這題的真正難度。", "ok": [], "tb": ["textbook-SS-U1-4-calc.html#ch8", "教科書第 8 章"], "k": "a989ff32", "fc": ["flashcards-SS-U1-4-calc.html#c=e36c4016,8968550c,99c99168", 3]}, {"g": "梁柱接頭", "lv": "must", "nm": "耐震接頭：強柱弱梁與塑鉸外移", "sh": "強柱弱梁", "c": 11, "eq": "$$\\frac{\\sum Z_c(F_{yc}-P_{uc}/A_g)}{\\sum Z_bF_{yb}}\\ge 1.25\\;;\\qquad \\text{RBS}\\ \\text{削弱}\\ \\ 0.5b_f\\!\\le\\! a\\!\\le\\!0.75b_f,\\ 0.65d\\!\\le\\! b\\!\\le\\!0.85d$$", "meta": "109 年 <code>SS-2020-1<\/code>（補強式 vs 削弱式接頭的力學原理）、101 年 <code>SS-2012-2<\/code>（塑鉸區側撐）、113 年 <code>SS-2024-4<\/code>（梁柱接頭潛在破壞模式）三次考到，<b>零次給任何數字<\/b>。要能講出 Northridge 之後的兩條路：把接頭補強（蓋板、肋板）或把梁削弱（RBS 犬骨），目的都是<b>讓塑鉸離開銲道熱影響區<\/b>。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch10", "教科書第 10 章"], "k": "16418c4a", "fc": ["flashcards-SS-U1-4-concept.html#c=e200643e,4b92f2d8,43182e1c,63cb3a06,30f65f05,70f889c7,a2445c6d,0c4850f9,51af3c2a,62ae3415", 10]}, {"g": "構造施工", "lv": "must", "nm": "塑性轉角需求（SMRF 0.03 rad）", "sh": "塑性轉角", "c": 12, "eq": "$$\\theta_p\\ge 0.03\\ \\mathrm{rad}\\ (\\text{韌性抗彎矩構架，規範 13.6.1})\\;;\\qquad \\text{以反復載重試驗彎矩強度 }90\\%\\text{ 對應之轉角為準}$$", "meta": "101 年 <code>SS-2012-2<\/code>① 直接問「韌性抗彎矩構架接頭所需的塑性轉角需求規定」。純記憶題，考卷不可能給。本國規範 13.6.1：\\(\\theta_p\\) 取 0.03 弧度（或非線性動力分析最大值加 0.005、或 \\(1.1(R-1)\\theta_E\\)），以試驗中彎矩強度 90% 對應之最大轉角驗證；AISC 341 的 0.04 rad 與 \\(0.8M_p\\) 是美國寫法，不要混答。同一題②還要畫塑鉸區側撐：上下翼板都撐，間距 \\(L_b\\le 170r_y/F_y\\)（13.6.7），側撐強度 \\(\\ge 2\\%\\,F_yb_ft_f\\)。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch10", "教科書第 10 章"], "k": "744d9905", "fc": ["flashcards-SS-U1-4-concept.html#c=e200643e,4b92f2d8,43182e1c,63cb3a06,30f65f05,70f889c7,a2445c6d,0c4850f9,51af3c2a,62ae3415", 10]}, {"g": "構造施工", "lv": "must", "nm": "箱型柱鋼板厚度與 SN 鋼材等級規定", "sh": "SN 鋼材", "c": 12, "eq": "$$t\\ge 40\\ \\mathrm{mm}\\ \\Rightarrow\\ \\text{須用 SN400C / SN490C}\\ (\\text{含板厚方向}\\ Z\\ \\text{向性能})$$", "meta": "98 年第二題（<code>SS-2009-2<\/code>，屬 U2-3）直接問「箱型鋼柱之鋼板厚度大於或等於多少 mm 時應使用 SN400C／SN490C」，113 年 <code>SS-2024-4<\/code> 問層狀撕裂（lamellar tearing）的預防 —— 兩題同一個知識點的兩面。C 級的關鍵是<b>板厚方向斷面縮率 <\/b>\\(\\ge 25\\%\\)，用來抵抗層狀撕裂。105 年第五題（U2-2）還考過 SN490B 與 SN490C 的降伏比規定（\\(\\le 80\\%\\)）與 Charpy 值。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch10", "教科書第 10 章"], "k": "ebc3a3e6", "fc": ["flashcards-SS-U1-4-concept.html#c=e200643e,4b92f2d8,43182e1c,63cb3a06,30f65f05,70f889c7,a2445c6d,0c4850f9,51af3c2a,62ae3415", 10]}, {"g": "構造施工", "lv": "must", "nm": "工地銲接環境限制", "sh": "工地環境", "c": 12, "eq": "$$\\begin{array}{c}\\text{雨中嚴禁施銲；表面受潮且相對溼度}\\gt 85\\%\\ \\Rightarrow\\ \\text{先烘乾除溼}\\\\ \\text{氣體遮護銲（GMAW/GTAW/EGW/FCAW-G）風速}\\gt 2\\ \\mathrm{m/s}\\ \\Rightarrow\\ \\text{須設防風設施}\\end{array}$$", "meta": "95 年 <code>SS-2006-2<\/code>④ 直接問「在何種相對溼度與多大風速之下不得進行工地現場銲接」—— 而那一年整張考卷零公式。另外 91 年第一題（U1-2 兼 U2-3）也考過「銲條與銲藥要保持乾燥的原因」（防止氫氣進入銲道造成氫致裂縫 / 冷裂）。這類數字沒有任何推導可言，只能記。<br><b>勘誤（2026-12-21）<\/b>：舊版此卡寫「相對溼度 &gt; 90%、風速 &gt; 5 m/s（氣體遮護 2 m/s）」，依使用者對照施工規範原文更正為 85%／氣體遮護銲 2 m/s；5 m/s 無規範依據，10 m/s 是公共工程綱要規範對掩弧銲（SAW）的值。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch12", "教科書第 12 章"], "k": "48fdeccc", "fc": ["flashcards-SS-U1-4-concept.html#c=759b6aaf,949c420f,f5ca9839,c0fbc29a,1512b73a", 5]}, {"g": "構造施工", "lv": "must", "nm": "銲接方法縮寫（SMAW / SAW / FCAW / ESW）", "sh": "銲法縮寫", "c": 12, "eq": "$$\\text{SMAW 被覆電弧}\\;;\\ \\text{SAW 潛弧}\\;;\\ \\text{FCAW 包藥銲線}\\;;\\ \\text{ESW 電熱熔渣}$$", "meta": "95 年問 FCAW 全名與中譯、98 年問 SAW、113 年 <code>SS-2024-4<\/code> 考電熱熔渣銲（ESW）在箱型柱隔板的應用與其<b>高輸入熱造成 HAZ 粗晶脆化<\/b>的問題。三年三次，全是送分或全失分。記各自的適用位置：SAW 工廠平銲長銲道、FCAW 工地全位置、ESW 厚板垂直一次成型。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch12", "教科書第 12 章"], "k": "752cdaa6", "fc": ["flashcards-SS-U1-4-concept.html#c=759b6aaf,949c420f,f5ca9839,c0fbc29a,1512b73a", 5]}, {"g": "構造施工", "lv": "must", "nm": "NDT 方法與瑕疵的對應", "sh": "NDT 對應", "c": 12, "eq": "$$\\text{VT 外觀}\\;;\\ \\text{PT 表面開口}\\;;\\ \\text{MT 表面／近表面}\\;;\\ \\text{RT 內部體積型}\\;;\\ \\text{UT 內部面狀型（裂縫、未熔合）}$$", "meta": "本單元是 98 年 <code>SS-2009-4<\/code> 問 UT 全名、113 年 <code>SS-2024-4<\/code> 問檢測方式；U2-3 另外考了兩次：110 年 <code>SS-2021-1<\/code> 給四種瑕疵要你各配一種檢測法（25 分整題）、111 年 <code>SS-2022-3<\/code> 問韌性抗彎鋼構架的重要銲接部位與所需 NDT。<b>跨兩單元四年四次，全部零提示。<\/b>關鍵判斷：<b>面狀（裂縫、未熔合、層狀撕裂）用 UT，體積狀（氣孔、夾渣）用 RT<\/b> —— 這一句能答對這四題的一大半。", "ok": [], "tb": ["textbook-SS-U1-4-concept.html#ch12", "教科書第 12 章"], "k": "05036913", "fc": ["flashcards-SS-U1-4-concept.html#c=759b6aaf,949c420f,f5ca9839,c0fbc29a,1512b73a", 5]}], "clusters": {"B": {"icon": "🔩", "name": "螺栓與接合端極限狀態", "desc": "螺栓剪力／承壓、摩阻型、淨斷面斷裂、剪力遲滯 U、塊狀剪力、續接鈑設計", "color": "#f57c00"}, "E": {"icon": "🌀", "name": "偏心接合（彈性向量法）", "desc": "銲道／螺栓群形心、極慣性矩 J、扭矩分量向量疊加、托架與牛腿", "color": "#8e24aa"}, "W": {"icon": "🔥", "name": "銲接強度與剪力流", "desc": "填角銲喉厚 0.707、銲道容許應力、斷續銲、水平剪力流 VQ/I", "color": "#c62828"}, "J": {"icon": "🏗️", "name": "梁柱接頭與耐震細部", "desc": "連續板、節點域、CJP 銲、RBS 削弱式／蓋板補強式、塑鉸區側撐", "color": "#1565c0"}, "Q": {"icon": "📘", "name": "機制／破壞模式／施工概念", "desc": "預拉力與夾緊力、摩阻 vs 承壓、銲接破壞形式、HAZ、NDT、工地銲接限制", "color": "#2e7d32"}}, "MXR": {"2002": "ASD 螺栓容許應力全表＋三條 \\(F_p\\) 承壓式；<b>偏心彈性向量法整套未給<\/b>", "2003": "給法最慷慨的一年：\\(A_e=UA_n\\)、U 表、承壓全套分支、\\(\\phi_t\\) 兩值、拉剪互制", "2004": "給規範表 10.2.5 銲接設計強度；托架偏心銲一條方法都沒有", "2005": "給 U 表與 \\(2.4dtF_u\\)；ASD 銲道容許應力與偏心法皆缺", "2006": "<b>整張零公式<\/b>，而該年兩題都是 U1-4（螺栓施工＋梁柱接頭）", "2007": "題目內文給 \\(U=0.85\\) 與銲材 \\(F_u=4.9\\)；第三頁公式集<b>全是梁柱與挫屈<\/b>", "2008": "參考公式最齊的一年之一，但<b>沒有一條與接合有關<\/b>", "2009": "<b>零公式<\/b>；整題五小問全是構造與施工規定的數字", "2010": "參考公式集僅柱與梁", "2011": "參考公式集僅柱、梁、穩定", "2012": "給 \\(R_n=1.2L_ctF_u\\le2.4dtF_u\\) 與螺栓標稱剪力 330 MPa；<b>\\(\\phi\\)、剪力板降伏／斷裂、塊剪皆無<\/b>", "2013": "對位圖與萊梅厥公式（皆為影像頁）", "2014": "僅 \\(C_b\\) 與 P-M 互制式", "2015": "接合公式最完整的一年：U 表、\\(T_{ds}\\) 兩式、塊剪雙式、填角銲 —— <b>但喉厚 \\(0.707w\\) 沒給卻要你求 \\(w\\)<\/b>", "2016": "考回銲（end return）觀念，整張零公式", "2017": "給 \\(\\phi 0.6F_{EXX}\\)、\\(\\phi=0.75\\) 與有效喉厚 10 mm（繞過 0.707）；偏心法未給", "2018": "把 \\(S_w\\)、\\(\\tau_{w1}\\)、\\(f_a=90.5\\) 全算好；<b>但彎矩怎麼分成翼板／腹板沒給<\/b>", "2019": "僅一行「\\(\\phi 0.6F_{EXX}\\)，\\(\\phi=0.75\\)」；剪力流 \\(VQ/I\\) 與斷續銲構造規定皆無", "2020": "題內給 \\(F_{va}=2.8\\) 與續接強度規定；第 3 頁參考資料<b>全是柱與梁柱<\/b>", "2021": "塊剪雙式印兩次（題內＋參考區）並寫明 \\(\\phi=0.75\\)；卻要你解釋 \\(0.6F_y\\) 的意義", "2022": "插銷接合三式（\\(F_u(2tb_e)\\)、\\(0.6F_uA_{sf}\\)、\\(1.8F_yA_{pb}\\)）為冷門特例，全斷面降伏那條反而沒給", "2023": "<b>U1-4 零公式<\/b>（申論題：銲接接合的破壞形式）", "2024": "給 \\(U=1-\\bar{x}/L\\)、\\(\\bar{x}=D/\\pi\\)、\\(U=3L^2/(3L^2+w^2)\\) 與<b>最小銲腳尺寸表（圖片嵌入）<\/b>；銲道強度式全無", "2025": "<b>整張考卷零參考公式<\/b>", "2026": "第一題（副）螺栓接合拉力桿件：<b>零公式<\/b>——孔徑、U、\\(\\phi_t\\)、塊狀撕裂、螺栓間距規定全沒給；同卷只印寬厚比與 LTB／\\(B_1\\) 公式（第二、三題），與接合無關"}, "mxCols": ["\\(A_n\\) · \\(U\\) · \\(A_e\\)", "\\(T_n\\) 兩式", "塊剪雙式", "極限狀態清單", "螺栓剪力", "螺栓承壓", "摩阻 · 預拉力", "銲道強度", "喉厚 \\(0.707w\\) · 銲線斷面", "銲腳 · 銲長", "偏心向量法", "梁柱接頭", "構造 · 施工"], "base": [], "baseShort": "", "mxNote": "", "refAreaYears": 21, "NY": 25, "giveCol": false, "dmPre": ""};
 const Q=D.Q, F=D.F, CAT=D.clusters, MXR=D.MXR, BASE=D.base||[];
 const TYC={"計算":"#1565c0","繪圖":"#f57c00","推導":"#6a1b9a","說明":"#546e7a"};
 const YEARS=Object.keys(MXR).map(Number).sort((a,b)=>a-b);
@@ -441,14 +567,32 @@ F.forEach((f,i)=>{
   f.no=[...new Set(f.noQs.map(yr))].sort();
 });
 const isPri=id=>QM[id].pri;
+/* 近 6 考年與投報率：一題算一次，含副考點題 */
+const Y1=YEARS[YEARS.length-1], R0=YEARS.slice(-6)[0], rec=id=>yr(id)>=R0;
+F.forEach(f=>{f.rq=f.qs.filter(rec).length;f.rno=f.noQs.filter(rec).length;f.last=Math.max(0,...f.qs.map(yr));});
+function badge(f){let c='',s;
+  if(!f.qs.length)s='本單元題目沒用到';
+  else if(f.rq){if(f.rno>1)c='hot';s=(c?'🔥 ':'')+'近 6 年考 '+f.rq+' 次・'+(f.rno===f.rq?'未印':f.rno?f.rno+' 次未印':'有印');}
+  else if(Y1-f.last>=10){c='cold';s='🧊 '+(Y1-f.last)+' 年未出';}
+  else s='近 6 年未出・上次 '+f.last;
+  return '<span class="bdg '+c+'" title="近 6 考年＝'+R0+'–'+Y1+'，用到這條式子的題數（含副考點）；未印＝那年考卷沒有給">'+s+'</span>';}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function flash(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}
+/* 跳走前記住出發點，畫面下方浮出「↩ 回到…」 */
+let backFn=null;
+function setBack(label,fn){backFn=fn;document.getElementById('backGo').textContent='↩ 回到 '+label;document.getElementById('back').hidden=false;}
+function from(el){
+  const row=el.closest('.qrow');
+  if(row){const id=row.dataset.q;setBack(id,()=>{if(!document.querySelector('.qrow[data-q="'+id+'"]'))setQ({});const r=document.querySelector('.qrow[data-q="'+id+'"]');r.scrollIntoView({behavior:calm,block:'center'});flash(r);});return;}
+  const y=scrollY;setBack(el.closest('#sos')?'考前急救':'命題風險排序',()=>scrollTo({top:y,behavior:calm}));}
 const LVN={must:'必背',half:'別賭',give:'通常會給'};
 /* 文字裡的 <code>題號</code> 可點，開題目頁 */
 function idLinks(el){el.querySelectorAll('code').forEach(c=>{if(/^[A-Z]{2}-\d{4}-\d+$/.test(c.textContent)&&QM[c.textContent]&&!c.closest('a')){const a=document.createElement('a');a.href=pv(c.textContent);a.target='_blank';c.replaceWith(a);a.appendChild(c);}});}
 function mathIn(el){idLinks(el);if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
 function chip(i,qid){const f=F[i];const given=qid&&f.lv!=='give'&&f.ok.includes(yr(qid));
   return '<button class="chip '+(given?'gv':f.lv)+'" data-fi="'+i+'" title="'+f.nm+'（'+(given?'該年考卷有印':LVN[f.lv])+'）">'+f.sh+'</button>';}
-function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openCard(+c.dataset.fi));}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{from(c);openCard(+c.dataset.fi);});}
+function go(id){document.getElementById(id).scrollIntoView({behavior:calm});}
 
 /* §1 */
 function drawCats(){
@@ -456,21 +600,29 @@ function drawCats(){
   box.innerHTML=Object.keys(CAT).map(k=>{const c=CAT[k];
     const n=Q.filter(q=>q.cl===k&&q.pri).length,s=Q.filter(q=>q.cl===k&&!q.pri).length;
     return '<button class="cat" style="border-left-color:'+c.color+'" data-k="'+k+'"><b>'+c.icon+' '+c.name+'（主 '+n+(s?'＋副 '+s:'')+'）</b><span>'+c.desc+'</span></button>';}).join('');
-  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{qf={cat:b.dataset.k,pri:'ALL',f:''};syncQF();renderQ();go('s3');});
+  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{setQ({cat:b.dataset.k});go('s3');});
 }
+/* 年度堆疊圖（內嵌 SVG，列印也清楚）：一格一題 */
+let barW=0;
 function drawBar(){
-  const cv=document.getElementById('cvBar'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const P=Q.filter(q=>q.pri),ks=Object.keys(CAT),by={};
-  YEARS.forEach(y=>{by[y]={};ks.forEach(k=>by[y][k]=0);});P.forEach(q=>by[yr(q.id)][q.cl]++);
-  const max=Math.max(1,...YEARS.map(y=>ks.reduce((a,k)=>a+by[y][k],0)));
-  const L=34,B=30,T=12,bw=(W-L-10)/YEARS.length;
-  ctx.font='20px sans-serif';ctx.textAlign='right';
-  for(let i=0;i<=max;i++){const yy=H-B-(H-B-T)*i/max;ctx.fillStyle='#90a4ae';ctx.fillText(i,L-8,yy+6);
-    ctx.strokeStyle='#eceff1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-10,yy);ctx.stroke();}
-  ctx.textAlign='center';
-  YEARS.forEach((y,i)=>{let acc=0;const x=L+i*bw+bw*.15;
-    ks.forEach(k=>{const v=by[y][k];if(!v)return;const h=(H-B-T)*v/max;ctx.fillStyle=CAT[k].color;ctx.fillRect(x,H-B-acc-h,bw*.7,h-2);acc+=h;});
-    ctx.fillStyle='#78909c';ctx.fillText("'"+String(y).slice(2),x+bw*.35,H-8);});
+  const box=document.getElementById('bar'),W=box.clientWidth||960,H=W<560?170:210;barW=W;
+  const ks=Object.keys(CAT),L=24,B=24,T=8,bw=(W-L-4)/YEARS.length,by={};
+  YEARS.forEach(y=>by[y]=Q.filter(q=>yr(q.id)===y).sort((a,b)=>b.pri-a.pri||qn(a.id)-qn(b.id)));
+  const P=y=>by[y].filter(q=>q.pri).sort((a,b)=>ks.indexOf(a.cl)-ks.indexOf(b.cl));
+  const max=Math.max(1,...YEARS.map(y=>P(y).length)),u=(H-B-T)/max;let s='';
+  for(let i=0;i<=max;i++){const yy=H-B-u*i;s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ed"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end">'+i+'</text>';}
+  YEARS.forEach((y,i)=>{const x=L+i*bw,n=by[y].length;
+    let g=P(y).map((q,k)=>'<rect x="'+(x+bw*.14)+'" y="'+(H-B-u*(k+1)+1)+'" width="'+bw*.72+'" height="'+(u-2)+'" fill="'+CAT[q.cl].color+'"/>').join('');
+    if(bw>=22||(YEARS.length-1-i)%2===0)g+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle">\''+String(y).slice(2)+'</text>';
+    s+=n?'<g class="yb" data-y="'+y+'" tabindex="0" role="button" aria-label="'+y+' 年 '+n+' 題，按一下只列這一年">'+g+'<rect class="hit" x="'+x+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'"/></g>':g;});
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" font-size="12" fill="#5f737e" font-family="inherit" role="group" aria-label="年度分布圖">'+s+'</svg>';
+  const tip=document.getElementById('btip'),host=tip.parentNode;
+  box.querySelectorAll('.yb').forEach(g=>{const y=+g.dataset.y;
+    const on=()=>{tip.innerHTML='<b>'+y+' 年</b>（民國 '+(y-1911)+'）<br>'+by[y].map(q=>q.id+' '+CAT[q.cl].name+(q.pri?'':'（副）')).join('<br>');tip.hidden=false;
+      const r=g.getBoundingClientRect(),h=host.getBoundingClientRect();
+      tip.style.left=Math.max(4,Math.min(h.width-tip.offsetWidth-4,r.left-h.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=(r.top-h.top-tip.offsetHeight-4)+'px';};
+    const off=()=>{tip.hidden=true;},hit=()=>{off();setQ({yr:y});go('s3');};
+    g.onmouseenter=g.onfocus=on;g.onmouseleave=g.onblur=off;g.onclick=hit;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}};});
   document.getElementById('barLg').innerHTML=ks.map(k=>'<span><span class="dot" style="background:'+CAT[k].color+'"></span>'+CAT[k].name+'</span>').join('');
 }
 function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
@@ -478,13 +630,17 @@ function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
 
 /* §2 */
 const G=[...new Set(F.map(f=>f.g))];
-let fl={lv:'all',g:'all'};let recall=false;const rev=new Set();
+let fl={lv:'all',g:'all'},fs={by:'orig',weak:false};let recall=false,sprint=false,perm=[];const rev=new Set();
+const mark=f=>UN.f(UNIT,f.k);
+const SORT={orig:['原始順序',()=>0],no:['🔥 考了沒給次數',(a,b)=>b[0].noQs.length-a[0].noQs.length||b[0].rno-a[0].rno],
+  rec:['📅 近 6 年頻率',(a,b)=>b[0].rno-a[0].rno||b[0].rq-a[0].rq||b[0].noQs.length-a[0].noQs.length],mix:['🔀 隨機洗牌',(a,b)=>perm[a[1]]-perm[b[1]]]};
 function openCard(i){
-  if(!(fl.lv==='all'||fl.lv===F[i].lv)||!(fl.g==='all'||fl.g===F[i].g)){fl={lv:'all',g:'all'};syncFlt();draw();}
-  const el=document.getElementById('fc'+i);if(!el)return;
-  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+  if(!shown().some(x=>x[1]===i)){fl={lv:'all',g:'all'};fs.weak=false;if(sprint)setSprint(false);syncFlt();draw();}
+  const el=document.getElementById('fc'+i);if(!el){draw();return openCard(i);}
+  el.scrollIntoView({behavior:calm,block:'center'});flash(el);
 }
-function shown(){return F.map((f,i)=>[f,i]).filter(([f])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g));}
+function shown(){return F.map((f,i)=>[f,i]).filter(([f,i])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g)&&(!fs.weak||mark(f)!==2)&&(!sprint||(SOS.f.includes(i)&&mark(f)!==2)))
+  .sort((a,b)=>SORT[sprint&&fs.by==='orig'?'rec':fs.by][1](a,b)||a[1]-b[1]);}
 function rcInfo(){const s=shown();const n=s.filter(([f])=>rev.has(f.nm)).length;
   document.getElementById('rcInfo').textContent=recall?'已翻開 '+n+' / '+s.length+' 條——看名稱先默寫，再點式子對答案。':'開啟後式子會被蓋住：看卡片名稱先在紙上默寫，再點式子翻開。';}
 function qa(id){return '<a href="'+pv(id)+'" target="_blank" class="'+(isPri(id)?'':'sec')+'">'+lab(id)+'</a>';}
@@ -499,21 +655,33 @@ function draw(){
       const g=f.qs.filter(id=>!f.noQs.includes(id));
       if(g.length)ev+='<br><b>考了、當年有印：</b>'+g.map(id=>'<span class="ok">'+lab(id)+'</span>').join(' ');
     }
-    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'">看這幾題 ↓</span>';
-    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+
-      '<div class="eq">'+f.eq+'</div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div></div>';}).join('')||'<p class="lead">（此組合下沒有公式）</p>';
+    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'" role="button" tabindex="0">看這幾題 ↓</span>';
+    const more=(f.tb?'<a href="'+f.tb[0]+'" target="_blank">📗 推導：'+f.tb[1]+'</a>':'')+(f.fc?'<a href="'+f.fc[0]+'" target="_blank">🃏 這一章的閃卡（'+f.fc[1]+' 張）</a>':'');
+    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'" data-k="'+f.k+'" data-g="'+mark(f)+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+badge(f)+
+      '<div class="eq"'+(recall?' tabindex="0" role="button" aria-label="翻開或蓋回公式"':'')+'>'+f.eq+'</div><div class="mk lx"><button type="button" data-g="2">✅ 默寫正確</button><button type="button" data-g="1">⚠️ 寫錯重背</button></div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div>'+(more?'<div class="more lx">'+more+'</div>':'')+'</div>';}).join('')||'<p class="lead">'+(fs.weak||sprint?'這個範圍的公式都標成「默寫正確」了 🎉':'（此組合下沒有公式）')+'</p>';
   mathIn(box);
-  box.querySelectorAll('.fc .eq').forEach(e=>e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
-    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();});
-  box.querySelectorAll('.uses').forEach(u=>u.onclick=()=>{qf={cat:'ALL',pri:'ALL',f:u.dataset.fi};syncQF();renderQ();go('s3');});
-  rcInfo();
+  box.querySelectorAll('.fc .eq').forEach(e=>{e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
+    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();};
+    e.onkeydown=v=>{if(recall&&(v.key==='Enter'||v.key===' ')){v.preventDefault();e.onclick();}};});
+  box.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=b.closest('.fc').dataset.k,g=+b.dataset.g;UN.f(UNIT,k,UN.f(UNIT,k)===g?0:g);marks();});
+  box.querySelectorAll('.uses').forEach(u=>{u.onclick=()=>{const i=+u.dataset.fi;setQ({f:String(i)});setBack('公式「'+F[i].nm+'」',()=>openCard(i));go('s3');};
+    u.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();u.onclick();}};});
+  marks();rcInfo();
 }
-function syncFlt(){document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',fl[b.dataset.t]===b.dataset.v));}
+/* 標記只更新畫面上的狀態，不重排：剛標完的卡不會突然消失 */
+function marks(){
+  document.querySelectorAll('#cards .fc').forEach(c=>{const g=UN.f(UNIT,c.dataset.k);c.dataset.g=g;c.querySelectorAll('.mk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));});
+  const s=UN.stat(UNIT,F.map(f=>f.k)),w=document.getElementById('fWeak');if(w)w.textContent='只看未熟（'+(s.n-s.ok)+'）';war();
+}
+function syncFlt(){document.querySelectorAll('#flt button[data-t]').forEach(b=>b.classList.toggle('on',(b.dataset.t==='by'?fs.by:fl[b.dataset.t])===b.dataset.v));document.getElementById('fWeak').classList.toggle('on',fs.weak);}
 function drawFlt(){
   const fb=document.getElementById('flt');const lvs=[['all','全部'],['must','必背'],['half','別賭'],['give','通常會給']].filter(([k])=>k==='all'||F.some(f=>f.lv===k));
   fb.innerHTML='<div class="fg"><b>級別</b>'+lvs.map(([k,v])=>'<button data-t="lv" data-v="'+k+'">'+v+'</button>').join('')+
-    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+'</div>';
-  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});syncFlt();
+    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+
+    '</div><div class="fg"><b>排序</b>'+Object.keys(SORT).map(k=>'<button data-t="by" data-v="'+k+'">'+SORT[k][0]+'</button>').join('')+
+    '</div><div class="fg"><b>我的進度</b><button id="fWeak"></button></div>';
+  fb.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='by'){fs.by=b.dataset.v;if(fs.by==='mix')perm=F.map(()=>Math.random());}else fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});
+  document.getElementById('fWeak').onclick=()=>{fs.weak=!fs.weak;syncFlt();draw();};syncFlt();
 }
 function drawKpi(){
   const n=k=>F.filter(f=>f.lv===k).length;
@@ -547,42 +715,130 @@ function fillQs(root){root.querySelectorAll('[data-qs]').forEach(s=>{
   s.textContent=ids.map(id=>lab(id)+(QM[id].pri?'':'（副）')).join('、')+(s.hasAttribute('data-count')?' 共 '+ids.length+' 題':'');});}
 
 /* §3 */
-let qf={cat:'ALL',pri:'ALL',f:''};
+const QF0={cat:'ALL',pri:'ALL',st:'ALL',f:'',ty:'',dm:'',kw:'',yr:0,r6:0,pr:0,vd:0};
+let qf={...QF0},ord='new';
+const TICK=['⬜ 未寫','⚠️ 卡關待重練','✅ 獨立寫對'];
+/* 換成另一組篩選；考前急救也一併取消 */
+function setQ(o){if(sprint)setSprint(false);qf={...QF0,...o};syncQF();renderQ();}
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/[\\${}]/g,'').normalize('NFKC').toLowerCase();
+Q.forEach(q=>q.tx=plain([q.id,q.sum,CAT[q.cl].name,q.ty,q.dm||'',q.secCat,...q.f.map(i=>F[i].nm+' '+F[i].sh),...q.video.map(v=>v[0])].join(' ')));
 function drawQF(){
-  document.getElementById('qfCat').insertAdjacentHTML('beforeend',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])].map(([k,v])=>'<button data-t="cat" data-v="'+k+'">'+v+'</button>').join(''));
-  document.getElementById('qfPri').insertAdjacentHTML('beforeend',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']].map(([k,v])=>'<button data-t="pri" data-v="'+k+'">'+v+'</button>').join(''));
+  const add=(id,l,t)=>document.getElementById(id).insertAdjacentHTML('beforeend',l.map(([k,v])=>'<button data-t="'+t+'" data-v="'+k+'">'+v+'</button>').join(''));
+  add('qfCat',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])],'cat');
+  add('qfPri',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']],'pri');
+  add('qfSt',[['ALL','全部'],['0','⬜ 未寫'],['1','⚠️ 卡關'],['2','✅ 寫對']],'st');
+  add('qfOrd',[['new','新→舊'],['old','舊→新']],'ord');
+  const n=k=>Q.filter(q=>k==='r6'?rec(q.id):k==='pr'?q.pr:q.video.length).length;
+  document.getElementById('qfTg').insertAdjacentHTML('beforeend',[['r6','📅 近 6 年'],['pr','🖨️ 有練習卷'],['vd','🎬 有解題影片']].filter(([k])=>n(k)).map(([k,v])=>'<button data-tg="'+k+'">'+v+'（'+n(k)+'）</button>').join(''));
+  const opt=(id,key,pre)=>{const c={};Q.forEach(q=>{if(q[key])c[q[key]]=(c[q[key]]||0)+1;});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+    const s=document.getElementById(id);ks.forEach(k=>s.add(new Option(k.replace(pre,'')+'（'+c[k]+' 題）',k)));return ks.length;};
+  opt('qfTy','ty','');const pre=D.dmPre||'';if(opt('qfDm','dm',pre)<2)document.getElementById('qfDmBox').hidden=true;
+  if(pre)document.getElementById('qfDmL').textContent=pre.replace(/[：:]\s*$/,'');
   const sel=document.getElementById('qfF');
   F.forEach((f,i)=>sel.insertAdjacentHTML('beforeend','<option value="'+i+'">'+f.nm+'（'+f.qs.length+' 題）</option>'));
-  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{qf[b.dataset.t]=b.dataset.v;syncQF();renderQ();});
-  sel.onchange=()=>{qf.f=sel.value;renderQ();};syncQF();
+  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.tg)qf[d.tg]=qf[d.tg]?0:1;else if(d.t==='ord')ord=d.v;else qf[d.t]=d.v;syncQF();renderQ();});
+  [['qfF','f'],['qfTy','ty'],['qfDm','dm']].forEach(([id,k])=>{const s=document.getElementById(id);s.onchange=()=>{qf[k]=s.value;renderQ();};});
+  document.getElementById('qfKw').oninput=e=>{qf.kw=e.target.value;renderQ();};syncQF();
 }
-function syncQF(){document.querySelectorAll('#qflt button').forEach(b=>b.classList.toggle('on',qf[b.dataset.t]===b.dataset.v));document.getElementById('qfF').value=qf.f;}
+function syncQF(){
+  document.querySelectorAll('#qflt button').forEach(b=>{const d=b.dataset,on=d.tg?!!qf[d.tg]:(d.t==='ord'?ord:qf[d.t])===d.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('qfF').value=qf.f;document.getElementById('qfTy').value=qf.ty;document.getElementById('qfDm').value=qf.dm;
+  const k=document.getElementById('qfKw');if(k.value!==qf.kw)k.value=qf.kw;}
 function renderQ(){
-  const fi=qf.f===''?null:+qf.f;
-  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi)))
-    .sort((a,b)=>(b.pri-a.pri)||a.id.localeCompare(b.id));
-  document.getElementById('qcount').textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  const fi=qf.f===''?null:+qf.f,kw=plain(qf.kw).split(/\s+/).filter(Boolean);
+  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi))
+      &&(!qf.yr||yr(q.id)===qf.yr)&&(!qf.r6||rec(q.id))&&(!qf.pr||q.pr)&&(!qf.vd||q.video.length)&&(!qf.ty||q.ty===qf.ty)&&(!qf.dm||q.dm===qf.dm)
+      &&(qf.st==='ALL'||LC.x(q.id)===+qf.st)&&kw.every(w=>q.tx.includes(w))&&(!sprint||(SOS.q.includes(q.id)&&LC.x(q.id)!==2)))
+    .sort((a,b)=>(b.pri-a.pri)||(ord==='new'?yr(b.id)-yr(a.id):yr(a.id)-yr(b.id))||qn(a.id)-qn(b.id));
+  const cnt=document.getElementById('qcount');
+  cnt.textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(qf.yr?'——'+qf.yr+' 年':'')+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  if(Object.keys(QF0).some(k=>qf[k]!==QF0[k])){const b=document.createElement('button');b.type='button';b.textContent='✕ 清除篩選';b.onclick=()=>{qf={...QF0};syncQF();renderQ();};cnt.appendChild(b);}
   const box=document.getElementById('qlist');
   box.innerHTML=sel.map(q=>{
     const fs=q.f.filter(i=>!BASE.includes(i));const c=CAT[q.cl];
     const chips=fs.length?fs.map(i=>chip(i,q.id).replace('class="chip','class="chip'+(i===fi?' hit':''))).join(''):'<span class="none">'+(q.f.length?'只需'+D.baseShort:(q.pri?'題解未用到本單元公式':'不用本單元公式（主解法見 '+q.secCat+'）'))+'</span>';
-    return '<div class="qrow'+(q.pri?'':' sec')+'" style="border-left-color:'+c.color+'">'+
-      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'</span>'+
+    return '<div class="qrow'+(q.pri?'':' sec')+'" data-q="'+q.id+'" style="border-left-color:'+c.color+'">'+
+      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'<button type="button" class="tk lx"></button></span>'+
       '<span class="ty" style="background:'+TYC[q.ty]+'">'+q.ty+'</span>'+
-      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+'</span></span>'+
+      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+(q.ver?'・已驗證':'')+'</span></span>'+
       '<span class="chips">'+chips+'</span>'+
-      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
+      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+'</span></div>';}).join('')||'<p class="lead">沒有符合的題目。</p>';
   bindChips(box);
+  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{const id=b.closest('.qrow').dataset.q;LC.x(id,(LC.x(id)+1)%3);ticks();});
+  ticks();
+}
+function ticks(){
+  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=TICK[g];b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換');});
+  war();
+}
+
+/* ---------- 我的戰況 ---------- */
+const MUST=F.filter(f=>f.lv==='must').map(f=>f.k), RQ=Q.filter(q=>q.pri&&rec(q.id)).map(q=>q.id), PQ=RQ.length?RQ:Q.filter(q=>q.pri).map(q=>q.id);
+function war(){
+  const w=document.getElementById('war'),m=UN.stat(UNIT,MUST),x=LC.stat(UNIT,[],PQ),bad=Q.filter(q=>LC.x(q.id)===1).length,fb=UN.stat(UNIT,F.map(f=>f.k)).bad;
+  const html='<b>我的戰況</b><button type="button" data-w="f">必背熟練 '+m.ok+'/'+m.n+'</button><button type="button" data-w="q">'+(RQ.length?'近 6 年':'主考點')+'寫對 '+x.xok+'/'+x.xn+' 題</button>'+
+    (fb?'<button type="button" data-w="fb">⚠️ 待重背 '+fb+' 條</button>':'')+(bad?'<button type="button" data-w="b">⚠️ 卡關 '+bad+' 題</button>':'')+'<a href="../start.html#backup">💾 備份進度</a>';
+  if(w._h===html)return;w._h=html;w.innerHTML=html;
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;
+    if(k==='q'||k==='b'){setQ(k==='b'?{st:'1'}:{pri:'PRI',r6:RQ.length?1:0});go('s3');return;}
+    if(sprint)setSprint(false);fl={lv:k==='f'?'must':'all',g:'all'};fs.weak=true;syncFlt();draw();document.getElementById('flt').scrollIntoView({behavior:calm,block:'center'});});
+}
+
+/* ---------- 考前急救：高風險列的公式（通常會給的除外）＋近 6 年用到這些公式的主考點題 ---------- */
+const SOS={f:[],q:[],rows:[]};
+function calcSos(){
+  const all=[...document.querySelectorAll('#riskT tbody tr')];let rows=all.filter(r=>r.classList.contains('risk-hi'));
+  if(!rows.length)rows=all.filter(r=>r.classList.contains('risk-md'));
+  SOS.rows=rows;SOS.hi=rows.some(r=>r.classList.contains('risk-hi'));
+  const ids=new Set();rows.forEach(r=>{const c=r.querySelector('td[data-f]');if(c)c.dataset.f.split(',').forEach(i=>ids.add(+i));});
+  SOS.f=[...ids].filter(i=>F[i]&&F[i].lv!=='give');
+  const hit=q=>q.pri&&q.f.some(i=>ids.has(i)),s=new Set(Q.filter(q=>rec(q.id)&&hit(q)).map(q=>q.id));
+  /* 近 6 年不到 3 題：先補處方點名的題，再補最近的同考點題 */
+  if(s.size<3)(document.getElementById('s4').textContent.match(/(?<![\d-])\d{4}-\d(?!\d)/g)||[]).forEach(x=>{const id=Q[0].id.slice(0,3)+x;if(QM[id])s.add(id);});
+  if(s.size<3)Q.filter(hit).sort((a,b)=>yr(b.id)-yr(a.id)).forEach(q=>{if(s.size<5)s.add(q.id);});
+  SOS.q=[...s];
+}
+const sosLeft=()=>[SOS.f.filter(i=>mark(F[i])!==2).length,SOS.q.filter(id=>LC.x(id)!==2).length];
+function setSprint(on){
+  sprint=on;const [a,b]=sosLeft();
+  document.querySelectorAll('.spr').forEach(e=>{e.hidden=!on;if(!on)return;
+    e.innerHTML='⚡ <b>考前急救</b>：只列還沒熟的 '+a+' 條公式、還沒寫對的 '+b+' 題。<button type="button">看全部</button>';
+    e.querySelector('button').onclick=()=>{setSprint(false);draw();renderQ();};});
+  if(!on)return;
+  fl={lv:'all',g:'all'};fs={by:'orig',weak:false};qf={...QF0};syncFlt();syncQF();draw();renderQ();
+}
+function drawSos(){
+  const box=document.getElementById('sos'),btn=document.getElementById('sosBtn');
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(!on)return;const [a,b]=sosLeft();
+    box.querySelector('.run').textContent='⚡ 只顯示這 '+a+' 條公式＋'+b+' 題';};
+  box.innerHTML='<h3>三天處方<button type="button" class="cls">收起</button></h3><div class="rx"></div><h3>'+(SOS.hi?'高風險':'中高風險')+'考點</h3><ul></ul>'+
+    '<button type="button" class="run"></button><small>公式取上列考點還沒標「默寫正確」的；考題取近 6 年用到這些公式、還沒打卡「獨立寫對」的主考點題，近 6 年太少時補處方點名的題。</small>';
+  document.querySelector('#s4 .note').childNodes.forEach(n=>box.querySelector('.rx').appendChild(n.cloneNode(true)));
+  SOS.rows.forEach(r=>{const li=document.createElement('li'),td=r.children;
+    [...td[1].childNodes].forEach(n=>li.appendChild(n.cloneNode(true)));
+    li.insertAdjacentHTML('beforeend','　<span class="ynote">最後出現 '+td[3].textContent+'</span>');
+    const c=r.querySelector('.chips');if(c)li.appendChild(c.cloneNode(true));box.querySelector('ul').appendChild(li);});
+  bindChips(box);
+  btn.onclick=()=>open(box.hidden);box.querySelector('.cls').onclick=()=>{open(false);btn.focus();};
+  box.querySelector('.run').onclick=()=>{setSprint(true);document.querySelector('.spr').scrollIntoView({behavior:calm,block:'center'});};
+  if(location.hash==='#sprint')open(true);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
+  calcSos();drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
   fillQs(document.getElementById('strat'));fillQs(document.getElementById('s1'));
   bindChips(document.getElementById('s1'));
   mathIn(document.getElementById('strat'));mathIn(document.getElementById('s1'));mathIn(document.getElementById('mxsum'));mathIn(document.getElementById('mx'));mathIn(document.getElementById('s2'));mathIn(document.getElementById('s4'));mathIn(document.querySelector('footer'));
   const tg=document.getElementById('rcToggle'),rs=document.getElementById('rcReset');
-  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;rcInfo();};
+  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;draw();};
   rs.onclick=()=>{rev.clear();document.querySelectorAll('.fc.rev').forEach(c=>c.classList.remove('rev'));rcInfo();};
+  drawSos();
+  document.getElementById('backGo').onclick=()=>{const f=backFn;document.getElementById('back').hidden=true;if(f)f();};
+  document.getElementById('backX').onclick=()=>{document.getElementById('back').hidden=true;};
+  const nav=document.querySelector('nav'),nh=()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px');nh();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nh);
+  addEventListener('resize',()=>{nh();const w=document.getElementById('bar').clientWidth;if(w&&w!==barW)drawBar();});
+  const sync=()=>{marks();ticks();};addEventListener('storage',sync);addEventListener('pageshow',e=>{if(e.persisted)sync();});
   window.addEventListener('beforeprint',()=>{document.getElementById('mxBox').open=true;});
 });
 </script>

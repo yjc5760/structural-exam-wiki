@@ -1,6 +1,6 @@
 ---
 name: "unit-overview"
-description: "exam-wiki 某子項的「單元總覽」unit-XX-Un-m.html（命題分析＋公式給／背＋逐題公式表合一頁）的新建、改版與同步。知識庫有 scripts/build_unit_page.py（目前 SA、SS）時，或要把它導入其他科時，命題分析、給背分界、單元總覽都用此 skill。"
+description: "exam-wiki 某子項的「單元總覽」unit-XX-Un-m.html（命題分析＋公式給／背＋逐題公式表合一頁）的新建、改版與同步。知識庫有 scripts/build_unit_page.py，命題分析、給背分界、單元總覽都用此 skill。"
 ---
 
 # 單元總覽（unit-XX-Un-m.html）
@@ -19,8 +19,8 @@ description: "exam-wiki 某子項的「單元總覽」unit-XX-Un-m.html（命題
 
 ```
 study/data/unit-XX-Un-m.json   ← 唯一要維護的檔
-raw/json/question_index.json   ← 題數、主副考點、排名、viz、verified 一律由此算
-study/data/start-links.json     ← 有解題影片就加 🎬（YouTube；2026-12-25 起）
+raw/json/question_index.json   ← 題數、主副考點、排名、verified 一律由此算
+study/data/start-links.json     ← 有解題影片就加 🎬；觀念影片、動畫版、公式記憶片放進按鈕列
 study/practice/XX-YYYY-N-practice.pdf ← 有練習卷就加 🖨️
    ↓ python scripts/build_unit_page.py XX-Un-m   （--all 全部；--check 只檢查）
 study/unit-XX-Un-m.html        ← 產出，勿手改
@@ -32,12 +32,22 @@ study/unit-XX-Un-m.html        ← 產出，勿手改
 - `Q[]`：`{id, cl, sum, ty, f:[公式索引]}`。**卡片上「考了卻沒給」的題號、逐年表的 ✗、考題總表的標籤全部由 `Q[].f` 推出**，不要另外手填年份清單。
 - `base`：幾乎每題都要用、在總表不另標的公式（如傾角變位方程＋節點平衡、影響線定義、自由度判定）。
 
+## 互動功能（2026-12-27 起；全在 `unit_page_template.html`，資料檔不用配合）
+
+- 公式卡：投報率標籤（近 6 考年用到幾次、幾次沒印；10 年以上未出標 🧊）、四種排序、回想模式翻開後標「默寫正確／寫錯重背」、只看未熟。
+- 考題總表：預設新→舊；快篩（近 6 年、練習卷、影片）、題型、設計法、我的進度、關鍵字；每題三態打卡。
+- 頁首「我的戰況」與「⚡ 考前急救」（網址加 `#sprint` 直接展開）；年度圖是可點的 SVG，列印保留；從題目點公式後有「↩ 回到」鈕。
+- **考前急救的範圍由風險表算出**：`risk` 裡 `<tr class="risk-hi">` 各列的 `data-f`（沒有高風險列時用 `risk-md`），所以風險表的列一定要有這兩個標記；近 6 年題數不足 3 題時補 `three` 裡寫到的題號（`2016-4` 這種格式）。
+- **進度紀錄**：考題打卡與講義精選題共用 `lecture_store.js`（`ew_lec_v1`），同一題只有一份；公式默寫存 `unit_store.js`（`ew_un_v1`），鍵是公式名稱的代碼。公式只是改名時，在該公式加 `"id": "舊代碼"`（產生器會提醒是哪個代碼消失），否則使用者的紀錄會對不上。備份在起點頁 `start.html#backup`，一次匯出閃卡、講義、教科書、單元總覽。
+- 螢幕專用的元件加 `lx` 類別，列印不出現。講義、教科書、單元總覽不做深色模式（使用者決定）。
+
 ## 選用欄位（各科差異）
+
+- 公式的 `"tb": "SS-U1-3-interaction#ch8"`：推導這條公式的教科書章（冊名＝檔名去掉 `textbook-` 與 `.html`，可指向別的單元）。卡片會出現「📗 推導」，該章有閃卡時再加「🃏 這一章的閃卡」。冊或章不存在會被 `--check` 擋下；沒有合適的章就不要填。教科書章節重編後要重新核對。
 
 - `"giveCol": false`：give 類公式不限定放在逐年表最後一欄（SS 的 give 類分散在各欄）；逐年表合計改為全欄加總，`--check` 也不檢查這條。預設 true（SA 行為）。
 - `"showDesignMethod": true`：題目列加註索引的 `designMethod`（LRFD／ASD／混合／概念題），有設計法欄位的科目（SS、RC）建議開。
   SA 的 `designMethod` 是考卷指定的解法，另加 `"designMethodPrefix": "指定解法："`，題目列才讀得懂「不限」。
-- viz 圖示：索引有 `hasViz` 就用；沒有時自動偵測 `raw/solutions/<id>/*viz*.html`。
 
 ## 流程
 

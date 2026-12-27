@@ -25,6 +25,9 @@ nav a{font-size:.8rem;text-decoration:none;color:var(--ac);background:var(--ac2)
 nav a:hover{background:#d3e3fd}
 nav a.ext{background:#f3e5f5;color:#6a1b9a}
 section{margin:34px 0}
+section,h3,.fc,.qrow{scroll-margin-top:calc(var(--nh,56px) + 12px)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.eq:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 h2{font-size:1.3rem;margin:0 0 6px;padding-left:11px;border-left:6px solid var(--ac);color:#0d47a1}
 h2 small{font-size:.8rem;color:var(--mut);font-weight:400;margin-left:6px}
 h3{font-size:1.04rem;margin:26px 0 8px;color:#37474f;padding-bottom:4px;border-bottom:2px solid var(--ac2)}
@@ -66,7 +69,9 @@ td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:no
 .cat b{display:block;font-size:.98rem}.cat span{font-size:.8rem;color:var(--mut)}
 .chartbox{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:12px}
 .chartbox h4{margin:0 0 6px;font-size:.88rem;color:var(--mut);font-weight:600}
-.chartbox canvas{width:100%;height:auto;display:block}
+.chartbox{position:relative}.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .yb{cursor:pointer;outline:none}.chartbox .yb .hit{fill:transparent}.chartbox .yb:hover .hit,.chartbox .yb:focus-visible .hit{fill:rgba(21,101,192,.1)}
+#btip{position:absolute;z-index:5;pointer-events:none;background:#263238;color:#fff;border-radius:8px;padding:7px 11px;font-size:.78rem;line-height:1.6;width:max-content;max-width:min(300px,92%)}
 .legend-s{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#455a64;margin-top:6px}
 
 /* §2 formula */
@@ -97,9 +102,9 @@ blockquote{margin:8px 0;padding:8px 14px;background:#fafbfc;border-left:4px soli
 .recallbar button.on{background:var(--ac);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
 .fc,.qrow>*{min-width:0}
-.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;scroll-margin-top:70px;transition:box-shadow .3s}
+.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;transition:box-shadow .3s}
 .fc.must{border-left-color:var(--must)}.fc.half{border-left-color:var(--half)}.fc.give{border-left-color:var(--give)}
-.fc.flash{box-shadow:0 0 0 3px #90caf9}
+.fc.flash,.qrow.flash{box-shadow:0 0 0 3px #90caf9}
 .fc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
 .fc .nm{font-weight:700;font-size:1rem}
 .tag{font-size:.71rem;font-weight:700;border-radius:14px;padding:2px 9px;white-space:nowrap}
@@ -135,9 +140,34 @@ body.recall .fc.rev .meta .katex{filter:none}
 .strat h4{margin:16px 0 4px;font-size:.98rem;color:#37474f}
 .strat p{margin:0 0 6px;font-size:.9rem;color:#455a64}
 
+/* 進度、急救、返回（2026-12-27）；.lx 只在螢幕上出現 */
+.lx button,.b-sos{font:600 .8rem/1.5 inherit;font-family:inherit;cursor:pointer;color:#37474f;background:#fff;border:1px solid #cfd8dc;border-radius:14px;padding:3px 11px}
+.lx button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.war{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.86rem}
+.war a{margin-left:auto;font-size:.8rem}
+.btnbar .b-vid{background:#ffebee;color:#b71c1c;border:1px solid #ef9a9a}
+.b-sos{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.86rem;border-radius:6px;padding:5px 14px}
+.b-sos[aria-expanded=true]{background:#fff;color:#bf360c}
+.sos{background:#fff8f0;border:1px solid #ffb74d;border-left:6px solid #e65100;border-radius:12px;padding:12px 16px;margin:12px 0 0;font-size:.9rem}
+.sos h3{margin:14px 0 6px;border:0;padding:0;font-size:.96rem;color:#bf360c;display:flex;gap:10px;align-items:center}.sos h3:first-child{margin-top:0}.sos h3 button{margin-left:auto}
+.sos ul{margin:0;padding-left:20px}.sos li{margin:5px 0}.sos li .chips{display:inline-flex;margin-left:6px;vertical-align:middle}
+.sos .run{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.9rem;padding:6px 16px;margin-top:12px}.sos small{color:#6d4c41;display:block;margin-top:6px}
+.spr{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:7px 13px;margin:0 0 10px;font-size:.85rem}.spr button{margin-left:8px}
+.back{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;gap:2px;background:#0d47a1;border-radius:22px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.back button{background:none;border:0;color:#fff;font-size:.9rem;padding:6px 13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg{display:inline-block;font-size:.74rem;font-weight:600;border-radius:12px;padding:1px 9px;margin-bottom:2px;background:#eceff1;color:#455a64}
+.bdg.hot{background:#ffe0b2;color:#a63a00}.bdg.cold{background:#e1f5fe;color:#01579b}
+.mk{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}.fc[data-g="1"] .mk,.fc[data-g="2"] .mk,body.recall .fc.rev .mk{display:flex}
+.mk button[data-g="1"][aria-pressed=true]{background:#bf360c;border-color:#bf360c}.mk button[data-g="2"][aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.more{margin-top:7px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 14px}.more a{text-decoration:none}
+.tk{display:block;margin-top:4px}.lx.tk{font:600 .72rem/1.5 inherit;font-family:inherit;cursor:pointer;border:1px solid #cfd8dc;background:#fff;color:#546e7a;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.tk[data-g="1"]{background:#fff3e0;border-color:#ffb74d;color:#a63a00}.tk[data-g="2"]{background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20}
+.filters input{font:inherit;font-size:.82rem;border:1px solid #cfd8dc;border-radius:16px;padding:4px 13px;width:230px;max-width:100%}
+.count button{font:inherit;font-size:.78rem;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:14px;padding:1px 10px;margin-left:8px;cursor:pointer}
+
 /* §3 question table */
-.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
-.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
+.qhead{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
+.qrow{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
 .qrow.sec{background:#fafafa;border-style:dashed;border-left-style:solid}
 .qrow .id a{font-weight:700;text-decoration:none}
 .qrow .id .sub{display:block;font-size:.72rem;color:var(--mut);font-weight:400}
@@ -162,7 +192,10 @@ body.recall .fc.rev .meta .katex{filter:none}
  .qrow .sum,.qrow .chips{grid-column:1/-1}
  header h1{font-size:1.3rem}
  .cards{grid-template-columns:1fr}
- .pos .go{margin-left:0}
+ .pos .go,.war a{margin-left:0}
+ nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:0 0 auto}
+ .filters input{font-size:16px;width:calc(100vw - 64px)}
+ .tk{margin-top:2px}
  .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
  .katex-display>.katex{display:block}
  .filters .fg{max-width:100%}
@@ -170,14 +203,14 @@ body.recall .fc.rev .meta .katex{filter:none}
 }
 footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#78909c;font-size:.78rem}
 @media print{
- nav,.filters,.recallbar,.btnbar,.pos .go{display:none!important}
+ nav,.filters,.recallbar,.btnbar,.pos .go,.lx,.count button{display:none!important}
  body{background:#fff}header{padding:14px 0;color:#000;background:none;border-bottom:2px solid #0d47a1}
  header .eyebrow,header p{opacity:1} header code{color:#0d47a1;background:#eef3f8}
  section{break-inside:auto}.fc,.qrow,.chartbox,tr{break-inside:avoid}
  body.recall .fc .eq>*{visibility:visible}body.recall .fc .eq::after{display:none}
  #mx{font-size:7pt;min-width:0}
  .cards{grid-template-columns:1fr 1fr;gap:8px}.fc{padding:8px 10px}.fc .eq{font-size:.8em}.fc .meta{font-size:.78rem}
- .qrow{padding:6px 10px;margin-bottom:4px}.chartbox{display:none}.cats{grid-template-columns:1fr 1fr}
+ .qrow{padding:6px 10px;margin-bottom:4px}.chartbox .hit{display:none}.cats{grid-template-columns:1fr 1fr}
 }
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .chip.gv{color:var(--give);border-color:#bcdfc6;background:#fff;border-style:dashed}
@@ -207,13 +240,18 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="pos"><div class="k"><b>#7</b><span>全科出題排名（13 子項）</span></div><div class="k"><b>6</b><span>主考點題數（＋副考點 10）</span></div><div class="k"><b>6/25</b><span>有出題的考年</span></div><div class="k"><b>0/6</b><span>近 6 考年（2021–26）共 0 題</span></div>
   <a class="go" href="frequency-RC.html#s-heat">在全科熱圖看這一列 →</a>
 </div>
+<div class="war lx" id="war" role="status"></div>
 <div class="btnbar">
+  <button class="b-sos" id="sosBtn" type="button" aria-expanded="false" aria-controls="sos">⚡ 考前急救（只剩三天）</button>
   <a class="b-lec" href="lecture-RC-U2-1.html">觀念講義 📘</a>
   <a class="b-lecp" href="lecture-RC-U2-1.pdf" target="_blank">講義 PDF 🖨️</a>
   <a class="b-tb" href="textbook-RC-U2-1.html">教科書 📗</a>
   <a class="b-fc" href="flashcards-RC-U2-1.html">閃卡 🃏</a>
+  <a class="b-vid" href="https://youtu.be/uFk8HaCrV7Q" target="_blank" rel="noopener">🎬 觀念動畫</a>
+  <a class="b-vid" href="https://youtu.be/NAn5XPr8mx8" target="_blank" rel="noopener">🎬 公式記憶片</a>
   <a class="b-pdf" href="unit-RC-U2-1.pdf" target="_blank">本頁 PDF 🖨️</a>
 </div>
+<div class="sos lx" id="sos" hidden></div>
 
 <!-- ============================================================ 一 -->
 <section id="s1">
@@ -228,7 +266,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 ③ <b>趨勢（主考點 6 題不做前後期漂移，題數太少，對切沒有統計意義）</b>：6 題沒有一題是「單純給你梁與載重、要你配箍筋」——每題都綁一個附加判斷：撓曲強度反推設計剪力（2006-1）、壓拉桿模式（2009-3）、軸力修正（2010-3、2014-3）、補強介面剪力（2017-2）、倒 T 斷面的 d 偏移（2020-2）。空窗不代表退場，但單獨押「純剪力配箍筋」的期望值低。
 </div>
 <p class="lead">本單元主考點不足 8 題，前後對切沒有統計意義，<b>不做漂移表</b>；年度分布看下圖，剪力在本科的角色見下方「題型走向」。</p>
-<div class="chartbox"><h4>年度分布（主考點 6 題，依考點結構堆疊）</h4><canvas id="cvBar" width="1000" height="230"></canvas><div class="legend-s" id="barLg"></div></div>
+<div class="chartbox"><h4>年度分布（主考點 6 題，依考點結構堆疊）</h4><div id="bar"></div><div id="btip" class="lx" hidden></div><div class="legend-s" id="barLg"></div><p class="ynote lx" style="margin:4px 0 0">滑到柱子上看當年題號，點一下在第三節只列那一年。</p></div>
 
 
 <h3 id="type">題型走向</h3>
@@ -313,6 +351,7 @@ RC 考卷不是這樣，它的慣用語是：</p>
 <p class="lead">每張卡底下列出「考了卻沒給」的<b>題號</b>（灰色＝副考點題），點題號開解析；點「看這幾題」會在第三節篩出用到這條的題目。</p>
 <div class="filters" id="flt"></div>
 <div class="recallbar"><button id="rcToggle" type="button">🙈 回想模式：關</button><span id="rcInfo"></span><button id="rcReset" type="button" hidden>全部蓋回</button></div>
+<div class="spr lx" hidden></div>
 <div class="cards" id="cards"></div>
 
 <details id="mxBox"><summary>逐年證據表：25 考年 × 公式欄（展開）</summary><div class="db">
@@ -370,12 +409,19 @@ RC 考卷不是這樣，它的慣用語是：</p>
 <div class="filters" id="qflt">
   <div class="fg" id="qfCat"><b>考點群</b></div>
   <div class="fg" id="qfPri"><b>範圍</b></div>
-  <div class="fg"><b>用到公式</b><select id="qfF"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfTg"><b>快篩</b></div>
+  <div class="fg" id="qfSt"><b>我的進度</b></div>
+  <div class="fg"><b>題型</b><select id="qfTy" aria-label="題型"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfDmBox"><b id="qfDmL">設計法</b><select id="qfDm" aria-label="設計法"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>用到公式</b><select id="qfF" aria-label="用到公式"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>🔎</b><input id="qfKw" type="search" placeholder="搜題目、考點、公式（空格＝都要有）" aria-label="題目關鍵字搜尋"></div>
+  <div class="fg" id="qfOrd"><b>排序</b></div>
 </div>
+<div class="spr lx" hidden></div>
 <p class="count" id="qcount"></p>
 <div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）、✅ 已驗證。本單元目前沒有 verificationStatus＝verified 的題目。</div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">題號下的打卡按一下切換：未寫 → 卡關 → 獨立寫對，和觀念講義的精選題共用同一份紀錄。</span></div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -394,9 +440,89 @@ RC-U2-1 單元總覽｜由 <code>scripts/build_unit_page.py</code> 從 <code>stu
 相對於舊版給／背分界頁（formula-given-RC-U2-1，年份層級）的證據更正（「考了卻沒給」年份，以民國年表示）：「Vc 簡化式」新增 100 年；「smax」新增 107、111 年；「Vs 上限」新增 100 年；「Av,min」新增 114 年；「φ=0.75」新增 100、101、106、107、111 年；「臨界斷面」新增 95、111 年；「三步流程」新增 105 年。更正依據：改為逐題核對題解是否實際寫出或套用該式（「也可用」不算）。<br>2026-11-20 複核更正（逐題對照題解原文）：RC-2010-3 移除「Mm」（題解全文未出現）；RC-2014-3 新增「Vc 軸壓」（Case 2 軸壓套 Nu/6Ag）；RC-2018-1、RC-2011-4、RC-2012-3 新增「Vs」；RC-2022-3 新增「Vs」「Vs 上限」「Av,min」；RC-2016-2 新增「Vs 上限」「Av,min」；RC-2023-3 移除「Vs」（只求 Vu 與扭力門檻）；RC-2006-1 移除「Vs 上限」（只用 1.06 間距減半門檻，屬 smax）。<br>2026-11-29 加入 115 年考卷：本單元無題（主、副考點皆無），只更新考年數（25）、參考公式區次數（21）、風險表空窗年數與逐年表。<br>2026-12-23 更正：RC-2023-3 已於 2026-11-15 改歸 U2-2（本單元副考點），題數敘述、題型表與風險表改為主考點 6 題、副考點 10 題。
 </footer>
 </main>
+<div class="back lx" id="back" hidden><button type="button" id="backGo"></button><button type="button" id="backX" aria-label="關閉返回鈕">✕</button></div>
 
 <script>
-const D={"Q": [{"id": "RC-2010-3", "cl": "V", "sum": "軸力對剪力開裂與裂縫形態的影響（軸壓裂縫較平緩），並以現行簡化式＋Nu/6Ag 求 φVc", "ty": "計算", "f": [0, 1, 2, 3, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2014-3", "cl": "V", "sum": "三種軸力條件下求臨界斷面 Vc：現行表列兩式＋Nu/6Ag（考卷印 401-100 詳細式／Mm 法，為舊規範）", "ty": "計算", "f": [0, 1, 2, 3, 4, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [["軸力與Vc", "https://youtu.be/jVp-9EPmucI"]], "pr": "practice/RC-2014-3-practice.pdf", "dm": "USD"}, {"id": "RC-2020-2", "cl": "V", "sum": "倒 T 型梁：載重在下翼板故不可 d 偏移，求 Vu 與最大肋筋間距", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 12, 13], "pri": 1, "secCat": "", "ver": 0, "video": [["倒T梁剪力", "https://youtu.be/30TB546_9dM"]], "pr": "practice/RC-2020-2-practice.pdf", "dm": "USD"}, {"id": "RC-2006-1", "cl": "S", "sum": "懸臂雙筋梁以撓曲強度反推設計剪力，求 #3 箍筋最大間距", "ty": "計算", "f": [0, 7, 8, 10, 11, 12, 13], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2021-1", "cl": "S", "sum": "T 形梁最小撓曲鋼筋量，並設計支承處肋筋最大間距", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 12, 13], "pri": 0, "secCat": "U1-1 RC 梁彎矩強度分析與設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2022-3", "cl": "S", "sum": "預力 PCI I 形梁腹剪裂縫，含垂直地震力設計 D10 肋筋間距", "ty": "計算", "f": [5, 6, 7, 8, 9, 10, 11, 12], "pri": 0, "secCat": "U4-4 預力梁剪力分析與設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2023-3", "cl": "T", "sum": "懸臂梁臨界斷面最大 Vu，並求扭力仍可忽略的最大偏心量", "ty": "計算", "f": [0, 11, 12, 19], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [["懸臂梁偏心載重與扭力門檻", "https://youtu.be/BAVLEcsky3U"]], "pr": "practice/RC-2023-3-practice.pdf", "dm": "USD"}, {"id": "RC-2011-4", "cl": "T", "sum": "梁受 Tu=Tcr 時尚可承受的最大設計剪力（斷面適當性）", "ty": "計算", "f": [0, 7, 9, 11, 19, 20], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2018-1", "cl": "T", "sum": "Tu=4 tf·m 與 Vu=20 tf 併用，以塑性理念設計箍筋間距", "ty": "計算", "f": [7, 8, 11, 19, 20], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2009-3", "cl": "F", "sum": "以壓拉桿模式 STM 預估深梁最大載重 P 與破壞模式", "ty": "計算", "f": [16, 17, 18], "pri": 1, "secCat": "", "ver": 0, "video": [["壓拉桿模式深梁", "https://youtu.be/1GqQmFxKaIY"]], "pr": "practice/RC-2009-3-practice.pdf", "dm": "USD"}, {"id": "RC-2017-2", "cl": "F", "sum": "加大柱新舊混凝土介面以剪力摩擦法設計植筋", "ty": "計算", "f": [11, 14, 15], "pri": 1, "secCat": "", "ver": 0, "video": [["加大柱介面剪力", "https://youtu.be/OefLXN9SHfs"]], "pr": "practice/RC-2017-2-practice.pdf", "dm": "USD"}, {"id": "RC-2009-1", "cl": "J", "sum": "耐震柱橫向鋼筋配置：lo、so、Ash 與 Vc=0 條件", "ty": "說明", "f": [21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "RC-2003-4", "cl": "J", "sum": "兩層樓剪力牆水平／垂直剪力筋與邊界構材配筋設計", "ty": "計算", "f": [23], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2012-3", "cl": "J", "sum": "以梁端 Mpr 反推柱地震設計剪力，設計柱塑鉸區箍筋", "ty": "計算", "f": [2, 7, 11, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [["柱塑鉸區箍筋設計", "https://youtu.be/JsAmPGP8Mo8"]], "pr": "practice/RC-2012-3-practice.pdf", "dm": "USD"}, {"id": "RC-2016-2", "cl": "J", "sum": "耐震梁塑鉸區以 3 股 D10 設計橫向箍筋（Ve 與 Vc 判斷）", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 13, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2025-2", "cl": "J", "sum": "淨跨 9 m 耐震梁由 Mpr（計入壓力筋）定 Ve＝54.5 tf，Vc=0 下設計密箍區剪力筋（5 腳 D13@15）", "ty": "計算", "f": [7, 8, 9, 10, 11, 13, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [["耐震梁剪力筋", "https://youtu.be/0ZlX9vDo-2k"]], "pr": "practice/RC-2025-2-practice.pdf", "dm": "USD"}], "F": [{"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "Vc 簡化式", "sh": "Vc 簡化式", "c": 0, "eq": "$$V_c = 0.53\\sqrt{f'_c}\\,b_w d\\quad(\\text{kgf/cm}^2)$$", "meta": "印過三次（103、106、109 年），但 95年一、99年三、105年二、110年一、112年三 要它卻沒印。單位制是常見扣分點：kgf/cm² 制係數 0.53，MPa 制是 \\(\\tfrac16\\)，兩者不可混用。", "ok": [2014, 2017, 2020]}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "Vc 第二式（含 ρw；現行 2.1ρw^(1/3)）", "sh": "Vc 第二式", "c": 1, "eq": "$$V_c=\\max\\left\\{\\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd,\\ \\left[2.1\\rho_w^{1/3}\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd\\right\\}\\le1.33\\sqrt{f'_c}\\,b_wd$$", "meta": "⚠️ 現行規範（2023）已刪除舊詳細式 \\((0.50\\sqrt{f'_c}+175\\rho_wV_ud/M_u)\\le0.93\\sqrt{f'_c}b_wd\\)，改為此式與簡化式取大，作答依現行式。考卷紀錄：只有 103 年印過（連同 0.93 的上限）。99年三 題目寫明「以簡化式計算」，但比較三種軸力時仍要知道詳細式與簡化式的差別。\\(V_ud/M_u \\le 1.0\\) 這個內建限制考卷也沒印。", "ok": [2014]}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "軸力項 Nu/6Ag（軸壓）", "sh": "Vc 軸壓", "c": 1, "eq": "$$V_c = \\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd,\\qquad \\frac{N_u}{6A_g}\\le0.05f'_c\\quad(N_u\\text{ 壓為正})$$", "meta": "⚠️ 現行規範（2023）以 \\(N_u/6A_g\\) 取代舊式 \\(1+N_u/140A_g\\)。考卷紀錄（印的是舊式）：101 年第四題的參考規範節錄印過（\\(N_u\\) 為軸壓力，取正）；103 年以 \\(M_m\\) 的形式間接處理。99年三 直接考「設計軸壓力 30 tf」卻沒印。", "ok": [2012, 2014]}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "軸力項 Nu/6Ag（軸拉）", "sh": "Vc 軸拉", "c": 1, "eq": "$$V_c = \\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd \\ge 0\\qquad(N_u \\text{ 取負})$$", "meta": "⚠️ 現行規範（2023）壓、拉用同一個 \\(N_u/6A_g\\) 項，取代舊式 \\(1+N_u/35A_g\\)；仍要記得拉力代負號、\\(V_c\\) 不得小於零。考卷紀錄：從未印過。99年三、103年三 都問「設計軸拉力」情況。分母是 35 不是 140，而且拉力要代負號、結果不得小於零 —— 三個細節都沒有任何一年提示過。", "ok": []}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "等效彎矩 Mm（舊規範，現行已刪除）", "sh": "Mm", "c": 1, "eq": "$$M_m = M_u - N_u\\,\\frac{4h-d}{8}$$", "meta": "⚠️ 現行規範（2023）已刪除 \\(M_m\\) 法；考卷若印出，數據照用、公式改用現行式（RC-2014-3）。考卷紀錄：103 年印在共用公式區。它的用途是把軸力效應塞回詳細式的 \\(M_u\\) 裡；\\(M_m\\) 若算成負值要改取上限值 \\(V_c \\le 0.93\\sqrt{f'_c}b_wd\\sqrt{1+N_u/(35A_g)}\\) —— 這條配套規定考卷沒印。", "ok": [2014]}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "預力梁腹剪 Vcw", "sh": "Vcw", "c": 2, "eq": "$$V_{cw} = \\left(0.93\\sqrt{f'_c}+0.3f_{pc}\\right)b_wd_p + V_p$$", "meta": "從未印過。111年三 是「距梁端一倍有效深度處出現<b>腹剪裂縫<\/b>」，正是 \\(V_{cw}\\) 控制的區域。直接套 RC 梁的 \\(0.53\\sqrt{f'_c}b_wd\\) 會低估很多。", "ok": []}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "預力梁撓剪 Vci 與取小規則", "sh": "Vci", "c": 2, "eq": "$$V_c = \\min\\{V_{ci},\\,V_{cw}\\},\\qquad V_{ci}=0.16\\sqrt{f'_c}b_wd_p+V_d+\\frac{V_iM_{cre}}{M_{\\max}}$$", "meta": "從未印過。預力梁的 \\(V_c\\) 是兩種開裂模式取小，不是單一式子 —— 111年三 若只算腹剪就少了一半的判斷。", "ok": []}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "箍筋剪力強度 Vs", "sh": "Vs", "c": 3, "eq": "$$V_s = \\frac{A_v f_{yt} d}{s},\\qquad V_s = \\frac{V_u}{\\phi} - V_c$$", "meta": "<b>25 年零次印出。<\/b>95年一、105年二、109年二、110年一、112年三、114年二 全部要用它反算間距。\\(A_v\\) 是「一個斷面上所有肢的面積」—— 110 年第一題明寫 2 股 D10、114 年是閉合箍筋，肢數算錯就整題錯。", "ok": []}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "最大間距 smax（含減半規定）", "sh": "smax", "c": 3, "eq": "$$s_{\\max}=\\min\\!\\left(\\frac{d}{2},\\,60\\text{ cm}\\right);\\qquad V_s>1.06\\sqrt{f'_c}b_wd \\Rightarrow s_{\\max}=\\min\\!\\left(\\frac{d}{4},\\,30\\text{ cm}\\right)$$", "meta": "從未印過，而 95年一、105年二、109年二、110年一、114年二 問的正是「最大間距」。減半的門檻 \\(1.06\\sqrt{f'_c}b_wd\\) 是最容易漏的一步：不先判斷就直接寫 \\(d/2\\)，答案會偏大一倍。", "ok": []}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "Vs 上限 2.12√f'c bw d", "sh": "Vs 上限", "c": 3, "eq": "$$V_s \\le 2.12\\sqrt{f'_c}\\,b_wd \\;\\Rightarrow\\; \\phi V_{n,\\max}=\\phi\\left(V_c+2.12\\sqrt{f'_c}b_wd\\right)$$", "meta": "從未印過。109年二 第三小問「計算此梁斷面所能抵抗之最大設計剪力 \\(V_u\\)」，答案就是這條 —— 超過就必須加大斷面，再加箍筋也沒用。", "ok": []}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "最小剪力筋量 Av,min", "sh": "Av,min", "c": 3, "eq": "$$A_{v,\\min}=\\max\\!\\left(0.2\\sqrt{f'_c}\\,\\frac{b_ws}{f_{yt}},\\;3.5\\,\\frac{b_ws}{f_{yt}}\\right)$$", "meta": "從未印過。當 \\(V_u > \\phi V_c/2\\) 就要配最小剪力筋，這個門檻也沒印。110年一 的支承附近間距若只用 \\(V_s\\) 反算，會忽略最小量的下限。", "ok": []}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "剪力強度折減因數 φ = 0.75", "sh": "φ=0.75", "c": 4, "eq": "$$\\phi V_n = \\phi\\,(V_c+V_s) \\ge V_u,\\qquad \\phi = 0.75$$", "meta": "95年一 註明「剪力設計之強度折減因數 \\(\\phi\\) 採用 0.75」、96 年共用區列「剪力：0.75」、112年三 內文寫「強度折減因子採 0.75」。但 99、103、105、109、110、114 年都沒提。舊題（91–95 年）可能是 0.85（舊版規範），要看規範版本。", "ok": [2006, 2007, 2023]}, {"g": "C 臨界斷面與設計流程", "lv": "must", "nm": "臨界斷面取距支承面 d（含三個例外）", "sh": "臨界斷面", "c": 5, "eq": "$$V_u \\text{ 取自支承面外 } d \\text{ 處；例外：集中載重在 } d \\text{ 內、支承為拉力、載重非施於梁頂}$$", "meta": "從未印過。109年二 第一小問「請判斷支承處斷面可否按距離支承面 \\(d\\) 處斷面之 \\(V_u\\) 設計之，<b>請說明原因<\/b>」—— 整題就是在考這條規定與例外。112年三（懸臂梁）、110年一 也都要先定位臨界斷面。", "ok": []}, {"g": "C 臨界斷面與設計流程", "lv": "must", "nm": "剪力設計三步流程（流程骨架）", "sh": "三步流程", "c": 5, "eq": "$$V_u \\to V_s=\\frac{V_u}{\\phi}-V_c \\to s=\\frac{A_vf_{yt}d}{V_s} \\to \\text{檢 } s_{\\max} \\text{ 與 } A_{v,\\min}$$", "meta": "沒有符號，但決定給不給分。最常見的失分是算完 \\(s\\) 就交卷，沒回頭檢查 \\(s_{\\max}\\) 與最小量 —— 而規範規定三者取最小。95、109、110、114 年都是這個流程。", "ok": []}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "介面摩擦剪力 Vn = μ Avf fy", "sh": "Avf 摩擦", "c": 6, "eq": "$$V_n = \\mu\\,A_{vf}f_y,\\qquad \\mu = 1.4\\lambda\\ (\\text{整體澆置}),\\;1.0\\lambda\\ (\\text{粗糙面}),\\;0.6\\lambda\\ (\\text{未粗糙})$$", "meta": "從未印過。106年二（加大柱植筋）只寫「新舊混凝土間已經過表面粗糙處理」，\\(\\mu=1.0\\) 完全靠背。三個 \\(\\mu\\) 值挑錯，植筋量會差到兩倍以上。", "ok": []}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "摩擦剪力上限", "sh": "摩擦上限", "c": 6, "eq": "$$V_n \\le \\min\\left(0.2f'_cA_c,\\;55A_c\\right)$$", "meta": "從未印過。這是摩擦剪力的天花板：\\(A_{vf}\\) 再加也沒用。106年二 若只算 \\(A_{vf}\\) 而不檢核上限，等於漏掉一個判斷步驟。", "ok": []}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "STM 壓桿有效強度（βs）", "sh": "βs 壓桿", "c": 7, "eq": "$$f_{ce} = 0.85\\,\\beta_s f'_c,\\qquad \\beta_s = 1.0\\ (\\text{稜柱形}),\\;0.75\\ (\\text{瓶形有腹筋}),\\;0.40\\ (\\text{瓶形無分布筋；舊版 }0.60\\lambda)$$", "meta": "從未印過。98年三 只寫「梁配有水平與垂直腹筋，且符合 ACI 規範之規定」—— 這句話的作用就是讓你選 \\(\\beta_s = 0.75\\)，但係數本身要自己知道。", "ok": []}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "STM 節點區有效強度（βn）", "sh": "βn 節點", "c": 7, "eq": "$$f_{ce}=0.85\\,\\beta_n f'_c,\\qquad \\beta_n = 1.0\\ (\\text{CCC}),\\;0.8\\ (\\text{CCT}),\\;0.6\\ (\\text{CTT})$$", "meta": "從未印過。98年三 要「預估最大載重 P 及可能破壞模式」，就是要你比較壓桿、拉力桿、節點三種極限狀態取小 —— 節點型式判斷錯（載重點是 CCC、支承點是 CCT）係數就用錯。", "ok": []}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "深梁判定與 STM 拉力桿", "sh": "STM 拉桿", "c": 7, "eq": "$$\\frac{l_n}{h}\\le 4\\ \\text{或載重距支承}\\le 2h \\;\\Rightarrow\\; \\text{深梁};\\qquad F_{nt}=A_{st}f_y$$", "meta": "從未印過。98年三 給了 6-D19 的拉力桿與「純彎區水平壓桿寬 20 cm」，要你組出桁架。題目說「不考慮強度折減係數」是為了簡化，不是說 \\(\\phi\\) 不存在 —— STM 的 \\(\\phi = 0.75\\)。", "ok": []}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "扭力可忽略門檻", "sh": "扭力門檻", "c": 8, "eq": "$$T_u < \\phi\\,0.265\\sqrt{f'_c}\\,\\frac{A_{cp}^2}{p_{cp}} \\;\\Rightarrow\\; \\text{可不計扭力}$$", "meta": "從未印過。112年三 問的正是「若此梁設計時不考慮扭力，則最大設計剪力 \\(V_u\\) 及臨界斷面最大偏心量 \\(e\\)」—— 整題就是把這條門檻反過來解。\\(A_{cp}\\)、\\(p_{cp}\\) 用的是<b>全斷面<\/b>（含保護層），不是核心 \\(A_{oh}\\)。", "ok": []}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "剪力＋扭力聯合斷面尺寸檢核", "sh": "剪扭聯合", "c": 8, "eq": "$$\\sqrt{\\left(\\frac{V_u}{b_wd}\\right)^2+\\left(\\frac{T_up_h}{1.7A_{oh}^2}\\right)^2}\\;\\le\\;\\phi\\left(\\frac{V_c}{b_wd}+2.12\\sqrt{f'_c}\\right)$$", "meta": "從未印過。100年四、107年一 都是剪力與扭矩同時作用，必須先過這一關才談配筋。實心斷面用平方和開根號、空心斷面改用直接相加 —— 這個分支考卷也沒提。", "ok": []}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "耐震構件 Vc = 0 條件", "sh": "Vc=0 條件", "c": 9, "eq": "$$V_{E} \\ge \\tfrac12 V_u \\;\\text{且}\\; N_u < \\frac{A_gf'_c}{20} \\;\\Rightarrow\\; V_c = 0$$", "meta": "從未印過。98年一（說明題，題幹只寫 \\(N_u<0.05A_gf'_c\\)）、101年三、105年二、114年二 四度考耐震構件剪力，全部適用這條。忘了把 \\(V_c\\) 歸零，箍筋量會少算三到四成 —— 這是耐震剪力題最大的單一失分點。", "ok": []}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "能力設計剪力 Ve（由 Mpr 推）", "sh": "Ve 能力", "c": 9, "eq": "$$V_e = \\frac{M_{pr,l}+M_{pr,r}}{l_n} \\pm \\frac{w_ul_n}{2},\\qquad M_{pr}=A_s(1.25f_y)\\left(d-\\frac{a_{pr}}{2}\\right)$$", "meta": "從未印過。98年一（說明柱的設計剪力）、101年三（柱；\\(M_{pr}\\) 沿用 U1-1 的 101年二）、105年二、114年二 都要它。關鍵是 \\(M_{pr}\\) 用 \\(1.25f_y\\) 且 \\(\\phi=1.0\\)，連 \\(a_{pr}\\) 也要用 \\(1.25f_y\\) 重算 —— 101 年考卷印了 \\(A_{sh}\\)、\\(s_0\\)、\\(V_c\\)、接頭係數，唯獨不印這一條。", "ok": []}, {"g": "E 與扭力／耐震的交界", "lv": "give", "nm": "剪力牆單層配筋門檻", "sh": "牆單層門檻", "c": 9, "eq": "$$V_u \\le 0.53\\sqrt{f'_c}\\,A_{cv} \\;\\Rightarrow\\; \\text{可採單層鋼筋網}$$", "meta": "92年四 是 25 年唯一一次考剪力牆設計，考卷就把這條門檻連同 \\(\\phi=0.6\\) 與彎鉤錨定 \\(\\lambda_{dh}=0.06d_bf_y/\\sqrt{f'_c}\\) 一起印出來。樣本只有一個，但沒有反例。牆體本身的 \\(V_n=A_{cv}(\\alpha_c\\sqrt{f'_c}+\\rho_tf_y)\\) 則沒印 —— 詳見 U3-3 那頁。"}], "clusters": {"J": {"icon": "🏚️", "name": "耐震／牆體的剪力", "desc": "M<sub>pr<\/sub> → V<sub>e<\/sub> → V<sub>c<\/sub>＝0 → 密箍、耐震柱 V<sub>e<\/sub>、剪力牆", "color": "#c62828"}, "V": {"icon": "📍", "name": "V<sub>c<\/sub> 與臨界斷面", "desc": "簡化式／詳細式、軸力修正 140／35、等效彎矩 M<sub>m<\/sub>、d 偏移", "color": "#1565c0"}, "S": {"icon": "🔗", "name": "箍筋設計與間距上限", "desc": "V<sub>s<\/sub>、s<sub>max<\/sub> 四個上限、撓曲強度控制設計剪力、預力梁 V<sub>cw<\/sub>", "color": "#2e7d32"}, "T": {"icon": "🌀", "name": "剪力＋扭力互動", "desc": "T<sub>cr<\/sub> 忽略門檻、A<sub>cp<\/sub>／p<sub>cp<\/sub>、空間桁架類比、斷面適當性", "color": "#f57c00"}, "F": {"icon": "🧱", "name": "介面剪力與 D 區", "desc": "摩擦剪力法、植筋、壓拉桿模式 STM、節點係數 β<sub>s<\/sub>／β<sub>n<\/sub>", "color": "#8e24aa"}}, "MXR": {"2002": "第三題為扭力（U2-2）。本單元無題。", "2003": "掃描影像卷（已目視）。第四題印剪力牆單層配筋門檻、φ=0.6 與 λdh；牆的 Vn 沒印。", "2004": "本單元無題。第三題印 Ash 兩式（屬 U3-3）。", "2005": "零公式年。本單元無題。", "2006": "只註明撓曲 φ=0.9、剪力 φ=0.75。要求「剪力鋼筋容許之最大間距」，Vc、Vs、smax 全無。", "2007": "共用區列「剪力：0.75」。本單元無題。", "2008": "「如有條件不足請自行合理假設。」本單元無題。", "2009": "⚠️ 第三題壓拉桿模式深梁，只說「符合 ACI 規範之規定」，βs、βn 都沒印；第一題（副）耐震柱橫向鋼筋說明題，題幹只寫 Nu<0.05Agf'c，Vc=0 條件與 Ve 都要自己講。", "2010": "⚠️ 題目寫明「以簡化式計算」三種軸力下的 Vc，簡化式與兩條修正式全無。", "2011": "零公式年。扭矩＋剪力，聯合檢核式與扭力門檻皆無。", "2012": "印含軸壓的 Vc=0.53(1+Nu/140Ag)√f'c bwd；但柱 Ve 與 Vc=0 條件沒印。", "2013": "參考公式只有 Ash 兩式。本單元無題。", "2014": "25 年最完整的一次：Vc 簡化式、詳細式（含 0.93 上限）與 Mm 全印；軸拉的 35 分母沒印。", "2015": "零公式年。本單元無題。", "2016": "⚠️ 耐震梁塑鉸區箍筋設計，Mpr、Ve、Vc=0 與密箍間距全無。", "2017": "共用區印 Vc=0.53√f'c bwd；但第二題考介面摩擦剪力，μ 值與上限沒給。", "2018": "扭矩＋剪力，只給材料表，聯合檢核式沒印。", "2019": "第三題橫膈版印 Vn 與 φ=0.6（屬 U3-3）。本單元無題。", "2020": "⚠️ 印了 Vc，但三小問要的臨界斷面規定、smax 與 Vs 上限都沒給。", "2021": "⚠️ 要設計剪力筋求 smax，連 Vc 都沒印（第三題只印版的穿孔剪力式）。", "2022": "⚠️ 預力梁腹剪裂縫題，Vcw 與 Vci 都沒印。", "2023": "內文給「強度折減因子採 0.75」，但 Vc 與扭力可忽略門檻沒印。", "2024": "本單元無題。", "2025": "⚠️ 耐震梁剪力筋設計，Mpr、Ve、Vc=0 全無，只給鋼筋尺度表。", "2026": "只印 Mpr 簡化式（第三題）與 fps 有黏結式（第四題）。本單元無題。"}, "mxCols": ["Vc簡化式", "Vc詳細軸力/Mm", "預力Vcw/Vci", "Vs與間距規定", "φ =0.75", "臨界斷面與流程", "摩擦剪力μ", "STM βs/βn", "扭剪聯合", "耐震Ve剪力牆"], "base": [], "baseShort": "基本式", "mxNote": "「設參考公式區次數」＝ 25 年中考卷印出任何 RC 公式（三種擺法皆算）的考年數，由五個單元的逐年表合併計算（21 年）。✗ 由第三節每題的公式用途推出：該題題解實際套用了這條式子、當年考卷又沒印。", "refAreaYears": 21, "NY": 25, "giveCol": false};
+/* 講義進度的唯一讀寫處：併入各科 study/assets/lecture.js（add_material_links.py），也嵌進起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_lec_v1」＝{v:1, u:{單元:{s,p,t}}, q:{單元:{自測代碼:{g,t}}}, x:{題號:{g,t}}}
+   u 上次讀到：s 節 id、p 全頁百分比；q 自我檢測：g 1 卡住 2 講得出來；x 精選題：g 1 卡關 2 寫對；t 最後更新（分）。
+   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。 */
+var LC=(function(){
+var K='ew_lec_v1',B=36;
+function now(){return Math.floor(Date.now()/6e4)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;['u','q','x'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function set(m,k,g){if(g)m[k]={g:g,t:now()};else delete m[k]}
+function pos(u,s,p){var o=load();if(s===undefined)return o.u[u]||null;o.u[u]={s:s,p:p,t:now()};put(o)}
+function q(u,k,g){var o=load(),m=o.q[u]||(o.q[u]={});if(g===undefined)return m[k]?m[k].g:0;set(m,k,g);put(o)}
+function x(id,g){var o=load();if(g===undefined)return o.x[id]?o.x[id].g:0;set(o.x,id,g);put(o)}
+/* 單元小計。keys 自測代碼、ids 精選題號 */
+function stat(u,keys,ids){var o=load(),m=o.q[u]||{},r={pos:o.u[u]||null,qn:keys.length,qok:0,qbad:0,xn:ids.length,xok:0,xbad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)r.qok++;else r.qbad++}});
+  ids.forEach(function(i){if(o.x[i]){if(o.x[i].g===2)r.xok++;else r.xbad++}});return r}
+function clear(u,ids){var o=load();delete o.u[u];delete o.q[u];ids.forEach(function(i){delete o.x[i]});put(o)}
+/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[],n36=function(v){return (v||0).toString(B)};
+  Object.keys(o.u).sort().forEach(function(u){var r=o.u[u];a.push(['u',u,r.s,n36(r.p),n36(r.t)].join('.'))});
+  Object.keys(o.q).sort().forEach(function(u){Object.keys(o.q[u]).forEach(function(k){var r=o.q[u][k];a.push(['q',u,k,n36(r.g),n36(r.t)].join('.'))})});
+  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].join('.'))});
+  return {code:['EWLC1'].concat(a,n36(a.length)).join('|'),n:a.length}}
+/* 匯入是合併：同一項留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),bad={err:'進度碼不完整或被改過，沒有匯入'},got=[];
+  if(p[0]==='EWFC2')return {err:'這是閃卡的進度碼，請到閃卡頁匯入'};
+  if(p.length<2||p[0]!=='EWLC1')return {err:'這不是講義進度碼（開頭應為 EWLC1）'};
+  for(var i=1;i<p.length-1;i++){
+    var m=/^u\.([A-Z]{2}-U\d+-\d+)\.(s\d+[a-z]?)\.([0-9a-z]{1,2})\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['u',m[1],{s:m[2],p:Math.min(100,parseInt(m[3],B)),t:parseInt(m[4],B)}]);continue}
+    m=/^q\.([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['q',m[2],{g:+m[3],t:parseInt(m[4],B)},m[1]]);continue}
+    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return bad;
+    got.push(['x',m[1],{g:+m[2],t:parseInt(m[3],B)}]);
+  }
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=r[0]==='q'?(o.q[r[3]]||(o.q[r[3]]={})):o[r[0]];if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+})();
+/* 單元總覽公式默寫紀錄的唯一讀寫處：嵌進單元總覽（build_unit_page.py）與起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_un_v1」＝{v:1, f:{單元:{公式代碼:{g,t}}}}：g 1 寫錯待重背 2 默寫正確；t 最後更新（分）。
+   公式代碼由公式名稱算出（study_links.formula_id）。考題打卡不在這裡：與講義共用 ew_lec_v1（lecture_store.js 的 LC.x），同一題只有一份紀錄。 */
+var UN=(function(){
+var K='ew_un_v1',B=36;
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;if(!o.f||typeof o.f!=='object')o.f={};return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function f(u,k,g){var o=load(),m=o.f[u]||(o.f[u]={});if(g===undefined)return m[k]?m[k].g:0;
+  if(g)m[k]={g:g,t:Math.floor(Date.now()/6e4)};else delete m[k];put(o)}
+function stat(u,keys){var m=load().f[u]||{},s={n:keys.length,ok:0,bad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)s.ok++;else s.bad++}});return s}
+/* 進度碼：EWUN1|單元.代碼.g.時間|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[];
+  Object.keys(o.f).sort().forEach(function(u){Object.keys(o.f[u]).forEach(function(k){var r=o.f[u][k];a.push([u,k,r.g,(r.t||0).toString(B)].join('.'))})});
+  return {code:['EWUN1'].concat(a,a.length.toString(B)).join('|'),n:a.length}}
+/* 匯入是合併：同一條留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),got=[];
+  if(p.length<2||p[0]!=='EWUN1')return {err:'這不是單元總覽進度碼（開頭應為 EWUN1）'};
+  for(var i=1;i<p.length-1;i++){var m=/^([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};got.push([m[1],m[2],{g:+m[3],t:parseInt(m[4],B)}])}
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=o.f[r[0]]||(o.f[r[0]]={});if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {f:f,stat:stat,dump:dump,restore:restore};
+})();
+</script>
+<script>
+const UNIT="RC-U2-1", D={"Q": [{"id": "RC-2010-3", "cl": "V", "sum": "軸力對剪力開裂與裂縫形態的影響（軸壓裂縫較平緩），並以現行簡化式＋Nu/6Ag 求 φVc", "ty": "計算", "f": [0, 1, 2, 3, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2014-3", "cl": "V", "sum": "三種軸力條件下求臨界斷面 Vc：現行表列兩式＋Nu/6Ag（考卷印 401-100 詳細式／Mm 法，為舊規範）", "ty": "計算", "f": [0, 1, 2, 3, 4, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [["軸力與Vc", "https://youtu.be/jVp-9EPmucI"]], "pr": "practice/RC-2014-3-practice.pdf", "dm": "USD"}, {"id": "RC-2020-2", "cl": "V", "sum": "倒 T 型梁：載重在下翼板故不可 d 偏移，求 Vu 與最大肋筋間距", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 12, 13], "pri": 1, "secCat": "", "ver": 0, "video": [["倒T梁剪力", "https://youtu.be/30TB546_9dM"]], "pr": "practice/RC-2020-2-practice.pdf", "dm": "USD"}, {"id": "RC-2006-1", "cl": "S", "sum": "懸臂雙筋梁以撓曲強度反推設計剪力，求 #3 箍筋最大間距", "ty": "計算", "f": [0, 7, 8, 10, 11, 12, 13], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2021-1", "cl": "S", "sum": "T 形梁最小撓曲鋼筋量，並設計支承處肋筋最大間距", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 12, 13], "pri": 0, "secCat": "U1-1 RC 梁彎矩強度分析與設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2022-3", "cl": "S", "sum": "預力 PCI I 形梁腹剪裂縫，含垂直地震力設計 D10 肋筋間距", "ty": "計算", "f": [5, 6, 7, 8, 9, 10, 11, 12], "pri": 0, "secCat": "U4-4 預力梁剪力分析與設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2023-3", "cl": "T", "sum": "懸臂梁臨界斷面最大 Vu，並求扭力仍可忽略的最大偏心量", "ty": "計算", "f": [0, 11, 12, 19], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [["懸臂梁偏心載重與扭力門檻", "https://youtu.be/BAVLEcsky3U"]], "pr": "practice/RC-2023-3-practice.pdf", "dm": "USD"}, {"id": "RC-2011-4", "cl": "T", "sum": "梁受 Tu=Tcr 時尚可承受的最大設計剪力（斷面適當性）", "ty": "計算", "f": [0, 7, 9, 11, 19, 20], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2018-1", "cl": "T", "sum": "Tu=4 tf·m 與 Vu=20 tf 併用，以塑性理念設計箍筋間距", "ty": "計算", "f": [7, 8, 11, 19, 20], "pri": 0, "secCat": "U2-2 RC 扭力強度設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2009-3", "cl": "F", "sum": "以壓拉桿模式 STM 預估深梁最大載重 P 與破壞模式", "ty": "計算", "f": [16, 17, 18], "pri": 1, "secCat": "", "ver": 0, "video": [["壓拉桿模式深梁", "https://youtu.be/1GqQmFxKaIY"]], "pr": "practice/RC-2009-3-practice.pdf", "dm": "USD"}, {"id": "RC-2017-2", "cl": "F", "sum": "加大柱新舊混凝土介面以剪力摩擦法設計植筋", "ty": "計算", "f": [11, 14, 15], "pri": 1, "secCat": "", "ver": 0, "video": [["加大柱介面剪力", "https://youtu.be/OefLXN9SHfs"]], "pr": "practice/RC-2017-2-practice.pdf", "dm": "USD"}, {"id": "RC-2009-1", "cl": "J", "sum": "耐震柱橫向鋼筋配置：lo、so、Ash 與 Vc=0 條件", "ty": "說明", "f": [21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "RC-2003-4", "cl": "J", "sum": "兩層樓剪力牆水平／垂直剪力筋與邊界構材配筋設計", "ty": "計算", "f": [23], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2012-3", "cl": "J", "sum": "以梁端 Mpr 反推柱地震設計剪力，設計柱塑鉸區箍筋", "ty": "計算", "f": [2, 7, 11, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [["柱塑鉸區箍筋設計", "https://youtu.be/JsAmPGP8Mo8"]], "pr": "practice/RC-2012-3-practice.pdf", "dm": "USD"}, {"id": "RC-2016-2", "cl": "J", "sum": "耐震梁塑鉸區以 3 股 D10 設計橫向箍筋（Ve 與 Vc 判斷）", "ty": "計算", "f": [0, 7, 8, 9, 10, 11, 13, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [], "pr": "", "dm": "USD"}, {"id": "RC-2025-2", "cl": "J", "sum": "淨跨 9 m 耐震梁由 Mpr（計入壓力筋）定 Ve＝54.5 tf，Vc=0 下設計密箍區剪力筋（5 腳 D13@15）", "ty": "計算", "f": [7, 8, 9, 10, 11, 13, 21, 22], "pri": 0, "secCat": "U3-3 韌性要求與耐震設計", "ver": 0, "video": [["耐震梁剪力筋", "https://youtu.be/0ZlX9vDo-2k"]], "pr": "practice/RC-2025-2-practice.pdf", "dm": "USD"}], "F": [{"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "Vc 簡化式", "sh": "Vc 簡化式", "c": 0, "eq": "$$V_c = 0.53\\sqrt{f'_c}\\,b_w d\\quad(\\text{kgf/cm}^2)$$", "meta": "印過三次（103、106、109 年），但 95年一、99年三、105年二、110年一、112年三 要它卻沒印。單位制是常見扣分點：kgf/cm² 制係數 0.53，MPa 制是 \\(\\tfrac16\\)，兩者不可混用。", "ok": [2014, 2017, 2020], "tb": ["textbook-RC-U2-1.html#ch1", "教科書第 1 章"], "k": "1e4059d7", "fc": ["flashcards-RC-U2-1.html#c=1b73da3f", 1]}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "Vc 第二式（含 ρw；現行 2.1ρw^(1/3)）", "sh": "Vc 第二式", "c": 1, "eq": "$$V_c=\\max\\left\\{\\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd,\\ \\left[2.1\\rho_w^{1/3}\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd\\right\\}\\le1.33\\sqrt{f'_c}\\,b_wd$$", "meta": "⚠️ 現行規範（2023）已刪除舊詳細式 \\((0.50\\sqrt{f'_c}+175\\rho_wV_ud/M_u)\\le0.93\\sqrt{f'_c}b_wd\\)，改為此式與簡化式取大，作答依現行式。考卷紀錄：只有 103 年印過（連同 0.93 的上限）。99年三 題目寫明「以簡化式計算」，但比較三種軸力時仍要知道詳細式與簡化式的差別。\\(V_ud/M_u \\le 1.0\\) 這個內建限制考卷也沒印。", "ok": [2014], "tb": ["textbook-RC-U2-1.html#ch2", "教科書第 2 章"], "k": "aabcc8a2", "fc": ["flashcards-RC-U2-1.html#c=f849e89f,f94f610a,aaf6a290", 3]}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "軸力項 Nu/6Ag（軸壓）", "sh": "Vc 軸壓", "c": 1, "eq": "$$V_c = \\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd,\\qquad \\frac{N_u}{6A_g}\\le0.05f'_c\\quad(N_u\\text{ 壓為正})$$", "meta": "⚠️ 現行規範（2023）以 \\(N_u/6A_g\\) 取代舊式 \\(1+N_u/140A_g\\)。考卷紀錄（印的是舊式）：101 年第四題的參考規範節錄印過（\\(N_u\\) 為軸壓力，取正）；103 年以 \\(M_m\\) 的形式間接處理。99年三 直接考「設計軸壓力 30 tf」卻沒印。", "ok": [2012, 2014], "tb": ["textbook-RC-U2-1.html#ch2", "教科書第 2 章"], "k": "85055fbb", "fc": ["flashcards-RC-U2-1.html#c=f849e89f,f94f610a,aaf6a290", 3]}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "軸力項 Nu/6Ag（軸拉）", "sh": "Vc 軸拉", "c": 1, "eq": "$$V_c = \\left[0.53\\sqrt{f'_c}+\\frac{N_u}{6A_g}\\right]b_wd \\ge 0\\qquad(N_u \\text{ 取負})$$", "meta": "⚠️ 現行規範（2023）壓、拉用同一個 \\(N_u/6A_g\\) 項，取代舊式 \\(1+N_u/35A_g\\)；仍要記得拉力代負號、\\(V_c\\) 不得小於零。考卷紀錄：從未印過。99年三、103年三 都問「設計軸拉力」情況。分母是 35 不是 140，而且拉力要代負號、結果不得小於零 —— 三個細節都沒有任何一年提示過。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch2", "教科書第 2 章"], "k": "f6c0c79a", "fc": ["flashcards-RC-U2-1.html#c=f849e89f,f94f610a,aaf6a290", 3]}, {"g": "A 混凝土剪力強度 Vc", "lv": "half", "nm": "等效彎矩 Mm（舊規範，現行已刪除）", "sh": "Mm", "c": 1, "eq": "$$M_m = M_u - N_u\\,\\frac{4h-d}{8}$$", "meta": "⚠️ 現行規範（2023）已刪除 \\(M_m\\) 法；考卷若印出，數據照用、公式改用現行式（RC-2014-3）。考卷紀錄：103 年印在共用公式區。它的用途是把軸力效應塞回詳細式的 \\(M_u\\) 裡；\\(M_m\\) 若算成負值要改取上限值 \\(V_c \\le 0.93\\sqrt{f'_c}b_wd\\sqrt{1+N_u/(35A_g)}\\) —— 這條配套規定考卷沒印。", "ok": [2014], "tb": ["textbook-RC-U2-1.html#ch2", "教科書第 2 章"], "k": "44714711", "fc": ["flashcards-RC-U2-1.html#c=f849e89f,f94f610a,aaf6a290", 3]}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "預力梁腹剪 Vcw", "sh": "Vcw", "c": 2, "eq": "$$V_{cw} = \\left(0.93\\sqrt{f'_c}+0.3f_{pc}\\right)b_wd_p + V_p$$", "meta": "從未印過。111年三 是「距梁端一倍有效深度處出現<b>腹剪裂縫<\/b>」，正是 \\(V_{cw}\\) 控制的區域。直接套 RC 梁的 \\(0.53\\sqrt{f'_c}b_wd\\) 會低估很多。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "0a7ff8cc", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "A 混凝土剪力強度 Vc", "lv": "must", "nm": "預力梁撓剪 Vci 與取小規則", "sh": "Vci", "c": 2, "eq": "$$V_c = \\min\\{V_{ci},\\,V_{cw}\\},\\qquad V_{ci}=0.16\\sqrt{f'_c}b_wd_p+V_d+\\frac{V_iM_{cre}}{M_{\\max}}$$", "meta": "從未印過。預力梁的 \\(V_c\\) 是兩種開裂模式取小，不是單一式子 —— 111年三 若只算腹剪就少了一半的判斷。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "a117a2ae", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "箍筋剪力強度 Vs", "sh": "Vs", "c": 3, "eq": "$$V_s = \\frac{A_v f_{yt} d}{s},\\qquad V_s = \\frac{V_u}{\\phi} - V_c$$", "meta": "<b>25 年零次印出。<\/b>95年一、105年二、109年二、110年一、112年三、114年二 全部要用它反算間距。\\(A_v\\) 是「一個斷面上所有肢的面積」—— 110 年第一題明寫 2 股 D10、114 年是閉合箍筋，肢數算錯就整題錯。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "bb90c39b", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "最大間距 smax（含減半規定）", "sh": "smax", "c": 3, "eq": "$$s_{\\max}=\\min\\!\\left(\\frac{d}{2},\\,60\\text{ cm}\\right);\\qquad V_s>1.06\\sqrt{f'_c}b_wd \\Rightarrow s_{\\max}=\\min\\!\\left(\\frac{d}{4},\\,30\\text{ cm}\\right)$$", "meta": "從未印過，而 95年一、105年二、109年二、110年一、114年二 問的正是「最大間距」。減半的門檻 \\(1.06\\sqrt{f'_c}b_wd\\) 是最容易漏的一步：不先判斷就直接寫 \\(d/2\\)，答案會偏大一倍。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "d969f805", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "Vs 上限 2.12√f'c bw d", "sh": "Vs 上限", "c": 3, "eq": "$$V_s \\le 2.12\\sqrt{f'_c}\\,b_wd \\;\\Rightarrow\\; \\phi V_{n,\\max}=\\phi\\left(V_c+2.12\\sqrt{f'_c}b_wd\\right)$$", "meta": "從未印過。109年二 第三小問「計算此梁斷面所能抵抗之最大設計剪力 \\(V_u\\)」，答案就是這條 —— 超過就必須加大斷面，再加箍筋也沒用。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "8aea6df6", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "最小剪力筋量 Av,min", "sh": "Av,min", "c": 3, "eq": "$$A_{v,\\min}=\\max\\!\\left(0.2\\sqrt{f'_c}\\,\\frac{b_ws}{f_{yt}},\\;3.5\\,\\frac{b_ws}{f_{yt}}\\right)$$", "meta": "從未印過。當 \\(V_u > \\phi V_c/2\\) 就要配最小剪力筋，這個門檻也沒印。110年一 的支承附近間距若只用 \\(V_s\\) 反算，會忽略最小量的下限。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "2486af12", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "B 箍筋設計四件套", "lv": "must", "nm": "剪力強度折減因數 φ = 0.75", "sh": "φ=0.75", "c": 4, "eq": "$$\\phi V_n = \\phi\\,(V_c+V_s) \\ge V_u,\\qquad \\phi = 0.75$$", "meta": "95年一 註明「剪力設計之強度折減因數 \\(\\phi\\) 採用 0.75」、96 年共用區列「剪力：0.75」、112年三 內文寫「強度折減因子採 0.75」。但 99、103、105、109、110、114 年都沒提。舊題（91–95 年）可能是 0.85（舊版規範），要看規範版本。", "ok": [2006, 2007, 2023], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "58c39e40", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "C 臨界斷面與設計流程", "lv": "must", "nm": "臨界斷面取距支承面 d（含三個例外）", "sh": "臨界斷面", "c": 5, "eq": "$$V_u \\text{ 取自支承面外 } d \\text{ 處；例外：集中載重在 } d \\text{ 內、支承為拉力、載重非施於梁頂}$$", "meta": "從未印過。109年二 第一小問「請判斷支承處斷面可否按距離支承面 \\(d\\) 處斷面之 \\(V_u\\) 設計之，<b>請說明原因<\/b>」—— 整題就是在考這條規定與例外。112年三（懸臂梁）、110年一 也都要先定位臨界斷面。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch4", "教科書第 4 章"], "k": "83594304", "fc": ["flashcards-RC-U2-1.html#c=51e23e54,55c58be5", 2]}, {"g": "C 臨界斷面與設計流程", "lv": "must", "nm": "剪力設計三步流程（流程骨架）", "sh": "三步流程", "c": 5, "eq": "$$V_u \\to V_s=\\frac{V_u}{\\phi}-V_c \\to s=\\frac{A_vf_{yt}d}{V_s} \\to \\text{檢 } s_{\\max} \\text{ 與 } A_{v,\\min}$$", "meta": "沒有符號，但決定給不給分。最常見的失分是算完 \\(s\\) 就交卷，沒回頭檢查 \\(s_{\\max}\\) 與最小量 —— 而規範規定三者取最小。95、109、110、114 年都是這個流程。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch3", "教科書第 3 章"], "k": "43c12c3a", "fc": ["flashcards-RC-U2-1.html#c=cf144297,afc78f2b,753f3375,5505db0f,1afaa509", 5]}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "介面摩擦剪力 Vn = μ Avf fy", "sh": "Avf 摩擦", "c": 6, "eq": "$$V_n = \\mu\\,A_{vf}f_y,\\qquad \\mu = 1.4\\lambda\\ (\\text{整體澆置}),\\;1.0\\lambda\\ (\\text{粗糙面}),\\;0.6\\lambda\\ (\\text{未粗糙})$$", "meta": "從未印過。106年二（加大柱植筋）只寫「新舊混凝土間已經過表面粗糙處理」，\\(\\mu=1.0\\) 完全靠背。三個 \\(\\mu\\) 值挑錯，植筋量會差到兩倍以上。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "6eb6e7e9", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "摩擦剪力上限", "sh": "摩擦上限", "c": 6, "eq": "$$V_n \\le \\min\\left(0.2f'_cA_c,\\;55A_c\\right)$$", "meta": "從未印過。這是摩擦剪力的天花板：\\(A_{vf}\\) 再加也沒用。106年二 若只算 \\(A_{vf}\\) 而不檢核上限，等於漏掉一個判斷步驟。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "326bcb3c", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "STM 壓桿有效強度（βs）", "sh": "βs 壓桿", "c": 7, "eq": "$$f_{ce} = 0.85\\,\\beta_s f'_c,\\qquad \\beta_s = 1.0\\ (\\text{稜柱形}),\\;0.75\\ (\\text{瓶形有腹筋}),\\;0.40\\ (\\text{瓶形無分布筋；舊版 }0.60\\lambda)$$", "meta": "從未印過。98年三 只寫「梁配有水平與垂直腹筋，且符合 ACI 規範之規定」—— 這句話的作用就是讓你選 \\(\\beta_s = 0.75\\)，但係數本身要自己知道。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "58478c38", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "STM 節點區有效強度（βn）", "sh": "βn 節點", "c": 7, "eq": "$$f_{ce}=0.85\\,\\beta_n f'_c,\\qquad \\beta_n = 1.0\\ (\\text{CCC}),\\;0.8\\ (\\text{CCT}),\\;0.6\\ (\\text{CTT})$$", "meta": "從未印過。98年三 要「預估最大載重 P 及可能破壞模式」，就是要你比較壓桿、拉力桿、節點三種極限狀態取小 —— 節點型式判斷錯（載重點是 CCC、支承點是 CCT）係數就用錯。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "cc020815", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "D 摩擦剪力與壓拉桿", "lv": "must", "nm": "深梁判定與 STM 拉力桿", "sh": "STM 拉桿", "c": 7, "eq": "$$\\frac{l_n}{h}\\le 4\\ \\text{或載重距支承}\\le 2h \\;\\Rightarrow\\; \\text{深梁};\\qquad F_{nt}=A_{st}f_y$$", "meta": "從未印過。98年三 給了 6-D19 的拉力桿與「純彎區水平壓桿寬 20 cm」，要你組出桁架。題目說「不考慮強度折減係數」是為了簡化，不是說 \\(\\phi\\) 不存在 —— STM 的 \\(\\phi = 0.75\\)。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch7", "教科書第 7 章"], "k": "74e7bf62", "fc": ["flashcards-RC-U2-1.html#c=9114b1c0,69ee5b33", 2]}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "扭力可忽略門檻", "sh": "扭力門檻", "c": 8, "eq": "$$T_u < \\phi\\,0.265\\sqrt{f'_c}\\,\\frac{A_{cp}^2}{p_{cp}} \\;\\Rightarrow\\; \\text{可不計扭力}$$", "meta": "從未印過。112年三 問的正是「若此梁設計時不考慮扭力，則最大設計剪力 \\(V_u\\) 及臨界斷面最大偏心量 \\(e\\)」—— 整題就是把這條門檻反過來解。\\(A_{cp}\\)、\\(p_{cp}\\) 用的是<b>全斷面<\/b>（含保護層），不是核心 \\(A_{oh}\\)。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch6", "教科書第 6 章"], "k": "bc7951a1", "fc": ["flashcards-RC-U2-1.html#c=f8a619a5,dcdc7f21", 2]}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "剪力＋扭力聯合斷面尺寸檢核", "sh": "剪扭聯合", "c": 8, "eq": "$$\\sqrt{\\left(\\frac{V_u}{b_wd}\\right)^2+\\left(\\frac{T_up_h}{1.7A_{oh}^2}\\right)^2}\\;\\le\\;\\phi\\left(\\frac{V_c}{b_wd}+2.12\\sqrt{f'_c}\\right)$$", "meta": "從未印過。100年四、107年一 都是剪力與扭矩同時作用，必須先過這一關才談配筋。實心斷面用平方和開根號、空心斷面改用直接相加 —— 這個分支考卷也沒提。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch6", "教科書第 6 章"], "k": "3dbcb977", "fc": ["flashcards-RC-U2-1.html#c=f8a619a5,dcdc7f21", 2]}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "耐震構件 Vc = 0 條件", "sh": "Vc=0 條件", "c": 9, "eq": "$$V_{E} \\ge \\tfrac12 V_u \\;\\text{且}\\; N_u < \\frac{A_gf'_c}{20} \\;\\Rightarrow\\; V_c = 0$$", "meta": "從未印過。98年一（說明題，題幹只寫 \\(N_u<0.05A_gf'_c\\)）、101年三、105年二、114年二 四度考耐震構件剪力，全部適用這條。忘了把 \\(V_c\\) 歸零，箍筋量會少算三到四成 —— 這是耐震剪力題最大的單一失分點。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch5", "教科書第 5 章"], "k": "1fc338bb", "fc": ["flashcards-RC-U2-1.html#c=1e9fe10c,17378706", 2]}, {"g": "E 與扭力／耐震的交界", "lv": "must", "nm": "能力設計剪力 Ve（由 Mpr 推）", "sh": "Ve 能力", "c": 9, "eq": "$$V_e = \\frac{M_{pr,l}+M_{pr,r}}{l_n} \\pm \\frac{w_ul_n}{2},\\qquad M_{pr}=A_s(1.25f_y)\\left(d-\\frac{a_{pr}}{2}\\right)$$", "meta": "從未印過。98年一（說明柱的設計剪力）、101年三（柱；\\(M_{pr}\\) 沿用 U1-1 的 101年二）、105年二、114年二 都要它。關鍵是 \\(M_{pr}\\) 用 \\(1.25f_y\\) 且 \\(\\phi=1.0\\)，連 \\(a_{pr}\\) 也要用 \\(1.25f_y\\) 重算 —— 101 年考卷印了 \\(A_{sh}\\)、\\(s_0\\)、\\(V_c\\)、接頭係數，唯獨不印這一條。", "ok": [], "tb": ["textbook-RC-U2-1.html#ch5", "教科書第 5 章"], "k": "046d048b", "fc": ["flashcards-RC-U2-1.html#c=1e9fe10c,17378706", 2]}, {"g": "E 與扭力／耐震的交界", "lv": "give", "nm": "剪力牆單層配筋門檻", "sh": "牆單層門檻", "c": 9, "eq": "$$V_u \\le 0.53\\sqrt{f'_c}\\,A_{cv} \\;\\Rightarrow\\; \\text{可採單層鋼筋網}$$", "meta": "92年四 是 25 年唯一一次考剪力牆設計，考卷就把這條門檻連同 \\(\\phi=0.6\\) 與彎鉤錨定 \\(\\lambda_{dh}=0.06d_bf_y/\\sqrt{f'_c}\\) 一起印出來。樣本只有一個，但沒有反例。牆體本身的 \\(V_n=A_{cv}(\\alpha_c\\sqrt{f'_c}+\\rho_tf_y)\\) 則沒印 —— 詳見 U3-3 那頁。", "tb": ["textbook-RC-U2-1.html#ch5", "教科書第 5 章"], "k": "68f91623", "fc": ["flashcards-RC-U2-1.html#c=1e9fe10c,17378706", 2]}], "clusters": {"J": {"icon": "🏚️", "name": "耐震／牆體的剪力", "desc": "M<sub>pr<\/sub> → V<sub>e<\/sub> → V<sub>c<\/sub>＝0 → 密箍、耐震柱 V<sub>e<\/sub>、剪力牆", "color": "#c62828"}, "V": {"icon": "📍", "name": "V<sub>c<\/sub> 與臨界斷面", "desc": "簡化式／詳細式、軸力修正 140／35、等效彎矩 M<sub>m<\/sub>、d 偏移", "color": "#1565c0"}, "S": {"icon": "🔗", "name": "箍筋設計與間距上限", "desc": "V<sub>s<\/sub>、s<sub>max<\/sub> 四個上限、撓曲強度控制設計剪力、預力梁 V<sub>cw<\/sub>", "color": "#2e7d32"}, "T": {"icon": "🌀", "name": "剪力＋扭力互動", "desc": "T<sub>cr<\/sub> 忽略門檻、A<sub>cp<\/sub>／p<sub>cp<\/sub>、空間桁架類比、斷面適當性", "color": "#f57c00"}, "F": {"icon": "🧱", "name": "介面剪力與 D 區", "desc": "摩擦剪力法、植筋、壓拉桿模式 STM、節點係數 β<sub>s<\/sub>／β<sub>n<\/sub>", "color": "#8e24aa"}}, "MXR": {"2002": "第三題為扭力（U2-2）。本單元無題。", "2003": "掃描影像卷（已目視）。第四題印剪力牆單層配筋門檻、φ=0.6 與 λdh；牆的 Vn 沒印。", "2004": "本單元無題。第三題印 Ash 兩式（屬 U3-3）。", "2005": "零公式年。本單元無題。", "2006": "只註明撓曲 φ=0.9、剪力 φ=0.75。要求「剪力鋼筋容許之最大間距」，Vc、Vs、smax 全無。", "2007": "共用區列「剪力：0.75」。本單元無題。", "2008": "「如有條件不足請自行合理假設。」本單元無題。", "2009": "⚠️ 第三題壓拉桿模式深梁，只說「符合 ACI 規範之規定」，βs、βn 都沒印；第一題（副）耐震柱橫向鋼筋說明題，題幹只寫 Nu<0.05Agf'c，Vc=0 條件與 Ve 都要自己講。", "2010": "⚠️ 題目寫明「以簡化式計算」三種軸力下的 Vc，簡化式與兩條修正式全無。", "2011": "零公式年。扭矩＋剪力，聯合檢核式與扭力門檻皆無。", "2012": "印含軸壓的 Vc=0.53(1+Nu/140Ag)√f'c bwd；但柱 Ve 與 Vc=0 條件沒印。", "2013": "參考公式只有 Ash 兩式。本單元無題。", "2014": "25 年最完整的一次：Vc 簡化式、詳細式（含 0.93 上限）與 Mm 全印；軸拉的 35 分母沒印。", "2015": "零公式年。本單元無題。", "2016": "⚠️ 耐震梁塑鉸區箍筋設計，Mpr、Ve、Vc=0 與密箍間距全無。", "2017": "共用區印 Vc=0.53√f'c bwd；但第二題考介面摩擦剪力，μ 值與上限沒給。", "2018": "扭矩＋剪力，只給材料表，聯合檢核式沒印。", "2019": "第三題橫膈版印 Vn 與 φ=0.6（屬 U3-3）。本單元無題。", "2020": "⚠️ 印了 Vc，但三小問要的臨界斷面規定、smax 與 Vs 上限都沒給。", "2021": "⚠️ 要設計剪力筋求 smax，連 Vc 都沒印（第三題只印版的穿孔剪力式）。", "2022": "⚠️ 預力梁腹剪裂縫題，Vcw 與 Vci 都沒印。", "2023": "內文給「強度折減因子採 0.75」，但 Vc 與扭力可忽略門檻沒印。", "2024": "本單元無題。", "2025": "⚠️ 耐震梁剪力筋設計，Mpr、Ve、Vc=0 全無，只給鋼筋尺度表。", "2026": "只印 Mpr 簡化式（第三題）與 fps 有黏結式（第四題）。本單元無題。"}, "mxCols": ["Vc簡化式", "Vc詳細軸力/Mm", "預力Vcw/Vci", "Vs與間距規定", "φ =0.75", "臨界斷面與流程", "摩擦剪力μ", "STM βs/βn", "扭剪聯合", "耐震Ve剪力牆"], "base": [], "baseShort": "基本式", "mxNote": "「設參考公式區次數」＝ 25 年中考卷印出任何 RC 公式（三種擺法皆算）的考年數，由五個單元的逐年表合併計算（21 年）。✗ 由第三節每題的公式用途推出：該題題解實際套用了這條式子、當年考卷又沒印。", "refAreaYears": 21, "NY": 25, "giveCol": false, "dmPre": ""};
 const Q=D.Q, F=D.F, CAT=D.clusters, MXR=D.MXR, BASE=D.base||[];
 const TYC={"計算":"#1565c0","繪圖":"#f57c00","推導":"#6a1b9a","說明":"#546e7a"};
 const YEARS=Object.keys(MXR).map(Number).sort((a,b)=>a-b);
@@ -414,14 +540,32 @@ F.forEach((f,i)=>{
   f.no=[...new Set(f.noQs.map(yr))].sort();
 });
 const isPri=id=>QM[id].pri;
+/* 近 6 考年與投報率：一題算一次，含副考點題 */
+const Y1=YEARS[YEARS.length-1], R0=YEARS.slice(-6)[0], rec=id=>yr(id)>=R0;
+F.forEach(f=>{f.rq=f.qs.filter(rec).length;f.rno=f.noQs.filter(rec).length;f.last=Math.max(0,...f.qs.map(yr));});
+function badge(f){let c='',s;
+  if(!f.qs.length)s='本單元題目沒用到';
+  else if(f.rq){if(f.rno>1)c='hot';s=(c?'🔥 ':'')+'近 6 年考 '+f.rq+' 次・'+(f.rno===f.rq?'未印':f.rno?f.rno+' 次未印':'有印');}
+  else if(Y1-f.last>=10){c='cold';s='🧊 '+(Y1-f.last)+' 年未出';}
+  else s='近 6 年未出・上次 '+f.last;
+  return '<span class="bdg '+c+'" title="近 6 考年＝'+R0+'–'+Y1+'，用到這條式子的題數（含副考點）；未印＝那年考卷沒有給">'+s+'</span>';}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function flash(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}
+/* 跳走前記住出發點，畫面下方浮出「↩ 回到…」 */
+let backFn=null;
+function setBack(label,fn){backFn=fn;document.getElementById('backGo').textContent='↩ 回到 '+label;document.getElementById('back').hidden=false;}
+function from(el){
+  const row=el.closest('.qrow');
+  if(row){const id=row.dataset.q;setBack(id,()=>{if(!document.querySelector('.qrow[data-q="'+id+'"]'))setQ({});const r=document.querySelector('.qrow[data-q="'+id+'"]');r.scrollIntoView({behavior:calm,block:'center'});flash(r);});return;}
+  const y=scrollY;setBack(el.closest('#sos')?'考前急救':'命題風險排序',()=>scrollTo({top:y,behavior:calm}));}
 const LVN={must:'必背',half:'別賭',give:'通常會給'};
 /* 文字裡的 <code>題號</code> 可點，開題目頁 */
 function idLinks(el){el.querySelectorAll('code').forEach(c=>{if(/^[A-Z]{2}-\d{4}-\d+$/.test(c.textContent)&&QM[c.textContent]&&!c.closest('a')){const a=document.createElement('a');a.href=pv(c.textContent);a.target='_blank';c.replaceWith(a);a.appendChild(c);}});}
 function mathIn(el){idLinks(el);if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
 function chip(i,qid){const f=F[i];const given=qid&&f.lv!=='give'&&f.ok.includes(yr(qid));
   return '<button class="chip '+(given?'gv':f.lv)+'" data-fi="'+i+'" title="'+f.nm+'（'+(given?'該年考卷有印':LVN[f.lv])+'）">'+f.sh+'</button>';}
-function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openCard(+c.dataset.fi));}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{from(c);openCard(+c.dataset.fi);});}
+function go(id){document.getElementById(id).scrollIntoView({behavior:calm});}
 
 /* §1 */
 function drawCats(){
@@ -429,21 +573,29 @@ function drawCats(){
   box.innerHTML=Object.keys(CAT).map(k=>{const c=CAT[k];
     const n=Q.filter(q=>q.cl===k&&q.pri).length,s=Q.filter(q=>q.cl===k&&!q.pri).length;
     return '<button class="cat" style="border-left-color:'+c.color+'" data-k="'+k+'"><b>'+c.icon+' '+c.name+'（主 '+n+(s?'＋副 '+s:'')+'）</b><span>'+c.desc+'</span></button>';}).join('');
-  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{qf={cat:b.dataset.k,pri:'ALL',f:''};syncQF();renderQ();go('s3');});
+  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{setQ({cat:b.dataset.k});go('s3');});
 }
+/* 年度堆疊圖（內嵌 SVG，列印也清楚）：一格一題 */
+let barW=0;
 function drawBar(){
-  const cv=document.getElementById('cvBar'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const P=Q.filter(q=>q.pri),ks=Object.keys(CAT),by={};
-  YEARS.forEach(y=>{by[y]={};ks.forEach(k=>by[y][k]=0);});P.forEach(q=>by[yr(q.id)][q.cl]++);
-  const max=Math.max(1,...YEARS.map(y=>ks.reduce((a,k)=>a+by[y][k],0)));
-  const L=34,B=30,T=12,bw=(W-L-10)/YEARS.length;
-  ctx.font='20px sans-serif';ctx.textAlign='right';
-  for(let i=0;i<=max;i++){const yy=H-B-(H-B-T)*i/max;ctx.fillStyle='#90a4ae';ctx.fillText(i,L-8,yy+6);
-    ctx.strokeStyle='#eceff1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-10,yy);ctx.stroke();}
-  ctx.textAlign='center';
-  YEARS.forEach((y,i)=>{let acc=0;const x=L+i*bw+bw*.15;
-    ks.forEach(k=>{const v=by[y][k];if(!v)return;const h=(H-B-T)*v/max;ctx.fillStyle=CAT[k].color;ctx.fillRect(x,H-B-acc-h,bw*.7,h-2);acc+=h;});
-    ctx.fillStyle='#78909c';ctx.fillText("'"+String(y).slice(2),x+bw*.35,H-8);});
+  const box=document.getElementById('bar'),W=box.clientWidth||960,H=W<560?170:210;barW=W;
+  const ks=Object.keys(CAT),L=24,B=24,T=8,bw=(W-L-4)/YEARS.length,by={};
+  YEARS.forEach(y=>by[y]=Q.filter(q=>yr(q.id)===y).sort((a,b)=>b.pri-a.pri||qn(a.id)-qn(b.id)));
+  const P=y=>by[y].filter(q=>q.pri).sort((a,b)=>ks.indexOf(a.cl)-ks.indexOf(b.cl));
+  const max=Math.max(1,...YEARS.map(y=>P(y).length)),u=(H-B-T)/max;let s='';
+  for(let i=0;i<=max;i++){const yy=H-B-u*i;s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ed"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end">'+i+'</text>';}
+  YEARS.forEach((y,i)=>{const x=L+i*bw,n=by[y].length;
+    let g=P(y).map((q,k)=>'<rect x="'+(x+bw*.14)+'" y="'+(H-B-u*(k+1)+1)+'" width="'+bw*.72+'" height="'+(u-2)+'" fill="'+CAT[q.cl].color+'"/>').join('');
+    if(bw>=22||(YEARS.length-1-i)%2===0)g+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle">\''+String(y).slice(2)+'</text>';
+    s+=n?'<g class="yb" data-y="'+y+'" tabindex="0" role="button" aria-label="'+y+' 年 '+n+' 題，按一下只列這一年">'+g+'<rect class="hit" x="'+x+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'"/></g>':g;});
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" font-size="12" fill="#5f737e" font-family="inherit" role="group" aria-label="年度分布圖">'+s+'</svg>';
+  const tip=document.getElementById('btip'),host=tip.parentNode;
+  box.querySelectorAll('.yb').forEach(g=>{const y=+g.dataset.y;
+    const on=()=>{tip.innerHTML='<b>'+y+' 年</b>（民國 '+(y-1911)+'）<br>'+by[y].map(q=>q.id+' '+CAT[q.cl].name+(q.pri?'':'（副）')).join('<br>');tip.hidden=false;
+      const r=g.getBoundingClientRect(),h=host.getBoundingClientRect();
+      tip.style.left=Math.max(4,Math.min(h.width-tip.offsetWidth-4,r.left-h.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=(r.top-h.top-tip.offsetHeight-4)+'px';};
+    const off=()=>{tip.hidden=true;},hit=()=>{off();setQ({yr:y});go('s3');};
+    g.onmouseenter=g.onfocus=on;g.onmouseleave=g.onblur=off;g.onclick=hit;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}};});
   document.getElementById('barLg').innerHTML=ks.map(k=>'<span><span class="dot" style="background:'+CAT[k].color+'"></span>'+CAT[k].name+'</span>').join('');
 }
 function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
@@ -451,13 +603,17 @@ function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
 
 /* §2 */
 const G=[...new Set(F.map(f=>f.g))];
-let fl={lv:'all',g:'all'};let recall=false;const rev=new Set();
+let fl={lv:'all',g:'all'},fs={by:'orig',weak:false};let recall=false,sprint=false,perm=[];const rev=new Set();
+const mark=f=>UN.f(UNIT,f.k);
+const SORT={orig:['原始順序',()=>0],no:['🔥 考了沒給次數',(a,b)=>b[0].noQs.length-a[0].noQs.length||b[0].rno-a[0].rno],
+  rec:['📅 近 6 年頻率',(a,b)=>b[0].rno-a[0].rno||b[0].rq-a[0].rq||b[0].noQs.length-a[0].noQs.length],mix:['🔀 隨機洗牌',(a,b)=>perm[a[1]]-perm[b[1]]]};
 function openCard(i){
-  if(!(fl.lv==='all'||fl.lv===F[i].lv)||!(fl.g==='all'||fl.g===F[i].g)){fl={lv:'all',g:'all'};syncFlt();draw();}
-  const el=document.getElementById('fc'+i);if(!el)return;
-  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+  if(!shown().some(x=>x[1]===i)){fl={lv:'all',g:'all'};fs.weak=false;if(sprint)setSprint(false);syncFlt();draw();}
+  const el=document.getElementById('fc'+i);if(!el){draw();return openCard(i);}
+  el.scrollIntoView({behavior:calm,block:'center'});flash(el);
 }
-function shown(){return F.map((f,i)=>[f,i]).filter(([f])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g));}
+function shown(){return F.map((f,i)=>[f,i]).filter(([f,i])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g)&&(!fs.weak||mark(f)!==2)&&(!sprint||(SOS.f.includes(i)&&mark(f)!==2)))
+  .sort((a,b)=>SORT[sprint&&fs.by==='orig'?'rec':fs.by][1](a,b)||a[1]-b[1]);}
 function rcInfo(){const s=shown();const n=s.filter(([f])=>rev.has(f.nm)).length;
   document.getElementById('rcInfo').textContent=recall?'已翻開 '+n+' / '+s.length+' 條——看名稱先默寫，再點式子對答案。':'開啟後式子會被蓋住：看卡片名稱先在紙上默寫，再點式子翻開。';}
 function qa(id){return '<a href="'+pv(id)+'" target="_blank" class="'+(isPri(id)?'':'sec')+'">'+lab(id)+'</a>';}
@@ -472,21 +628,33 @@ function draw(){
       const g=f.qs.filter(id=>!f.noQs.includes(id));
       if(g.length)ev+='<br><b>考了、當年有印：</b>'+g.map(id=>'<span class="ok">'+lab(id)+'</span>').join(' ');
     }
-    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'">看這幾題 ↓</span>';
-    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+
-      '<div class="eq">'+f.eq+'</div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div></div>';}).join('')||'<p class="lead">（此組合下沒有公式）</p>';
+    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'" role="button" tabindex="0">看這幾題 ↓</span>';
+    const more=(f.tb?'<a href="'+f.tb[0]+'" target="_blank">📗 推導：'+f.tb[1]+'</a>':'')+(f.fc?'<a href="'+f.fc[0]+'" target="_blank">🃏 這一章的閃卡（'+f.fc[1]+' 張）</a>':'');
+    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'" data-k="'+f.k+'" data-g="'+mark(f)+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+badge(f)+
+      '<div class="eq"'+(recall?' tabindex="0" role="button" aria-label="翻開或蓋回公式"':'')+'>'+f.eq+'</div><div class="mk lx"><button type="button" data-g="2">✅ 默寫正確</button><button type="button" data-g="1">⚠️ 寫錯重背</button></div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div>'+(more?'<div class="more lx">'+more+'</div>':'')+'</div>';}).join('')||'<p class="lead">'+(fs.weak||sprint?'這個範圍的公式都標成「默寫正確」了 🎉':'（此組合下沒有公式）')+'</p>';
   mathIn(box);
-  box.querySelectorAll('.fc .eq').forEach(e=>e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
-    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();});
-  box.querySelectorAll('.uses').forEach(u=>u.onclick=()=>{qf={cat:'ALL',pri:'ALL',f:u.dataset.fi};syncQF();renderQ();go('s3');});
-  rcInfo();
+  box.querySelectorAll('.fc .eq').forEach(e=>{e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
+    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();};
+    e.onkeydown=v=>{if(recall&&(v.key==='Enter'||v.key===' ')){v.preventDefault();e.onclick();}};});
+  box.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=b.closest('.fc').dataset.k,g=+b.dataset.g;UN.f(UNIT,k,UN.f(UNIT,k)===g?0:g);marks();});
+  box.querySelectorAll('.uses').forEach(u=>{u.onclick=()=>{const i=+u.dataset.fi;setQ({f:String(i)});setBack('公式「'+F[i].nm+'」',()=>openCard(i));go('s3');};
+    u.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();u.onclick();}};});
+  marks();rcInfo();
 }
-function syncFlt(){document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',fl[b.dataset.t]===b.dataset.v));}
+/* 標記只更新畫面上的狀態，不重排：剛標完的卡不會突然消失 */
+function marks(){
+  document.querySelectorAll('#cards .fc').forEach(c=>{const g=UN.f(UNIT,c.dataset.k);c.dataset.g=g;c.querySelectorAll('.mk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));});
+  const s=UN.stat(UNIT,F.map(f=>f.k)),w=document.getElementById('fWeak');if(w)w.textContent='只看未熟（'+(s.n-s.ok)+'）';war();
+}
+function syncFlt(){document.querySelectorAll('#flt button[data-t]').forEach(b=>b.classList.toggle('on',(b.dataset.t==='by'?fs.by:fl[b.dataset.t])===b.dataset.v));document.getElementById('fWeak').classList.toggle('on',fs.weak);}
 function drawFlt(){
   const fb=document.getElementById('flt');const lvs=[['all','全部'],['must','必背'],['half','別賭'],['give','通常會給']].filter(([k])=>k==='all'||F.some(f=>f.lv===k));
   fb.innerHTML='<div class="fg"><b>級別</b>'+lvs.map(([k,v])=>'<button data-t="lv" data-v="'+k+'">'+v+'</button>').join('')+
-    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+'</div>';
-  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});syncFlt();
+    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+
+    '</div><div class="fg"><b>排序</b>'+Object.keys(SORT).map(k=>'<button data-t="by" data-v="'+k+'">'+SORT[k][0]+'</button>').join('')+
+    '</div><div class="fg"><b>我的進度</b><button id="fWeak"></button></div>';
+  fb.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='by'){fs.by=b.dataset.v;if(fs.by==='mix')perm=F.map(()=>Math.random());}else fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});
+  document.getElementById('fWeak').onclick=()=>{fs.weak=!fs.weak;syncFlt();draw();};syncFlt();
 }
 function drawKpi(){
   const n=k=>F.filter(f=>f.lv===k).length;
@@ -520,42 +688,130 @@ function fillQs(root){root.querySelectorAll('[data-qs]').forEach(s=>{
   s.textContent=ids.map(id=>lab(id)+(QM[id].pri?'':'（副）')).join('、')+(s.hasAttribute('data-count')?' 共 '+ids.length+' 題':'');});}
 
 /* §3 */
-let qf={cat:'ALL',pri:'ALL',f:''};
+const QF0={cat:'ALL',pri:'ALL',st:'ALL',f:'',ty:'',dm:'',kw:'',yr:0,r6:0,pr:0,vd:0};
+let qf={...QF0},ord='new';
+const TICK=['⬜ 未寫','⚠️ 卡關待重練','✅ 獨立寫對'];
+/* 換成另一組篩選；考前急救也一併取消 */
+function setQ(o){if(sprint)setSprint(false);qf={...QF0,...o};syncQF();renderQ();}
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/[\\${}]/g,'').normalize('NFKC').toLowerCase();
+Q.forEach(q=>q.tx=plain([q.id,q.sum,CAT[q.cl].name,q.ty,q.dm||'',q.secCat,...q.f.map(i=>F[i].nm+' '+F[i].sh),...q.video.map(v=>v[0])].join(' ')));
 function drawQF(){
-  document.getElementById('qfCat').insertAdjacentHTML('beforeend',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])].map(([k,v])=>'<button data-t="cat" data-v="'+k+'">'+v+'</button>').join(''));
-  document.getElementById('qfPri').insertAdjacentHTML('beforeend',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']].map(([k,v])=>'<button data-t="pri" data-v="'+k+'">'+v+'</button>').join(''));
+  const add=(id,l,t)=>document.getElementById(id).insertAdjacentHTML('beforeend',l.map(([k,v])=>'<button data-t="'+t+'" data-v="'+k+'">'+v+'</button>').join(''));
+  add('qfCat',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])],'cat');
+  add('qfPri',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']],'pri');
+  add('qfSt',[['ALL','全部'],['0','⬜ 未寫'],['1','⚠️ 卡關'],['2','✅ 寫對']],'st');
+  add('qfOrd',[['new','新→舊'],['old','舊→新']],'ord');
+  const n=k=>Q.filter(q=>k==='r6'?rec(q.id):k==='pr'?q.pr:q.video.length).length;
+  document.getElementById('qfTg').insertAdjacentHTML('beforeend',[['r6','📅 近 6 年'],['pr','🖨️ 有練習卷'],['vd','🎬 有解題影片']].filter(([k])=>n(k)).map(([k,v])=>'<button data-tg="'+k+'">'+v+'（'+n(k)+'）</button>').join(''));
+  const opt=(id,key,pre)=>{const c={};Q.forEach(q=>{if(q[key])c[q[key]]=(c[q[key]]||0)+1;});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+    const s=document.getElementById(id);ks.forEach(k=>s.add(new Option(k.replace(pre,'')+'（'+c[k]+' 題）',k)));return ks.length;};
+  opt('qfTy','ty','');const pre=D.dmPre||'';if(opt('qfDm','dm',pre)<2)document.getElementById('qfDmBox').hidden=true;
+  if(pre)document.getElementById('qfDmL').textContent=pre.replace(/[：:]\s*$/,'');
   const sel=document.getElementById('qfF');
   F.forEach((f,i)=>sel.insertAdjacentHTML('beforeend','<option value="'+i+'">'+f.nm+'（'+f.qs.length+' 題）</option>'));
-  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{qf[b.dataset.t]=b.dataset.v;syncQF();renderQ();});
-  sel.onchange=()=>{qf.f=sel.value;renderQ();};syncQF();
+  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.tg)qf[d.tg]=qf[d.tg]?0:1;else if(d.t==='ord')ord=d.v;else qf[d.t]=d.v;syncQF();renderQ();});
+  [['qfF','f'],['qfTy','ty'],['qfDm','dm']].forEach(([id,k])=>{const s=document.getElementById(id);s.onchange=()=>{qf[k]=s.value;renderQ();};});
+  document.getElementById('qfKw').oninput=e=>{qf.kw=e.target.value;renderQ();};syncQF();
 }
-function syncQF(){document.querySelectorAll('#qflt button').forEach(b=>b.classList.toggle('on',qf[b.dataset.t]===b.dataset.v));document.getElementById('qfF').value=qf.f;}
+function syncQF(){
+  document.querySelectorAll('#qflt button').forEach(b=>{const d=b.dataset,on=d.tg?!!qf[d.tg]:(d.t==='ord'?ord:qf[d.t])===d.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('qfF').value=qf.f;document.getElementById('qfTy').value=qf.ty;document.getElementById('qfDm').value=qf.dm;
+  const k=document.getElementById('qfKw');if(k.value!==qf.kw)k.value=qf.kw;}
 function renderQ(){
-  const fi=qf.f===''?null:+qf.f;
-  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi)))
-    .sort((a,b)=>(b.pri-a.pri)||a.id.localeCompare(b.id));
-  document.getElementById('qcount').textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  const fi=qf.f===''?null:+qf.f,kw=plain(qf.kw).split(/\s+/).filter(Boolean);
+  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi))
+      &&(!qf.yr||yr(q.id)===qf.yr)&&(!qf.r6||rec(q.id))&&(!qf.pr||q.pr)&&(!qf.vd||q.video.length)&&(!qf.ty||q.ty===qf.ty)&&(!qf.dm||q.dm===qf.dm)
+      &&(qf.st==='ALL'||LC.x(q.id)===+qf.st)&&kw.every(w=>q.tx.includes(w))&&(!sprint||(SOS.q.includes(q.id)&&LC.x(q.id)!==2)))
+    .sort((a,b)=>(b.pri-a.pri)||(ord==='new'?yr(b.id)-yr(a.id):yr(a.id)-yr(b.id))||qn(a.id)-qn(b.id));
+  const cnt=document.getElementById('qcount');
+  cnt.textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(qf.yr?'——'+qf.yr+' 年':'')+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  if(Object.keys(QF0).some(k=>qf[k]!==QF0[k])){const b=document.createElement('button');b.type='button';b.textContent='✕ 清除篩選';b.onclick=()=>{qf={...QF0};syncQF();renderQ();};cnt.appendChild(b);}
   const box=document.getElementById('qlist');
   box.innerHTML=sel.map(q=>{
     const fs=q.f.filter(i=>!BASE.includes(i));const c=CAT[q.cl];
     const chips=fs.length?fs.map(i=>chip(i,q.id).replace('class="chip','class="chip'+(i===fi?' hit':''))).join(''):'<span class="none">'+(q.f.length?'只需'+D.baseShort:(q.pri?'題解未用到本單元公式':'不用本單元公式（主解法見 '+q.secCat+'）'))+'</span>';
-    return '<div class="qrow'+(q.pri?'':' sec')+'" style="border-left-color:'+c.color+'">'+
-      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'</span>'+
+    return '<div class="qrow'+(q.pri?'':' sec')+'" data-q="'+q.id+'" style="border-left-color:'+c.color+'">'+
+      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'<button type="button" class="tk lx"></button></span>'+
       '<span class="ty" style="background:'+TYC[q.ty]+'">'+q.ty+'</span>'+
-      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+'</span></span>'+
+      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+(q.ver?'・已驗證':'')+'</span></span>'+
       '<span class="chips">'+chips+'</span>'+
-      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
+      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+'</span></div>';}).join('')||'<p class="lead">沒有符合的題目。</p>';
   bindChips(box);
+  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{const id=b.closest('.qrow').dataset.q;LC.x(id,(LC.x(id)+1)%3);ticks();});
+  ticks();
+}
+function ticks(){
+  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=TICK[g];b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換');});
+  war();
+}
+
+/* ---------- 我的戰況 ---------- */
+const MUST=F.filter(f=>f.lv==='must').map(f=>f.k), RQ=Q.filter(q=>q.pri&&rec(q.id)).map(q=>q.id), PQ=RQ.length?RQ:Q.filter(q=>q.pri).map(q=>q.id);
+function war(){
+  const w=document.getElementById('war'),m=UN.stat(UNIT,MUST),x=LC.stat(UNIT,[],PQ),bad=Q.filter(q=>LC.x(q.id)===1).length,fb=UN.stat(UNIT,F.map(f=>f.k)).bad;
+  const html='<b>我的戰況</b><button type="button" data-w="f">必背熟練 '+m.ok+'/'+m.n+'</button><button type="button" data-w="q">'+(RQ.length?'近 6 年':'主考點')+'寫對 '+x.xok+'/'+x.xn+' 題</button>'+
+    (fb?'<button type="button" data-w="fb">⚠️ 待重背 '+fb+' 條</button>':'')+(bad?'<button type="button" data-w="b">⚠️ 卡關 '+bad+' 題</button>':'')+'<a href="../start.html#backup">💾 備份進度</a>';
+  if(w._h===html)return;w._h=html;w.innerHTML=html;
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;
+    if(k==='q'||k==='b'){setQ(k==='b'?{st:'1'}:{pri:'PRI',r6:RQ.length?1:0});go('s3');return;}
+    if(sprint)setSprint(false);fl={lv:k==='f'?'must':'all',g:'all'};fs.weak=true;syncFlt();draw();document.getElementById('flt').scrollIntoView({behavior:calm,block:'center'});});
+}
+
+/* ---------- 考前急救：高風險列的公式（通常會給的除外）＋近 6 年用到這些公式的主考點題 ---------- */
+const SOS={f:[],q:[],rows:[]};
+function calcSos(){
+  const all=[...document.querySelectorAll('#riskT tbody tr')];let rows=all.filter(r=>r.classList.contains('risk-hi'));
+  if(!rows.length)rows=all.filter(r=>r.classList.contains('risk-md'));
+  SOS.rows=rows;SOS.hi=rows.some(r=>r.classList.contains('risk-hi'));
+  const ids=new Set();rows.forEach(r=>{const c=r.querySelector('td[data-f]');if(c)c.dataset.f.split(',').forEach(i=>ids.add(+i));});
+  SOS.f=[...ids].filter(i=>F[i]&&F[i].lv!=='give');
+  const hit=q=>q.pri&&q.f.some(i=>ids.has(i)),s=new Set(Q.filter(q=>rec(q.id)&&hit(q)).map(q=>q.id));
+  /* 近 6 年不到 3 題：先補處方點名的題，再補最近的同考點題 */
+  if(s.size<3)(document.getElementById('s4').textContent.match(/(?<![\d-])\d{4}-\d(?!\d)/g)||[]).forEach(x=>{const id=Q[0].id.slice(0,3)+x;if(QM[id])s.add(id);});
+  if(s.size<3)Q.filter(hit).sort((a,b)=>yr(b.id)-yr(a.id)).forEach(q=>{if(s.size<5)s.add(q.id);});
+  SOS.q=[...s];
+}
+const sosLeft=()=>[SOS.f.filter(i=>mark(F[i])!==2).length,SOS.q.filter(id=>LC.x(id)!==2).length];
+function setSprint(on){
+  sprint=on;const [a,b]=sosLeft();
+  document.querySelectorAll('.spr').forEach(e=>{e.hidden=!on;if(!on)return;
+    e.innerHTML='⚡ <b>考前急救</b>：只列還沒熟的 '+a+' 條公式、還沒寫對的 '+b+' 題。<button type="button">看全部</button>';
+    e.querySelector('button').onclick=()=>{setSprint(false);draw();renderQ();};});
+  if(!on)return;
+  fl={lv:'all',g:'all'};fs={by:'orig',weak:false};qf={...QF0};syncFlt();syncQF();draw();renderQ();
+}
+function drawSos(){
+  const box=document.getElementById('sos'),btn=document.getElementById('sosBtn');
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(!on)return;const [a,b]=sosLeft();
+    box.querySelector('.run').textContent='⚡ 只顯示這 '+a+' 條公式＋'+b+' 題';};
+  box.innerHTML='<h3>三天處方<button type="button" class="cls">收起</button></h3><div class="rx"></div><h3>'+(SOS.hi?'高風險':'中高風險')+'考點</h3><ul></ul>'+
+    '<button type="button" class="run"></button><small>公式取上列考點還沒標「默寫正確」的；考題取近 6 年用到這些公式、還沒打卡「獨立寫對」的主考點題，近 6 年太少時補處方點名的題。</small>';
+  document.querySelector('#s4 .note').childNodes.forEach(n=>box.querySelector('.rx').appendChild(n.cloneNode(true)));
+  SOS.rows.forEach(r=>{const li=document.createElement('li'),td=r.children;
+    [...td[1].childNodes].forEach(n=>li.appendChild(n.cloneNode(true)));
+    li.insertAdjacentHTML('beforeend','　<span class="ynote">最後出現 '+td[3].textContent+'</span>');
+    const c=r.querySelector('.chips');if(c)li.appendChild(c.cloneNode(true));box.querySelector('ul').appendChild(li);});
+  bindChips(box);
+  btn.onclick=()=>open(box.hidden);box.querySelector('.cls').onclick=()=>{open(false);btn.focus();};
+  box.querySelector('.run').onclick=()=>{setSprint(true);document.querySelector('.spr').scrollIntoView({behavior:calm,block:'center'});};
+  if(location.hash==='#sprint')open(true);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
+  calcSos();drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
   fillQs(document.getElementById('strat'));fillQs(document.getElementById('s1'));
   bindChips(document.getElementById('s1'));
   mathIn(document.getElementById('strat'));mathIn(document.getElementById('s1'));mathIn(document.getElementById('mxsum'));mathIn(document.getElementById('mx'));mathIn(document.getElementById('s2'));mathIn(document.getElementById('s4'));mathIn(document.querySelector('footer'));
   const tg=document.getElementById('rcToggle'),rs=document.getElementById('rcReset');
-  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;rcInfo();};
+  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;draw();};
   rs.onclick=()=>{rev.clear();document.querySelectorAll('.fc.rev').forEach(c=>c.classList.remove('rev'));rcInfo();};
+  drawSos();
+  document.getElementById('backGo').onclick=()=>{const f=backFn;document.getElementById('back').hidden=true;if(f)f();};
+  document.getElementById('backX').onclick=()=>{document.getElementById('back').hidden=true;};
+  const nav=document.querySelector('nav'),nh=()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px');nh();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nh);
+  addEventListener('resize',()=>{nh();const w=document.getElementById('bar').clientWidth;if(w&&w!==barW)drawBar();});
+  const sync=()=>{marks();ticks();};addEventListener('storage',sync);addEventListener('pageshow',e=>{if(e.persisted)sync();});
   window.addEventListener('beforeprint',()=>{document.getElementById('mxBox').open=true;});
 });
 </script>

@@ -25,6 +25,9 @@ nav a{font-size:.8rem;text-decoration:none;color:var(--ac);background:var(--ac2)
 nav a:hover{background:#d3e3fd}
 nav a.ext{background:#f3e5f5;color:#6a1b9a}
 section{margin:34px 0}
+section,h3,.fc,.qrow{scroll-margin-top:calc(var(--nh,56px) + 12px)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.eq:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 h2{font-size:1.3rem;margin:0 0 6px;padding-left:11px;border-left:6px solid var(--ac);color:#0d47a1}
 h2 small{font-size:.8rem;color:var(--mut);font-weight:400;margin-left:6px}
 h3{font-size:1.04rem;margin:26px 0 8px;color:#37474f;padding-bottom:4px;border-bottom:2px solid var(--ac2)}
@@ -66,7 +69,9 @@ td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:no
 .cat b{display:block;font-size:.98rem}.cat span{font-size:.8rem;color:var(--mut)}
 .chartbox{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:12px}
 .chartbox h4{margin:0 0 6px;font-size:.88rem;color:var(--mut);font-weight:600}
-.chartbox canvas{width:100%;height:auto;display:block}
+.chartbox{position:relative}.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .yb{cursor:pointer;outline:none}.chartbox .yb .hit{fill:transparent}.chartbox .yb:hover .hit,.chartbox .yb:focus-visible .hit{fill:rgba(21,101,192,.1)}
+#btip{position:absolute;z-index:5;pointer-events:none;background:#263238;color:#fff;border-radius:8px;padding:7px 11px;font-size:.78rem;line-height:1.6;width:max-content;max-width:min(300px,92%)}
 .legend-s{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#455a64;margin-top:6px}
 
 /* §2 formula */
@@ -97,9 +102,9 @@ blockquote{margin:8px 0;padding:8px 14px;background:#fafbfc;border-left:4px soli
 .recallbar button.on{background:var(--ac);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
 .fc,.qrow>*{min-width:0}
-.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;scroll-margin-top:70px;transition:box-shadow .3s}
+.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;transition:box-shadow .3s}
 .fc.must{border-left-color:var(--must)}.fc.half{border-left-color:var(--half)}.fc.give{border-left-color:var(--give)}
-.fc.flash{box-shadow:0 0 0 3px #90caf9}
+.fc.flash,.qrow.flash{box-shadow:0 0 0 3px #90caf9}
 .fc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
 .fc .nm{font-weight:700;font-size:1rem}
 .tag{font-size:.71rem;font-weight:700;border-radius:14px;padding:2px 9px;white-space:nowrap}
@@ -135,9 +140,34 @@ body.recall .fc.rev .meta .katex{filter:none}
 .strat h4{margin:16px 0 4px;font-size:.98rem;color:#37474f}
 .strat p{margin:0 0 6px;font-size:.9rem;color:#455a64}
 
+/* 進度、急救、返回（2026-12-27）；.lx 只在螢幕上出現 */
+.lx button,.b-sos{font:600 .8rem/1.5 inherit;font-family:inherit;cursor:pointer;color:#37474f;background:#fff;border:1px solid #cfd8dc;border-radius:14px;padding:3px 11px}
+.lx button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.war{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.86rem}
+.war a{margin-left:auto;font-size:.8rem}
+.btnbar .b-vid{background:#ffebee;color:#b71c1c;border:1px solid #ef9a9a}
+.b-sos{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.86rem;border-radius:6px;padding:5px 14px}
+.b-sos[aria-expanded=true]{background:#fff;color:#bf360c}
+.sos{background:#fff8f0;border:1px solid #ffb74d;border-left:6px solid #e65100;border-radius:12px;padding:12px 16px;margin:12px 0 0;font-size:.9rem}
+.sos h3{margin:14px 0 6px;border:0;padding:0;font-size:.96rem;color:#bf360c;display:flex;gap:10px;align-items:center}.sos h3:first-child{margin-top:0}.sos h3 button{margin-left:auto}
+.sos ul{margin:0;padding-left:20px}.sos li{margin:5px 0}.sos li .chips{display:inline-flex;margin-left:6px;vertical-align:middle}
+.sos .run{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.9rem;padding:6px 16px;margin-top:12px}.sos small{color:#6d4c41;display:block;margin-top:6px}
+.spr{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:7px 13px;margin:0 0 10px;font-size:.85rem}.spr button{margin-left:8px}
+.back{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;gap:2px;background:#0d47a1;border-radius:22px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.back button{background:none;border:0;color:#fff;font-size:.9rem;padding:6px 13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg{display:inline-block;font-size:.74rem;font-weight:600;border-radius:12px;padding:1px 9px;margin-bottom:2px;background:#eceff1;color:#455a64}
+.bdg.hot{background:#ffe0b2;color:#a63a00}.bdg.cold{background:#e1f5fe;color:#01579b}
+.mk{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}.fc[data-g="1"] .mk,.fc[data-g="2"] .mk,body.recall .fc.rev .mk{display:flex}
+.mk button[data-g="1"][aria-pressed=true]{background:#bf360c;border-color:#bf360c}.mk button[data-g="2"][aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.more{margin-top:7px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 14px}.more a{text-decoration:none}
+.tk{display:block;margin-top:4px}.lx.tk{font:600 .72rem/1.5 inherit;font-family:inherit;cursor:pointer;border:1px solid #cfd8dc;background:#fff;color:#546e7a;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.tk[data-g="1"]{background:#fff3e0;border-color:#ffb74d;color:#a63a00}.tk[data-g="2"]{background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20}
+.filters input{font:inherit;font-size:.82rem;border:1px solid #cfd8dc;border-radius:16px;padding:4px 13px;width:230px;max-width:100%}
+.count button{font:inherit;font-size:.78rem;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:14px;padding:1px 10px;margin-left:8px;cursor:pointer}
+
 /* §3 question table */
-.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
-.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
+.qhead{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
+.qrow{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
 .qrow.sec{background:#fafafa;border-style:dashed;border-left-style:solid}
 .qrow .id a{font-weight:700;text-decoration:none}
 .qrow .id .sub{display:block;font-size:.72rem;color:var(--mut);font-weight:400}
@@ -162,7 +192,10 @@ body.recall .fc.rev .meta .katex{filter:none}
  .qrow .sum,.qrow .chips{grid-column:1/-1}
  header h1{font-size:1.3rem}
  .cards{grid-template-columns:1fr}
- .pos .go{margin-left:0}
+ .pos .go,.war a{margin-left:0}
+ nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:0 0 auto}
+ .filters input{font-size:16px;width:calc(100vw - 64px)}
+ .tk{margin-top:2px}
  .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
  .katex-display>.katex{display:block}
  .filters .fg{max-width:100%}
@@ -170,14 +203,14 @@ body.recall .fc.rev .meta .katex{filter:none}
 }
 footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#78909c;font-size:.78rem}
 @media print{
- nav,.filters,.recallbar,.btnbar,.pos .go{display:none!important}
+ nav,.filters,.recallbar,.btnbar,.pos .go,.lx,.count button{display:none!important}
  body{background:#fff}header{padding:14px 0;color:#000;background:none;border-bottom:2px solid #0d47a1}
  header .eyebrow,header p{opacity:1} header code{color:#0d47a1;background:#eef3f8}
  section{break-inside:auto}.fc,.qrow,.chartbox,tr{break-inside:avoid}
  body.recall .fc .eq>*{visibility:visible}body.recall .fc .eq::after{display:none}
  #mx{font-size:7pt;min-width:0}
  .cards{grid-template-columns:1fr 1fr;gap:8px}.fc{padding:8px 10px}.fc .eq{font-size:.8em}.fc .meta{font-size:.78rem}
- .qrow{padding:6px 10px;margin-bottom:4px}.chartbox{display:none}.cats{grid-template-columns:1fr 1fr}
+ .qrow{padding:6px 10px;margin-bottom:4px}.chartbox .hit{display:none}.cats{grid-template-columns:1fr 1fr}
 }
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .chip.gv{color:var(--give);border-color:#bcdfc6;background:#fff;border-style:dashed}
@@ -207,13 +240,18 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="pos"><div class="k"><b>#1</b><span>全科出題排名（7 子項）</span></div><div class="k"><b>42</b><span>主考點題數（＋副考點 26）</span></div><div class="k"><b>24/25</b><span>有出題的考年</span></div><div class="k"><b>6/6</b><span>近 6 考年（2021–26）共 12 題</span></div>
   <a class="go" href="frequency-SD.html#s-heat">在全科熱圖看這一列 →</a>
 </div>
+<div class="war lx" id="war" role="status"></div>
 <div class="btnbar">
+  <button class="b-sos" id="sosBtn" type="button" aria-expanded="false" aria-controls="sos">⚡ 考前急救（只剩三天）</button>
   <a class="b-lec" href="lecture-SD-U1-3.html">觀念講義 📘</a>
   <a class="b-lecp" href="lecture-SD-U1-3.pdf" target="_blank">講義 PDF 🖨️</a>
   <a class="b-tb" href="textbook-SD-U1-3.html">教科書 📗</a>
   <a class="b-fc" href="flashcards-SD-U1-3.html">閃卡 🃏</a>
+  <a class="b-vid" href="https://youtu.be/QRzOIjDjeBQ" target="_blank" rel="noopener">🎬 觀念動畫</a>
+  <a class="b-vid" href="https://youtu.be/Nxlb0uML7DE" target="_blank" rel="noopener">🎬 公式記憶片</a>
   <a class="b-pdf" href="unit-SD-U1-3.pdf" target="_blank">本頁 PDF 🖨️</a>
 </div>
+<div class="sos lx" id="sos" hidden></div>
 
 <!-- ============================================================ 一 -->
 <section id="s1">
@@ -232,7 +270,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="tw"><table>
 <thead><tr><th>考點群</th><th class="num">2002–2015</th><th class="num">2016–2026</th><th>解讀</th></tr></thead>
 <tbody><tr><td><span class="bar" style="width:12px;background:#1565c0"></span> SDOF 反應：自由、脈衝、簡諧</td><td class="num">8</td><td class="num">5</td><td>SDOF 單獨成題變少，但 2021 年一次考了三題（2021-1、2、4），2026-1 整題推導基礎激振的傳遞率</td></tr><tr><td><span class="bar" style="width:12px;background:#6a1b9a"></span> 頻率與振態：特徵值、正交、阻尼矩陣、能量法</td><td class="num">7</td><td class="num">7</td><td>前後持平：特徵值與振態是每年的固定班底</td></tr><tr><td><span class="bar" style="width:12px;background:#e65100"></span> 模態疊加：歷時與穩態</td><td class="num">2</td><td class="num">4</td><td>2015 年後明顯增加：脈衝、初始條件、簡諧外力的模態疊加（2026-2 由靜止起始，暫態項要一起疊）</td></tr><tr><td><span class="bar" style="width:12px;background:#2e7d32"></span> 反應譜分析</td><td class="num">4</td><td class="num">5</td><td>穩定出現，近年改給譜表或譜位移表（2020-2、2020-3）</td></tr></tbody></table></div>
-<div class="chartbox"><h4>年度分布（主考點 42 題，依考點結構堆疊）</h4><canvas id="cvBar" width="1000" height="230"></canvas><div class="legend-s" id="barLg"></div></div>
+<div class="chartbox"><h4>年度分布（主考點 42 題，依考點結構堆疊）</h4><div id="bar"></div><div id="btip" class="lx" hidden></div><div class="legend-s" id="barLg"></div><p class="ynote lx" style="margin:4px 0 0">滑到柱子上看當年題號，點一下在第三節只列那一年。</p></div>
 <div class="note">📌 <b>一句話</b>：後半期的變化是「同一題算到底」——先求頻率振態，再做模態疊加或反應譜。只會特徵值、不會接下去的人，在 2015 年後越來越吃虧。</div>
 
 <h3 id="type">題型走向</h3>
@@ -290,6 +328,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <p class="lead">每張卡底下列出「考了卻沒給」的<b>題號</b>（灰色＝副考點題），點題號開解析；點「看這幾題」會在第三節篩出用到這條的題目。</p>
 <div class="filters" id="flt"></div>
 <div class="recallbar"><button id="rcToggle" type="button">🙈 回想模式：關</button><span id="rcInfo"></span><button id="rcReset" type="button" hidden>全部蓋回</button></div>
+<div class="spr lx" hidden></div>
 <div class="cards" id="cards"></div>
 
 <details id="mxBox"><summary>逐年證據表：25 考年 × 公式欄（展開）</summary><div class="db">
@@ -328,12 +367,19 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="filters" id="qflt">
   <div class="fg" id="qfCat"><b>考點群</b></div>
   <div class="fg" id="qfPri"><b>範圍</b></div>
-  <div class="fg"><b>用到公式</b><select id="qfF"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfTg"><b>快篩</b></div>
+  <div class="fg" id="qfSt"><b>我的進度</b></div>
+  <div class="fg"><b>題型</b><select id="qfTy" aria-label="題型"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfDmBox"><b id="qfDmL">設計法</b><select id="qfDm" aria-label="設計法"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>用到公式</b><select id="qfF" aria-label="用到公式"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>🔎</b><input id="qfKw" type="search" placeholder="搜題目、考點、公式（空格＝都要有）" aria-label="題目關鍵字搜尋"></div>
+  <div class="fg" id="qfOrd"><b>排序</b></div>
 </div>
+<div class="spr lx" hidden></div>
 <p class="count" id="qcount"></p>
 <div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）、✅ 已驗證。本單元目前沒有 verificationStatus＝verified 的題目。</div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">題號下的打卡按一下切換：未寫 → 卡關 → 獨立寫對，和觀念講義的精選題共用同一份紀錄。</span></div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -352,9 +398,89 @@ SD-U1-3 單元總覽｜由 <code>scripts/build_unit_page.py</code> 從 <code>stu
 SD 科第一版單元總覽（2026-11-24）。取代封存的 <code>archive/study/study-SD-U1-3.html</code> 與 <code>formula-given-SD-U1-3.html</code>（年份層級，未逐題核對）；公式「有印」依題目正本 §2 核對；逐題公式用途依本單元 65 份題解逐份重做：先以每條公式的關鍵字比對題解，列出「宣稱用到卻零命中」與「沒宣稱卻多次命中」兩種差異，再逐份開題解判斷——題解實際寫出或套用才算，「驗算用」「也可用」「§5 延伸」不算。本單元的判斷例：2015-3 計入特徵值（證明 Step 4 直接套用 \(K\phi=\omega^2M\phi\)）；2004-2 計入基礎激振（寫出相對座標 EOM）；2003-3 的正交性是推導 Rayleigh 阻尼式的過程、不另計；2013-4 明言諧和激振代數疊加（非 SRSS），不計 SRSS。 本次未修改 <code>question_index.json</code>，主副分類沿用 2026-11-15 版。<br>2026-12-03 加入 115 年考卷：新增主考點 SD-2026-1（基礎激振傳遞率推導，歸「SDOF 反應」群）、SD-2026-2（兩自由度模態疊加，歸「模態疊加」群），主考點 40 → 42 題；新增副考點 SD-2026-4（主考點 U1-2，Lagrange 建 EOM，本單元公式未直接套用）。公式用途依題解原文：2026-1 標 SDOF 基本參數、基礎激振與傳導率；2026-2 標簡諧外力反應、特徵值問題、正交性與模態座標。主考點對切改 21／21，近 6 年改為 2021–2026（仍 12 題）。115 年考卷四題全部零公式（依題目正本 §2，已確認）。命題風險空窗各 +1。三題目前皆為 unverified。
 </footer>
 </main>
+<div class="back lx" id="back" hidden><button type="button" id="backGo"></button><button type="button" id="backX" aria-label="關閉返回鈕">✕</button></div>
 
 <script>
-const D={"Q": [{"id": "SD-2002-1", "cl": "E", "ty": "計算", "sum": "柔性基座（旋轉彈簧）＋上部質量、軸向剛性柱：Lagrange 建 2DOF，求自然頻率與振態", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2002-2", "cl": "E", "ty": "推導", "sum": "（副）簡支梁＋跨中質量＋軸壓：Rayleigh-Ritz 求週期", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2002-3", "cl": "E", "ty": "推導", "sum": "（副）考卷給橋梁週期 T＝2.01√(γ/β)：由能量法推導", "f": [9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["橋梁週期公式的身世", "https://youtu.be/OKhGhOXpbpo"]], "pr": "practice/SD-2002-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2002-4", "cl": "R", "ty": "計算", "sum": "（副）兩棟平面剪力屋：考卷給五段式 C(T)，SRSS 位移與防震間距", "f": [0, 1, 7, 11, 12, 13, 15], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-1", "cl": "R", "ty": "說明", "sum": "（副）四子題：振態個數（有效質量 90%）、擬加速度與絕對加速度", "f": [11, 12], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SD-2003-2", "cl": "S", "ty": "計算", "sum": "分段線性脈衝（峰值 2000 N）：衝量、脈衝結束後的自由振動、最大位移", "f": [0, 4, 2], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-3", "cl": "E", "ty": "計算", "sum": "五自由度給 T1、T3 的阻尼比 5%：Rayleigh 係數與 T2 振態阻尼比", "f": [0, 10], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-4", "cl": "E", "ty": "推導", "sum": "（副）剛性樓版四柱三自由度：柱勁度、K、M、影響向量", "f": [1], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-5", "cl": "E", "ty": "計算", "sum": "五層剪力屋給層間變位：反推側力、Rayleigh 商求 T1、第一振態有效質量", "f": [0, 9, 11, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-2", "cl": "S", "ty": "推導", "sum": "（副）隔震層 mb＝0：串聯彈簧化成 SDOF 求週期", "f": [0, 1, 6], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-3", "cl": "E", "ty": "推導", "sum": "（副）梁＋剛性桿：給 φ，求 m*、k*", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-4", "cl": "E", "ty": "推導", "sum": "（副）L 形構架：質量矩陣與影響向量（本單元只用到質量矩陣的觀念）", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["質量矩陣與地震影響向量", "https://youtu.be/RVtfkfh0GrQ"]], "pr": "practice/SD-2004-4-practice.pdf", "dm": "動力分析"}, {"id": "SD-2004-5", "cl": "R", "ty": "計算", "sum": "三層剪力屋：考卷給三段式 C(T)、T2 與兩振態，Rayleigh 商求 T1，SRSS 頂層位移與基底剪力", "f": [0, 9, 11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2005-2", "cl": "E", "ty": "計算", "sum": "兩層不規則構架（固接、鉸接柱，重力單位）：側向勁度、頻率與振態", "f": [1, 7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2005-4", "cl": "S", "ty": "推導", "sum": "屋頂馬達偏心質量：EOM、穩態振幅與相位、傳到地面的力", "f": [5, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2006-1", "cl": "S", "ty": "推導", "sum": "（副）一般外力 SDOF：齊次解＋Duhamel 的完整位移與速度歷時", "f": [0, 2, 4], "pri": 0, "secCat": "U1-1 結構動力基本性質及原理", "ver": 0, "video": [["Duhamel 積分與系統識別", "https://youtu.be/51qrYj4DHmc"]], "pr": "practice/SD-2006-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2006-2", "cl": "R", "ty": "計算", "sum": "兩層剪力屋：頻率、週期、有效質量；給振態等效橫力求 SRSS 層剪力，與規範豎向分配比較", "f": [0, 7, 11, 13, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2007-2", "cl": "E", "ty": "推導", "sum": "兩自由度符號系統：矩陣 EOM、特徵方程、外力頻率等於哪個值會共振", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2007-3", "cl": "S", "ty": "計算", "sum": "SDOF 簡諧外力：位移與加速度轉換函數；限制加速度 0.05g、位移 10 cm 求所需勁度", "f": [5, 0], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2008-1", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（1500 kg）：由 T1、T2 反推 k（個位數整數）、振態、Rayleigh 阻尼矩陣", "f": [0, 7, 10], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2008-3", "cl": "S", "ty": "計算", "sum": "考卷給 MF 公式與曲線：共振時阻尼 20% 對 2% 的位移比，BS、B1 的意義", "f": [5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "混合"}, {"id": "SD-2009-1", "cl": "E", "ty": "推導", "sum": "（副）懸臂柱給 Ψ(x)：m*、k*、p*", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "practice/SD-2009-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2009-2", "cl": "S", "ty": "計算", "sum": "6,500 lb 機器隔振：TR＝1/14 反推頻率比與彈簧勁度（ξ＝0，英制）", "f": [0, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2010-1", "cl": "S", "ty": "推導", "sum": "（副）倒擺：穩定條件與自然頻率", "f": [0], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["倒擺穩定條件", "https://youtu.be/0Ydhpm795V0"]], "pr": "practice/SD-2010-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2010-2", "cl": "S", "ty": "計算", "sum": "質量 m 自 h 落在懸臂梁端：k＝3EI/L³、靜撓度與衝擊速度為初始條件、最大振幅", "f": [0, 1, 2], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2010-3", "cl": "E", "ty": "計算", "sum": "（副）兩跨連續橋（雙鉸墩）：考卷給 β、γ、T 式，求縱向週期", "f": [1, 9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["自己決定振動單元", "https://youtu.be/upZZYYPTQec"]], "pr": "practice/SD-2010-3-practice.pdf", "dm": "規範計算"}, {"id": "SD-2010-4", "cl": "S", "ty": "計算", "sum": "（副）雙柱剪力屋固-固與鉸-固：頻率比", "f": [0, 1], "pri": 0, "secCat": "U3-1 結構耐震設計（含 RC 結構與鋼結構）", "ver": 0, "video": [["崩塌機構", "https://youtu.be/A5DWH2DMVIw"]], "pr": "practice/SD-2010-4-practice.pdf", "dm": "混合"}, {"id": "SD-2011-1", "cl": "R", "ty": "計算", "sum": "（副）隔震 2DOF：考卷給振態、兩段設計譜與 B 表，SRSS 位移與剪力", "f": [11, 12, 13, 15, 17], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2011-2", "cl": "S", "ty": "推導", "sum": "汽車等速行經正弦路面：基礎激振 EOM、共振車速、無阻尼穩態反應", "f": [0, 6, 5], "pri": 1, "secCat": "", "ver": 0, "video": [["路面基礎激振", "https://youtu.be/YDPwRZi5NAY"]], "pr": "practice/SD-2011-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2011-3", "cl": "S", "ty": "推導", "sum": "（副）電梯懸吊、上端等速上升：齊次＋特解的全解", "f": [0, 2], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["懸吊電梯等速起動", "https://youtu.be/xxSr4rXfBCw"]], "pr": "practice/SD-2011-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2012-1", "cl": "R", "ty": "計算", "sum": "加質量 1806 kg 後 T 由 1.2 變 1.4 s：反推 m、k，考卷給 Sa，求彈性地震力與最大位移", "f": [0, 12, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2012-2", "cl": "R", "ty": "計算", "sum": "（副）SDOF＋黏滯阻尼器：修正 Sa 後的地震力與位移", "f": [0, 12, 15], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [["斜撐黏滯阻尼器", "https://youtu.be/fOOYOpKeWSE"]], "pr": "practice/SD-2012-2-practice.pdf", "dm": "混合"}, {"id": "SD-2013-3", "cl": "E", "ty": "推導", "sum": "（副）懸臂梁中點重量：Rayleigh 法求頻率", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["Rayleigh法", "https://youtu.be/H_mKBW18DL4"]], "pr": "practice/SD-2013-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2013-4", "cl": "M", "ty": "計算", "sum": "火箭塔台三質量：給 ω、Φ，簡諧地動（ω̄ 介於 ω1、ω2）穩態模態反應、等效靜力、最大基底彎矩", "f": [11, 5, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2014-1", "cl": "R", "ty": "計算", "sum": "兩層剪力屋：考卷給三段式 Sa 與振態，有效質量比、SRSS 基底剪力、頂層最大加速度", "f": [11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [["反應譜分析", "https://youtu.be/j0rlmJ43aYE"]], "pr": "practice/SD-2014-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2015-1", "cl": "S", "ty": "推導", "sum": "考卷給 EOM：穩態特解的振幅與相位（全符號）", "f": [0, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2015-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（剛性梁，50 t、50 kN/cm）：頻率與振態", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2015-3", "cl": "M", "ty": "推導", "sum": "考卷給 U0(t)、Duhamel 與 L1、M1：證明第一振態基底剪力式與倒三角側力分配", "f": [4, 8, 11, 12, 7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-1", "cl": "M", "ty": "計算", "sum": "兩層剪力屋受頂層三角脈衝：頻率、振態、模態方程、衝量近似、位移疊加", "f": [7, 8, 4], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-2", "cl": "E", "ty": "計算", "sum": "（副）兩剛性梁四彈簧：頻率與振態", "f": [7, 0], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-3", "cl": "E", "ty": "計算", "sum": "給三個振態向量與頂層質量 1000 kg：以質量正交性求下兩層質量", "f": [8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-4", "cl": "R", "ty": "計算", "sum": "三層剪力屋（m、m、m/2）：特徵值、振態，考卷給反應譜圖，SRSS 位移與層剪力", "f": [7, 11, 12, 13, 15, 17], "pri": 1, "secCat": "", "ver": 0, "video": [["反應譜SRSS分析", "https://youtu.be/p1RqxwXvW68"]], "pr": "practice/SD-2016-4-practice.pdf", "dm": "動力分析"}, {"id": "SD-2017-1", "cl": "S", "ty": "計算", "sum": "ξ＝5% 自由振動：三個週期後的振幅（考卷給近似式）", "f": [0, 2, 3], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2017-2", "cl": "E", "ty": "推導", "sum": "（副）門形構架三自由度：直接勁度法組 K、M", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["門形框架運動方程式", "https://youtu.be/3bQ6QTmtAyg"]], "pr": "practice/SD-2017-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2017-4", "cl": "E", "ty": "計算", "sum": "（副）懸臂柱＋頂部質量：Rayleigh 商求頻率", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2018-1", "cl": "R", "ty": "計算", "sum": "（副）SDOF＋對角阻尼器：給 Sa＝0.15g/T，Sd、Sv 與阻尼器最大力", "f": [0, 1, 12, 15], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2018-3", "cl": "R", "ty": "說明", "sum": "（副）規範豎向分配與振態疊加 SRSS 的比較", "f": [11, 13], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [["豎向分配與不規則性", "https://youtu.be/xC2YjCFKGOo"]], "pr": "practice/SD-2018-3-practice.pdf", "dm": "概念題"}, {"id": "SD-2019-1", "cl": "E", "ty": "計算", "sum": "剛性梁鉸接＋彈簧懸吊圓球：梁質量 0 與 m 兩種情況的特徵方程與頻率", "f": [7, 0], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2019-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋給初始位移：頻率、振態、模態疊加自由振動", "f": [7, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2019-3", "cl": "R", "ty": "計算", "sum": "兩層（φ1 給定、T＝1 s）：考卷給反應譜圖，位移韌性 5、等位移法則求設計力與層間位移", "f": [11, 12, 15, 16, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2020-1", "cl": "S", "ty": "說明", "sum": "（副）動力放大因子與傳導率的推導與曲線", "f": [5, 6], "pri": 0, "secCat": "U1-1 結構動力基本性質及原理", "ver": 0, "video": [["動力放大因子與傳導率", "https://youtu.be/FHHS8WMiUUM"]], "pr": "practice/SD-2020-1-practice.pdf", "dm": "概念題"}, {"id": "SD-2020-2", "cl": "R", "ty": "計算", "sum": "三層：考卷給加速度譜表與三振態，有效質量比、SRSS 頂層位移", "f": [11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2020-3", "cl": "R", "ty": "計算", "sum": "五層：考卷給譜位移表與 CQC 式，有效質量、SRSS 與 CQC 頂層位移", "f": [11, 12, 13, 14, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-1", "cl": "S", "ty": "推導", "sum": "台車兩彈簧、構架位移 d(t)＝sin(ωt/2)：相對座標 EOM、由靜止開始的全解、絕對速度", "f": [0, 6, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-2", "cl": "S", "ty": "計算", "sum": "由兩組穩態振幅求阻尼比；10⁴ kg 受半正弦脈衝的最大位移", "f": [0, 5, 2, 4], "pri": 1, "secCat": "", "ver": 0, "video": [["阻尼比與半正弦衝擊", "https://youtu.be/UqITPJFBelQ"]], "pr": "practice/SD-2021-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2021-3", "cl": "M", "ty": "計算", "sum": "三層（考卷印 ω、φ）：一樓初始位移 6 cm 放開，模態展開求位移與三樓層剪力", "f": [8, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-4", "cl": "S", "ty": "計算", "sum": "m＝2×10⁶ kg、T＝0.1～0.3 s、ξ＝7.5%：最不利週期共振、降伏判斷、等位移法則", "f": [0, 5, 16], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2022-1", "cl": "M", "ty": "計算", "sum": "L 形構架兩質量：靜態濃縮、頻率與振態、ξ＝3% 簡諧外力的穩態模態反應", "f": [7, 8, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2022-3", "cl": "R", "ty": "計算", "sum": "兩層給 M、K：頻率振態，考卷給 Sa＝0.45g/T≤0.7g，SRSS 頂層位移", "f": [7, 11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "混合"}, {"id": "SD-2023-1", "cl": "M", "ty": "推導", "sum": "（副）簡支梁：模態分解、模態力 Qn＝P sin(nπ/2)", "f": [8], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2023-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋：頻率、振態、振態質量與勁度、參與因子；1 Hz、5 Hz 兩點的 Rayleigh 阻尼", "f": [7, 11, 10], "pri": 1, "secCat": "", "ver": 0, "video": [["二自由度模態分析", "https://youtu.be/vuWjtwoFJ0A"]], "pr": "practice/SD-2023-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2024-1", "cl": "E", "ty": "計算", "sum": "三層剪力屋（剛性梁、每層兩柱 EI）：特徵方程、振態、參與因子、有效質量和", "f": [1, 7, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2024-4", "cl": "E", "ty": "計算", "sum": "（副）簡支梁：靜力撓度求 β、ζ，比較規範式與理論 ω1", "f": [9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["簡支梁的規範週期", "https://youtu.be/XODbeXxRtkA"]], "pr": "practice/SD-2024-4-practice.pdf", "dm": "混合"}, {"id": "SD-2025-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（考卷給 M、K 形式）：頻率、週期、振態、參與係數", "f": [0, 7, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2025-3", "cl": "E", "ty": "計算", "sum": "給 ω1～ω3 與 ζ1＝ζ3＝5%：Rayleigh 係數 a0、a1，第二振態阻尼比", "f": [10], "pri": 1, "secCat": "", "ver": 0, "video": [["Rayleigh阻尼", "https://youtu.be/stKRXvowHD4"]], "pr": "practice/SD-2025-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2026-1", "cl": "S", "sum": "基礎激振 SDOF：推導絕對位移傳遞率 TR(β, ξ) 與相位角 φ，共振時 tanφ＝1/(2ξ)（全符號、零公式）", "ty": "推導", "f": [0, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2026-2", "cl": "M", "sum": "無阻尼兩自由度（2m、3m；2k、2k）受 p2＝F sinΩt、由靜止起始：頻率與振態、模態方程、含暫態項的模態疊加求 u1(t)、u2(t)", "ty": "計算", "f": [5, 7, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2026-4", "cl": "E", "sum": "（副）彈簧質量＋單擺：Lagrange 建兩自由度 EOM（本單元只用到質量矩陣耦合的觀念）", "ty": "推導", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}], "F": [{"g": "A SDOF", "lv": "must", "nm": "SDOF 基本參數", "sh": "ω・ξ・T", "c": 0, "eq": "$$\\omega=\\sqrt{\\frac{k}{m}},\\quad T=\\frac{2\\pi}{\\omega},\\quad f=\\frac{1}{T},\\quad \\xi=\\frac{c}{2m\\omega},\\quad \\omega_D=\\omega\\sqrt{1-\\xi^2}$$", "ok": [], "meta": "28 題用到、25 年沒印過。2008-1 由 T 反推 k、2012-1 由兩個週期反推 m 與 k，都是這條倒過來用。"}, {"g": "A SDOF", "lv": "must", "nm": "等效勁度（柱、懸臂、串並聯）", "sh": "等效勁度", "c": 0, "eq": "$$k=\\frac{12EI}{h^3},\\ \\frac{3EI}{h^3},\\ \\frac{3EI}{L^3};\\qquad \\text{並聯}\\ k=\\sum k_i,\\quad \\text{串聯}\\ k=\\frac{k_1k_2}{k_1+k_2}$$", "ok": [], "meta": "9 題都沒印：2005-2 重力單位 kgf 要除 g，2004-2 隔震串聯，2010-4 固-固與鉸-固比較。"}, {"g": "B 自由與脈衝", "lv": "must", "nm": "自由振動解與初始條件", "sh": "自由振動", "c": 1, "eq": "$$u=e^{-\\xi\\omega t}\\Bigl[u_0\\cos\\omega_Dt+\\frac{\\dot u_0+\\xi\\omega u_0}{\\omega_D}\\sin\\omega_Dt\\Bigr];\\qquad \\xi=0:\\ u_{max}=\\sqrt{u_0^2+(\\dot u_0/\\omega)^2}$$", "ok": [], "meta": "6 題都沒印。2010-2 的初始條件是 \\(u_0=-\\delta_{st}\\)（量到新的靜平衡位置）、\\(\\dot u_0=\\sqrt{2gh}\\)，最常錯在初始位移。"}, {"g": "B 自由與脈衝", "lv": "must", "nm": "對數衰減率", "sh": "對數衰減", "c": 1, "eq": "$$\\delta=\\ln\\frac{u_i}{u_{i+1}}\\approx2\\pi\\xi,\\qquad \\frac{u_j}{u_0}\\approx e^{-2\\pi j\\xi}$$", "ok": [], "meta": "只有 2017-1：考卷括號給 \\(\\omega_D\\approx\\omega\\)、\\(\\sqrt{1+\\xi^2}\\approx1\\) 等近似，衰減式本身沒印。"}, {"g": "B 自由與脈衝", "lv": "must", "nm": "Duhamel 積分與衝量近似", "sh": "Duhamel・衝量", "c": 1, "eq": "$$u(t)=\\frac{1}{m\\omega_D}\\int_0^tp(\\tau)e^{-\\xi\\omega(t-\\tau)}\\sin\\omega_D(t-\\tau)d\\tau;\\qquad t_d\\ll T:\\ \\dot u(0^+)=\\frac{I}{m}$$", "ok": [2015], "meta": "2015-3 是唯一印出 Duhamel（以 \\(V_1(t)\\) 形式）的年份——而且是要你拿來證明的。2003-2、2006-1、2016-1、2021-2 都要自己寫；2016-1 三角脈衝 \\(t_d/T\\) 小，以衝量近似求模態初速。"}, {"g": "C 簡諧", "lv": "must", "nm": "簡諧外力穩態反應（DMF、相位、共振）", "sh": "DMF", "c": 2, "eq": "$$u_p=\\frac{p_0}{k}R_d\\sin(\\bar\\omega t-\\phi),\\quad R_d=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\xi r)^2}},\\quad \\tan\\phi=\\frac{2\\xi r}{1-r^2},\\quad R_d(r{=}1)=\\frac{1}{2\\xi}$$", "ok": [2008], "meta": "12 題用到，只有 2008-3 印 MF。2026-2 是無阻尼、由靜止起始：\\(q_n=\\dfrac{P_{n0}/K_n}{1-r_n^2}(\\sin\\Omega t-r_n\\sin\\omega_nt)\\)，暫態項不能丟。2013-4 的簡諧地動模態振幅 \\(\\Gamma A/(\\bar\\omega^2-\\omega^2)\\) 與 2022-1 的阻尼穩態模態振幅，都是同一條式子換到模態座標。"}, {"g": "C 簡諧", "lv": "must", "nm": "基礎激振與傳導率", "sh": "傳導率", "c": 2, "eq": "$$m\\ddot u+c\\dot u+ku=-m\\ddot u_g;\\qquad TR=\\frac{\\sqrt{1+(2\\xi r)^2}}{\\sqrt{(1-r^2)^2+(2\\xi r)^2}}\\ \\ (\\xi=0:\\ \\tfrac{1}{|1-r^2|})$$", "ok": [], "meta": "7 題都沒印。2026-1 整題就是推導這條式子與相位角（以絕對位移寫 EOM：\\(m\\ddot u^t+c\\dot u^t+ku^t=ku_g+c\\dot u_g\\)）。2009-2 英制、ξ＝0 時 \\(TR=1/(r^2-1)\\)；2005-4 傳到地面的力也是 TR 的形式。"}, {"g": "D 振態", "lv": "must", "nm": "特徵值問題", "sh": "特徵值", "c": 3, "eq": "$$\\det(\\mathbf K-\\omega^2\\mathbf M)=0,\\qquad (\\mathbf K-\\omega_n^2\\mathbf M)\\boldsymbol\\phi_n=\\mathbf 0;\\quad \\text{2DOF：}\\frac{\\phi_{2}}{\\phi_{1}}=\\frac{K_{11}-\\omega_n^2m_1}{-K_{12}}$$", "ok": [], "meta": "19 題用到，25 年沒印過；只有 2021-3 方框印出 ω² 與 φ 的結果（省掉這一步）。3DOF 剪力屋 m、m、m/2 的特性式 \\(\\lambda^3-6\\lambda^2+9\\lambda-2=0\\) 在 2016-4、2024-1 出現兩次。"}, {"g": "D 振態", "lv": "must", "nm": "正交性、模態座標與模態展開", "sh": "正交・模態座標", "c": 3, "eq": "$$\\boldsymbol\\phi_i^T\\mathbf M\\boldsymbol\\phi_j=0;\\quad M_n\\ddot q_n+C_n\\dot q_n+K_nq_n=\\boldsymbol\\phi_n^T\\mathbf p(t);\\quad q_n(0)=\\frac{\\boldsymbol\\phi_n^T\\mathbf M\\mathbf u(0)}{M_n}$$", "ok": [2015], "meta": "9 題；2015-3 印出 \\(M_1\\)、\\(L_1\\) 與模態方程（記為有印）。2016-3 只用質量正交性就能反求兩層質量；2019-2、2021-3 的模態展開係數要自己寫。"}, {"g": "D 振態", "lv": "must", "nm": "Rayleigh 法（能量法、廣義座標、橋梁 β-γ 式）", "sh": "Rayleigh法", "c": 3, "eq": "$$\\omega^2=\\frac{\\sum F_iu_i}{\\sum m_iu_i^2}=\\frac{k^*}{m^*};\\qquad \\text{橋梁規範：}T=2\\pi\\sqrt{\\frac{\\gamma}{\\beta g}},\\ \\beta=\\int wu\\,dx,\\ \\gamma=\\int wu^2dx$$", "ok": [2002, 2010, 2024], "meta": "橋梁規範形式 2002、2010、2024 印過三次（記為有印；2002-3、2010-3、2024-4 在本單元是副考點）；離散形式沒印：2003-5、2004-5 都要先用 Rayleigh 商求 T1，2004-5 只給了 T2。"}, {"g": "E 阻尼矩陣", "lv": "must", "nm": "Rayleigh 阻尼", "sh": "Rayleigh阻尼", "c": 4, "eq": "$$\\mathbf C=a_0\\mathbf M+a_1\\mathbf K,\\qquad \\xi_n=\\frac{a_0}{2\\omega_n}+\\frac{a_1\\omega_n}{2};\\quad \\text{兩點同 }\\xi:\\ a_0=\\frac{2\\xi\\omega_i\\omega_j}{\\omega_i+\\omega_j},\\ a_1=\\frac{2\\xi}{\\omega_i+\\omega_j}$$", "ok": [], "meta": "4 題（2003-3、2008-1、2023-2、2025-3）都沒印 ξ 與 \\(a_0\\)、\\(a_1\\) 的關係；2023、2025 只印 C 的型式。2008-1 要寫出整個 C 矩陣。"}, {"g": "F 參與", "lv": "must", "nm": "模態參與因子與有效質量", "sh": "Γ・有效質量", "c": 5, "eq": "$$L_n=\\boldsymbol\\phi_n^T\\mathbf M\\boldsymbol\\iota,\\quad M_n=\\boldsymbol\\phi_n^T\\mathbf M\\boldsymbol\\phi_n,\\quad \\Gamma_n=\\frac{L_n}{M_n},\\quad M_n^{eff}=\\frac{L_n^2}{M_n},\\quad \\sum M_n^{eff}=\\sum m_i$$", "ok": [2015], "meta": "18 題用到；只有 2015-3 印出 \\(L_1\\)、\\(M_1\\) 定義。考卷常不指定振態正規化（2023-2、2025-2 題目正本都記下這點），Γ 的數值隨正規化改變，\\(\\Gamma\\phi S_d\\) 不變。"}, {"g": "G 反應譜", "lv": "must", "nm": "譜位移與振態反應", "sh": "ΓφSd", "c": 6, "eq": "$$S_d=\\frac{S_a}{\\omega^2}=\\frac{T^2}{4\\pi^2}S_a,\\quad \\mathbf u_n=\\Gamma_n\\boldsymbol\\phi_nS_{dn},\\quad \\mathbf f_n=\\Gamma_n\\mathbf M\\boldsymbol\\phi_nS_{an},\\quad V_{bn}=M_n^{eff}S_{an}$$", "ok": [2015], "meta": "14 題；2015-3 印出基底剪力 \\(U_0=(L_1^2/M_1)\\omega_1V_1\\)，記為有印；其餘 13 題都要自己由 \\(S_a\\) 換 \\(S_d\\)。\\(S_a\\) 以 g 計時要乘 g（2014-1、2019-3）。"}, {"g": "G 反應譜", "lv": "must", "nm": "SRSS 振態組合", "sh": "SRSS", "c": 6, "eq": "$$r\\approx\\sqrt{\\sum_nr_n^2}\\qquad(\\text{頻率分離良好時；先組合再求差值會錯，層間位移要逐振態先差再組合})$$", "ok": [], "meta": "10 題都沒印；2022-3 題文只寫「振態組合用 SRSS」，不印式子。層間位移要逐振態先求差值再 SRSS（2019-3）。"}, {"g": "G 反應譜", "lv": "give", "nm": "CQC 振態組合", "sh": "CQC", "c": 6, "eq": "$$r=\\Bigl(\\sum_j\\sum_k\\rho_{jk}r_jr_k\\Bigr)^{1/2},\\ \\ \\rho_{jk}=\\frac{8\\sqrt{\\xi_j\\xi_k}(\\xi_j+r\\xi_k)r^{3/2}}{(1-r^2)^2+4\\xi_j\\xi_kr(1+r^2)+4(\\xi_j^2+\\xi_k^2)r^2}$$", "meta": "只考過一次：2020-3 以「參考公式」印出 CQC 全式——印了就是要代數值，至少要認得 \\(r=\\omega_k/\\omega_j\\) 與 \\(\\rho_{jj}=1\\)。"}, {"g": "G 反應譜", "lv": "give", "nm": "設計反應譜（考卷提供）", "sh": "題給譜", "c": 6, "eq": "$$S_a=S_a(T)\\ \\text{由考卷的譜式、表或圖讀取（如 }S_a=0.45g/T\\le0.7g\\text{）}$$", "meta": "反應譜每次都由考卷提供：五段式 C(T)（2002-4）、三段式（2004-5、2014-1）、兩段式（2011-1、2012-1）、\\(0.15g/T\\)（2018-1）、\\(0.45g/T\\)（2022-3）、譜表（2020-2、2020-3），兩次只給點陣圖要讀格線（2016-4、2019-3）。不用背譜，但要判斷 T 落在哪一段。"}, {"g": "H 非彈性", "lv": "must", "nm": "等位移與等能量法則", "sh": "等位移", "c": 7, "eq": "$$\\text{長週期：}\\mu=R=\\frac{V_e}{V_y}\\ (u_{max}=u_{el});\\qquad \\text{中短週期：}\\mu=\\frac{R^2+1}{2}$$", "ok": [], "meta": "2019-3（位移韌性 5，\\(V=V_e/\\mu\\)）、2021-4（R 與 μ）兩題都沒印。U2-2 的 Fu 推導是同一套原則（2007-1 印過 \\(F_u=R_a\\)、\\(\\sqrt{2R_a-1}\\)）。"}, {"g": "G 反應譜", "lv": "must", "nm": "層剪力與層間位移", "sh": "層剪力・層間位移", "c": 6, "eq": "$$V_i=\\sum_{j\\ge i}F_j,\\quad F_i=V_i-V_{i+1},\\quad \\Delta_i=u_i-u_{i-1}\\ (\\text{逐振態算完再 SRSS})$$", "ok": [], "meta": "6 題都沒印。2003-5 反過來由層間變位求側力；2021-3 求三樓層剪力 \\(V_3=k(x_3-x_2)\\)。"}], "clusters": {"S": {"icon": "🔔", "name": "SDOF 反應：自由、脈衝、簡諧", "desc": "初始條件與自由振動・衝量與 Duhamel・穩態放大與傳導・基礎激振・共振與降伏", "color": "#1565c0"}, "E": {"icon": "🎼", "name": "頻率與振態：特徵值、正交、阻尼矩陣、能量法", "desc": "剪力屋與剛體系統的特徵值・質量正交性・Rayleigh 阻尼・Rayleigh 商與廣義座標", "color": "#6a1b9a"}, "M": {"icon": "🧩", "name": "模態疊加：歷時與穩態", "desc": "解耦方程・初始條件展開・脈衝與簡諧外力的模態反應・模態等效靜力", "color": "#e65100"}, "R": {"icon": "📈", "name": "反應譜分析", "desc": "參與因子與有效質量・ΓφSd・SRSS／CQC・層剪力與層間位移・等位移法則", "color": "#2e7d32"}}, "MXR": {"2002": "一零公式（只給 kθ、I、M、k）；二（副）零公式、全符號；三（副）★題文印 <b>T＝2.01√(γ/β)<\/b> 與 β、γ 定義；四（副）★內文給<b>五段式 C(T)<\/b> 與設計加速度 0.2；SRSS、間距組合未指定。", "2003": "一（副）零公式（論述）；二零公式（只給脈衝圖）；三零公式（只給 T、ξ）；四（副）★題文印 <b>M Ü＋K U＝−M e üg<\/b>（要求的正是 e）；五零公式（只給 m、k、層間變位）。", "2004": "二（副）零公式、全符號；三（副）★題文印 v＝φZ、<b>φ＝sin(πx/L)<\/b>；m*、k* 式沒印；四（副）★題文印 <b>{P}＝−[M]{l}ü<\/b>（要求的正是 l）；五★內文給<b>三段式 C(T)<\/b>、T2 與兩振態；Rayleigh 商、SRSS 沒印。", "2005": "二零公式（重力單位 kgf）；四零公式、全符號。", "2006": "一（副）零公式、全符號；二零公式（給振態等效橫力數值）。", "2007": "二零公式、全符號；三零公式。", "2008": "一零公式；三★題文印 <b>MF 公式<\/b>與三條阻尼曲線圖。", "2009": "一（副）★題文印形狀函數 <b>Ψ(x)<\/b>；m*、k*、p* 式沒印；二零公式（英制）。", "2010": "一（副）零公式、全符號；二零公式、全符號；三（副）★題文印 <b>β、γ、T＝2π√(γ/βg)<\/b>；四（副）零公式、全符號。", "2011": "一（副）★內文給兩段設計譜與 <b>B 表<\/b>；振態給定，SRSS 沒印；二零公式（只給路面函數）；三（副）零公式、全符號。", "2012": "一★內文給 <b>Sa 兩段式<\/b>；二（副）★提示印 <b>βeff、WVj<\/b> 與 <b>B 表<\/b>（沿用第一題 Sa）。", "2013": "三（副）零公式、全符號；四給 ω、Φ 數值；零公式。", "2014": "一★內文給<b>三段式 Sa<\/b> 與振態。", "2015": "一★題文印 EOM <b>m v̈＋c v̇＋k v＝P0 sin ω̄t<\/b>；二零公式；三★題文印 <b>U0(t)、Duhamel 的 V1(t)、M1、L1<\/b>（證明題）。", "2016": "一零公式；二（副）零公式、全符號；三零公式（只給振態）；四反應譜<b>圖<\/b>（讀格線）；零公式。", "2017": "一★括號內印 <b>ωD≈ω<\/b> 等近似（ω＝k/M 為筆誤）；二（副）零公式、全符號；四（副）★題文印 <b>φ＝x²/L²<\/b>；Rayleigh 商沒印。", "2018": "一（副）★內文給 <b>Sa＝0.15g/T≤0.3g<\/b>；阻尼器 cos²θ 自理；三（副）零公式（論述）。", "2019": "一零公式；二零公式；三反應譜<b>圖<\/b>；等位移法則沒印。", "2020": "一（副）零公式（只用文字定義 DMF、傳導率）；二★內文給<b>加速度譜表<\/b>與三振態；三★「參考公式」印 <b>CQC<\/b> 式，給譜位移表。", "2021": "一零公式、全符號；二零公式；三★方框印 <b>ω² 與 φ<\/b>（結果）；四零公式。", "2022": "一零公式；三★內文給 <b>Sa＝0.45g/T≤0.7g<\/b>；SRSS 指定。", "2023": "一（副）★題文印要證明的 <b>ωn、φn<\/b>；二★題文印 <b>C＝αM＋βK<\/b>；ξ 與 α、β 的關係沒印。", "2024": "一零公式、全符號；四（副）★影像印 <b>T＝2π√(ζ/βg)<\/b>、β、ζ 與簡支梁 <b>ω1、φ1<\/b>。", "2025": "二★題文印 M、K 矩陣型式（元素未給值）；三★題文印 <b>[c]＝a0[M]＋a1[K]<\/b>；ζ 關係沒印。", "2026": "一零公式、全符號；二零公式、全符號；四（副）零公式。"}, "mxCols": ["SDOF 參數・勁度", "自由・脈衝", "簡諧・傳導", "特徵值・振態", "阻尼矩陣", "參與因子・有效質量", "反應譜・組合", "非彈性"], "base": [0], "baseShort": "基本式", "mxNote": "「設參考公式區次數」＝25 年中考卷印出任何 SD 公式或譜式（集中式、隨題式、內文式皆算）的考年數：2002、2003、2004、2007、2008、2009、2010、2011、2012、2014、2015、2017、2018、2020、2021、2022、2023、2024、2025，共 19 年（2026 年四題全部零公式）。✗ 由第三節每題的公式用途推出：該題題解實際套用了這條式子、當年考卷又沒印。", "refAreaYears": 19, "NY": 25, "giveCol": false};
+/* 講義進度的唯一讀寫處：併入各科 study/assets/lecture.js（add_material_links.py），也嵌進起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_lec_v1」＝{v:1, u:{單元:{s,p,t}}, q:{單元:{自測代碼:{g,t}}}, x:{題號:{g,t}}}
+   u 上次讀到：s 節 id、p 全頁百分比；q 自我檢測：g 1 卡住 2 講得出來；x 精選題：g 1 卡關 2 寫對；t 最後更新（分）。
+   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。 */
+var LC=(function(){
+var K='ew_lec_v1',B=36;
+function now(){return Math.floor(Date.now()/6e4)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;['u','q','x'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function set(m,k,g){if(g)m[k]={g:g,t:now()};else delete m[k]}
+function pos(u,s,p){var o=load();if(s===undefined)return o.u[u]||null;o.u[u]={s:s,p:p,t:now()};put(o)}
+function q(u,k,g){var o=load(),m=o.q[u]||(o.q[u]={});if(g===undefined)return m[k]?m[k].g:0;set(m,k,g);put(o)}
+function x(id,g){var o=load();if(g===undefined)return o.x[id]?o.x[id].g:0;set(o.x,id,g);put(o)}
+/* 單元小計。keys 自測代碼、ids 精選題號 */
+function stat(u,keys,ids){var o=load(),m=o.q[u]||{},r={pos:o.u[u]||null,qn:keys.length,qok:0,qbad:0,xn:ids.length,xok:0,xbad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)r.qok++;else r.qbad++}});
+  ids.forEach(function(i){if(o.x[i]){if(o.x[i].g===2)r.xok++;else r.xbad++}});return r}
+function clear(u,ids){var o=load();delete o.u[u];delete o.q[u];ids.forEach(function(i){delete o.x[i]});put(o)}
+/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[],n36=function(v){return (v||0).toString(B)};
+  Object.keys(o.u).sort().forEach(function(u){var r=o.u[u];a.push(['u',u,r.s,n36(r.p),n36(r.t)].join('.'))});
+  Object.keys(o.q).sort().forEach(function(u){Object.keys(o.q[u]).forEach(function(k){var r=o.q[u][k];a.push(['q',u,k,n36(r.g),n36(r.t)].join('.'))})});
+  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].join('.'))});
+  return {code:['EWLC1'].concat(a,n36(a.length)).join('|'),n:a.length}}
+/* 匯入是合併：同一項留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),bad={err:'進度碼不完整或被改過，沒有匯入'},got=[];
+  if(p[0]==='EWFC2')return {err:'這是閃卡的進度碼，請到閃卡頁匯入'};
+  if(p.length<2||p[0]!=='EWLC1')return {err:'這不是講義進度碼（開頭應為 EWLC1）'};
+  for(var i=1;i<p.length-1;i++){
+    var m=/^u\.([A-Z]{2}-U\d+-\d+)\.(s\d+[a-z]?)\.([0-9a-z]{1,2})\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['u',m[1],{s:m[2],p:Math.min(100,parseInt(m[3],B)),t:parseInt(m[4],B)}]);continue}
+    m=/^q\.([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['q',m[2],{g:+m[3],t:parseInt(m[4],B)},m[1]]);continue}
+    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return bad;
+    got.push(['x',m[1],{g:+m[2],t:parseInt(m[3],B)}]);
+  }
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=r[0]==='q'?(o.q[r[3]]||(o.q[r[3]]={})):o[r[0]];if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+})();
+/* 單元總覽公式默寫紀錄的唯一讀寫處：嵌進單元總覽（build_unit_page.py）與起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_un_v1」＝{v:1, f:{單元:{公式代碼:{g,t}}}}：g 1 寫錯待重背 2 默寫正確；t 最後更新（分）。
+   公式代碼由公式名稱算出（study_links.formula_id）。考題打卡不在這裡：與講義共用 ew_lec_v1（lecture_store.js 的 LC.x），同一題只有一份紀錄。 */
+var UN=(function(){
+var K='ew_un_v1',B=36;
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;if(!o.f||typeof o.f!=='object')o.f={};return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function f(u,k,g){var o=load(),m=o.f[u]||(o.f[u]={});if(g===undefined)return m[k]?m[k].g:0;
+  if(g)m[k]={g:g,t:Math.floor(Date.now()/6e4)};else delete m[k];put(o)}
+function stat(u,keys){var m=load().f[u]||{},s={n:keys.length,ok:0,bad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)s.ok++;else s.bad++}});return s}
+/* 進度碼：EWUN1|單元.代碼.g.時間|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[];
+  Object.keys(o.f).sort().forEach(function(u){Object.keys(o.f[u]).forEach(function(k){var r=o.f[u][k];a.push([u,k,r.g,(r.t||0).toString(B)].join('.'))})});
+  return {code:['EWUN1'].concat(a,a.length.toString(B)).join('|'),n:a.length}}
+/* 匯入是合併：同一條留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),got=[];
+  if(p.length<2||p[0]!=='EWUN1')return {err:'這不是單元總覽進度碼（開頭應為 EWUN1）'};
+  for(var i=1;i<p.length-1;i++){var m=/^([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};got.push([m[1],m[2],{g:+m[3],t:parseInt(m[4],B)}])}
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=o.f[r[0]]||(o.f[r[0]]={});if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {f:f,stat:stat,dump:dump,restore:restore};
+})();
+</script>
+<script>
+const UNIT="SD-U1-3", D={"Q": [{"id": "SD-2002-1", "cl": "E", "ty": "計算", "sum": "柔性基座（旋轉彈簧）＋上部質量、軸向剛性柱：Lagrange 建 2DOF，求自然頻率與振態", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2002-2", "cl": "E", "ty": "推導", "sum": "（副）簡支梁＋跨中質量＋軸壓：Rayleigh-Ritz 求週期", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2002-3", "cl": "E", "ty": "推導", "sum": "（副）考卷給橋梁週期 T＝2.01√(γ/β)：由能量法推導", "f": [9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["橋梁週期公式的身世", "https://youtu.be/OKhGhOXpbpo"]], "pr": "practice/SD-2002-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2002-4", "cl": "R", "ty": "計算", "sum": "（副）兩棟平面剪力屋：考卷給五段式 C(T)，SRSS 位移與防震間距", "f": [0, 1, 7, 11, 12, 13, 15], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-1", "cl": "R", "ty": "說明", "sum": "（副）四子題：振態個數（有效質量 90%）、擬加速度與絕對加速度", "f": [11, 12], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SD-2003-2", "cl": "S", "ty": "計算", "sum": "分段線性脈衝（峰值 2000 N）：衝量、脈衝結束後的自由振動、最大位移", "f": [0, 4, 2], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-3", "cl": "E", "ty": "計算", "sum": "五自由度給 T1、T3 的阻尼比 5%：Rayleigh 係數與 T2 振態阻尼比", "f": [0, 10], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-4", "cl": "E", "ty": "推導", "sum": "（副）剛性樓版四柱三自由度：柱勁度、K、M、影響向量", "f": [1], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2003-5", "cl": "E", "ty": "計算", "sum": "五層剪力屋給層間變位：反推側力、Rayleigh 商求 T1、第一振態有效質量", "f": [0, 9, 11, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-2", "cl": "S", "ty": "推導", "sum": "（副）隔震層 mb＝0：串聯彈簧化成 SDOF 求週期", "f": [0, 1, 6], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-3", "cl": "E", "ty": "推導", "sum": "（副）梁＋剛性桿：給 φ，求 m*、k*", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2004-4", "cl": "E", "ty": "推導", "sum": "（副）L 形構架：質量矩陣與影響向量（本單元只用到質量矩陣的觀念）", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["質量矩陣與地震影響向量", "https://youtu.be/RVtfkfh0GrQ"]], "pr": "practice/SD-2004-4-practice.pdf", "dm": "動力分析"}, {"id": "SD-2004-5", "cl": "R", "ty": "計算", "sum": "三層剪力屋：考卷給三段式 C(T)、T2 與兩振態，Rayleigh 商求 T1，SRSS 頂層位移與基底剪力", "f": [0, 9, 11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2005-2", "cl": "E", "ty": "計算", "sum": "兩層不規則構架（固接、鉸接柱，重力單位）：側向勁度、頻率與振態", "f": [1, 7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2005-4", "cl": "S", "ty": "推導", "sum": "屋頂馬達偏心質量：EOM、穩態振幅與相位、傳到地面的力", "f": [5, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2006-1", "cl": "S", "ty": "推導", "sum": "（副）一般外力 SDOF：齊次解＋Duhamel 的完整位移與速度歷時", "f": [0, 2, 4], "pri": 0, "secCat": "U1-1 結構動力基本性質及原理", "ver": 0, "video": [["Duhamel 積分與系統識別", "https://youtu.be/51qrYj4DHmc"]], "pr": "practice/SD-2006-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2006-2", "cl": "R", "ty": "計算", "sum": "兩層剪力屋：頻率、週期、有效質量；給振態等效橫力求 SRSS 層剪力，與規範豎向分配比較", "f": [0, 7, 11, 13, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2007-2", "cl": "E", "ty": "推導", "sum": "兩自由度符號系統：矩陣 EOM、特徵方程、外力頻率等於哪個值會共振", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2007-3", "cl": "S", "ty": "計算", "sum": "SDOF 簡諧外力：位移與加速度轉換函數；限制加速度 0.05g、位移 10 cm 求所需勁度", "f": [5, 0], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2008-1", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（1500 kg）：由 T1、T2 反推 k（個位數整數）、振態、Rayleigh 阻尼矩陣", "f": [0, 7, 10], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2008-3", "cl": "S", "ty": "計算", "sum": "考卷給 MF 公式與曲線：共振時阻尼 20% 對 2% 的位移比，BS、B1 的意義", "f": [5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "混合"}, {"id": "SD-2009-1", "cl": "E", "ty": "推導", "sum": "（副）懸臂柱給 Ψ(x)：m*、k*、p*", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "practice/SD-2009-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2009-2", "cl": "S", "ty": "計算", "sum": "6,500 lb 機器隔振：TR＝1/14 反推頻率比與彈簧勁度（ξ＝0，英制）", "f": [0, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2010-1", "cl": "S", "ty": "推導", "sum": "（副）倒擺：穩定條件與自然頻率", "f": [0], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["倒擺穩定條件", "https://youtu.be/0Ydhpm795V0"]], "pr": "practice/SD-2010-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2010-2", "cl": "S", "ty": "計算", "sum": "質量 m 自 h 落在懸臂梁端：k＝3EI/L³、靜撓度與衝擊速度為初始條件、最大振幅", "f": [0, 1, 2], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2010-3", "cl": "E", "ty": "計算", "sum": "（副）兩跨連續橋（雙鉸墩）：考卷給 β、γ、T 式，求縱向週期", "f": [1, 9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["自己決定振動單元", "https://youtu.be/upZZYYPTQec"]], "pr": "practice/SD-2010-3-practice.pdf", "dm": "規範計算"}, {"id": "SD-2010-4", "cl": "S", "ty": "計算", "sum": "（副）雙柱剪力屋固-固與鉸-固：頻率比", "f": [0, 1], "pri": 0, "secCat": "U3-1 結構耐震設計（含 RC 結構與鋼結構）", "ver": 0, "video": [["崩塌機構", "https://youtu.be/A5DWH2DMVIw"]], "pr": "practice/SD-2010-4-practice.pdf", "dm": "混合"}, {"id": "SD-2011-1", "cl": "R", "ty": "計算", "sum": "（副）隔震 2DOF：考卷給振態、兩段設計譜與 B 表，SRSS 位移與剪力", "f": [11, 12, 13, 15, 17], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2011-2", "cl": "S", "ty": "推導", "sum": "汽車等速行經正弦路面：基礎激振 EOM、共振車速、無阻尼穩態反應", "f": [0, 6, 5], "pri": 1, "secCat": "", "ver": 0, "video": [["路面基礎激振", "https://youtu.be/YDPwRZi5NAY"]], "pr": "practice/SD-2011-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2011-3", "cl": "S", "ty": "推導", "sum": "（副）電梯懸吊、上端等速上升：齊次＋特解的全解", "f": [0, 2], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["懸吊電梯等速起動", "https://youtu.be/xxSr4rXfBCw"]], "pr": "practice/SD-2011-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2012-1", "cl": "R", "ty": "計算", "sum": "加質量 1806 kg 後 T 由 1.2 變 1.4 s：反推 m、k，考卷給 Sa，求彈性地震力與最大位移", "f": [0, 12, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2012-2", "cl": "R", "ty": "計算", "sum": "（副）SDOF＋黏滯阻尼器：修正 Sa 後的地震力與位移", "f": [0, 12, 15], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [["斜撐黏滯阻尼器", "https://youtu.be/fOOYOpKeWSE"]], "pr": "practice/SD-2012-2-practice.pdf", "dm": "混合"}, {"id": "SD-2013-3", "cl": "E", "ty": "推導", "sum": "（副）懸臂梁中點重量：Rayleigh 法求頻率", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["Rayleigh法", "https://youtu.be/H_mKBW18DL4"]], "pr": "practice/SD-2013-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2013-4", "cl": "M", "ty": "計算", "sum": "火箭塔台三質量：給 ω、Φ，簡諧地動（ω̄ 介於 ω1、ω2）穩態模態反應、等效靜力、最大基底彎矩", "f": [11, 5, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2014-1", "cl": "R", "ty": "計算", "sum": "兩層剪力屋：考卷給三段式 Sa 與振態，有效質量比、SRSS 基底剪力、頂層最大加速度", "f": [11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [["反應譜分析", "https://youtu.be/j0rlmJ43aYE"]], "pr": "practice/SD-2014-1-practice.pdf", "dm": "動力分析"}, {"id": "SD-2015-1", "cl": "S", "ty": "推導", "sum": "考卷給 EOM：穩態特解的振幅與相位（全符號）", "f": [0, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2015-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（剛性梁，50 t、50 kN/cm）：頻率與振態", "f": [7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2015-3", "cl": "M", "ty": "推導", "sum": "考卷給 U0(t)、Duhamel 與 L1、M1：證明第一振態基底剪力式與倒三角側力分配", "f": [4, 8, 11, 12, 7], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-1", "cl": "M", "ty": "計算", "sum": "兩層剪力屋受頂層三角脈衝：頻率、振態、模態方程、衝量近似、位移疊加", "f": [7, 8, 4], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-2", "cl": "E", "ty": "計算", "sum": "（副）兩剛性梁四彈簧：頻率與振態", "f": [7, 0], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-3", "cl": "E", "ty": "計算", "sum": "給三個振態向量與頂層質量 1000 kg：以質量正交性求下兩層質量", "f": [8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2016-4", "cl": "R", "ty": "計算", "sum": "三層剪力屋（m、m、m/2）：特徵值、振態，考卷給反應譜圖，SRSS 位移與層剪力", "f": [7, 11, 12, 13, 15, 17], "pri": 1, "secCat": "", "ver": 0, "video": [["反應譜SRSS分析", "https://youtu.be/p1RqxwXvW68"]], "pr": "practice/SD-2016-4-practice.pdf", "dm": "動力分析"}, {"id": "SD-2017-1", "cl": "S", "ty": "計算", "sum": "ξ＝5% 自由振動：三個週期後的振幅（考卷給近似式）", "f": [0, 2, 3], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2017-2", "cl": "E", "ty": "推導", "sum": "（副）門形構架三自由度：直接勁度法組 K、M", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [["門形框架運動方程式", "https://youtu.be/3bQ6QTmtAyg"]], "pr": "practice/SD-2017-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2017-4", "cl": "E", "ty": "計算", "sum": "（副）懸臂柱＋頂部質量：Rayleigh 商求頻率", "f": [9], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2018-1", "cl": "R", "ty": "計算", "sum": "（副）SDOF＋對角阻尼器：給 Sa＝0.15g/T，Sd、Sv 與阻尼器最大力", "f": [0, 1, 12, 15], "pri": 0, "secCat": "U3-2 隔減震原理", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2018-3", "cl": "R", "ty": "說明", "sum": "（副）規範豎向分配與振態疊加 SRSS 的比較", "f": [11, 13], "pri": 0, "secCat": "U2-2 建築耐震設計規範", "ver": 0, "video": [["豎向分配與不規則性", "https://youtu.be/xC2YjCFKGOo"]], "pr": "practice/SD-2018-3-practice.pdf", "dm": "概念題"}, {"id": "SD-2019-1", "cl": "E", "ty": "計算", "sum": "剛性梁鉸接＋彈簧懸吊圓球：梁質量 0 與 m 兩種情況的特徵方程與頻率", "f": [7, 0], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2019-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋給初始位移：頻率、振態、模態疊加自由振動", "f": [7, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2019-3", "cl": "R", "ty": "計算", "sum": "兩層（φ1 給定、T＝1 s）：考卷給反應譜圖，位移韌性 5、等位移法則求設計力與層間位移", "f": [11, 12, 15, 16, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2020-1", "cl": "S", "ty": "說明", "sum": "（副）動力放大因子與傳導率的推導與曲線", "f": [5, 6], "pri": 0, "secCat": "U1-1 結構動力基本性質及原理", "ver": 0, "video": [["動力放大因子與傳導率", "https://youtu.be/FHHS8WMiUUM"]], "pr": "practice/SD-2020-1-practice.pdf", "dm": "概念題"}, {"id": "SD-2020-2", "cl": "R", "ty": "計算", "sum": "三層：考卷給加速度譜表與三振態，有效質量比、SRSS 頂層位移", "f": [11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2020-3", "cl": "R", "ty": "計算", "sum": "五層：考卷給譜位移表與 CQC 式，有效質量、SRSS 與 CQC 頂層位移", "f": [11, 12, 13, 14, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-1", "cl": "S", "ty": "推導", "sum": "台車兩彈簧、構架位移 d(t)＝sin(ωt/2)：相對座標 EOM、由靜止開始的全解、絕對速度", "f": [0, 6, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-2", "cl": "S", "ty": "計算", "sum": "由兩組穩態振幅求阻尼比；10⁴ kg 受半正弦脈衝的最大位移", "f": [0, 5, 2, 4], "pri": 1, "secCat": "", "ver": 0, "video": [["阻尼比與半正弦衝擊", "https://youtu.be/UqITPJFBelQ"]], "pr": "practice/SD-2021-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2021-3", "cl": "M", "ty": "計算", "sum": "三層（考卷印 ω、φ）：一樓初始位移 6 cm 放開，模態展開求位移與三樓層剪力", "f": [8, 17], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2021-4", "cl": "S", "ty": "計算", "sum": "m＝2×10⁶ kg、T＝0.1～0.3 s、ξ＝7.5%：最不利週期共振、降伏判斷、等位移法則", "f": [0, 5, 16], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2022-1", "cl": "M", "ty": "計算", "sum": "L 形構架兩質量：靜態濃縮、頻率與振態、ξ＝3% 簡諧外力的穩態模態反應", "f": [7, 8, 5], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2022-3", "cl": "R", "ty": "計算", "sum": "兩層給 M、K：頻率振態，考卷給 Sa＝0.45g/T≤0.7g，SRSS 頂層位移", "f": [7, 11, 12, 13, 15], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "混合"}, {"id": "SD-2023-1", "cl": "M", "ty": "推導", "sum": "（副）簡支梁：模態分解、模態力 Qn＝P sin(nπ/2)", "f": [8], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2023-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋：頻率、振態、振態質量與勁度、參與因子；1 Hz、5 Hz 兩點的 Rayleigh 阻尼", "f": [7, 11, 10], "pri": 1, "secCat": "", "ver": 0, "video": [["二自由度模態分析", "https://youtu.be/vuWjtwoFJ0A"]], "pr": "practice/SD-2023-2-practice.pdf", "dm": "動力分析"}, {"id": "SD-2024-1", "cl": "E", "ty": "計算", "sum": "三層剪力屋（剛性梁、每層兩柱 EI）：特徵方程、振態、參與因子、有效質量和", "f": [1, 7, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2024-4", "cl": "E", "ty": "計算", "sum": "（副）簡支梁：靜力撓度求 β、ζ，比較規範式與理論 ω1", "f": [9], "pri": 0, "secCat": "U2-3 橋梁耐震設計規範", "ver": 0, "video": [["簡支梁的規範週期", "https://youtu.be/XODbeXxRtkA"]], "pr": "practice/SD-2024-4-practice.pdf", "dm": "混合"}, {"id": "SD-2025-2", "cl": "E", "ty": "計算", "sum": "兩層剪力屋（考卷給 M、K 形式）：頻率、週期、振態、參與係數", "f": [0, 7, 11], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2025-3", "cl": "E", "ty": "計算", "sum": "給 ω1～ω3 與 ζ1＝ζ3＝5%：Rayleigh 係數 a0、a1，第二振態阻尼比", "f": [10], "pri": 1, "secCat": "", "ver": 0, "video": [["Rayleigh阻尼", "https://youtu.be/stKRXvowHD4"]], "pr": "practice/SD-2025-3-practice.pdf", "dm": "動力分析"}, {"id": "SD-2026-1", "cl": "S", "sum": "基礎激振 SDOF：推導絕對位移傳遞率 TR(β, ξ) 與相位角 φ，共振時 tanφ＝1/(2ξ)（全符號、零公式）", "ty": "推導", "f": [0, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2026-2", "cl": "M", "sum": "無阻尼兩自由度（2m、3m；2k、2k）受 p2＝F sinΩt、由靜止起始：頻率與振態、模態方程、含暫態項的模態疊加求 u1(t)、u2(t)", "ty": "計算", "f": [5, 7, 8], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}, {"id": "SD-2026-4", "cl": "E", "sum": "（副）彈簧質量＋單擺：Lagrange 建兩自由度 EOM（本單元只用到質量矩陣耦合的觀念）", "ty": "推導", "f": [], "pri": 0, "secCat": "U1-2 運動方程式推導", "ver": 0, "video": [], "pr": "", "dm": "動力分析"}], "F": [{"g": "A SDOF", "lv": "must", "nm": "SDOF 基本參數", "sh": "ω・ξ・T", "c": 0, "eq": "$$\\omega=\\sqrt{\\frac{k}{m}},\\quad T=\\frac{2\\pi}{\\omega},\\quad f=\\frac{1}{T},\\quad \\xi=\\frac{c}{2m\\omega},\\quad \\omega_D=\\omega\\sqrt{1-\\xi^2}$$", "ok": [], "meta": "28 題用到、25 年沒印過。2008-1 由 T 反推 k、2012-1 由兩個週期反推 m 與 k，都是這條倒過來用。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "c7a37686", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "A SDOF", "lv": "must", "nm": "等效勁度（柱、懸臂、串並聯）", "sh": "等效勁度", "c": 0, "eq": "$$k=\\frac{12EI}{h^3},\\ \\frac{3EI}{h^3},\\ \\frac{3EI}{L^3};\\qquad \\text{並聯}\\ k=\\sum k_i,\\quad \\text{串聯}\\ k=\\frac{k_1k_2}{k_1+k_2}$$", "ok": [], "meta": "9 題都沒印：2005-2 重力單位 kgf 要除 g，2004-2 隔震串聯，2010-4 固-固與鉸-固比較。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "ec87066d", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "B 自由與脈衝", "lv": "must", "nm": "自由振動解與初始條件", "sh": "自由振動", "c": 1, "eq": "$$u=e^{-\\xi\\omega t}\\Bigl[u_0\\cos\\omega_Dt+\\frac{\\dot u_0+\\xi\\omega u_0}{\\omega_D}\\sin\\omega_Dt\\Bigr];\\qquad \\xi=0:\\ u_{max}=\\sqrt{u_0^2+(\\dot u_0/\\omega)^2}$$", "ok": [], "meta": "6 題都沒印。2010-2 的初始條件是 \\(u_0=-\\delta_{st}\\)（量到新的靜平衡位置）、\\(\\dot u_0=\\sqrt{2gh}\\)，最常錯在初始位移。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "3a0659d8", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "B 自由與脈衝", "lv": "must", "nm": "對數衰減率", "sh": "對數衰減", "c": 1, "eq": "$$\\delta=\\ln\\frac{u_i}{u_{i+1}}\\approx2\\pi\\xi,\\qquad \\frac{u_j}{u_0}\\approx e^{-2\\pi j\\xi}$$", "ok": [], "meta": "只有 2017-1：考卷括號給 \\(\\omega_D\\approx\\omega\\)、\\(\\sqrt{1+\\xi^2}\\approx1\\) 等近似，衰減式本身沒印。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "29e17741", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "B 自由與脈衝", "lv": "must", "nm": "Duhamel 積分與衝量近似", "sh": "Duhamel・衝量", "c": 1, "eq": "$$u(t)=\\frac{1}{m\\omega_D}\\int_0^tp(\\tau)e^{-\\xi\\omega(t-\\tau)}\\sin\\omega_D(t-\\tau)d\\tau;\\qquad t_d\\ll T:\\ \\dot u(0^+)=\\frac{I}{m}$$", "ok": [2015], "meta": "2015-3 是唯一印出 Duhamel（以 \\(V_1(t)\\) 形式）的年份——而且是要你拿來證明的。2003-2、2006-1、2016-1、2021-2 都要自己寫；2016-1 三角脈衝 \\(t_d/T\\) 小，以衝量近似求模態初速。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "92bae313", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "C 簡諧", "lv": "must", "nm": "簡諧外力穩態反應（DMF、相位、共振）", "sh": "DMF", "c": 2, "eq": "$$u_p=\\frac{p_0}{k}R_d\\sin(\\bar\\omega t-\\phi),\\quad R_d=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\xi r)^2}},\\quad \\tan\\phi=\\frac{2\\xi r}{1-r^2},\\quad R_d(r{=}1)=\\frac{1}{2\\xi}$$", "ok": [2008], "meta": "12 題用到，只有 2008-3 印 MF。2026-2 是無阻尼、由靜止起始：\\(q_n=\\dfrac{P_{n0}/K_n}{1-r_n^2}(\\sin\\Omega t-r_n\\sin\\omega_nt)\\)，暫態項不能丟。2013-4 的簡諧地動模態振幅 \\(\\Gamma A/(\\bar\\omega^2-\\omega^2)\\) 與 2022-1 的阻尼穩態模態振幅，都是同一條式子換到模態座標。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "ae82994d", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "C 簡諧", "lv": "must", "nm": "基礎激振與傳導率", "sh": "傳導率", "c": 2, "eq": "$$m\\ddot u+c\\dot u+ku=-m\\ddot u_g;\\qquad TR=\\frac{\\sqrt{1+(2\\xi r)^2}}{\\sqrt{(1-r^2)^2+(2\\xi r)^2}}\\ \\ (\\xi=0:\\ \\tfrac{1}{|1-r^2|})$$", "ok": [], "meta": "7 題都沒印。2026-1 整題就是推導這條式子與相位角（以絕對位移寫 EOM：\\(m\\ddot u^t+c\\dot u^t+ku^t=ku_g+c\\dot u_g\\)）。2009-2 英制、ξ＝0 時 \\(TR=1/(r^2-1)\\)；2005-4 傳到地面的力也是 TR 的形式。", "tb": ["textbook-SD-U1-3.html#ch1", "教科書第 1 章"], "k": "cbd819f6", "fc": ["flashcards-SD-U1-3.html#c=bf6d0d64,31d2ede4", 2]}, {"g": "D 振態", "lv": "must", "nm": "特徵值問題", "sh": "特徵值", "c": 3, "eq": "$$\\det(\\mathbf K-\\omega^2\\mathbf M)=0,\\qquad (\\mathbf K-\\omega_n^2\\mathbf M)\\boldsymbol\\phi_n=\\mathbf 0;\\quad \\text{2DOF：}\\frac{\\phi_{2}}{\\phi_{1}}=\\frac{K_{11}-\\omega_n^2m_1}{-K_{12}}$$", "ok": [], "meta": "19 題用到，25 年沒印過；只有 2021-3 方框印出 ω² 與 φ 的結果（省掉這一步）。3DOF 剪力屋 m、m、m/2 的特性式 \\(\\lambda^3-6\\lambda^2+9\\lambda-2=0\\) 在 2016-4、2024-1 出現兩次。", "tb": ["textbook-SD-U1-3.html#ch2", "教科書第 2 章"], "k": "babf5366", "fc": ["flashcards-SD-U1-3.html#c=99726fee,b28f9632,a7815a99,b5a20077", 4]}, {"g": "D 振態", "lv": "must", "nm": "正交性、模態座標與模態展開", "sh": "正交・模態座標", "c": 3, "eq": "$$\\boldsymbol\\phi_i^T\\mathbf M\\boldsymbol\\phi_j=0;\\quad M_n\\ddot q_n+C_n\\dot q_n+K_nq_n=\\boldsymbol\\phi_n^T\\mathbf p(t);\\quad q_n(0)=\\frac{\\boldsymbol\\phi_n^T\\mathbf M\\mathbf u(0)}{M_n}$$", "ok": [2015], "meta": "9 題；2015-3 印出 \\(M_1\\)、\\(L_1\\) 與模態方程（記為有印）。2016-3 只用質量正交性就能反求兩層質量；2019-2、2021-3 的模態展開係數要自己寫。", "tb": ["textbook-SD-U1-3.html#ch3", "教科書第 3 章"], "k": "031de255", "fc": ["flashcards-SD-U1-3.html#c=1d55dbee,52446ff4", 2]}, {"g": "D 振態", "lv": "must", "nm": "Rayleigh 法（能量法、廣義座標、橋梁 β-γ 式）", "sh": "Rayleigh法", "c": 3, "eq": "$$\\omega^2=\\frac{\\sum F_iu_i}{\\sum m_iu_i^2}=\\frac{k^*}{m^*};\\qquad \\text{橋梁規範：}T=2\\pi\\sqrt{\\frac{\\gamma}{\\beta g}},\\ \\beta=\\int wu\\,dx,\\ \\gamma=\\int wu^2dx$$", "ok": [2002, 2010, 2024], "meta": "橋梁規範形式 2002、2010、2024 印過三次（記為有印；2002-3、2010-3、2024-4 在本單元是副考點）；離散形式沒印：2003-5、2004-5 都要先用 Rayleigh 商求 T1，2004-5 只給了 T2。", "tb": ["textbook-SD-U1-3.html#ch6", "教科書第 6 章"], "k": "c6bb9ed4"}, {"g": "E 阻尼矩陣", "lv": "must", "nm": "Rayleigh 阻尼", "sh": "Rayleigh阻尼", "c": 4, "eq": "$$\\mathbf C=a_0\\mathbf M+a_1\\mathbf K,\\qquad \\xi_n=\\frac{a_0}{2\\omega_n}+\\frac{a_1\\omega_n}{2};\\quad \\text{兩點同 }\\xi:\\ a_0=\\frac{2\\xi\\omega_i\\omega_j}{\\omega_i+\\omega_j},\\ a_1=\\frac{2\\xi}{\\omega_i+\\omega_j}$$", "ok": [], "meta": "4 題（2003-3、2008-1、2023-2、2025-3）都沒印 ξ 與 \\(a_0\\)、\\(a_1\\) 的關係；2023、2025 只印 C 的型式。2008-1 要寫出整個 C 矩陣。", "tb": ["textbook-SD-U1-3.html#ch6", "教科書第 6 章"], "k": "7b1a9d20"}, {"g": "F 參與", "lv": "must", "nm": "模態參與因子與有效質量", "sh": "Γ・有效質量", "c": 5, "eq": "$$L_n=\\boldsymbol\\phi_n^T\\mathbf M\\boldsymbol\\iota,\\quad M_n=\\boldsymbol\\phi_n^T\\mathbf M\\boldsymbol\\phi_n,\\quad \\Gamma_n=\\frac{L_n}{M_n},\\quad M_n^{eff}=\\frac{L_n^2}{M_n},\\quad \\sum M_n^{eff}=\\sum m_i$$", "ok": [2015], "meta": "18 題用到；只有 2015-3 印出 \\(L_1\\)、\\(M_1\\) 定義。考卷常不指定振態正規化（2023-2、2025-2 題目正本都記下這點），Γ 的數值隨正規化改變，\\(\\Gamma\\phi S_d\\) 不變。", "tb": ["textbook-SD-U1-3.html#ch4", "教科書第 4 章"], "k": "1d206eff", "fc": ["flashcards-SD-U1-3.html#c=3723282f,cee35734,d877627e", 3]}, {"g": "G 反應譜", "lv": "must", "nm": "譜位移與振態反應", "sh": "ΓφSd", "c": 6, "eq": "$$S_d=\\frac{S_a}{\\omega^2}=\\frac{T^2}{4\\pi^2}S_a,\\quad \\mathbf u_n=\\Gamma_n\\boldsymbol\\phi_nS_{dn},\\quad \\mathbf f_n=\\Gamma_n\\mathbf M\\boldsymbol\\phi_nS_{an},\\quad V_{bn}=M_n^{eff}S_{an}$$", "ok": [2015], "meta": "14 題；2015-3 印出基底剪力 \\(U_0=(L_1^2/M_1)\\omega_1V_1\\)，記為有印；其餘 13 題都要自己由 \\(S_a\\) 換 \\(S_d\\)。\\(S_a\\) 以 g 計時要乘 g（2014-1、2019-3）。", "tb": ["textbook-SD-U1-3.html#ch4", "教科書第 4 章"], "k": "3ffbaae8", "fc": ["flashcards-SD-U1-3.html#c=3723282f,cee35734,d877627e", 3]}, {"g": "G 反應譜", "lv": "must", "nm": "SRSS 振態組合", "sh": "SRSS", "c": 6, "eq": "$$r\\approx\\sqrt{\\sum_nr_n^2}\\qquad(\\text{頻率分離良好時；先組合再求差值會錯，層間位移要逐振態先差再組合})$$", "ok": [], "meta": "10 題都沒印；2022-3 題文只寫「振態組合用 SRSS」，不印式子。層間位移要逐振態先求差值再 SRSS（2019-3）。", "tb": ["textbook-SD-U1-3.html#ch5", "教科書第 5 章"], "k": "777e9230", "fc": ["flashcards-SD-U1-3.html#c=afe4cb77,988d58a5,2b204d73,14566e36", 4]}, {"g": "G 反應譜", "lv": "give", "nm": "CQC 振態組合", "sh": "CQC", "c": 6, "eq": "$$r=\\Bigl(\\sum_j\\sum_k\\rho_{jk}r_jr_k\\Bigr)^{1/2},\\ \\ \\rho_{jk}=\\frac{8\\sqrt{\\xi_j\\xi_k}(\\xi_j+r\\xi_k)r^{3/2}}{(1-r^2)^2+4\\xi_j\\xi_kr(1+r^2)+4(\\xi_j^2+\\xi_k^2)r^2}$$", "meta": "只考過一次：2020-3 以「參考公式」印出 CQC 全式——印了就是要代數值，至少要認得 \\(r=\\omega_k/\\omega_j\\) 與 \\(\\rho_{jj}=1\\)。", "tb": ["textbook-SD-U1-3.html#ch5", "教科書第 5 章"], "k": "f00a3e92", "fc": ["flashcards-SD-U1-3.html#c=afe4cb77,988d58a5,2b204d73,14566e36", 4]}, {"g": "G 反應譜", "lv": "give", "nm": "設計反應譜（考卷提供）", "sh": "題給譜", "c": 6, "eq": "$$S_a=S_a(T)\\ \\text{由考卷的譜式、表或圖讀取（如 }S_a=0.45g/T\\le0.7g\\text{）}$$", "meta": "反應譜每次都由考卷提供：五段式 C(T)（2002-4）、三段式（2004-5、2014-1）、兩段式（2011-1、2012-1）、\\(0.15g/T\\)（2018-1）、\\(0.45g/T\\)（2022-3）、譜表（2020-2、2020-3），兩次只給點陣圖要讀格線（2016-4、2019-3）。不用背譜，但要判斷 T 落在哪一段。", "tb": ["textbook-SD-U1-3.html#ch4", "教科書第 4 章"], "k": "3cbb6408", "fc": ["flashcards-SD-U1-3.html#c=3723282f,cee35734,d877627e", 3]}, {"g": "H 非彈性", "lv": "must", "nm": "等位移與等能量法則", "sh": "等位移", "c": 7, "eq": "$$\\text{長週期：}\\mu=R=\\frac{V_e}{V_y}\\ (u_{max}=u_{el});\\qquad \\text{中短週期：}\\mu=\\frac{R^2+1}{2}$$", "ok": [], "meta": "2019-3（位移韌性 5，\\(V=V_e/\\mu\\)）、2021-4（R 與 μ）兩題都沒印。U2-2 的 Fu 推導是同一套原則（2007-1 印過 \\(F_u=R_a\\)、\\(\\sqrt{2R_a-1}\\)）。", "tb": ["textbook-SD-U1-3.html#ch5", "教科書第 5 章"], "k": "2b204d73", "fc": ["flashcards-SD-U1-3.html#c=afe4cb77,988d58a5,2b204d73,14566e36", 4]}, {"g": "G 反應譜", "lv": "must", "nm": "層剪力與層間位移", "sh": "層剪力・層間位移", "c": 6, "eq": "$$V_i=\\sum_{j\\ge i}F_j,\\quad F_i=V_i-V_{i+1},\\quad \\Delta_i=u_i-u_{i-1}\\ (\\text{逐振態算完再 SRSS})$$", "ok": [], "meta": "6 題都沒印。2003-5 反過來由層間變位求側力；2021-3 求三樓層剪力 \\(V_3=k(x_3-x_2)\\)。", "tb": ["textbook-SD-U1-3.html#ch4", "教科書第 4 章"], "k": "74e8f6eb", "fc": ["flashcards-SD-U1-3.html#c=3723282f,cee35734,d877627e", 3]}], "clusters": {"S": {"icon": "🔔", "name": "SDOF 反應：自由、脈衝、簡諧", "desc": "初始條件與自由振動・衝量與 Duhamel・穩態放大與傳導・基礎激振・共振與降伏", "color": "#1565c0"}, "E": {"icon": "🎼", "name": "頻率與振態：特徵值、正交、阻尼矩陣、能量法", "desc": "剪力屋與剛體系統的特徵值・質量正交性・Rayleigh 阻尼・Rayleigh 商與廣義座標", "color": "#6a1b9a"}, "M": {"icon": "🧩", "name": "模態疊加：歷時與穩態", "desc": "解耦方程・初始條件展開・脈衝與簡諧外力的模態反應・模態等效靜力", "color": "#e65100"}, "R": {"icon": "📈", "name": "反應譜分析", "desc": "參與因子與有效質量・ΓφSd・SRSS／CQC・層剪力與層間位移・等位移法則", "color": "#2e7d32"}}, "MXR": {"2002": "一零公式（只給 kθ、I、M、k）；二（副）零公式、全符號；三（副）★題文印 <b>T＝2.01√(γ/β)<\/b> 與 β、γ 定義；四（副）★內文給<b>五段式 C(T)<\/b> 與設計加速度 0.2；SRSS、間距組合未指定。", "2003": "一（副）零公式（論述）；二零公式（只給脈衝圖）；三零公式（只給 T、ξ）；四（副）★題文印 <b>M Ü＋K U＝−M e üg<\/b>（要求的正是 e）；五零公式（只給 m、k、層間變位）。", "2004": "二（副）零公式、全符號；三（副）★題文印 v＝φZ、<b>φ＝sin(πx/L)<\/b>；m*、k* 式沒印；四（副）★題文印 <b>{P}＝−[M]{l}ü<\/b>（要求的正是 l）；五★內文給<b>三段式 C(T)<\/b>、T2 與兩振態；Rayleigh 商、SRSS 沒印。", "2005": "二零公式（重力單位 kgf）；四零公式、全符號。", "2006": "一（副）零公式、全符號；二零公式（給振態等效橫力數值）。", "2007": "二零公式、全符號；三零公式。", "2008": "一零公式；三★題文印 <b>MF 公式<\/b>與三條阻尼曲線圖。", "2009": "一（副）★題文印形狀函數 <b>Ψ(x)<\/b>；m*、k*、p* 式沒印；二零公式（英制）。", "2010": "一（副）零公式、全符號；二零公式、全符號；三（副）★題文印 <b>β、γ、T＝2π√(γ/βg)<\/b>；四（副）零公式、全符號。", "2011": "一（副）★內文給兩段設計譜與 <b>B 表<\/b>；振態給定，SRSS 沒印；二零公式（只給路面函數）；三（副）零公式、全符號。", "2012": "一★內文給 <b>Sa 兩段式<\/b>；二（副）★提示印 <b>βeff、WVj<\/b> 與 <b>B 表<\/b>（沿用第一題 Sa）。", "2013": "三（副）零公式、全符號；四給 ω、Φ 數值；零公式。", "2014": "一★內文給<b>三段式 Sa<\/b> 與振態。", "2015": "一★題文印 EOM <b>m v̈＋c v̇＋k v＝P0 sin ω̄t<\/b>；二零公式；三★題文印 <b>U0(t)、Duhamel 的 V1(t)、M1、L1<\/b>（證明題）。", "2016": "一零公式；二（副）零公式、全符號；三零公式（只給振態）；四反應譜<b>圖<\/b>（讀格線）；零公式。", "2017": "一★括號內印 <b>ωD≈ω<\/b> 等近似（ω＝k/M 為筆誤）；二（副）零公式、全符號；四（副）★題文印 <b>φ＝x²/L²<\/b>；Rayleigh 商沒印。", "2018": "一（副）★內文給 <b>Sa＝0.15g/T≤0.3g<\/b>；阻尼器 cos²θ 自理；三（副）零公式（論述）。", "2019": "一零公式；二零公式；三反應譜<b>圖<\/b>；等位移法則沒印。", "2020": "一（副）零公式（只用文字定義 DMF、傳導率）；二★內文給<b>加速度譜表<\/b>與三振態；三★「參考公式」印 <b>CQC<\/b> 式，給譜位移表。", "2021": "一零公式、全符號；二零公式；三★方框印 <b>ω² 與 φ<\/b>（結果）；四零公式。", "2022": "一零公式；三★內文給 <b>Sa＝0.45g/T≤0.7g<\/b>；SRSS 指定。", "2023": "一（副）★題文印要證明的 <b>ωn、φn<\/b>；二★題文印 <b>C＝αM＋βK<\/b>；ξ 與 α、β 的關係沒印。", "2024": "一零公式、全符號；四（副）★影像印 <b>T＝2π√(ζ/βg)<\/b>、β、ζ 與簡支梁 <b>ω1、φ1<\/b>。", "2025": "二★題文印 M、K 矩陣型式（元素未給值）；三★題文印 <b>[c]＝a0[M]＋a1[K]<\/b>；ζ 關係沒印。", "2026": "一零公式、全符號；二零公式、全符號；四（副）零公式。"}, "mxCols": ["SDOF 參數・勁度", "自由・脈衝", "簡諧・傳導", "特徵值・振態", "阻尼矩陣", "參與因子・有效質量", "反應譜・組合", "非彈性"], "base": [0], "baseShort": "基本式", "mxNote": "「設參考公式區次數」＝25 年中考卷印出任何 SD 公式或譜式（集中式、隨題式、內文式皆算）的考年數：2002、2003、2004、2007、2008、2009、2010、2011、2012、2014、2015、2017、2018、2020、2021、2022、2023、2024、2025，共 19 年（2026 年四題全部零公式）。✗ 由第三節每題的公式用途推出：該題題解實際套用了這條式子、當年考卷又沒印。", "refAreaYears": 19, "NY": 25, "giveCol": false, "dmPre": ""};
 const Q=D.Q, F=D.F, CAT=D.clusters, MXR=D.MXR, BASE=D.base||[];
 const TYC={"計算":"#1565c0","繪圖":"#f57c00","推導":"#6a1b9a","說明":"#546e7a"};
 const YEARS=Object.keys(MXR).map(Number).sort((a,b)=>a-b);
@@ -372,14 +498,32 @@ F.forEach((f,i)=>{
   f.no=[...new Set(f.noQs.map(yr))].sort();
 });
 const isPri=id=>QM[id].pri;
+/* 近 6 考年與投報率：一題算一次，含副考點題 */
+const Y1=YEARS[YEARS.length-1], R0=YEARS.slice(-6)[0], rec=id=>yr(id)>=R0;
+F.forEach(f=>{f.rq=f.qs.filter(rec).length;f.rno=f.noQs.filter(rec).length;f.last=Math.max(0,...f.qs.map(yr));});
+function badge(f){let c='',s;
+  if(!f.qs.length)s='本單元題目沒用到';
+  else if(f.rq){if(f.rno>1)c='hot';s=(c?'🔥 ':'')+'近 6 年考 '+f.rq+' 次・'+(f.rno===f.rq?'未印':f.rno?f.rno+' 次未印':'有印');}
+  else if(Y1-f.last>=10){c='cold';s='🧊 '+(Y1-f.last)+' 年未出';}
+  else s='近 6 年未出・上次 '+f.last;
+  return '<span class="bdg '+c+'" title="近 6 考年＝'+R0+'–'+Y1+'，用到這條式子的題數（含副考點）；未印＝那年考卷沒有給">'+s+'</span>';}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function flash(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}
+/* 跳走前記住出發點，畫面下方浮出「↩ 回到…」 */
+let backFn=null;
+function setBack(label,fn){backFn=fn;document.getElementById('backGo').textContent='↩ 回到 '+label;document.getElementById('back').hidden=false;}
+function from(el){
+  const row=el.closest('.qrow');
+  if(row){const id=row.dataset.q;setBack(id,()=>{if(!document.querySelector('.qrow[data-q="'+id+'"]'))setQ({});const r=document.querySelector('.qrow[data-q="'+id+'"]');r.scrollIntoView({behavior:calm,block:'center'});flash(r);});return;}
+  const y=scrollY;setBack(el.closest('#sos')?'考前急救':'命題風險排序',()=>scrollTo({top:y,behavior:calm}));}
 const LVN={must:'必背',half:'別賭',give:'通常會給'};
 /* 文字裡的 <code>題號</code> 可點，開題目頁 */
 function idLinks(el){el.querySelectorAll('code').forEach(c=>{if(/^[A-Z]{2}-\d{4}-\d+$/.test(c.textContent)&&QM[c.textContent]&&!c.closest('a')){const a=document.createElement('a');a.href=pv(c.textContent);a.target='_blank';c.replaceWith(a);a.appendChild(c);}});}
 function mathIn(el){idLinks(el);if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
 function chip(i,qid){const f=F[i];const given=qid&&f.lv!=='give'&&f.ok.includes(yr(qid));
   return '<button class="chip '+(given?'gv':f.lv)+'" data-fi="'+i+'" title="'+f.nm+'（'+(given?'該年考卷有印':LVN[f.lv])+'）">'+f.sh+'</button>';}
-function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openCard(+c.dataset.fi));}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{from(c);openCard(+c.dataset.fi);});}
+function go(id){document.getElementById(id).scrollIntoView({behavior:calm});}
 
 /* §1 */
 function drawCats(){
@@ -387,21 +531,29 @@ function drawCats(){
   box.innerHTML=Object.keys(CAT).map(k=>{const c=CAT[k];
     const n=Q.filter(q=>q.cl===k&&q.pri).length,s=Q.filter(q=>q.cl===k&&!q.pri).length;
     return '<button class="cat" style="border-left-color:'+c.color+'" data-k="'+k+'"><b>'+c.icon+' '+c.name+'（主 '+n+(s?'＋副 '+s:'')+'）</b><span>'+c.desc+'</span></button>';}).join('');
-  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{qf={cat:b.dataset.k,pri:'ALL',f:''};syncQF();renderQ();go('s3');});
+  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{setQ({cat:b.dataset.k});go('s3');});
 }
+/* 年度堆疊圖（內嵌 SVG，列印也清楚）：一格一題 */
+let barW=0;
 function drawBar(){
-  const cv=document.getElementById('cvBar'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const P=Q.filter(q=>q.pri),ks=Object.keys(CAT),by={};
-  YEARS.forEach(y=>{by[y]={};ks.forEach(k=>by[y][k]=0);});P.forEach(q=>by[yr(q.id)][q.cl]++);
-  const max=Math.max(1,...YEARS.map(y=>ks.reduce((a,k)=>a+by[y][k],0)));
-  const L=34,B=30,T=12,bw=(W-L-10)/YEARS.length;
-  ctx.font='20px sans-serif';ctx.textAlign='right';
-  for(let i=0;i<=max;i++){const yy=H-B-(H-B-T)*i/max;ctx.fillStyle='#90a4ae';ctx.fillText(i,L-8,yy+6);
-    ctx.strokeStyle='#eceff1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-10,yy);ctx.stroke();}
-  ctx.textAlign='center';
-  YEARS.forEach((y,i)=>{let acc=0;const x=L+i*bw+bw*.15;
-    ks.forEach(k=>{const v=by[y][k];if(!v)return;const h=(H-B-T)*v/max;ctx.fillStyle=CAT[k].color;ctx.fillRect(x,H-B-acc-h,bw*.7,h-2);acc+=h;});
-    ctx.fillStyle='#78909c';ctx.fillText("'"+String(y).slice(2),x+bw*.35,H-8);});
+  const box=document.getElementById('bar'),W=box.clientWidth||960,H=W<560?170:210;barW=W;
+  const ks=Object.keys(CAT),L=24,B=24,T=8,bw=(W-L-4)/YEARS.length,by={};
+  YEARS.forEach(y=>by[y]=Q.filter(q=>yr(q.id)===y).sort((a,b)=>b.pri-a.pri||qn(a.id)-qn(b.id)));
+  const P=y=>by[y].filter(q=>q.pri).sort((a,b)=>ks.indexOf(a.cl)-ks.indexOf(b.cl));
+  const max=Math.max(1,...YEARS.map(y=>P(y).length)),u=(H-B-T)/max;let s='';
+  for(let i=0;i<=max;i++){const yy=H-B-u*i;s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ed"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end">'+i+'</text>';}
+  YEARS.forEach((y,i)=>{const x=L+i*bw,n=by[y].length;
+    let g=P(y).map((q,k)=>'<rect x="'+(x+bw*.14)+'" y="'+(H-B-u*(k+1)+1)+'" width="'+bw*.72+'" height="'+(u-2)+'" fill="'+CAT[q.cl].color+'"/>').join('');
+    if(bw>=22||(YEARS.length-1-i)%2===0)g+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle">\''+String(y).slice(2)+'</text>';
+    s+=n?'<g class="yb" data-y="'+y+'" tabindex="0" role="button" aria-label="'+y+' 年 '+n+' 題，按一下只列這一年">'+g+'<rect class="hit" x="'+x+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'"/></g>':g;});
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" font-size="12" fill="#5f737e" font-family="inherit" role="group" aria-label="年度分布圖">'+s+'</svg>';
+  const tip=document.getElementById('btip'),host=tip.parentNode;
+  box.querySelectorAll('.yb').forEach(g=>{const y=+g.dataset.y;
+    const on=()=>{tip.innerHTML='<b>'+y+' 年</b>（民國 '+(y-1911)+'）<br>'+by[y].map(q=>q.id+' '+CAT[q.cl].name+(q.pri?'':'（副）')).join('<br>');tip.hidden=false;
+      const r=g.getBoundingClientRect(),h=host.getBoundingClientRect();
+      tip.style.left=Math.max(4,Math.min(h.width-tip.offsetWidth-4,r.left-h.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=(r.top-h.top-tip.offsetHeight-4)+'px';};
+    const off=()=>{tip.hidden=true;},hit=()=>{off();setQ({yr:y});go('s3');};
+    g.onmouseenter=g.onfocus=on;g.onmouseleave=g.onblur=off;g.onclick=hit;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}};});
   document.getElementById('barLg').innerHTML=ks.map(k=>'<span><span class="dot" style="background:'+CAT[k].color+'"></span>'+CAT[k].name+'</span>').join('');
 }
 function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
@@ -409,13 +561,17 @@ function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
 
 /* §2 */
 const G=[...new Set(F.map(f=>f.g))];
-let fl={lv:'all',g:'all'};let recall=false;const rev=new Set();
+let fl={lv:'all',g:'all'},fs={by:'orig',weak:false};let recall=false,sprint=false,perm=[];const rev=new Set();
+const mark=f=>UN.f(UNIT,f.k);
+const SORT={orig:['原始順序',()=>0],no:['🔥 考了沒給次數',(a,b)=>b[0].noQs.length-a[0].noQs.length||b[0].rno-a[0].rno],
+  rec:['📅 近 6 年頻率',(a,b)=>b[0].rno-a[0].rno||b[0].rq-a[0].rq||b[0].noQs.length-a[0].noQs.length],mix:['🔀 隨機洗牌',(a,b)=>perm[a[1]]-perm[b[1]]]};
 function openCard(i){
-  if(!(fl.lv==='all'||fl.lv===F[i].lv)||!(fl.g==='all'||fl.g===F[i].g)){fl={lv:'all',g:'all'};syncFlt();draw();}
-  const el=document.getElementById('fc'+i);if(!el)return;
-  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+  if(!shown().some(x=>x[1]===i)){fl={lv:'all',g:'all'};fs.weak=false;if(sprint)setSprint(false);syncFlt();draw();}
+  const el=document.getElementById('fc'+i);if(!el){draw();return openCard(i);}
+  el.scrollIntoView({behavior:calm,block:'center'});flash(el);
 }
-function shown(){return F.map((f,i)=>[f,i]).filter(([f])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g));}
+function shown(){return F.map((f,i)=>[f,i]).filter(([f,i])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g)&&(!fs.weak||mark(f)!==2)&&(!sprint||(SOS.f.includes(i)&&mark(f)!==2)))
+  .sort((a,b)=>SORT[sprint&&fs.by==='orig'?'rec':fs.by][1](a,b)||a[1]-b[1]);}
 function rcInfo(){const s=shown();const n=s.filter(([f])=>rev.has(f.nm)).length;
   document.getElementById('rcInfo').textContent=recall?'已翻開 '+n+' / '+s.length+' 條——看名稱先默寫，再點式子對答案。':'開啟後式子會被蓋住：看卡片名稱先在紙上默寫，再點式子翻開。';}
 function qa(id){return '<a href="'+pv(id)+'" target="_blank" class="'+(isPri(id)?'':'sec')+'">'+lab(id)+'</a>';}
@@ -430,21 +586,33 @@ function draw(){
       const g=f.qs.filter(id=>!f.noQs.includes(id));
       if(g.length)ev+='<br><b>考了、當年有印：</b>'+g.map(id=>'<span class="ok">'+lab(id)+'</span>').join(' ');
     }
-    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'">看這幾題 ↓</span>';
-    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+
-      '<div class="eq">'+f.eq+'</div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div></div>';}).join('')||'<p class="lead">（此組合下沒有公式）</p>';
+    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'" role="button" tabindex="0">看這幾題 ↓</span>';
+    const more=(f.tb?'<a href="'+f.tb[0]+'" target="_blank">📗 推導：'+f.tb[1]+'</a>':'')+(f.fc?'<a href="'+f.fc[0]+'" target="_blank">🃏 這一章的閃卡（'+f.fc[1]+' 張）</a>':'');
+    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'" data-k="'+f.k+'" data-g="'+mark(f)+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+badge(f)+
+      '<div class="eq"'+(recall?' tabindex="0" role="button" aria-label="翻開或蓋回公式"':'')+'>'+f.eq+'</div><div class="mk lx"><button type="button" data-g="2">✅ 默寫正確</button><button type="button" data-g="1">⚠️ 寫錯重背</button></div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div>'+(more?'<div class="more lx">'+more+'</div>':'')+'</div>';}).join('')||'<p class="lead">'+(fs.weak||sprint?'這個範圍的公式都標成「默寫正確」了 🎉':'（此組合下沒有公式）')+'</p>';
   mathIn(box);
-  box.querySelectorAll('.fc .eq').forEach(e=>e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
-    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();});
-  box.querySelectorAll('.uses').forEach(u=>u.onclick=()=>{qf={cat:'ALL',pri:'ALL',f:u.dataset.fi};syncQF();renderQ();go('s3');});
-  rcInfo();
+  box.querySelectorAll('.fc .eq').forEach(e=>{e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
+    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();};
+    e.onkeydown=v=>{if(recall&&(v.key==='Enter'||v.key===' ')){v.preventDefault();e.onclick();}};});
+  box.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=b.closest('.fc').dataset.k,g=+b.dataset.g;UN.f(UNIT,k,UN.f(UNIT,k)===g?0:g);marks();});
+  box.querySelectorAll('.uses').forEach(u=>{u.onclick=()=>{const i=+u.dataset.fi;setQ({f:String(i)});setBack('公式「'+F[i].nm+'」',()=>openCard(i));go('s3');};
+    u.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();u.onclick();}};});
+  marks();rcInfo();
 }
-function syncFlt(){document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',fl[b.dataset.t]===b.dataset.v));}
+/* 標記只更新畫面上的狀態，不重排：剛標完的卡不會突然消失 */
+function marks(){
+  document.querySelectorAll('#cards .fc').forEach(c=>{const g=UN.f(UNIT,c.dataset.k);c.dataset.g=g;c.querySelectorAll('.mk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));});
+  const s=UN.stat(UNIT,F.map(f=>f.k)),w=document.getElementById('fWeak');if(w)w.textContent='只看未熟（'+(s.n-s.ok)+'）';war();
+}
+function syncFlt(){document.querySelectorAll('#flt button[data-t]').forEach(b=>b.classList.toggle('on',(b.dataset.t==='by'?fs.by:fl[b.dataset.t])===b.dataset.v));document.getElementById('fWeak').classList.toggle('on',fs.weak);}
 function drawFlt(){
   const fb=document.getElementById('flt');const lvs=[['all','全部'],['must','必背'],['half','別賭'],['give','通常會給']].filter(([k])=>k==='all'||F.some(f=>f.lv===k));
   fb.innerHTML='<div class="fg"><b>級別</b>'+lvs.map(([k,v])=>'<button data-t="lv" data-v="'+k+'">'+v+'</button>').join('')+
-    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+'</div>';
-  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});syncFlt();
+    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+
+    '</div><div class="fg"><b>排序</b>'+Object.keys(SORT).map(k=>'<button data-t="by" data-v="'+k+'">'+SORT[k][0]+'</button>').join('')+
+    '</div><div class="fg"><b>我的進度</b><button id="fWeak"></button></div>';
+  fb.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='by'){fs.by=b.dataset.v;if(fs.by==='mix')perm=F.map(()=>Math.random());}else fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});
+  document.getElementById('fWeak').onclick=()=>{fs.weak=!fs.weak;syncFlt();draw();};syncFlt();
 }
 function drawKpi(){
   const n=k=>F.filter(f=>f.lv===k).length;
@@ -478,42 +646,130 @@ function fillQs(root){root.querySelectorAll('[data-qs]').forEach(s=>{
   s.textContent=ids.map(id=>lab(id)+(QM[id].pri?'':'（副）')).join('、')+(s.hasAttribute('data-count')?' 共 '+ids.length+' 題':'');});}
 
 /* §3 */
-let qf={cat:'ALL',pri:'ALL',f:''};
+const QF0={cat:'ALL',pri:'ALL',st:'ALL',f:'',ty:'',dm:'',kw:'',yr:0,r6:0,pr:0,vd:0};
+let qf={...QF0},ord='new';
+const TICK=['⬜ 未寫','⚠️ 卡關待重練','✅ 獨立寫對'];
+/* 換成另一組篩選；考前急救也一併取消 */
+function setQ(o){if(sprint)setSprint(false);qf={...QF0,...o};syncQF();renderQ();}
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/[\\${}]/g,'').normalize('NFKC').toLowerCase();
+Q.forEach(q=>q.tx=plain([q.id,q.sum,CAT[q.cl].name,q.ty,q.dm||'',q.secCat,...q.f.map(i=>F[i].nm+' '+F[i].sh),...q.video.map(v=>v[0])].join(' ')));
 function drawQF(){
-  document.getElementById('qfCat').insertAdjacentHTML('beforeend',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])].map(([k,v])=>'<button data-t="cat" data-v="'+k+'">'+v+'</button>').join(''));
-  document.getElementById('qfPri').insertAdjacentHTML('beforeend',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']].map(([k,v])=>'<button data-t="pri" data-v="'+k+'">'+v+'</button>').join(''));
+  const add=(id,l,t)=>document.getElementById(id).insertAdjacentHTML('beforeend',l.map(([k,v])=>'<button data-t="'+t+'" data-v="'+k+'">'+v+'</button>').join(''));
+  add('qfCat',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])],'cat');
+  add('qfPri',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']],'pri');
+  add('qfSt',[['ALL','全部'],['0','⬜ 未寫'],['1','⚠️ 卡關'],['2','✅ 寫對']],'st');
+  add('qfOrd',[['new','新→舊'],['old','舊→新']],'ord');
+  const n=k=>Q.filter(q=>k==='r6'?rec(q.id):k==='pr'?q.pr:q.video.length).length;
+  document.getElementById('qfTg').insertAdjacentHTML('beforeend',[['r6','📅 近 6 年'],['pr','🖨️ 有練習卷'],['vd','🎬 有解題影片']].filter(([k])=>n(k)).map(([k,v])=>'<button data-tg="'+k+'">'+v+'（'+n(k)+'）</button>').join(''));
+  const opt=(id,key,pre)=>{const c={};Q.forEach(q=>{if(q[key])c[q[key]]=(c[q[key]]||0)+1;});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+    const s=document.getElementById(id);ks.forEach(k=>s.add(new Option(k.replace(pre,'')+'（'+c[k]+' 題）',k)));return ks.length;};
+  opt('qfTy','ty','');const pre=D.dmPre||'';if(opt('qfDm','dm',pre)<2)document.getElementById('qfDmBox').hidden=true;
+  if(pre)document.getElementById('qfDmL').textContent=pre.replace(/[：:]\s*$/,'');
   const sel=document.getElementById('qfF');
   F.forEach((f,i)=>sel.insertAdjacentHTML('beforeend','<option value="'+i+'">'+f.nm+'（'+f.qs.length+' 題）</option>'));
-  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{qf[b.dataset.t]=b.dataset.v;syncQF();renderQ();});
-  sel.onchange=()=>{qf.f=sel.value;renderQ();};syncQF();
+  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.tg)qf[d.tg]=qf[d.tg]?0:1;else if(d.t==='ord')ord=d.v;else qf[d.t]=d.v;syncQF();renderQ();});
+  [['qfF','f'],['qfTy','ty'],['qfDm','dm']].forEach(([id,k])=>{const s=document.getElementById(id);s.onchange=()=>{qf[k]=s.value;renderQ();};});
+  document.getElementById('qfKw').oninput=e=>{qf.kw=e.target.value;renderQ();};syncQF();
 }
-function syncQF(){document.querySelectorAll('#qflt button').forEach(b=>b.classList.toggle('on',qf[b.dataset.t]===b.dataset.v));document.getElementById('qfF').value=qf.f;}
+function syncQF(){
+  document.querySelectorAll('#qflt button').forEach(b=>{const d=b.dataset,on=d.tg?!!qf[d.tg]:(d.t==='ord'?ord:qf[d.t])===d.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('qfF').value=qf.f;document.getElementById('qfTy').value=qf.ty;document.getElementById('qfDm').value=qf.dm;
+  const k=document.getElementById('qfKw');if(k.value!==qf.kw)k.value=qf.kw;}
 function renderQ(){
-  const fi=qf.f===''?null:+qf.f;
-  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi)))
-    .sort((a,b)=>(b.pri-a.pri)||a.id.localeCompare(b.id));
-  document.getElementById('qcount').textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  const fi=qf.f===''?null:+qf.f,kw=plain(qf.kw).split(/\s+/).filter(Boolean);
+  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi))
+      &&(!qf.yr||yr(q.id)===qf.yr)&&(!qf.r6||rec(q.id))&&(!qf.pr||q.pr)&&(!qf.vd||q.video.length)&&(!qf.ty||q.ty===qf.ty)&&(!qf.dm||q.dm===qf.dm)
+      &&(qf.st==='ALL'||LC.x(q.id)===+qf.st)&&kw.every(w=>q.tx.includes(w))&&(!sprint||(SOS.q.includes(q.id)&&LC.x(q.id)!==2)))
+    .sort((a,b)=>(b.pri-a.pri)||(ord==='new'?yr(b.id)-yr(a.id):yr(a.id)-yr(b.id))||qn(a.id)-qn(b.id));
+  const cnt=document.getElementById('qcount');
+  cnt.textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(qf.yr?'——'+qf.yr+' 年':'')+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  if(Object.keys(QF0).some(k=>qf[k]!==QF0[k])){const b=document.createElement('button');b.type='button';b.textContent='✕ 清除篩選';b.onclick=()=>{qf={...QF0};syncQF();renderQ();};cnt.appendChild(b);}
   const box=document.getElementById('qlist');
   box.innerHTML=sel.map(q=>{
     const fs=q.f.filter(i=>!BASE.includes(i));const c=CAT[q.cl];
     const chips=fs.length?fs.map(i=>chip(i,q.id).replace('class="chip','class="chip'+(i===fi?' hit':''))).join(''):'<span class="none">'+(q.f.length?'只需'+D.baseShort:(q.pri?'題解未用到本單元公式':'不用本單元公式（主解法見 '+q.secCat+'）'))+'</span>';
-    return '<div class="qrow'+(q.pri?'':' sec')+'" style="border-left-color:'+c.color+'">'+
-      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'</span>'+
+    return '<div class="qrow'+(q.pri?'':' sec')+'" data-q="'+q.id+'" style="border-left-color:'+c.color+'">'+
+      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'<button type="button" class="tk lx"></button></span>'+
       '<span class="ty" style="background:'+TYC[q.ty]+'">'+q.ty+'</span>'+
-      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+'</span></span>'+
+      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+(q.ver?'・已驗證':'')+'</span></span>'+
       '<span class="chips">'+chips+'</span>'+
-      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
+      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+'</span></div>';}).join('')||'<p class="lead">沒有符合的題目。</p>';
   bindChips(box);
+  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{const id=b.closest('.qrow').dataset.q;LC.x(id,(LC.x(id)+1)%3);ticks();});
+  ticks();
+}
+function ticks(){
+  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=TICK[g];b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換');});
+  war();
+}
+
+/* ---------- 我的戰況 ---------- */
+const MUST=F.filter(f=>f.lv==='must').map(f=>f.k), RQ=Q.filter(q=>q.pri&&rec(q.id)).map(q=>q.id), PQ=RQ.length?RQ:Q.filter(q=>q.pri).map(q=>q.id);
+function war(){
+  const w=document.getElementById('war'),m=UN.stat(UNIT,MUST),x=LC.stat(UNIT,[],PQ),bad=Q.filter(q=>LC.x(q.id)===1).length,fb=UN.stat(UNIT,F.map(f=>f.k)).bad;
+  const html='<b>我的戰況</b><button type="button" data-w="f">必背熟練 '+m.ok+'/'+m.n+'</button><button type="button" data-w="q">'+(RQ.length?'近 6 年':'主考點')+'寫對 '+x.xok+'/'+x.xn+' 題</button>'+
+    (fb?'<button type="button" data-w="fb">⚠️ 待重背 '+fb+' 條</button>':'')+(bad?'<button type="button" data-w="b">⚠️ 卡關 '+bad+' 題</button>':'')+'<a href="../start.html#backup">💾 備份進度</a>';
+  if(w._h===html)return;w._h=html;w.innerHTML=html;
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;
+    if(k==='q'||k==='b'){setQ(k==='b'?{st:'1'}:{pri:'PRI',r6:RQ.length?1:0});go('s3');return;}
+    if(sprint)setSprint(false);fl={lv:k==='f'?'must':'all',g:'all'};fs.weak=true;syncFlt();draw();document.getElementById('flt').scrollIntoView({behavior:calm,block:'center'});});
+}
+
+/* ---------- 考前急救：高風險列的公式（通常會給的除外）＋近 6 年用到這些公式的主考點題 ---------- */
+const SOS={f:[],q:[],rows:[]};
+function calcSos(){
+  const all=[...document.querySelectorAll('#riskT tbody tr')];let rows=all.filter(r=>r.classList.contains('risk-hi'));
+  if(!rows.length)rows=all.filter(r=>r.classList.contains('risk-md'));
+  SOS.rows=rows;SOS.hi=rows.some(r=>r.classList.contains('risk-hi'));
+  const ids=new Set();rows.forEach(r=>{const c=r.querySelector('td[data-f]');if(c)c.dataset.f.split(',').forEach(i=>ids.add(+i));});
+  SOS.f=[...ids].filter(i=>F[i]&&F[i].lv!=='give');
+  const hit=q=>q.pri&&q.f.some(i=>ids.has(i)),s=new Set(Q.filter(q=>rec(q.id)&&hit(q)).map(q=>q.id));
+  /* 近 6 年不到 3 題：先補處方點名的題，再補最近的同考點題 */
+  if(s.size<3)(document.getElementById('s4').textContent.match(/(?<![\d-])\d{4}-\d(?!\d)/g)||[]).forEach(x=>{const id=Q[0].id.slice(0,3)+x;if(QM[id])s.add(id);});
+  if(s.size<3)Q.filter(hit).sort((a,b)=>yr(b.id)-yr(a.id)).forEach(q=>{if(s.size<5)s.add(q.id);});
+  SOS.q=[...s];
+}
+const sosLeft=()=>[SOS.f.filter(i=>mark(F[i])!==2).length,SOS.q.filter(id=>LC.x(id)!==2).length];
+function setSprint(on){
+  sprint=on;const [a,b]=sosLeft();
+  document.querySelectorAll('.spr').forEach(e=>{e.hidden=!on;if(!on)return;
+    e.innerHTML='⚡ <b>考前急救</b>：只列還沒熟的 '+a+' 條公式、還沒寫對的 '+b+' 題。<button type="button">看全部</button>';
+    e.querySelector('button').onclick=()=>{setSprint(false);draw();renderQ();};});
+  if(!on)return;
+  fl={lv:'all',g:'all'};fs={by:'orig',weak:false};qf={...QF0};syncFlt();syncQF();draw();renderQ();
+}
+function drawSos(){
+  const box=document.getElementById('sos'),btn=document.getElementById('sosBtn');
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(!on)return;const [a,b]=sosLeft();
+    box.querySelector('.run').textContent='⚡ 只顯示這 '+a+' 條公式＋'+b+' 題';};
+  box.innerHTML='<h3>三天處方<button type="button" class="cls">收起</button></h3><div class="rx"></div><h3>'+(SOS.hi?'高風險':'中高風險')+'考點</h3><ul></ul>'+
+    '<button type="button" class="run"></button><small>公式取上列考點還沒標「默寫正確」的；考題取近 6 年用到這些公式、還沒打卡「獨立寫對」的主考點題，近 6 年太少時補處方點名的題。</small>';
+  document.querySelector('#s4 .note').childNodes.forEach(n=>box.querySelector('.rx').appendChild(n.cloneNode(true)));
+  SOS.rows.forEach(r=>{const li=document.createElement('li'),td=r.children;
+    [...td[1].childNodes].forEach(n=>li.appendChild(n.cloneNode(true)));
+    li.insertAdjacentHTML('beforeend','　<span class="ynote">最後出現 '+td[3].textContent+'</span>');
+    const c=r.querySelector('.chips');if(c)li.appendChild(c.cloneNode(true));box.querySelector('ul').appendChild(li);});
+  bindChips(box);
+  btn.onclick=()=>open(box.hidden);box.querySelector('.cls').onclick=()=>{open(false);btn.focus();};
+  box.querySelector('.run').onclick=()=>{setSprint(true);document.querySelector('.spr').scrollIntoView({behavior:calm,block:'center'});};
+  if(location.hash==='#sprint')open(true);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
+  calcSos();drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
   fillQs(document.getElementById('strat'));fillQs(document.getElementById('s1'));
   bindChips(document.getElementById('s1'));
   mathIn(document.getElementById('strat'));mathIn(document.getElementById('s1'));mathIn(document.getElementById('mxsum'));mathIn(document.getElementById('mx'));mathIn(document.getElementById('s2'));mathIn(document.getElementById('s4'));mathIn(document.querySelector('footer'));
   const tg=document.getElementById('rcToggle'),rs=document.getElementById('rcReset');
-  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;rcInfo();};
+  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;draw();};
   rs.onclick=()=>{rev.clear();document.querySelectorAll('.fc.rev').forEach(c=>c.classList.remove('rev'));rcInfo();};
+  drawSos();
+  document.getElementById('backGo').onclick=()=>{const f=backFn;document.getElementById('back').hidden=true;if(f)f();};
+  document.getElementById('backX').onclick=()=>{document.getElementById('back').hidden=true;};
+  const nav=document.querySelector('nav'),nh=()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px');nh();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nh);
+  addEventListener('resize',()=>{nh();const w=document.getElementById('bar').clientWidth;if(w&&w!==barW)drawBar();});
+  const sync=()=>{marks();ticks();};addEventListener('storage',sync);addEventListener('pageshow',e=>{if(e.persisted)sync();});
   window.addEventListener('beforeprint',()=>{document.getElementById('mxBox').open=true;});
 });
 </script>

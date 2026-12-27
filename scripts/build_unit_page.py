@@ -10,6 +10,9 @@
   study/data/start-links.json    解題影片（YouTube）→ 題目列 🎬；study/practice/ 有練習卷 PDF → 🖨️（2026-12-25 起，
                                  原本掃本機 解題過程影片/，影片改放 YouTube 後標記全部消失）
 
+                                 觀念影片、動畫版、公式記憶片 → 按鈕列 🎬（2026-12-27 起）
+  scripts/lecture_store.js       考題打卡（與講義精選題共用 ew_lec_v1）；scripts/unit_store.js 公式默寫紀錄 ew_un_v1
+
 用法
   python scripts/build_unit_page.py SA-U2-3          # 單一單元
   python scripts/build_unit_page.py --all            # study/data/ 下全部
@@ -20,10 +23,11 @@
   * 每題的 f 索引都存在、考點群代號都存在
   * 「給數值」那一類公式（lv=give）必須位於逐年表最後一欄（資料檔 "giveCol": false 時不檢查，
     逐年表也不把最後一欄當成材料／斷面數值欄——SS 的 give 類公式分散在各欄）
+  * 公式的 "tb"（選填，"SS-U1-3-interaction#ch8"）：該冊教科書與該章存在。卡片會連到推導與同一章的閃卡
   * 資料檔 "showDesignMethod": true 時，題目列加註索引的 designMethod（SS、RC 是 LRFD／ASD 等；
     SA 是考卷指定的解法）；"designMethodPrefix" 可加前綴（SA 用「指定解法：」）
 """
-import argparse, collections, glob, html, json, os, re, sys, datetime
+import argparse, collections, functools, glob, html, json, os, re, sys, datetime
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +78,40 @@ def material_links(unit, subj):
     return nav, btn
 
 
+def video_buttons(unit):
+    """按鈕列的觀念影片與公式記憶片（教科書講解影片在教科書頁內）"""
+    u = next((x for x in study_links.units(ROOT) if x.get("id") == unit), {})
+    out = ""
+    for key, name in (("lecture_video", "觀念影片"), ("lecture_anim", "觀念動畫"), ("formula_video", "公式記憶片")):
+        v = u.get(key) or []
+        for t, h in [["", v]] if isinstance(v, str) else v:
+            out += (f'<a class="b-vid" href="{html.escape(h)}" target="_blank" rel="noopener">🎬 {name}'
+                    f'{html.escape("：" + t) if t else ""}</a>\n  ')
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def textbook_chapters(book):
+    """{章 id: 「第 N 章 標題」}；沒有這一冊就 None。book＝檔名去掉 textbook- 與 .html"""
+    p = os.path.join(ROOT, "study", f"textbook-{book}.html")
+    if not os.path.exists(p):
+        return None
+    t = open(p, encoding="utf-8").read()
+    ids = re.findall(r'<section[^>]*id="(ch\d+)"', t)
+    return {c: f"教科書第 {c[2:]} 章" for c in ids}
+
+
+@functools.lru_cache(maxsize=None)
+def chapter_cards(book):
+    """{章 id: [閃卡代碼]}；閃卡與教科書分冊同名"""
+    p = os.path.join(ROOT, "study/data", f"flashcards-{book}.json")
+    out = {}
+    if os.path.exists(p) and os.path.exists(os.path.join(ROOT, "study", f"flashcards-{book}.html")):
+        for c in json.load(open(p, encoding="utf-8"))["cards"]:
+            out.setdefault(c.get("sec"), []).append(study_links.card_id(c))
+    return out
+
+
 def build(unit, check=False):
     dpath = os.path.join(ROOT, "study/data", f"unit-{unit}.json")
     D = json.load(open(dpath, encoding="utf-8"))
@@ -107,6 +145,13 @@ def build(unit, check=False):
             errs.append(f"F[{i}] give 類必須放在最後一欄 c={gcol}")
         if not 0 <= f["c"] <= gcol:
             errs.append(f"F[{i}] 欄位 c={f['c']} 越界")
+        if f.get("tb"):
+            book, ch = (f["tb"].split("#") + [""])[:2]
+            if ch not in (textbook_chapters(book) or {}):
+                errs.append(f"F[{i}] tb＝{f['tb']}：沒有這一冊或這一章")
+    codes = [study_links.formula_id(f) for f in D["F"]]
+    if len(set(codes)) != nF:
+        errs.append("公式名稱重複（默寫紀錄會混在一起）")
     if set(map(int, D["MXR"])) != set(years):
         errs.append("MXR 逐年備註的年份與索引考年不一致")
     if errs:
@@ -125,6 +170,15 @@ def build(unit, check=False):
         if D.get("showDesignMethod"):
             dm = x.get("designMethod", "")
             q["dm"] = D.get("designMethodPrefix", "") + dm if dm else ""
+
+    for f, k in zip(D["F"], codes):
+        f["k"] = k
+        if f.get("tb"):
+            book, ch = f["tb"].split("#")
+            ids = chapter_cards(book).get(ch)
+            if ids:
+                f["fc"] = [f"flashcards-{book}.html#c={','.join(ids)}", len(ids)]
+            f["tb"] = [f"textbook-{book}.html#{ch}", textbook_chapters(book)[ch]]
 
     cnt = collections.Counter(x["primaryTopicId"] for x in qs if x.get("primaryTopicId"))
     rank = sorted(cnt.values(), reverse=True).index(cnt[unit]) + 1
@@ -150,9 +204,15 @@ def build(unit, check=False):
         "MXHEAD": "".join(f"<th>{html.escape(c)}</th>" for c in D["mxCols"]),
     }
     rep["TB_NAV"], rep["TB_BTN"] = material_links(unit, subj)
+    rep["VID_BTN"] = video_buttons(unit)
+    rep["STORE"] = "\n".join(open(os.path.join(os.path.dirname(TPL), s), encoding="utf-8").read().strip()
+                             for s in ("lecture_store.js", "unit_store.js"))
+    rep["BACKUP"] = ('<a href="../start.html#backup">💾 備份進度</a>'
+                     if os.path.exists(os.path.join(ROOT, "start.html")) else "")
     js = {k: D[k] for k in ("Q", "F", "clusters", "MXR", "mxCols")}
     js.update(base=D.get("base", []), baseShort=D.get("baseShort", "基本式"), mxNote=D.get("mxNote", ""),
-              refAreaYears=D.get("refAreaYears", 0), NY=len(years), giveCol=D.get("giveCol", True))
+              refAreaYears=D.get("refAreaYears", 0), NY=len(years), giveCol=D.get("giveCol", True),
+              dmPre=D.get("designMethodPrefix", ""))
     rep["DATA"] = json.dumps(js, ensure_ascii=False).replace("</", "<\\/")
     out = open(TPL, encoding="utf-8").read()
     for k, v in rep.items():
@@ -169,10 +229,14 @@ def build(unit, check=False):
         return False
     msg = (f"[{unit}] OK  主 {len(pri_ids)}＋副 {len(sec_ids)}＝{len(D['Q'])} 題｜排名 #{rank}｜"
            f"公式 {nF} 條｜影片 {sum(bool(q['video']) for q in D['Q'])}｜練習卷 {sum(bool(q['pr']) for q in D['Q'])}｜已驗證 {nver}")
+    dst = os.path.join(ROOT, "study", f"unit-{unit}.html")
+    if os.path.exists(dst):
+        gone = set(re.findall(r'"k": "([0-9a-f]{4,16})"', open(dst, encoding="utf-8").read())) - set(codes)
+        if gone:
+            print(f'[{unit}] 提醒：公式代碼 {sorted(gone)} 消失，瀏覽器裡的默寫紀錄會對不上；只是改名的話，在該公式加 "id": "舊代碼"')
     if check:
         print(msg + "（--check，未寫檔）")
         return True
-    dst = os.path.join(ROOT, "study", f"unit-{unit}.html")
     open(dst, "w", encoding="utf-8", newline="\n").write(out)
     print(msg + f" → {os.path.relpath(dst, ROOT)}")
     return True

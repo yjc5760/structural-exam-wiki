@@ -178,6 +178,27 @@ def textbook_meta(root):
     return out
 
 
+# ---------- 單元總覽進度（2026-12-27 起；build_unit_page 產生、build_start 讀） ----------
+def formula_id(f):
+    """公式代碼（瀏覽器默寫紀錄的鍵）：公式名稱去空白後的雜湊。名稱改字但仍是同一條時，在資料檔加 "id": "<舊代碼>" """
+    return f.get("id") or hashlib.sha1(re.sub(r"\s", "", f["nm"]).encode("utf-8")).hexdigest()[:8]
+
+
+def unit_meta(root):
+    """{單元: {"f": [必背公式代碼], "x": [近 6 考年的主考點題號；沒有就全部主考點], "r": 是否近 6 考年}}，供起點頁顯示進度"""
+    root = Path(root)
+    qs = json.loads((root / "raw/json/question_index.json").read_text(encoding="utf-8"))["questions"]
+    recent = sorted({int(q["moduleId"].split("-")[1]) for q in qs})[-6:]
+    out = {}
+    for p in sorted((root / "study/data").glob("unit-*.json")):
+        u = p.stem[5:]
+        F = json.loads(p.read_text(encoding="utf-8"))["F"]
+        pri = [q["moduleId"] for q in qs if q.get("primaryTopicId") == u]
+        rq = [i for i in pri if int(i.split("-")[1]) in recent]
+        out[u] = {"f": [formula_id(f) for f in F if f["lv"] == "must"], "x": rq or pri, "r": bool(rq)}
+    return out
+
+
 def js(obj):
     """嵌進 <script> 的 JSON"""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

@@ -25,6 +25,9 @@ nav a{font-size:.8rem;text-decoration:none;color:var(--ac);background:var(--ac2)
 nav a:hover{background:#d3e3fd}
 nav a.ext{background:#f3e5f5;color:#6a1b9a}
 section{margin:34px 0}
+section,h3,.fc,.qrow{scroll-margin-top:calc(var(--nh,56px) + 12px)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.eq:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 h2{font-size:1.3rem;margin:0 0 6px;padding-left:11px;border-left:6px solid var(--ac);color:#0d47a1}
 h2 small{font-size:.8rem;color:var(--mut);font-weight:400;margin-left:6px}
 h3{font-size:1.04rem;margin:26px 0 8px;color:#37474f;padding-bottom:4px;border-bottom:2px solid var(--ac2)}
@@ -66,7 +69,9 @@ td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:no
 .cat b{display:block;font-size:.98rem}.cat span{font-size:.8rem;color:var(--mut)}
 .chartbox{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:12px}
 .chartbox h4{margin:0 0 6px;font-size:.88rem;color:var(--mut);font-weight:600}
-.chartbox canvas{width:100%;height:auto;display:block}
+.chartbox{position:relative}.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .yb{cursor:pointer;outline:none}.chartbox .yb .hit{fill:transparent}.chartbox .yb:hover .hit,.chartbox .yb:focus-visible .hit{fill:rgba(21,101,192,.1)}
+#btip{position:absolute;z-index:5;pointer-events:none;background:#263238;color:#fff;border-radius:8px;padding:7px 11px;font-size:.78rem;line-height:1.6;width:max-content;max-width:min(300px,92%)}
 .legend-s{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#455a64;margin-top:6px}
 
 /* §2 formula */
@@ -97,9 +102,9 @@ blockquote{margin:8px 0;padding:8px 14px;background:#fafbfc;border-left:4px soli
 .recallbar button.on{background:var(--ac);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
 .fc,.qrow>*{min-width:0}
-.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;scroll-margin-top:70px;transition:box-shadow .3s}
+.fc{background:#fff;border:1px solid var(--bd);border-left:6px solid #90a4ae;border-radius:10px;padding:12px 15px;transition:box-shadow .3s}
 .fc.must{border-left-color:var(--must)}.fc.half{border-left-color:var(--half)}.fc.give{border-left-color:var(--give)}
-.fc.flash{box-shadow:0 0 0 3px #90caf9}
+.fc.flash,.qrow.flash{box-shadow:0 0 0 3px #90caf9}
 .fc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
 .fc .nm{font-weight:700;font-size:1rem}
 .tag{font-size:.71rem;font-weight:700;border-radius:14px;padding:2px 9px;white-space:nowrap}
@@ -135,9 +140,34 @@ body.recall .fc.rev .meta .katex{filter:none}
 .strat h4{margin:16px 0 4px;font-size:.98rem;color:#37474f}
 .strat p{margin:0 0 6px;font-size:.9rem;color:#455a64}
 
+/* 進度、急救、返回（2026-12-27）；.lx 只在螢幕上出現 */
+.lx button,.b-sos{font:600 .8rem/1.5 inherit;font-family:inherit;cursor:pointer;color:#37474f;background:#fff;border:1px solid #cfd8dc;border-radius:14px;padding:3px 11px}
+.lx button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.war{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.86rem}
+.war a{margin-left:auto;font-size:.8rem}
+.btnbar .b-vid{background:#ffebee;color:#b71c1c;border:1px solid #ef9a9a}
+.b-sos{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.86rem;border-radius:6px;padding:5px 14px}
+.b-sos[aria-expanded=true]{background:#fff;color:#bf360c}
+.sos{background:#fff8f0;border:1px solid #ffb74d;border-left:6px solid #e65100;border-radius:12px;padding:12px 16px;margin:12px 0 0;font-size:.9rem}
+.sos h3{margin:14px 0 6px;border:0;padding:0;font-size:.96rem;color:#bf360c;display:flex;gap:10px;align-items:center}.sos h3:first-child{margin-top:0}.sos h3 button{margin-left:auto}
+.sos ul{margin:0;padding-left:20px}.sos li{margin:5px 0}.sos li .chips{display:inline-flex;margin-left:6px;vertical-align:middle}
+.sos .run{background:#bf360c;border-color:#bf360c;color:#fff;font-size:.9rem;padding:6px 16px;margin-top:12px}.sos small{color:#6d4c41;display:block;margin-top:6px}
+.spr{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:7px 13px;margin:0 0 10px;font-size:.85rem}.spr button{margin-left:8px}
+.back{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;gap:2px;background:#0d47a1;border-radius:22px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.back button{background:none;border:0;color:#fff;font-size:.9rem;padding:6px 13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg{display:inline-block;font-size:.74rem;font-weight:600;border-radius:12px;padding:1px 9px;margin-bottom:2px;background:#eceff1;color:#455a64}
+.bdg.hot{background:#ffe0b2;color:#a63a00}.bdg.cold{background:#e1f5fe;color:#01579b}
+.mk{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}.fc[data-g="1"] .mk,.fc[data-g="2"] .mk,body.recall .fc.rev .mk{display:flex}
+.mk button[data-g="1"][aria-pressed=true]{background:#bf360c;border-color:#bf360c}.mk button[data-g="2"][aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.more{margin-top:7px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 14px}.more a{text-decoration:none}
+.tk{display:block;margin-top:4px}.lx.tk{font:600 .72rem/1.5 inherit;font-family:inherit;cursor:pointer;border:1px solid #cfd8dc;background:#fff;color:#546e7a;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.tk[data-g="1"]{background:#fff3e0;border-color:#ffb74d;color:#a63a00}.tk[data-g="2"]{background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20}
+.filters input{font:inherit;font-size:.82rem;border:1px solid #cfd8dc;border-radius:16px;padding:4px 13px;width:230px;max-width:100%}
+.count button{font:inherit;font-size:.78rem;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:14px;padding:1px 10px;margin-left:8px;cursor:pointer}
+
 /* §3 question table */
-.qhead{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
-.qrow{display:grid;grid-template-columns:96px 58px 1fr 1.25fr 92px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
+.qhead{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;padding:6px 12px;font-size:.76rem;color:var(--mut);font-weight:600}
+.qrow{display:grid;grid-template-columns:122px 58px 1fr 1.25fr 76px;gap:10px;align-items:start;background:#fff;border:1px solid var(--bd);border-left:6px solid;border-radius:9px;padding:9px 12px;margin-bottom:7px}
 .qrow.sec{background:#fafafa;border-style:dashed;border-left-style:solid}
 .qrow .id a{font-weight:700;text-decoration:none}
 .qrow .id .sub{display:block;font-size:.72rem;color:var(--mut);font-weight:400}
@@ -162,7 +192,10 @@ body.recall .fc.rev .meta .katex{filter:none}
  .qrow .sum,.qrow .chips{grid-column:1/-1}
  header h1{font-size:1.3rem}
  .cards{grid-template-columns:1fr}
- .pos .go{margin-left:0}
+ .pos .go,.war a{margin-left:0}
+ nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:0 0 auto}
+ .filters input{font-size:16px;width:calc(100vw - 64px)}
+ .tk{margin-top:2px}
  .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
  .katex-display>.katex{display:block}
  .filters .fg{max-width:100%}
@@ -170,14 +203,14 @@ body.recall .fc.rev .meta .katex{filter:none}
 }
 footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#78909c;font-size:.78rem}
 @media print{
- nav,.filters,.recallbar,.btnbar,.pos .go{display:none!important}
+ nav,.filters,.recallbar,.btnbar,.pos .go,.lx,.count button{display:none!important}
  body{background:#fff}header{padding:14px 0;color:#000;background:none;border-bottom:2px solid #0d47a1}
  header .eyebrow,header p{opacity:1} header code{color:#0d47a1;background:#eef3f8}
  section{break-inside:auto}.fc,.qrow,.chartbox,tr{break-inside:avoid}
  body.recall .fc .eq>*{visibility:visible}body.recall .fc .eq::after{display:none}
  #mx{font-size:7pt;min-width:0}
  .cards{grid-template-columns:1fr 1fr;gap:8px}.fc{padding:8px 10px}.fc .eq{font-size:.8em}.fc .meta{font-size:.78rem}
- .qrow{padding:6px 10px;margin-bottom:4px}.chartbox{display:none}.cats{grid-template-columns:1fr 1fr}
+ .qrow{padding:6px 10px;margin-bottom:4px}.chartbox .hit{display:none}.cats{grid-template-columns:1fr 1fr}
 }
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .chip.gv{color:var(--give);border-color:#bcdfc6;background:#fff;border-style:dashed}
@@ -204,9 +237,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="pos"><div class="k"><b>#6</b><span>全科出題排名（7 子項）</span></div><div class="k"><b>6</b><span>主考點題數（＋副考點 2）</span></div><div class="k"><b>6/25</b><span>有出題的考年</span></div><div class="k"><b>1/6</b><span>近 6 考年（2021–26）共 1 題</span></div>
   <a class="go" href="frequency-SS.html#s-heat">在全科熱圖看這一列 →</a>
 </div>
+<div class="war lx" id="war" role="status"></div>
 <div class="btnbar">
+  <button class="b-sos" id="sosBtn" type="button" aria-expanded="false" aria-controls="sos">⚡ 考前急救（只剩三天）</button>
   <a class="b-pdf" href="unit-SS-U2-2.pdf" target="_blank">本頁 PDF 🖨️</a>
 </div>
+<div class="sos lx" id="sos" hidden></div>
 
 <!-- ============================================================ 一 -->
 <section id="s1">
@@ -224,7 +260,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <tr><td><span class="dot" style="background:#2e7d32"></span> 📈 降伏比與變形能力</td><td class="num">0</td><td class="num">1</td><td class="num up">▲ +1</td><td>2018-1 用 σ-ε 圖算伸長量，問的是「為什麼要限制降伏比」</td></tr>
 <tr><td><span class="dot" style="background:#c62828"></span> 🎲 強度變異與強柱弱梁</td><td class="num">0</td><td class="num">1</td><td class="num up">▲ +1</td><td>2022-4 用機率算「為什麼要限制降伏強度上限」</td></tr>
 </tbody></table></div>
-<div class="chartbox"><h4>年度分布（主考點 6 題，依考點結構堆疊）</h4><canvas id="cvBar" width="1000" height="230"></canvas><div class="legend-s" id="barLg"></div></div>
+<div class="chartbox"><h4>年度分布（主考點 6 題，依考點結構堆疊）</h4><div id="bar"></div><div id="btip" class="lx" hidden></div><div class="legend-s" id="barLg"></div><p class="ynote lx" style="margin:4px 0 0">滑到柱子上看當年題號，點一下在第三節只列那一年。</p></div>
 <div class="note">📌 <b>一句話</b>：前段問「SN 規定是什麼」，後段問「這些規定為什麼存在」——同一組規格（降伏比、強度上下限、韌性），從背誦題變成計算題與選材題。只背數字已經不夠，要會把每個數字連到它防止的破壞。</div>
 
 <h3 id="type">題型走向</h3>
@@ -291,6 +327,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <p class="lead">每張卡底下列出「考了卻沒給」的<b>題號</b>（灰色＝副考點題），點題號開解析；點「看這幾題」會在第三節篩出用到這條的題目。</p>
 <div class="filters" id="flt"></div>
 <div class="recallbar"><button id="rcToggle" type="button">🙈 回想模式：關</button><span id="rcInfo"></span><button id="rcReset" type="button" hidden>全部蓋回</button></div>
+<div class="spr lx" hidden></div>
 <div class="cards" id="cards"></div>
 
 <details id="mxBox"><summary>逐年證據表：25 考年 × 公式欄（展開）</summary><div class="db">
@@ -335,12 +372,19 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #dde4ea;color:#7890
 <div class="filters" id="qflt">
   <div class="fg" id="qfCat"><b>考點群</b></div>
   <div class="fg" id="qfPri"><b>範圍</b></div>
-  <div class="fg"><b>用到公式</b><select id="qfF"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfTg"><b>快篩</b></div>
+  <div class="fg" id="qfSt"><b>我的進度</b></div>
+  <div class="fg"><b>題型</b><select id="qfTy" aria-label="題型"><option value="">（不限）</option></select></div>
+  <div class="fg" id="qfDmBox"><b id="qfDmL">設計法</b><select id="qfDm" aria-label="設計法"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>用到公式</b><select id="qfF" aria-label="用到公式"><option value="">（不限）</option></select></div>
+  <div class="fg"><b>🔎</b><input id="qfKw" type="search" placeholder="搜題目、考點、公式（空格＝都要有）" aria-label="題目關鍵字搜尋"></div>
+  <div class="fg" id="qfOrd"><b>排序</b></div>
 </div>
+<div class="spr lx" hidden></div>
 <p class="count" id="qcount"></p>
 <div class="qhead"><span>題號</span><span>題型</span><span>考什麼</span><span>用到的式子</span><span style="text-align:right">連結</span></div>
 <div id="qlist"></div>
-<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）、✅ 已驗證。本單元目前沒有 verificationStatus＝verified 的題目。</div>
+<div class="note">圖示：📄 解析頁（problems-view）、🎬 解題影片（YouTube）、🖨️ 練習卷 PDF（先自己寫再看解析）。本單元目前沒有 verificationStatus＝verified 的題目。<span class="lx">題號下的打卡按一下切換：未寫 → 卡關 → 獨立寫對，和觀念講義的精選題共用同一份紀錄。</span></div>
 </section>
 
 <!-- ============================================================ 四 -->
@@ -361,9 +405,89 @@ SS-U2-2 單元總覽｜由 <code>scripts/build_unit_page.py</code> 從 <code>stu
 <code>SS-2017-1</code> 題解的碳當量用 IIW 式，SN 規格（CNS 13812／JIS G 3136）用另一式，本頁兩式並列。<br>2026-12-03 加入 115 年考卷：本單元無題。只更新考年數（25）、近 6 考年（2021–2026，仍 1 題）與命題風險空窗（各 +1）。115 年考卷印出：第二題翼板 λp＝16/√Fy、λr＝25/√Fy 與腹板 λr＝68/√Fy；第三題 Cb 四分點式、Lp、Lr、FL、Mr、Mn 兩式、B1 與梁柱寬厚比界限（含腹板 λp 的軸力修正）及斷面性質表（依四題題目正本 §2，已確認）；設參考公式區次數 20 → 21（25 年中）。卷首註：「題目所列之計算公式僅供參考應自負確認與勘誤責任，另視設計需求可自行假設適用的條件等」。
 </footer>
 </main>
+<div class="back lx" id="back" hidden><button type="button" id="backGo"></button><button type="button" id="backX" aria-label="關閉返回鈕">✕</button></div>
 
 <script>
-const D={"Q": [{"id": "SS-2009-2", "cl": "S", "sum": "韌性抗彎構架節點域 tz、箱型柱板厚超過 40 mm 用 SN-C、EBF 加勁條（本單元只計 ㈡）", "ty": "說明", "f": [6, 7], "pri": 0, "secCat": "U1-4 接合之分析與設計", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2010-2", "cl": "P", "sum": "SIS／SSPC 銹蝕度分級與熱浸鍍鋅原理", "ty": "說明", "f": [15, 16], "pri": 0, "secCat": "U2-3 設計規範對施工之要求", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2014-2", "cl": "S", "sum": "SN490B 與 A572 Gr.50 的材料差異及對梁柱接頭行為的影響", "ty": "說明", "f": [0, 1, 2, 4, 8, 13, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2015-4", "cl": "S", "sum": "BH／RH／I 型鋼特色與用途；SN 建築結構用鋼的背景、特色與規定", "ty": "說明", "f": [0, 1, 2, 3, 4, 6, 8, 10, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2016-5", "cl": "S", "sum": "降伏比定義、SN490B／C 降伏比與 Charpy 衝擊值規定", "ty": "說明", "f": [0, 1, 2, 3, 4, 5, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2017-1", "cl": "W", "sum": "四種鋼材選一種給全斷面銲接跨海大橋並列四項理由（Ceq、CVN、Z 向取樣、預熱）", "ty": "說明", "f": [4, 5, 6, 8, 9], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2018-1", "cl": "D", "sum": "細縫鋼板兩種鋼材的最大拉力伸長量（2 mm vs 60 mm）與降伏比的影響", "ty": "計算", "f": [0, 1, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2022-4", "cl": "C", "sum": "兩種降伏強度分布下「強梁弱柱」機率（15.6% vs 2.5%）與限制降伏強度範圍的意義", "ty": "計算", "f": [2, 13, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}], "F": [{"g": "降伏比", "lv": "must", "nm": "降伏比定義 YR = Fy / Fu", "sh": "YR 定義", "c": 0, "eq": "$$YR=\\frac{F_y}{F_u}$$", "meta": "105 年 <code>SS-2016-5<\/code>㈠直接問「何謂降伏比」，107 年 <code>SS-2018-1<\/code>㈡問降伏比對伸長量的影響——兩年都<b>沒有印任何定義<\/b>。方向別記反：降伏比<b>低<\/b>＝降伏後還有大段硬化空間＝變形能力好。", "ok": []}, {"g": "降伏比", "lv": "must", "nm": "SN B／C 級降伏比 ≤ 0.80", "sh": "YR≤0.80", "c": 0, "eq": "$$YR\\le 0.80\\quad(\\text{SN400B／C、SN490B／C})$$", "meta": "103 年 <code>SS-2014-2<\/code>（SN490B 與 A572 的差異）、104 年 <code>SS-2015-4<\/code>㈡（SN 的相關規定）、105 年 <code>SS-2016-5<\/code>㈡（SN490B 與 SN490C 的降伏比規定）三年連考，<b>三年都零支援<\/b>。A572 沒有降伏比上限，是 103 年那題的主要對比點；B、C 級的上限相同，C 級另外多的是 Z 向性能。", "ok": []}, {"g": "SN 規格", "lv": "must", "nm": "SN490B／C 強度上下限（12 ≤ t ≤ 40 mm）", "sh": "Fy 上下限", "c": 1, "eq": "$$325\\le F_y\\le445\\ \\text{MPa},\\qquad 490\\le F_u\\le610\\ \\text{MPa}$$", "meta": "SN 鋼材和一般鋼材最大的差別是<b>降伏強度有上限<\/b>（A572 Gr.50 只有下限 345 MPa）。103 年 <code>SS-2014-2<\/code>、105 年 <code>SS-2016-5<\/code> 要寫出數值；111 年 <code>SS-2022-4<\/code> 則反過來考它的用意——限制降伏強度範圍可以把「強梁弱柱」的機率從 15.6% 壓到 2.5%。板厚 40–100 mm 時降伏點降為 295–415 MPa。考卷從未印出。", "ok": []}, {"g": "SN 規格", "lv": "must", "nm": "SN 鋼材 A／B／C 三級的用途區分", "sh": "A／B／C 級", "c": 1, "eq": "$$\\text{A}\\ \\to\\ \\text{B（＋YR、CVN）}\\ \\to\\ \\text{C（＋Z 向）}$$", "meta": "A 級：非銲接、彈性範圍內使用的構材；B 級：耐震主構材，加降伏比上限與 Charpy；C 級：B 級再加板厚方向（Z 向）性能，用在厚板受板厚方向拉力處。104 年 <code>SS-2015-4<\/code>㈡ 要說明 SN 的「特色及相關規定」，105 年 <code>SS-2016-5<\/code> 問 B 與 C 的差別——答案的骨架就是這三級。考卷從未印出。", "ok": []}, {"g": "韌性", "lv": "must", "nm": "Charpy 衝擊值：0°C、≥ 27 J（B、C 級，t > 12 mm）", "sh": "CVN 27J", "c": 2, "eq": "$$\\bar vE_{0^\\circ\\text{C}}\\ge 27\\ \\text{J}$$", "meta": "105 年 <code>SS-2016-5<\/code>㈢ 問 SN490B／C 衝擊值規定（B、C 相同），103 年 <code>SS-2014-2<\/code>、104 年 <code>SS-2015-4<\/code> 也要寫。106 年 <code>SS-2017-1<\/code> 的鋼種表把 CVN 當<b>題目資料<\/b>給（0°C 27 J、21°C 34 J、−25°C 200 J），但沒有給規範門檻，比較的是試驗溫度與吸收能。", "ok": []}, {"g": "韌性", "lv": "must", "nm": "韌脆轉換溫度：試驗溫度越低、吸收能越高 → 越不易脆斷", "sh": "韌脆轉換", "c": 2, "eq": "$$T\\downarrow\\ \\Rightarrow\\ \\text{吸收能急降（韌→脆）}$$", "meta": "Charpy 值的<b>意義<\/b>（105 年 <code>SS-2016-5<\/code>㈢前半）與 106 年 <code>SS-2017-1<\/code> 選鋼的關鍵理由（−25°C 200 J 遠優於 0°C 27 J）。題目只給數據，判斷原則要自己寫。", "ok": []}, {"g": "Z 向與層狀撕裂", "lv": "must", "nm": "C 級 Z 向性能：板厚方向斷面收縮率平均 ≥ 25%（單值 ≥ 15%），防層狀撕裂", "sh": "Z 向 25%", "c": 3, "eq": "$$RA_z\\ge25\\%\\ (\\text{平均}),\\quad \\ge15\\%\\ (\\text{單值})$$", "meta": "105 年 <code>SS-2016-5<\/code>（B 與 C 的差別就在這裡）、104 年 <code>SS-2015-4<\/code>、98 年 <code>SS-2009-2<\/code>（厚板與層狀撕裂）都用到；106 年 <code>SS-2017-1<\/code> D 鋼種「垂直軋延方向取樣」是<b>板面內橫向<\/b>的衝擊值，不是 Z 向，別混用。考卷從未印出。", "ok": []}, {"g": "Z 向與層狀撕裂", "lv": "must", "nm": "箱型柱鋼板厚超過 40 mm 須用 SN400C／SN490C", "sh": "40mm 用 C", "c": 3, "eq": "$$t\\gt 40\\ \\text{mm}\\ \\Rightarrow\\ \\text{SN400C／SN490C}\\quad(\\text{解說：40 mm 以上含})$$", "meta": "98 年 <code>SS-2009-2<\/code>㈡ 原題直接問「鋼板厚度大於或等於多少 mm」——<b>那年整張考卷零參考公式<\/b>。此條同時列在 <a href=\"unit-SS-U2-3.html\">U2-3<\/a> 的耐震加嚴卡。", "ok": []}, {"g": "銲接性", "lv": "must", "nm": "碳當量 Ceq（銲接性指標，越低越好）", "sh": "碳當量", "c": 4, "eq": "$$C_{eq}=C+\\frac{Mn}{6}+\\frac{Cr+Mo+V}{5}+\\frac{Ni+Cu}{15}\\quad(\\text{IIW})$$", "meta": "106 年 <code>SS-2017-1<\/code> 的鋼種表給了各鋼種的 \\(C_{eq}\\) <b>數值<\/b>（A &lt; 0.36、D 0.44～0.47），但沒給式子，也沒說高低代表什麼；104 年 <code>SS-2015-4<\/code>、103 年 <code>SS-2014-2<\/code> 要寫 SN 限制碳當量的目的。CNS／JIS 的 SN 規格用另一種寫法（\\(C+Si/24+Mn/6+Ni/40+Cr/5+Mo/4+V/14\\)），兩式數值接近、結論相同。", "ok": []}, {"g": "銲接性", "lv": "must", "nm": "預熱溫度由碳當量與板厚決定（低 Ceq、低碳 → 可不預熱）", "sh": "預熱", "c": 4, "eq": "$$C_{eq}\\uparrow,\\ t\\uparrow\\ \\Rightarrow\\ \\text{預熱溫度}\\uparrow$$", "meta": "106 年 <code>SS-2017-1<\/code> 四鋼種的預熱溫度（66°C／21°C／不需預熱）是選材理由之一：海上工地難以維持預熱。題目給數據、不給原則。", "ok": []}, {"g": "型鋼製程", "lv": "must", "nm": "BH（銲接組合）、RH（熱軋）、I 型鋼的製程差異與殘留應力", "sh": "BH／RH／I", "c": 5, "eq": "$$\\text{翼端：殘留壓}\\;(F_r=0.7\\text{ 熱軋},\\ 1.16\\text{ 銲接 tf/cm}^2)\\quad\\text{翼腹交接：殘留拉}$$", "meta": "BH 是三塊板銲成，翼腹交接處的銲道最晚冷卻收縮，留下很高的殘留拉應力，自平衡的壓應力在翼板外側與腹板中央；RH 一體熱軋，翼端先冷為殘留壓、翼腹交接後冷為殘留拉，量值較小；I 型鋼翼板窄、弱軸性質差，多用作梁。104 年 <code>SS-2015-4<\/code>㈠ 要繪圖說明三種斷面的外觀、性質與用途；殘留應力分布是「性質」的核心，也連到柱挫屈（<a href=\"unit-SS-U1-1.html\">U1-1<\/a>）與 LTB 的 \\(F_r\\)（熱軋 0.7、銲接 1.16 tf/cm²）。考卷從未印出。", "ok": []}, {"g": "變形能力", "lv": "must", "nm": "有缺口構件全長降伏條件：YR < An / Ag", "sh": "YR<An/Ag", "c": 6, "eq": "$$F_yA_g\\lt F_uA_n\\ \\Leftrightarrow\\ \\frac{F_y}{F_u}\\lt\\frac{A_n}{A_g}$$", "meta": "107 年 <code>SS-2018-1<\/code>㈡ 的核心：細縫使 \\(A_n/A_g=0.8\\)，鋼材 B（YR 0.60）全長降伏、伸長約 60 mm；鋼材 A（YR 0.90）淨斷面先斷、全長仍彈性，只伸長約 2 mm。考卷只給 σ-ε 圖，不給這個條件。", "ok": []}, {"g": "變形能力", "lv": "must", "nm": "σ-ε 曲線讀值：最大拉力時全斷面應力 σg = Fu·An/Ag → 對應應變 × 標距", "sh": "σ-ε 讀值", "c": 6, "eq": "$$\\sigma_g=\\frac{F_uA_n}{A_g},\\qquad \\Delta\\approx\\varepsilon(\\sigma_g)\\,l_0$$", "meta": "107 年 <code>SS-2018-1<\/code>㈠：\\(\\sigma_g=0.8\\times500=400\\) N/mm²，A 落在彈性段（400/E ≈ 0.002）、B 落在硬化段（圖讀 0.06），\\(l_0=1000\\) mm。題目給圖、不給方法。", "ok": []}, {"g": "強度變異", "lv": "must", "nm": "強梁弱柱條件與機率：Fy,beam > (Zc / Zb)·Fy,col", "sh": "強梁弱柱機率", "c": 7, "eq": "$$F_{y,b}\\gt\\frac{Z_c}{Z_b}F_{y,c}=1.25F_{y,c}$$", "meta": "111 年 <code>SS-2022-4<\/code>：鋼材 A（300–500 MPa 均勻分布）機率 6,250/40,000 = <b>15.6%<\/b>，鋼材 B（300–400）250/10,000 = <b>2.5%<\/b>。兩獨立均勻分布：機率＝可行區面積 × 兩個機率密度。題目給分布圖與 1.25 倍，<b>不給<\/b>不等式與積分區域；要自己化簡成 \\(F_{y,b}\\gt1.25F_{y,c}\\) 再畫可行區。", "ok": []}, {"g": "強度變異", "lv": "must", "nm": "材料超強與容量設計：梁端需求以 Ry·Fy 估計，柱必須強過梁", "sh": "超強 Ry", "c": 7, "eq": "$$M_{pb}^*\\propto R_yF_yZ_b,\\qquad \\sum M_{pc}^*\\ \\text{須大於}\\ \\sum M_{pb}^*$$", "meta": "103 年 <code>SS-2014-2<\/code>（A572 只有下限 → 實際強度可能遠超設計值 → 強柱弱梁失效）與 111 年 <code>SS-2022-4<\/code>（限制降伏強度範圍的意義）都靠這條因果鏈。強柱弱梁比值本身屬 <a href=\"unit-SS-U1-3.html\">U1-3<\/a>／耐震規定，詳見該單元。", "ok": []}, {"g": "防蝕", "lv": "must", "nm": "SIS／SSPC 鋼材表面銹蝕度 A／B／C／D", "sh": "銹蝕 A–D", "c": 8, "eq": "$$A\\ (\\text{最輕})\\to B\\to C\\to D\\ (\\text{最重})$$", "meta": "99 年 <code>SS-2010-2<\/code>㈠（本單元副考點、U2-3 主考點）。A 級是軋鋼黑皮完整、D 級是全面坑蝕，方向常被記反。同卡見 <a href=\"unit-SS-U2-3.html\">U2-3<\/a>。", "ok": []}, {"g": "防蝕", "lv": "must", "nm": "熱浸鍍鋅：約 450°C 浸鍍、鍍層 ≥ 85 μm、隔離＋犧牲陽極雙重保護", "sh": "熱浸鍍鋅", "c": 8, "eq": "$$450^\\circ\\text{C},\\quad t_{\\text{Zn}}\\ge85\\ \\mu\\text{m}$$", "meta": "99 年 <code>SS-2010-2<\/code>㈡ 原理、施工方式與成效。同卡見 <a href=\"unit-SS-U2-3.html\">U2-3<\/a>。", "ok": []}], "clusters": {"S": {"icon": "📜", "name": "SN 鋼材規格", "desc": "降伏比、強度上下限、Charpy、Z 向、A／B／C 三級、厚板用 C 級", "color": "#1565c0"}, "D": {"icon": "📈", "name": "降伏比與變形能力", "desc": "σ-ε 曲線讀值、有缺口構件能否全長降伏", "color": "#2e7d32"}, "C": {"icon": "🎲", "name": "強度變異與強柱弱梁", "desc": "降伏強度分布、強梁弱柱機率、材料超強", "color": "#c62828"}, "W": {"icon": "🔥", "name": "銲接性與低溫韌性選材", "desc": "碳當量、預熱、CVN 試驗溫度、Z 向取樣", "color": "#f57c00"}, "P": {"icon": "🛡️", "name": "防蝕", "desc": "SIS／SSPC 銹蝕分級、熱浸鍍鋅（副考點）", "color": "#607d8b"}}, "MXR": {"2002": "承壓強度條件、柱曲線；無任何材料規格", "2003": "承壓強度全表＋\\(U\\) 值；無材料規格", "2004": "聯結物容許應力表、銲接設計強度表；無材料規格", "2005": "\\(U\\) 值與 \\(R_n=2.4dtF_u\\)；無材料規格", "2006": "<b>整張零參考公式<\/b>", "2007": "柱／梁／梁柱公式集；無材料規格", "2008": "ASD 互制、\\(F_b\\)、萊梅厥；無材料規格", "2009": "<b>整張零參考公式<\/b>；<code>SS-2009-2<\/code>㈡ 問箱型柱板厚幾 mm 起須用 SN-C（副考點），零支援", "2010": "柱＋梁公式集；<code>SS-2010-2<\/code> 銹蝕分級與熱浸鍍鋅（副考點）零支援", "2011": "ASD 互制、\\(F_b\\)、萊梅厥、\\(\\tau_a\\)；無材料規格", "2012": "題四承壓公式；無材料規格", "2013": "對位圖、萊梅厥、\\(B_1B_2\\)（影像）；無材料規格", "2014": "P-M、\\(B_1B_2\\)；<b><code>SS-2014-2<\/code> SN490B 與 A572 差異（25 分）零支援<\/b>", "2015": "參考公式集中在第 3 頁（拉力、柱、梁、剪力），並註明「請自行選擇適合的公式，並檢查其正確性」；<b><code>SS-2015-4<\/code> 型鋼與 SN 規定（20 分）零支援<\/b>", "2016": "僅印 \\(\\lambda_p/\\lambda_r\\) 寬厚比表（別題用）；<b><code>SS-2016-5<\/code> 降伏比、Charpy 規定（15 分）零支援<\/b>", "2017": "沒有參考公式區；<code>SS-2017-1<\/code> 鋼種表給 \\(F_y\\)、C%、\\(C_{eq}\\) 數值、CVN、預熱溫度（題目資料），<b>不給任何判斷原則或 \\(C_{eq}\\) 式<\/b>", "2018": "題二印 \\(\\lambda_c\\)、\\(F_{cr}\\)；<code>SS-2018-1<\/code> 只給 σ-ε 曲線圖，<b>全長降伏條件與讀值方法零支援<\/b>", "2019": "ASD 公式集；無材料規格", "2020": "第 3 頁參考資料（柱與 P-M，影像）；無材料規格", "2021": "LTB 與塊狀剪力；無材料規格", "2022": "題一、題二各印構材公式；<code>SS-2022-4<\/code> 只給降伏強度分布圖與 1.25 倍，<b>不等式與積分區域零支援<\/b>", "2023": "\\(C_c\\)、\\(F_a\\)、對位圖（影像）；無材料規格", "2024": "LTB 公式組、\\(F_{cr}\\) 曲線、最小銲腳表（影像）；無材料規格", "2025": "<b>整張零參考公式<\/b>", "2026": "寬厚比與 LTB／\\(B_1\\) 公式（第二、三題）；無材料規格。四題的 SN490B／SN400B 都由題目直接給 \\(F_y\\)、\\(F_u\\)。本單元無題"}, "mxCols": ["降伏比", "SN 強度上下限 · 分級", "韌性 CVN", "Z 向 · 厚板", "銲接性 Ceq · 預熱", "型鋼製程", "σ-ε · 變形能力", "強度變異 · 超強", "防蝕"], "base": [], "baseShort": "", "mxNote": "", "refAreaYears": 21, "NY": 25, "giveCol": false};
+/* 講義進度的唯一讀寫處：併入各科 study/assets/lecture.js（add_material_links.py），也嵌進起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_lec_v1」＝{v:1, u:{單元:{s,p,t}}, q:{單元:{自測代碼:{g,t}}}, x:{題號:{g,t}}}
+   u 上次讀到：s 節 id、p 全頁百分比；q 自我檢測：g 1 卡住 2 講得出來；x 精選題：g 1 卡關 2 寫對；t 最後更新（分）。
+   精選題以題號記，同一題出現在兩份講義時共用。閃卡進度另存 ew_fc_v2（flashcards_store.js），兩者互不讀寫。 */
+var LC=(function(){
+var K='ew_lec_v1',B=36;
+function now(){return Math.floor(Date.now()/6e4)}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;['u','q','x'].forEach(function(k){if(!o[k]||typeof o[k]!=='object')o[k]={}});return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function set(m,k,g){if(g)m[k]={g:g,t:now()};else delete m[k]}
+function pos(u,s,p){var o=load();if(s===undefined)return o.u[u]||null;o.u[u]={s:s,p:p,t:now()};put(o)}
+function q(u,k,g){var o=load(),m=o.q[u]||(o.q[u]={});if(g===undefined)return m[k]?m[k].g:0;set(m,k,g);put(o)}
+function x(id,g){var o=load();if(g===undefined)return o.x[id]?o.x[id].g:0;set(o.x,id,g);put(o)}
+/* 單元小計。keys 自測代碼、ids 精選題號 */
+function stat(u,keys,ids){var o=load(),m=o.q[u]||{},r={pos:o.u[u]||null,qn:keys.length,qok:0,qbad:0,xn:ids.length,xok:0,xbad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)r.qok++;else r.qbad++}});
+  ids.forEach(function(i){if(o.x[i]){if(o.x[i].g===2)r.xok++;else r.xbad++}});return r}
+function clear(u,ids){var o=load();delete o.u[u];delete o.q[u];ids.forEach(function(i){delete o.x[i]});put(o)}
+/* 進度碼：EWLC1|u.單元.節.百分比.時間|q.單元.代碼.g.t|x.題號.g.t|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[],n36=function(v){return (v||0).toString(B)};
+  Object.keys(o.u).sort().forEach(function(u){var r=o.u[u];a.push(['u',u,r.s,n36(r.p),n36(r.t)].join('.'))});
+  Object.keys(o.q).sort().forEach(function(u){Object.keys(o.q[u]).forEach(function(k){var r=o.q[u][k];a.push(['q',u,k,n36(r.g),n36(r.t)].join('.'))})});
+  Object.keys(o.x).sort().forEach(function(i){var r=o.x[i];a.push(['x',i,n36(r.g),n36(r.t)].join('.'))});
+  return {code:['EWLC1'].concat(a,n36(a.length)).join('|'),n:a.length}}
+/* 匯入是合併：同一項留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),bad={err:'進度碼不完整或被改過，沒有匯入'},got=[];
+  if(p[0]==='EWFC2')return {err:'這是閃卡的進度碼，請到閃卡頁匯入'};
+  if(p.length<2||p[0]!=='EWLC1')return {err:'這不是講義進度碼（開頭應為 EWLC1）'};
+  for(var i=1;i<p.length-1;i++){
+    var m=/^u\.([A-Z]{2}-U\d+-\d+)\.(s\d+[a-z]?)\.([0-9a-z]{1,2})\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['u',m[1],{s:m[2],p:Math.min(100,parseInt(m[3],B)),t:parseInt(m[4],B)}]);continue}
+    m=/^q\.([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(m){got.push(['q',m[2],{g:+m[3],t:parseInt(m[4],B)},m[1]]);continue}
+    m=/^x\.([A-Z]{2}-\d{4}-\d+)\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return bad;
+    got.push(['x',m[1],{g:+m[2],t:parseInt(m[3],B)}]);
+  }
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=r[0]==='q'?(o.q[r[3]]||(o.q[r[3]]={})):o[r[0]];if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {pos:pos,q:q,x:x,stat:stat,clear:clear,dump:dump,restore:restore};
+})();
+/* 單元總覽公式默寫紀錄的唯一讀寫處：嵌進單元總覽（build_unit_page.py）與起點頁（build_start.py）；勿在別處另寫一份。
+   localStorage「ew_un_v1」＝{v:1, f:{單元:{公式代碼:{g,t}}}}：g 1 寫錯待重背 2 默寫正確；t 最後更新（分）。
+   公式代碼由公式名稱算出（study_links.formula_id）。考題打卡不在這裡：與講義共用 ew_lec_v1（lecture_store.js 的 LC.x），同一題只有一份紀錄。 */
+var UN=(function(){
+var K='ew_un_v1',B=36;
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!o||typeof o!=='object')o={};o.v=1;if(!o.f||typeof o.f!=='object')o.f={};return o}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function f(u,k,g){var o=load(),m=o.f[u]||(o.f[u]={});if(g===undefined)return m[k]?m[k].g:0;
+  if(g)m[k]={g:g,t:Math.floor(Date.now()/6e4)};else delete m[k];put(o)}
+function stat(u,keys){var m=load().f[u]||{},s={n:keys.length,ok:0,bad:0};
+  keys.forEach(function(k){if(m[k]){if(m[k].g===2)s.ok++;else s.bad++}});return s}
+/* 進度碼：EWUN1|單元.代碼.g.時間|…|總筆數（數字 36 進位）。五科一起匯出 */
+function dump(){var o=load(),a=[];
+  Object.keys(o.f).sort().forEach(function(u){Object.keys(o.f[u]).forEach(function(k){var r=o.f[u][k];a.push([u,k,r.g,(r.t||0).toString(B)].join('.'))})});
+  return {code:['EWUN1'].concat(a,a.length.toString(B)).join('|'),n:a.length}}
+/* 匯入是合併：同一條留時間較新的；格式或筆數不對就整份不收 */
+function restore(s){
+  var p=String(s).replace(/\s+/g,'').split('|'),got=[];
+  if(p.length<2||p[0]!=='EWUN1')return {err:'這不是單元總覽進度碼（開頭應為 EWUN1）'};
+  for(var i=1;i<p.length-1;i++){var m=/^([A-Z]{2}-U\d+-\d+)\.([0-9a-f]{4,16})\.([12])\.([0-9a-z]{1,8})$/.exec(p[i]);
+    if(!m)return {err:'進度碼不完整或被改過，沒有匯入'};got.push([m[1],m[2],{g:+m[3],t:parseInt(m[4],B)}])}
+  if(got.length!==parseInt(p[p.length-1],B))return {err:'進度碼少了一截，沒有匯入'};
+  var o=load(),ch=0;
+  got.forEach(function(r){var d=o.f[r[0]]||(o.f[r[0]]={});if(!d[r[1]]||r[2].t>d[r[1]].t){d[r[1]]=r[2];ch++}});
+  if(!put(o))return {err:'瀏覽器不讓本頁存資料，沒有匯入'};
+  return {n:got.length,ch:ch};
+}
+return {f:f,stat:stat,dump:dump,restore:restore};
+})();
+</script>
+<script>
+const UNIT="SS-U2-2", D={"Q": [{"id": "SS-2009-2", "cl": "S", "sum": "韌性抗彎構架節點域 tz、箱型柱板厚超過 40 mm 用 SN-C、EBF 加勁條（本單元只計 ㈡）", "ty": "說明", "f": [6, 7], "pri": 0, "secCat": "U1-4 接合之分析與設計", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2010-2", "cl": "P", "sum": "SIS／SSPC 銹蝕度分級與熱浸鍍鋅原理", "ty": "說明", "f": [15, 16], "pri": 0, "secCat": "U2-3 設計規範對施工之要求", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2014-2", "cl": "S", "sum": "SN490B 與 A572 Gr.50 的材料差異及對梁柱接頭行為的影響", "ty": "說明", "f": [0, 1, 2, 4, 8, 13, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2015-4", "cl": "S", "sum": "BH／RH／I 型鋼特色與用途；SN 建築結構用鋼的背景、特色與規定", "ty": "說明", "f": [0, 1, 2, 3, 4, 6, 8, 10, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2016-5", "cl": "S", "sum": "降伏比定義、SN490B／C 降伏比與 Charpy 衝擊值規定", "ty": "說明", "f": [0, 1, 2, 3, 4, 5, 6], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2017-1", "cl": "W", "sum": "四種鋼材選一種給全斷面銲接跨海大橋並列四項理由（Ceq、CVN、Z 向取樣、預熱）", "ty": "說明", "f": [4, 5, 6, 8, 9], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2018-1", "cl": "D", "sum": "細縫鋼板兩種鋼材的最大拉力伸長量（2 mm vs 60 mm）與降伏比的影響", "ty": "計算", "f": [0, 1, 11, 12], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}, {"id": "SS-2022-4", "cl": "C", "sum": "兩種降伏強度分布下「強梁弱柱」機率（15.6% vs 2.5%）與限制降伏強度範圍的意義", "ty": "計算", "f": [2, 13, 14], "pri": 1, "secCat": "", "ver": 0, "video": [], "pr": "", "dm": "概念題"}], "F": [{"g": "降伏比", "lv": "must", "nm": "降伏比定義 YR = Fy / Fu", "sh": "YR 定義", "c": 0, "eq": "$$YR=\\frac{F_y}{F_u}$$", "meta": "105 年 <code>SS-2016-5<\/code>㈠直接問「何謂降伏比」，107 年 <code>SS-2018-1<\/code>㈡問降伏比對伸長量的影響——兩年都<b>沒有印任何定義<\/b>。方向別記反：降伏比<b>低<\/b>＝降伏後還有大段硬化空間＝變形能力好。", "ok": [], "k": "d61abf51"}, {"g": "降伏比", "lv": "must", "nm": "SN B／C 級降伏比 ≤ 0.80", "sh": "YR≤0.80", "c": 0, "eq": "$$YR\\le 0.80\\quad(\\text{SN400B／C、SN490B／C})$$", "meta": "103 年 <code>SS-2014-2<\/code>（SN490B 與 A572 的差異）、104 年 <code>SS-2015-4<\/code>㈡（SN 的相關規定）、105 年 <code>SS-2016-5<\/code>㈡（SN490B 與 SN490C 的降伏比規定）三年連考，<b>三年都零支援<\/b>。A572 沒有降伏比上限，是 103 年那題的主要對比點；B、C 級的上限相同，C 級另外多的是 Z 向性能。", "ok": [], "k": "cbf0b3b0"}, {"g": "SN 規格", "lv": "must", "nm": "SN490B／C 強度上下限（12 ≤ t ≤ 40 mm）", "sh": "Fy 上下限", "c": 1, "eq": "$$325\\le F_y\\le445\\ \\text{MPa},\\qquad 490\\le F_u\\le610\\ \\text{MPa}$$", "meta": "SN 鋼材和一般鋼材最大的差別是<b>降伏強度有上限<\/b>（A572 Gr.50 只有下限 345 MPa）。103 年 <code>SS-2014-2<\/code>、105 年 <code>SS-2016-5<\/code> 要寫出數值；111 年 <code>SS-2022-4<\/code> 則反過來考它的用意——限制降伏強度範圍可以把「強梁弱柱」的機率從 15.6% 壓到 2.5%。板厚 40–100 mm 時降伏點降為 295–415 MPa。考卷從未印出。", "ok": [], "k": "800f8a61"}, {"g": "SN 規格", "lv": "must", "nm": "SN 鋼材 A／B／C 三級的用途區分", "sh": "A／B／C 級", "c": 1, "eq": "$$\\text{A}\\ \\to\\ \\text{B（＋YR、CVN）}\\ \\to\\ \\text{C（＋Z 向）}$$", "meta": "A 級：非銲接、彈性範圍內使用的構材；B 級：耐震主構材，加降伏比上限與 Charpy；C 級：B 級再加板厚方向（Z 向）性能，用在厚板受板厚方向拉力處。104 年 <code>SS-2015-4<\/code>㈡ 要說明 SN 的「特色及相關規定」，105 年 <code>SS-2016-5<\/code> 問 B 與 C 的差別——答案的骨架就是這三級。考卷從未印出。", "ok": [], "k": "505a6c54"}, {"g": "韌性", "lv": "must", "nm": "Charpy 衝擊值：0°C、≥ 27 J（B、C 級，t > 12 mm）", "sh": "CVN 27J", "c": 2, "eq": "$$\\bar vE_{0^\\circ\\text{C}}\\ge 27\\ \\text{J}$$", "meta": "105 年 <code>SS-2016-5<\/code>㈢ 問 SN490B／C 衝擊值規定（B、C 相同），103 年 <code>SS-2014-2<\/code>、104 年 <code>SS-2015-4<\/code> 也要寫。106 年 <code>SS-2017-1<\/code> 的鋼種表把 CVN 當<b>題目資料<\/b>給（0°C 27 J、21°C 34 J、−25°C 200 J），但沒有給規範門檻，比較的是試驗溫度與吸收能。", "ok": [], "k": "2da346a2"}, {"g": "韌性", "lv": "must", "nm": "韌脆轉換溫度：試驗溫度越低、吸收能越高 → 越不易脆斷", "sh": "韌脆轉換", "c": 2, "eq": "$$T\\downarrow\\ \\Rightarrow\\ \\text{吸收能急降（韌→脆）}$$", "meta": "Charpy 值的<b>意義<\/b>（105 年 <code>SS-2016-5<\/code>㈢前半）與 106 年 <code>SS-2017-1<\/code> 選鋼的關鍵理由（−25°C 200 J 遠優於 0°C 27 J）。題目只給數據，判斷原則要自己寫。", "ok": [], "k": "c510322b"}, {"g": "Z 向與層狀撕裂", "lv": "must", "nm": "C 級 Z 向性能：板厚方向斷面收縮率平均 ≥ 25%（單值 ≥ 15%），防層狀撕裂", "sh": "Z 向 25%", "c": 3, "eq": "$$RA_z\\ge25\\%\\ (\\text{平均}),\\quad \\ge15\\%\\ (\\text{單值})$$", "meta": "105 年 <code>SS-2016-5<\/code>（B 與 C 的差別就在這裡）、104 年 <code>SS-2015-4<\/code>、98 年 <code>SS-2009-2<\/code>（厚板與層狀撕裂）都用到；106 年 <code>SS-2017-1<\/code> D 鋼種「垂直軋延方向取樣」是<b>板面內橫向<\/b>的衝擊值，不是 Z 向，別混用。考卷從未印出。", "ok": [], "k": "c510f871"}, {"g": "Z 向與層狀撕裂", "lv": "must", "nm": "箱型柱鋼板厚超過 40 mm 須用 SN400C／SN490C", "sh": "40mm 用 C", "c": 3, "eq": "$$t\\gt 40\\ \\text{mm}\\ \\Rightarrow\\ \\text{SN400C／SN490C}\\quad(\\text{解說：40 mm 以上含})$$", "meta": "98 年 <code>SS-2009-2<\/code>㈡ 原題直接問「鋼板厚度大於或等於多少 mm」——<b>那年整張考卷零參考公式<\/b>。此條同時列在 <a href=\"unit-SS-U2-3.html\">U2-3<\/a> 的耐震加嚴卡。", "ok": [], "k": "225b8cef"}, {"g": "銲接性", "lv": "must", "nm": "碳當量 Ceq（銲接性指標，越低越好）", "sh": "碳當量", "c": 4, "eq": "$$C_{eq}=C+\\frac{Mn}{6}+\\frac{Cr+Mo+V}{5}+\\frac{Ni+Cu}{15}\\quad(\\text{IIW})$$", "meta": "106 年 <code>SS-2017-1<\/code> 的鋼種表給了各鋼種的 \\(C_{eq}\\) <b>數值<\/b>（A &lt; 0.36、D 0.44～0.47），但沒給式子，也沒說高低代表什麼；104 年 <code>SS-2015-4<\/code>、103 年 <code>SS-2014-2<\/code> 要寫 SN 限制碳當量的目的。CNS／JIS 的 SN 規格用另一種寫法（\\(C+Si/24+Mn/6+Ni/40+Cr/5+Mo/4+V/14\\)），兩式數值接近、結論相同。", "ok": [], "k": "39a1654d"}, {"g": "銲接性", "lv": "must", "nm": "預熱溫度由碳當量與板厚決定（低 Ceq、低碳 → 可不預熱）", "sh": "預熱", "c": 4, "eq": "$$C_{eq}\\uparrow,\\ t\\uparrow\\ \\Rightarrow\\ \\text{預熱溫度}\\uparrow$$", "meta": "106 年 <code>SS-2017-1<\/code> 四鋼種的預熱溫度（66°C／21°C／不需預熱）是選材理由之一：海上工地難以維持預熱。題目給數據、不給原則。", "ok": [], "k": "5f861e0d"}, {"g": "型鋼製程", "lv": "must", "nm": "BH（銲接組合）、RH（熱軋）、I 型鋼的製程差異與殘留應力", "sh": "BH／RH／I", "c": 5, "eq": "$$\\text{翼端：殘留壓}\\;(F_r=0.7\\text{ 熱軋},\\ 1.16\\text{ 銲接 tf/cm}^2)\\quad\\text{翼腹交接：殘留拉}$$", "meta": "BH 是三塊板銲成，翼腹交接處的銲道最晚冷卻收縮，留下很高的殘留拉應力，自平衡的壓應力在翼板外側與腹板中央；RH 一體熱軋，翼端先冷為殘留壓、翼腹交接後冷為殘留拉，量值較小；I 型鋼翼板窄、弱軸性質差，多用作梁。104 年 <code>SS-2015-4<\/code>㈠ 要繪圖說明三種斷面的外觀、性質與用途；殘留應力分布是「性質」的核心，也連到柱挫屈（<a href=\"unit-SS-U1-1.html\">U1-1<\/a>）與 LTB 的 \\(F_r\\)（熱軋 0.7、銲接 1.16 tf/cm²）。考卷從未印出。", "ok": [], "k": "1451d57a"}, {"g": "變形能力", "lv": "must", "nm": "有缺口構件全長降伏條件：YR < An / Ag", "sh": "YR<An/Ag", "c": 6, "eq": "$$F_yA_g\\lt F_uA_n\\ \\Leftrightarrow\\ \\frac{F_y}{F_u}\\lt\\frac{A_n}{A_g}$$", "meta": "107 年 <code>SS-2018-1<\/code>㈡ 的核心：細縫使 \\(A_n/A_g=0.8\\)，鋼材 B（YR 0.60）全長降伏、伸長約 60 mm；鋼材 A（YR 0.90）淨斷面先斷、全長仍彈性，只伸長約 2 mm。考卷只給 σ-ε 圖，不給這個條件。", "ok": [], "k": "e19fe281"}, {"g": "變形能力", "lv": "must", "nm": "σ-ε 曲線讀值：最大拉力時全斷面應力 σg = Fu·An/Ag → 對應應變 × 標距", "sh": "σ-ε 讀值", "c": 6, "eq": "$$\\sigma_g=\\frac{F_uA_n}{A_g},\\qquad \\Delta\\approx\\varepsilon(\\sigma_g)\\,l_0$$", "meta": "107 年 <code>SS-2018-1<\/code>㈠：\\(\\sigma_g=0.8\\times500=400\\) N/mm²，A 落在彈性段（400/E ≈ 0.002）、B 落在硬化段（圖讀 0.06），\\(l_0=1000\\) mm。題目給圖、不給方法。", "ok": [], "k": "b8728922"}, {"g": "強度變異", "lv": "must", "nm": "強梁弱柱條件與機率：Fy,beam > (Zc / Zb)·Fy,col", "sh": "強梁弱柱機率", "c": 7, "eq": "$$F_{y,b}\\gt\\frac{Z_c}{Z_b}F_{y,c}=1.25F_{y,c}$$", "meta": "111 年 <code>SS-2022-4<\/code>：鋼材 A（300–500 MPa 均勻分布）機率 6,250/40,000 = <b>15.6%<\/b>，鋼材 B（300–400）250/10,000 = <b>2.5%<\/b>。兩獨立均勻分布：機率＝可行區面積 × 兩個機率密度。題目給分布圖與 1.25 倍，<b>不給<\/b>不等式與積分區域；要自己化簡成 \\(F_{y,b}\\gt1.25F_{y,c}\\) 再畫可行區。", "ok": [], "k": "0ce0ebba"}, {"g": "強度變異", "lv": "must", "nm": "材料超強與容量設計：梁端需求以 Ry·Fy 估計，柱必須強過梁", "sh": "超強 Ry", "c": 7, "eq": "$$M_{pb}^*\\propto R_yF_yZ_b,\\qquad \\sum M_{pc}^*\\ \\text{須大於}\\ \\sum M_{pb}^*$$", "meta": "103 年 <code>SS-2014-2<\/code>（A572 只有下限 → 實際強度可能遠超設計值 → 強柱弱梁失效）與 111 年 <code>SS-2022-4<\/code>（限制降伏強度範圍的意義）都靠這條因果鏈。強柱弱梁比值本身屬 <a href=\"unit-SS-U1-3.html\">U1-3<\/a>／耐震規定，詳見該單元。", "ok": [], "k": "6c51db9f"}, {"g": "防蝕", "lv": "must", "nm": "SIS／SSPC 鋼材表面銹蝕度 A／B／C／D", "sh": "銹蝕 A–D", "c": 8, "eq": "$$A\\ (\\text{最輕})\\to B\\to C\\to D\\ (\\text{最重})$$", "meta": "99 年 <code>SS-2010-2<\/code>㈠（本單元副考點、U2-3 主考點）。A 級是軋鋼黑皮完整、D 級是全面坑蝕，方向常被記反。同卡見 <a href=\"unit-SS-U2-3.html\">U2-3<\/a>。", "ok": [], "k": "61bac0ef"}, {"g": "防蝕", "lv": "must", "nm": "熱浸鍍鋅：約 450°C 浸鍍、鍍層 ≥ 85 μm、隔離＋犧牲陽極雙重保護", "sh": "熱浸鍍鋅", "c": 8, "eq": "$$450^\\circ\\text{C},\\quad t_{\\text{Zn}}\\ge85\\ \\mu\\text{m}$$", "meta": "99 年 <code>SS-2010-2<\/code>㈡ 原理、施工方式與成效。同卡見 <a href=\"unit-SS-U2-3.html\">U2-3<\/a>。", "ok": [], "k": "195ecdc5"}], "clusters": {"S": {"icon": "📜", "name": "SN 鋼材規格", "desc": "降伏比、強度上下限、Charpy、Z 向、A／B／C 三級、厚板用 C 級", "color": "#1565c0"}, "D": {"icon": "📈", "name": "降伏比與變形能力", "desc": "σ-ε 曲線讀值、有缺口構件能否全長降伏", "color": "#2e7d32"}, "C": {"icon": "🎲", "name": "強度變異與強柱弱梁", "desc": "降伏強度分布、強梁弱柱機率、材料超強", "color": "#c62828"}, "W": {"icon": "🔥", "name": "銲接性與低溫韌性選材", "desc": "碳當量、預熱、CVN 試驗溫度、Z 向取樣", "color": "#f57c00"}, "P": {"icon": "🛡️", "name": "防蝕", "desc": "SIS／SSPC 銹蝕分級、熱浸鍍鋅（副考點）", "color": "#607d8b"}}, "MXR": {"2002": "承壓強度條件、柱曲線；無任何材料規格", "2003": "承壓強度全表＋\\(U\\) 值；無材料規格", "2004": "聯結物容許應力表、銲接設計強度表；無材料規格", "2005": "\\(U\\) 值與 \\(R_n=2.4dtF_u\\)；無材料規格", "2006": "<b>整張零參考公式<\/b>", "2007": "柱／梁／梁柱公式集；無材料規格", "2008": "ASD 互制、\\(F_b\\)、萊梅厥；無材料規格", "2009": "<b>整張零參考公式<\/b>；<code>SS-2009-2<\/code>㈡ 問箱型柱板厚幾 mm 起須用 SN-C（副考點），零支援", "2010": "柱＋梁公式集；<code>SS-2010-2<\/code> 銹蝕分級與熱浸鍍鋅（副考點）零支援", "2011": "ASD 互制、\\(F_b\\)、萊梅厥、\\(\\tau_a\\)；無材料規格", "2012": "題四承壓公式；無材料規格", "2013": "對位圖、萊梅厥、\\(B_1B_2\\)（影像）；無材料規格", "2014": "P-M、\\(B_1B_2\\)；<b><code>SS-2014-2<\/code> SN490B 與 A572 差異（25 分）零支援<\/b>", "2015": "參考公式集中在第 3 頁（拉力、柱、梁、剪力），並註明「請自行選擇適合的公式，並檢查其正確性」；<b><code>SS-2015-4<\/code> 型鋼與 SN 規定（20 分）零支援<\/b>", "2016": "僅印 \\(\\lambda_p/\\lambda_r\\) 寬厚比表（別題用）；<b><code>SS-2016-5<\/code> 降伏比、Charpy 規定（15 分）零支援<\/b>", "2017": "沒有參考公式區；<code>SS-2017-1<\/code> 鋼種表給 \\(F_y\\)、C%、\\(C_{eq}\\) 數值、CVN、預熱溫度（題目資料），<b>不給任何判斷原則或 \\(C_{eq}\\) 式<\/b>", "2018": "題二印 \\(\\lambda_c\\)、\\(F_{cr}\\)；<code>SS-2018-1<\/code> 只給 σ-ε 曲線圖，<b>全長降伏條件與讀值方法零支援<\/b>", "2019": "ASD 公式集；無材料規格", "2020": "第 3 頁參考資料（柱與 P-M，影像）；無材料規格", "2021": "LTB 與塊狀剪力；無材料規格", "2022": "題一、題二各印構材公式；<code>SS-2022-4<\/code> 只給降伏強度分布圖與 1.25 倍，<b>不等式與積分區域零支援<\/b>", "2023": "\\(C_c\\)、\\(F_a\\)、對位圖（影像）；無材料規格", "2024": "LTB 公式組、\\(F_{cr}\\) 曲線、最小銲腳表（影像）；無材料規格", "2025": "<b>整張零參考公式<\/b>", "2026": "寬厚比與 LTB／\\(B_1\\) 公式（第二、三題）；無材料規格。四題的 SN490B／SN400B 都由題目直接給 \\(F_y\\)、\\(F_u\\)。本單元無題"}, "mxCols": ["降伏比", "SN 強度上下限 · 分級", "韌性 CVN", "Z 向 · 厚板", "銲接性 Ceq · 預熱", "型鋼製程", "σ-ε · 變形能力", "強度變異 · 超強", "防蝕"], "base": [], "baseShort": "", "mxNote": "", "refAreaYears": 21, "NY": 25, "giveCol": false, "dmPre": ""};
 const Q=D.Q, F=D.F, CAT=D.clusters, MXR=D.MXR, BASE=D.base||[];
 const TYC={"計算":"#1565c0","繪圖":"#f57c00","推導":"#6a1b9a","說明":"#546e7a"};
 const YEARS=Object.keys(MXR).map(Number).sort((a,b)=>a-b);
@@ -381,14 +505,32 @@ F.forEach((f,i)=>{
   f.no=[...new Set(f.noQs.map(yr))].sort();
 });
 const isPri=id=>QM[id].pri;
+/* 近 6 考年與投報率：一題算一次，含副考點題 */
+const Y1=YEARS[YEARS.length-1], R0=YEARS.slice(-6)[0], rec=id=>yr(id)>=R0;
+F.forEach(f=>{f.rq=f.qs.filter(rec).length;f.rno=f.noQs.filter(rec).length;f.last=Math.max(0,...f.qs.map(yr));});
+function badge(f){let c='',s;
+  if(!f.qs.length)s='本單元題目沒用到';
+  else if(f.rq){if(f.rno>1)c='hot';s=(c?'🔥 ':'')+'近 6 年考 '+f.rq+' 次・'+(f.rno===f.rq?'未印':f.rno?f.rno+' 次未印':'有印');}
+  else if(Y1-f.last>=10){c='cold';s='🧊 '+(Y1-f.last)+' 年未出';}
+  else s='近 6 年未出・上次 '+f.last;
+  return '<span class="bdg '+c+'" title="近 6 考年＝'+R0+'–'+Y1+'，用到這條式子的題數（含副考點）；未印＝那年考卷沒有給">'+s+'</span>';}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function flash(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);}
+/* 跳走前記住出發點，畫面下方浮出「↩ 回到…」 */
+let backFn=null;
+function setBack(label,fn){backFn=fn;document.getElementById('backGo').textContent='↩ 回到 '+label;document.getElementById('back').hidden=false;}
+function from(el){
+  const row=el.closest('.qrow');
+  if(row){const id=row.dataset.q;setBack(id,()=>{if(!document.querySelector('.qrow[data-q="'+id+'"]'))setQ({});const r=document.querySelector('.qrow[data-q="'+id+'"]');r.scrollIntoView({behavior:calm,block:'center'});flash(r);});return;}
+  const y=scrollY;setBack(el.closest('#sos')?'考前急救':'命題風險排序',()=>scrollTo({top:y,behavior:calm}));}
 const LVN={must:'必背',half:'別賭',give:'通常會給'};
 /* 文字裡的 <code>題號</code> 可點，開題目頁 */
 function idLinks(el){el.querySelectorAll('code').forEach(c=>{if(/^[A-Z]{2}-\d{4}-\d+$/.test(c.textContent)&&QM[c.textContent]&&!c.closest('a')){const a=document.createElement('a');a.href=pv(c.textContent);a.target='_blank';c.replaceWith(a);a.appendChild(c);}});}
 function mathIn(el){idLinks(el);if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
 function chip(i,qid){const f=F[i];const given=qid&&f.lv!=='give'&&f.ok.includes(yr(qid));
   return '<button class="chip '+(given?'gv':f.lv)+'" data-fi="'+i+'" title="'+f.nm+'（'+(given?'該年考卷有印':LVN[f.lv])+'）">'+f.sh+'</button>';}
-function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openCard(+c.dataset.fi));}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function bindChips(root){root.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{from(c);openCard(+c.dataset.fi);});}
+function go(id){document.getElementById(id).scrollIntoView({behavior:calm});}
 
 /* §1 */
 function drawCats(){
@@ -396,21 +538,29 @@ function drawCats(){
   box.innerHTML=Object.keys(CAT).map(k=>{const c=CAT[k];
     const n=Q.filter(q=>q.cl===k&&q.pri).length,s=Q.filter(q=>q.cl===k&&!q.pri).length;
     return '<button class="cat" style="border-left-color:'+c.color+'" data-k="'+k+'"><b>'+c.icon+' '+c.name+'（主 '+n+(s?'＋副 '+s:'')+'）</b><span>'+c.desc+'</span></button>';}).join('');
-  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{qf={cat:b.dataset.k,pri:'ALL',f:''};syncQF();renderQ();go('s3');});
+  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{setQ({cat:b.dataset.k});go('s3');});
 }
+/* 年度堆疊圖（內嵌 SVG，列印也清楚）：一格一題 */
+let barW=0;
 function drawBar(){
-  const cv=document.getElementById('cvBar'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const P=Q.filter(q=>q.pri),ks=Object.keys(CAT),by={};
-  YEARS.forEach(y=>{by[y]={};ks.forEach(k=>by[y][k]=0);});P.forEach(q=>by[yr(q.id)][q.cl]++);
-  const max=Math.max(1,...YEARS.map(y=>ks.reduce((a,k)=>a+by[y][k],0)));
-  const L=34,B=30,T=12,bw=(W-L-10)/YEARS.length;
-  ctx.font='20px sans-serif';ctx.textAlign='right';
-  for(let i=0;i<=max;i++){const yy=H-B-(H-B-T)*i/max;ctx.fillStyle='#90a4ae';ctx.fillText(i,L-8,yy+6);
-    ctx.strokeStyle='#eceff1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-10,yy);ctx.stroke();}
-  ctx.textAlign='center';
-  YEARS.forEach((y,i)=>{let acc=0;const x=L+i*bw+bw*.15;
-    ks.forEach(k=>{const v=by[y][k];if(!v)return;const h=(H-B-T)*v/max;ctx.fillStyle=CAT[k].color;ctx.fillRect(x,H-B-acc-h,bw*.7,h-2);acc+=h;});
-    ctx.fillStyle='#78909c';ctx.fillText("'"+String(y).slice(2),x+bw*.35,H-8);});
+  const box=document.getElementById('bar'),W=box.clientWidth||960,H=W<560?170:210;barW=W;
+  const ks=Object.keys(CAT),L=24,B=24,T=8,bw=(W-L-4)/YEARS.length,by={};
+  YEARS.forEach(y=>by[y]=Q.filter(q=>yr(q.id)===y).sort((a,b)=>b.pri-a.pri||qn(a.id)-qn(b.id)));
+  const P=y=>by[y].filter(q=>q.pri).sort((a,b)=>ks.indexOf(a.cl)-ks.indexOf(b.cl));
+  const max=Math.max(1,...YEARS.map(y=>P(y).length)),u=(H-B-T)/max;let s='';
+  for(let i=0;i<=max;i++){const yy=H-B-u*i;s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ed"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end">'+i+'</text>';}
+  YEARS.forEach((y,i)=>{const x=L+i*bw,n=by[y].length;
+    let g=P(y).map((q,k)=>'<rect x="'+(x+bw*.14)+'" y="'+(H-B-u*(k+1)+1)+'" width="'+bw*.72+'" height="'+(u-2)+'" fill="'+CAT[q.cl].color+'"/>').join('');
+    if(bw>=22||(YEARS.length-1-i)%2===0)g+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle">\''+String(y).slice(2)+'</text>';
+    s+=n?'<g class="yb" data-y="'+y+'" tabindex="0" role="button" aria-label="'+y+' 年 '+n+' 題，按一下只列這一年">'+g+'<rect class="hit" x="'+x+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'"/></g>':g;});
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" font-size="12" fill="#5f737e" font-family="inherit" role="group" aria-label="年度分布圖">'+s+'</svg>';
+  const tip=document.getElementById('btip'),host=tip.parentNode;
+  box.querySelectorAll('.yb').forEach(g=>{const y=+g.dataset.y;
+    const on=()=>{tip.innerHTML='<b>'+y+' 年</b>（民國 '+(y-1911)+'）<br>'+by[y].map(q=>q.id+' '+CAT[q.cl].name+(q.pri?'':'（副）')).join('<br>');tip.hidden=false;
+      const r=g.getBoundingClientRect(),h=host.getBoundingClientRect();
+      tip.style.left=Math.max(4,Math.min(h.width-tip.offsetWidth-4,r.left-h.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=(r.top-h.top-tip.offsetHeight-4)+'px';};
+    const off=()=>{tip.hidden=true;},hit=()=>{off();setQ({yr:y});go('s3');};
+    g.onmouseenter=g.onfocus=on;g.onmouseleave=g.onblur=off;g.onclick=hit;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}};});
   document.getElementById('barLg').innerHTML=ks.map(k=>'<span><span class="dot" style="background:'+CAT[k].color+'"></span>'+CAT[k].name+'</span>').join('');
 }
 function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
@@ -418,13 +568,17 @@ function drawRisk(){document.querySelectorAll('td[data-f]').forEach(td=>{
 
 /* §2 */
 const G=[...new Set(F.map(f=>f.g))];
-let fl={lv:'all',g:'all'};let recall=false;const rev=new Set();
+let fl={lv:'all',g:'all'},fs={by:'orig',weak:false};let recall=false,sprint=false,perm=[];const rev=new Set();
+const mark=f=>UN.f(UNIT,f.k);
+const SORT={orig:['原始順序',()=>0],no:['🔥 考了沒給次數',(a,b)=>b[0].noQs.length-a[0].noQs.length||b[0].rno-a[0].rno],
+  rec:['📅 近 6 年頻率',(a,b)=>b[0].rno-a[0].rno||b[0].rq-a[0].rq||b[0].noQs.length-a[0].noQs.length],mix:['🔀 隨機洗牌',(a,b)=>perm[a[1]]-perm[b[1]]]};
 function openCard(i){
-  if(!(fl.lv==='all'||fl.lv===F[i].lv)||!(fl.g==='all'||fl.g===F[i].g)){fl={lv:'all',g:'all'};syncFlt();draw();}
-  const el=document.getElementById('fc'+i);if(!el)return;
-  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+  if(!shown().some(x=>x[1]===i)){fl={lv:'all',g:'all'};fs.weak=false;if(sprint)setSprint(false);syncFlt();draw();}
+  const el=document.getElementById('fc'+i);if(!el){draw();return openCard(i);}
+  el.scrollIntoView({behavior:calm,block:'center'});flash(el);
 }
-function shown(){return F.map((f,i)=>[f,i]).filter(([f])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g));}
+function shown(){return F.map((f,i)=>[f,i]).filter(([f,i])=>(fl.lv==='all'||f.lv===fl.lv)&&(fl.g==='all'||f.g===fl.g)&&(!fs.weak||mark(f)!==2)&&(!sprint||(SOS.f.includes(i)&&mark(f)!==2)))
+  .sort((a,b)=>SORT[sprint&&fs.by==='orig'?'rec':fs.by][1](a,b)||a[1]-b[1]);}
 function rcInfo(){const s=shown();const n=s.filter(([f])=>rev.has(f.nm)).length;
   document.getElementById('rcInfo').textContent=recall?'已翻開 '+n+' / '+s.length+' 條——看名稱先默寫，再點式子對答案。':'開啟後式子會被蓋住：看卡片名稱先在紙上默寫，再點式子翻開。';}
 function qa(id){return '<a href="'+pv(id)+'" target="_blank" class="'+(isPri(id)?'':'sec')+'">'+lab(id)+'</a>';}
@@ -439,21 +593,33 @@ function draw(){
       const g=f.qs.filter(id=>!f.noQs.includes(id));
       if(g.length)ev+='<br><b>考了、當年有印：</b>'+g.map(id=>'<span class="ok">'+lab(id)+'</span>').join(' ');
     }
-    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'">看這幾題 ↓</span>';
-    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+
-      '<div class="eq">'+f.eq+'</div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div></div>';}).join('')||'<p class="lead">（此組合下沒有公式）</p>';
+    if(f.qs.length)ev+=' <span class="uses" data-fi="'+i+'" role="button" tabindex="0">看這幾題 ↓</span>';
+    const more=(f.tb?'<a href="'+f.tb[0]+'" target="_blank">📗 推導：'+f.tb[1]+'</a>':'')+(f.fc?'<a href="'+f.fc[0]+'" target="_blank">🃏 這一章的閃卡（'+f.fc[1]+' 張）</a>':'');
+    return '<div class="fc '+f.lv+(rev.has(f.nm)?' rev':'')+'" id="fc'+i+'" data-nm="'+f.nm+'" data-k="'+f.k+'" data-g="'+mark(f)+'"><div class="top"><span class="nm">'+f.nm+'</span><span class="tag '+f.lv+'">'+LVN[f.lv]+'</span></div>'+badge(f)+
+      '<div class="eq"'+(recall?' tabindex="0" role="button" aria-label="翻開或蓋回公式"':'')+'>'+f.eq+'</div><div class="mk lx"><button type="button" data-g="2">✅ 默寫正確</button><button type="button" data-g="1">⚠️ 寫錯重背</button></div><p class="meta">'+f.meta+'</p><div class="ev">'+ev+'</div>'+(more?'<div class="more lx">'+more+'</div>':'')+'</div>';}).join('')||'<p class="lead">'+(fs.weak||sprint?'這個範圍的公式都標成「默寫正確」了 🎉':'（此組合下沒有公式）')+'</p>';
   mathIn(box);
-  box.querySelectorAll('.fc .eq').forEach(e=>e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
-    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();});
-  box.querySelectorAll('.uses').forEach(u=>u.onclick=()=>{qf={cat:'ALL',pri:'ALL',f:u.dataset.fi};syncQF();renderQ();go('s3');});
-  rcInfo();
+  box.querySelectorAll('.fc .eq').forEach(e=>{e.onclick=()=>{if(!recall)return;const c=e.closest('.fc');c.classList.toggle('rev');
+    c.classList.contains('rev')?rev.add(c.dataset.nm):rev.delete(c.dataset.nm);rcInfo();};
+    e.onkeydown=v=>{if(recall&&(v.key==='Enter'||v.key===' ')){v.preventDefault();e.onclick();}};});
+  box.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=b.closest('.fc').dataset.k,g=+b.dataset.g;UN.f(UNIT,k,UN.f(UNIT,k)===g?0:g);marks();});
+  box.querySelectorAll('.uses').forEach(u=>{u.onclick=()=>{const i=+u.dataset.fi;setQ({f:String(i)});setBack('公式「'+F[i].nm+'」',()=>openCard(i));go('s3');};
+    u.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();u.onclick();}};});
+  marks();rcInfo();
 }
-function syncFlt(){document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',fl[b.dataset.t]===b.dataset.v));}
+/* 標記只更新畫面上的狀態，不重排：剛標完的卡不會突然消失 */
+function marks(){
+  document.querySelectorAll('#cards .fc').forEach(c=>{const g=UN.f(UNIT,c.dataset.k);c.dataset.g=g;c.querySelectorAll('.mk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));});
+  const s=UN.stat(UNIT,F.map(f=>f.k)),w=document.getElementById('fWeak');if(w)w.textContent='只看未熟（'+(s.n-s.ok)+'）';war();
+}
+function syncFlt(){document.querySelectorAll('#flt button[data-t]').forEach(b=>b.classList.toggle('on',(b.dataset.t==='by'?fs.by:fl[b.dataset.t])===b.dataset.v));document.getElementById('fWeak').classList.toggle('on',fs.weak);}
 function drawFlt(){
   const fb=document.getElementById('flt');const lvs=[['all','全部'],['must','必背'],['half','別賭'],['give','通常會給']].filter(([k])=>k==='all'||F.some(f=>f.lv===k));
   fb.innerHTML='<div class="fg"><b>級別</b>'+lvs.map(([k,v])=>'<button data-t="lv" data-v="'+k+'">'+v+'</button>').join('')+
-    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+'</div>';
-  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});syncFlt();
+    '</div><div class="fg"><b>主題</b>'+['all',...G].map(g=>'<button data-t="g" data-v="'+g+'">'+(g==='all'?'全部':g)+'</button>').join('')+
+    '</div><div class="fg"><b>排序</b>'+Object.keys(SORT).map(k=>'<button data-t="by" data-v="'+k+'">'+SORT[k][0]+'</button>').join('')+
+    '</div><div class="fg"><b>我的進度</b><button id="fWeak"></button></div>';
+  fb.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='by'){fs.by=b.dataset.v;if(fs.by==='mix')perm=F.map(()=>Math.random());}else fl[b.dataset.t]=b.dataset.v;syncFlt();draw();});
+  document.getElementById('fWeak').onclick=()=>{fs.weak=!fs.weak;syncFlt();draw();};syncFlt();
 }
 function drawKpi(){
   const n=k=>F.filter(f=>f.lv===k).length;
@@ -487,42 +653,130 @@ function fillQs(root){root.querySelectorAll('[data-qs]').forEach(s=>{
   s.textContent=ids.map(id=>lab(id)+(QM[id].pri?'':'（副）')).join('、')+(s.hasAttribute('data-count')?' 共 '+ids.length+' 題':'');});}
 
 /* §3 */
-let qf={cat:'ALL',pri:'ALL',f:''};
+const QF0={cat:'ALL',pri:'ALL',st:'ALL',f:'',ty:'',dm:'',kw:'',yr:0,r6:0,pr:0,vd:0};
+let qf={...QF0},ord='new';
+const TICK=['⬜ 未寫','⚠️ 卡關待重練','✅ 獨立寫對'];
+/* 換成另一組篩選；考前急救也一併取消 */
+function setQ(o){if(sprint)setSprint(false);qf={...QF0,...o};syncQF();renderQ();}
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/[\\${}]/g,'').normalize('NFKC').toLowerCase();
+Q.forEach(q=>q.tx=plain([q.id,q.sum,CAT[q.cl].name,q.ty,q.dm||'',q.secCat,...q.f.map(i=>F[i].nm+' '+F[i].sh),...q.video.map(v=>v[0])].join(' ')));
 function drawQF(){
-  document.getElementById('qfCat').insertAdjacentHTML('beforeend',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])].map(([k,v])=>'<button data-t="cat" data-v="'+k+'">'+v+'</button>').join(''));
-  document.getElementById('qfPri').insertAdjacentHTML('beforeend',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']].map(([k,v])=>'<button data-t="pri" data-v="'+k+'">'+v+'</button>').join(''));
+  const add=(id,l,t)=>document.getElementById(id).insertAdjacentHTML('beforeend',l.map(([k,v])=>'<button data-t="'+t+'" data-v="'+k+'">'+v+'</button>').join(''));
+  add('qfCat',[['ALL','全部'],...Object.keys(CAT).map(k=>[k,CAT[k].name])],'cat');
+  add('qfPri',[['ALL','主＋副'],['PRI','僅主考點'],['SEC','僅副考點']],'pri');
+  add('qfSt',[['ALL','全部'],['0','⬜ 未寫'],['1','⚠️ 卡關'],['2','✅ 寫對']],'st');
+  add('qfOrd',[['new','新→舊'],['old','舊→新']],'ord');
+  const n=k=>Q.filter(q=>k==='r6'?rec(q.id):k==='pr'?q.pr:q.video.length).length;
+  document.getElementById('qfTg').insertAdjacentHTML('beforeend',[['r6','📅 近 6 年'],['pr','🖨️ 有練習卷'],['vd','🎬 有解題影片']].filter(([k])=>n(k)).map(([k,v])=>'<button data-tg="'+k+'">'+v+'（'+n(k)+'）</button>').join(''));
+  const opt=(id,key,pre)=>{const c={};Q.forEach(q=>{if(q[key])c[q[key]]=(c[q[key]]||0)+1;});const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+    const s=document.getElementById(id);ks.forEach(k=>s.add(new Option(k.replace(pre,'')+'（'+c[k]+' 題）',k)));return ks.length;};
+  opt('qfTy','ty','');const pre=D.dmPre||'';if(opt('qfDm','dm',pre)<2)document.getElementById('qfDmBox').hidden=true;
+  if(pre)document.getElementById('qfDmL').textContent=pre.replace(/[：:]\s*$/,'');
   const sel=document.getElementById('qfF');
   F.forEach((f,i)=>sel.insertAdjacentHTML('beforeend','<option value="'+i+'">'+f.nm+'（'+f.qs.length+' 題）</option>'));
-  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{qf[b.dataset.t]=b.dataset.v;syncQF();renderQ();});
-  sel.onchange=()=>{qf.f=sel.value;renderQ();};syncQF();
+  document.querySelectorAll('#qflt button').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.tg)qf[d.tg]=qf[d.tg]?0:1;else if(d.t==='ord')ord=d.v;else qf[d.t]=d.v;syncQF();renderQ();});
+  [['qfF','f'],['qfTy','ty'],['qfDm','dm']].forEach(([id,k])=>{const s=document.getElementById(id);s.onchange=()=>{qf[k]=s.value;renderQ();};});
+  document.getElementById('qfKw').oninput=e=>{qf.kw=e.target.value;renderQ();};syncQF();
 }
-function syncQF(){document.querySelectorAll('#qflt button').forEach(b=>b.classList.toggle('on',qf[b.dataset.t]===b.dataset.v));document.getElementById('qfF').value=qf.f;}
+function syncQF(){
+  document.querySelectorAll('#qflt button').forEach(b=>{const d=b.dataset,on=d.tg?!!qf[d.tg]:(d.t==='ord'?ord:qf[d.t])===d.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('qfF').value=qf.f;document.getElementById('qfTy').value=qf.ty;document.getElementById('qfDm').value=qf.dm;
+  const k=document.getElementById('qfKw');if(k.value!==qf.kw)k.value=qf.kw;}
 function renderQ(){
-  const fi=qf.f===''?null:+qf.f;
-  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi)))
-    .sort((a,b)=>(b.pri-a.pri)||a.id.localeCompare(b.id));
-  document.getElementById('qcount').textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  const fi=qf.f===''?null:+qf.f,kw=plain(qf.kw).split(/\s+/).filter(Boolean);
+  const sel=Q.filter(q=>(qf.cat==='ALL'||q.cl===qf.cat)&&(qf.pri==='ALL'||(qf.pri==='PRI')===!!q.pri)&&(fi===null||q.f.includes(fi))
+      &&(!qf.yr||yr(q.id)===qf.yr)&&(!qf.r6||rec(q.id))&&(!qf.pr||q.pr)&&(!qf.vd||q.video.length)&&(!qf.ty||q.ty===qf.ty)&&(!qf.dm||q.dm===qf.dm)
+      &&(qf.st==='ALL'||LC.x(q.id)===+qf.st)&&kw.every(w=>q.tx.includes(w))&&(!sprint||(SOS.q.includes(q.id)&&LC.x(q.id)!==2)))
+    .sort((a,b)=>(b.pri-a.pri)||(ord==='new'?yr(b.id)-yr(a.id):yr(a.id)-yr(b.id))||qn(a.id)-qn(b.id));
+  const cnt=document.getElementById('qcount');
+  cnt.textContent='顯示 '+sel.length+' / '+Q.length+' 題'+(qf.yr?'——'+qf.yr+' 年':'')+(fi!==null?'——用到「'+F[fi].nm+'」':'');
+  if(Object.keys(QF0).some(k=>qf[k]!==QF0[k])){const b=document.createElement('button');b.type='button';b.textContent='✕ 清除篩選';b.onclick=()=>{qf={...QF0};syncQF();renderQ();};cnt.appendChild(b);}
   const box=document.getElementById('qlist');
   box.innerHTML=sel.map(q=>{
     const fs=q.f.filter(i=>!BASE.includes(i));const c=CAT[q.cl];
     const chips=fs.length?fs.map(i=>chip(i,q.id).replace('class="chip','class="chip'+(i===fi?' hit':''))).join(''):'<span class="none">'+(q.f.length?'只需'+D.baseShort:(q.pri?'題解未用到本單元公式':'不用本單元公式（主解法見 '+q.secCat+'）'))+'</span>';
-    return '<div class="qrow'+(q.pri?'':' sec')+'" style="border-left-color:'+c.color+'">'+
-      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'</span>'+
+    return '<div class="qrow'+(q.pri?'':' sec')+'" data-q="'+q.id+'" style="border-left-color:'+c.color+'">'+
+      '<span class="id"><a href="'+pv(q.id)+'" target="_blank">'+q.id+'</a>'+(q.pri?'':'<span class="sub">副・'+q.secCat+'</span>')+'<button type="button" class="tk lx"></button></span>'+
       '<span class="ty" style="background:'+TYC[q.ty]+'">'+q.ty+'</span>'+
-      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+'</span></span>'+
+      '<span class="sum">'+q.sum+'<span class="cl">'+c.icon+' '+c.name+(q.dm?'・'+q.dm:'')+(q.ver?'・已驗證':'')+'</span></span>'+
       '<span class="chips">'+chips+'</span>'+
-      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+(q.ver?' <span title="已驗證">✅</span>':'')+'</span></div>';}).join('');
+      '<span class="ico"><a href="'+pv(q.id)+'" target="_blank" title="解析">📄</a>'+q.video.map(v=>' <a href="'+esc(v[1])+'" target="_blank" rel="noopener" title="解題影片：'+esc(v[0])+'">🎬</a>').join('')+(q.pr?' <a href="'+q.pr+'" target="_blank" title="練習卷 PDF（考卷原題＋作答紙）">🖨️</a>':'')+'</span></div>';}).join('')||'<p class="lead">沒有符合的題目。</p>';
   bindChips(box);
+  box.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{const id=b.closest('.qrow').dataset.q;LC.x(id,(LC.x(id)+1)%3);ticks();});
+  ticks();
+}
+function ticks(){
+  document.querySelectorAll('#qlist .qrow').forEach(r=>{const g=LC.x(r.dataset.q),b=r.querySelector('.tk');b.textContent=TICK[g];b.dataset.g=g;b.setAttribute('aria-label',r.dataset.q+' 目前：'+TICK[g].slice(2).trim()+'，按一下切換');});
+  war();
+}
+
+/* ---------- 我的戰況 ---------- */
+const MUST=F.filter(f=>f.lv==='must').map(f=>f.k), RQ=Q.filter(q=>q.pri&&rec(q.id)).map(q=>q.id), PQ=RQ.length?RQ:Q.filter(q=>q.pri).map(q=>q.id);
+function war(){
+  const w=document.getElementById('war'),m=UN.stat(UNIT,MUST),x=LC.stat(UNIT,[],PQ),bad=Q.filter(q=>LC.x(q.id)===1).length,fb=UN.stat(UNIT,F.map(f=>f.k)).bad;
+  const html='<b>我的戰況</b><button type="button" data-w="f">必背熟練 '+m.ok+'/'+m.n+'</button><button type="button" data-w="q">'+(RQ.length?'近 6 年':'主考點')+'寫對 '+x.xok+'/'+x.xn+' 題</button>'+
+    (fb?'<button type="button" data-w="fb">⚠️ 待重背 '+fb+' 條</button>':'')+(bad?'<button type="button" data-w="b">⚠️ 卡關 '+bad+' 題</button>':'')+'<a href="../start.html#backup">💾 備份進度</a>';
+  if(w._h===html)return;w._h=html;w.innerHTML=html;
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;
+    if(k==='q'||k==='b'){setQ(k==='b'?{st:'1'}:{pri:'PRI',r6:RQ.length?1:0});go('s3');return;}
+    if(sprint)setSprint(false);fl={lv:k==='f'?'must':'all',g:'all'};fs.weak=true;syncFlt();draw();document.getElementById('flt').scrollIntoView({behavior:calm,block:'center'});});
+}
+
+/* ---------- 考前急救：高風險列的公式（通常會給的除外）＋近 6 年用到這些公式的主考點題 ---------- */
+const SOS={f:[],q:[],rows:[]};
+function calcSos(){
+  const all=[...document.querySelectorAll('#riskT tbody tr')];let rows=all.filter(r=>r.classList.contains('risk-hi'));
+  if(!rows.length)rows=all.filter(r=>r.classList.contains('risk-md'));
+  SOS.rows=rows;SOS.hi=rows.some(r=>r.classList.contains('risk-hi'));
+  const ids=new Set();rows.forEach(r=>{const c=r.querySelector('td[data-f]');if(c)c.dataset.f.split(',').forEach(i=>ids.add(+i));});
+  SOS.f=[...ids].filter(i=>F[i]&&F[i].lv!=='give');
+  const hit=q=>q.pri&&q.f.some(i=>ids.has(i)),s=new Set(Q.filter(q=>rec(q.id)&&hit(q)).map(q=>q.id));
+  /* 近 6 年不到 3 題：先補處方點名的題，再補最近的同考點題 */
+  if(s.size<3)(document.getElementById('s4').textContent.match(/(?<![\d-])\d{4}-\d(?!\d)/g)||[]).forEach(x=>{const id=Q[0].id.slice(0,3)+x;if(QM[id])s.add(id);});
+  if(s.size<3)Q.filter(hit).sort((a,b)=>yr(b.id)-yr(a.id)).forEach(q=>{if(s.size<5)s.add(q.id);});
+  SOS.q=[...s];
+}
+const sosLeft=()=>[SOS.f.filter(i=>mark(F[i])!==2).length,SOS.q.filter(id=>LC.x(id)!==2).length];
+function setSprint(on){
+  sprint=on;const [a,b]=sosLeft();
+  document.querySelectorAll('.spr').forEach(e=>{e.hidden=!on;if(!on)return;
+    e.innerHTML='⚡ <b>考前急救</b>：只列還沒熟的 '+a+' 條公式、還沒寫對的 '+b+' 題。<button type="button">看全部</button>';
+    e.querySelector('button').onclick=()=>{setSprint(false);draw();renderQ();};});
+  if(!on)return;
+  fl={lv:'all',g:'all'};fs={by:'orig',weak:false};qf={...QF0};syncFlt();syncQF();draw();renderQ();
+}
+function drawSos(){
+  const box=document.getElementById('sos'),btn=document.getElementById('sosBtn');
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(!on)return;const [a,b]=sosLeft();
+    box.querySelector('.run').textContent='⚡ 只顯示這 '+a+' 條公式＋'+b+' 題';};
+  box.innerHTML='<h3>三天處方<button type="button" class="cls">收起</button></h3><div class="rx"></div><h3>'+(SOS.hi?'高風險':'中高風險')+'考點</h3><ul></ul>'+
+    '<button type="button" class="run"></button><small>公式取上列考點還沒標「默寫正確」的；考題取近 6 年用到這些公式、還沒打卡「獨立寫對」的主考點題，近 6 年太少時補處方點名的題。</small>';
+  document.querySelector('#s4 .note').childNodes.forEach(n=>box.querySelector('.rx').appendChild(n.cloneNode(true)));
+  SOS.rows.forEach(r=>{const li=document.createElement('li'),td=r.children;
+    [...td[1].childNodes].forEach(n=>li.appendChild(n.cloneNode(true)));
+    li.insertAdjacentHTML('beforeend','　<span class="ynote">最後出現 '+td[3].textContent+'</span>');
+    const c=r.querySelector('.chips');if(c)li.appendChild(c.cloneNode(true));box.querySelector('ul').appendChild(li);});
+  bindChips(box);
+  btn.onclick=()=>open(box.hidden);box.querySelector('.cls').onclick=()=>{open(false);btn.focus();};
+  box.querySelector('.run').onclick=()=>{setSprint(true);document.querySelector('.spr').scrollIntoView({behavior:calm,block:'center'});};
+  if(location.hash==='#sprint')open(true);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
+  calcSos();drawCats();drawBar();drawRisk();drawFlt();drawKpi();draw();drawMx();drawQF();renderQ();
   fillQs(document.getElementById('strat'));fillQs(document.getElementById('s1'));
   bindChips(document.getElementById('s1'));
   mathIn(document.getElementById('strat'));mathIn(document.getElementById('s1'));mathIn(document.getElementById('mxsum'));mathIn(document.getElementById('mx'));mathIn(document.getElementById('s2'));mathIn(document.getElementById('s4'));mathIn(document.querySelector('footer'));
   const tg=document.getElementById('rcToggle'),rs=document.getElementById('rcReset');
-  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;rcInfo();};
+  tg.onclick=()=>{recall=!recall;document.body.classList.toggle('recall',recall);tg.classList.toggle('on',recall);tg.textContent=recall?'🙈 回想模式：開':'🙈 回想模式：關';rs.hidden=!recall;draw();};
   rs.onclick=()=>{rev.clear();document.querySelectorAll('.fc.rev').forEach(c=>c.classList.remove('rev'));rcInfo();};
+  drawSos();
+  document.getElementById('backGo').onclick=()=>{const f=backFn;document.getElementById('back').hidden=true;if(f)f();};
+  document.getElementById('backX').onclick=()=>{document.getElementById('back').hidden=true;};
+  const nav=document.querySelector('nav'),nh=()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px');nh();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nh);
+  addEventListener('resize',()=>{nh();const w=document.getElementById('bar').clientWidth;if(w&&w!==barW)drawBar();});
+  const sync=()=>{marks();ticks();};addEventListener('storage',sync);addEventListener('pageshow',e=>{if(e.persisted)sync();});
   window.addEventListener('beforeprint',()=>{document.getElementById('mxBox').open=true;});
 });
 </script>

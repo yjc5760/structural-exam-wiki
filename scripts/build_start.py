@@ -60,6 +60,7 @@ class Site:
         self.g = self.cfg["global"]
         self.missing = []
         self.tb = study_links.textbook_meta(repo)   # 教科書各冊的章名與「蓋住重推」代碼（2026-12-27 起）
+        self.um = study_links.unit_meta(repo)       # 單元總覽的必背公式代碼與近 6 考年題（2026-12-27 起）
         self.lec = study_links.lecture_meta(repo)   # 講義的自我檢測代碼與精選題（2026-12-27 起）
 
     # ---------- 檢查相對連結是否存在 ----------
@@ -171,7 +172,7 @@ class Site:
   <div class="ubody">
     <div class="col">
       <h4><span class="dot d1"></span>先看（15 分鐘）</h4>
-      <ul>{li(overview, '單元總覽：考什麼、哪些公式要背') or '<li>單元總覽製作中</li>'}</ul>
+      <ul>{self.overview_line(u)}</ul>
       <h4><span class="dot d2"></span>懂原理 <small>文字或影片選一種</small></h4>
       <ul>
         {self.lecture_line(u)}
@@ -302,6 +303,61 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 """)
         return tip, js
 
+    # ---------- 單元總覽進度與全部進度的備份 ----------
+    def store_js(self, name):
+        p = next((p for p in (HERE / name, HERE.parent / "assets" / name) if p.exists()), None)
+        return p.read_text(encoding="utf-8").strip() if p else ""
+
+    def overviews(self):
+        """回傳 (進度備份區, 頁尾 JS)。公式默寫讀 unit_store.js、考題打卡讀 lecture_store.js；沒有單元總覽就兩個空字串"""
+        M, store = self.um, self.store_js("unit_store.js")
+        if not M or not store:
+            return "", ""
+        box = """
+  <details class="tip" id="backup" style="margin-top:14px"><summary><b>💾 進度備份／換裝置</b>（閃卡、講義、教科書、單元總覽一次帶走，五科一起）</summary>
+    <p>進度只存在這個瀏覽器。換裝置或清除瀏覽資料前，按「複製全部進度碼」存起來；到新裝置的這一頁貼上再按「匯入」。匯入是合併，同一項留較新的紀錄。各頁自己匯出的進度碼也可以貼在這裡。</p>
+    <textarea id="bkcode" rows="4" style="width:100%" aria-label="進度碼" placeholder="把進度碼貼在這裡，再按「匯入」"></textarea>
+    <p><button type="button" id="bkout">複製全部進度碼</button> <button type="button" id="bkfile">下載成檔案</button> <button type="button" id="bkin">匯入</button> <span id="bkmsg" role="status"></span></p>
+  </details>"""
+        js = ("<script>\n" + store + "\n(function(){\nvar M=" + study_links.js(M) + r""";
+function draw(){document.querySelectorAll('.unp').forEach(function(e){
+  var m=M[e.getAttribute('data-u')];if(!m)return;var a=UN.stat(e.getAttribute('data-u'),m.f),t=[],x=typeof LC==='undefined'?null:LC.stat('',[],m.x);
+  if(a.ok+a.bad)t.push('必背熟練 '+a.ok+'/'+a.n+(a.bad?'，待重背 '+a.bad:''));
+  if(x&&x.xok+x.xbad)t.push((m.r?'近 6 年':'主考點')+'寫對 '+x.xok+'/'+x.xn+' 題'+(x.xbad?'，卡關 '+x.xbad:''));
+  e.textContent=t.length?'　'+t.join('｜'):''})}
+draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
+/* 總進度碼：EWALL1~份數~各頁的進度碼… 每一份由自己的 store 檢查 */
+var S={EWFC2:['閃卡',window.FC],EWLC1:['講義與考題打卡',window.LC],EWTB1:['教科書',window.TB],EWUN1:['公式默寫',window.UN]},$=function(i){return document.getElementById(i)};
+function msg(t){$('bkmsg').textContent=t}
+function all(){var a=[],n=0;Object.keys(S).forEach(function(k){if(!S[k][1])return;var d=S[k][1].dump();if(d.n){a.push(d.code);n+=d.n}});
+  return n?{code:['EWALL1',a.length].concat(a).join('~'),n:n}:null}
+$('bkout').onclick=function(){var d=all();if(!d){msg('還沒有進度可以匯出');return}var t=$('bkcode');t.value=d.code;t.select();
+  var no=function(){msg('已選取，請按 Ctrl＋C 或長按複製')};
+  navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(d.code).then(function(){msg('已複製（'+d.n+' 筆）')},no):no()};
+$('bkfile').onclick=function(){var d=all();if(!d){msg('還沒有進度可以匯出');return}var a=document.createElement('a'),t=new Date();a.href=URL.createObjectURL(new Blob([d.code],{type:'text/plain'}));
+  a.download='備考進度-'+t.getFullYear()+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('已下載（'+d.n+' 筆）')};
+$('bkin').onclick=function(){var p=$('bkcode').value.replace(/\s+/g,'').split('~'),want=null,out=[];
+  if(p[0]==='EWALL1'){want=+p[1];p=p.slice(2)}
+  if(!p[0]){msg('請先貼上進度碼');return}
+  if(want!==null&&p.length!==want){msg('進度碼少了一截（應有 '+want+' 份，只讀到 '+p.length+' 份），沒有匯入');return}
+  p.forEach(function(c){var s=S[c.split('|')[0]];if(!s||!s[1]){out.push('有一份看不懂，略過');return}
+    var r=s[1].restore(c);out.push(s[0]+'：'+(r.err||'讀到 '+r.n+' 筆，更新 '+r.ch+' 筆'))});
+  msg(out.join('；'));dispatchEvent(new Event('storage'))};
+if(location.hash==='#backup'){$('backup').open=true;$('backup').scrollIntoView()}
+})();
+</script>
+""")
+        return box, js
+
+    def overview_line(self, u):
+        h = u.get("overview", "")
+        if not h:
+            return "<li>單元總覽製作中</li>"
+        x = a(h, "單元總覽：考什麼、哪些公式要背")
+        if u["id"] not in self.um:
+            return f"<li>{x}</li>"
+        return f"<li>{x} ・ {a(h + '#sprint', '⚡ 只剩三天')}<small class=\"unp\" data-u=\"{u['id']}\"></small></li>"
+
     # ---------- 教科書進度 ----------
     def textbooks(self):
         """頁尾 JS；進度讀寫共用 textbook_store.js。沒有教科書就空字串"""
@@ -353,6 +409,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
   <div class="tip"><b>跨單元主題影片</b>　{inline_links(topics)}</div>""" if topics else "")
         fc_tip, fc_js = self.flashcards()
         lc_tip, lc_js = self.lectures()
+        bk_box, bk_js = self.overviews()
         fb = a(feedback, "回報") if feedback else "回報"
         gc = g.get("goatcounter", "")
         gc_html = (f'<script data-goatcounter="https://{escape(gc)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
@@ -378,7 +435,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 .feat b{{display:block;font-size:16px;margin-bottom:2px}}
 .feat p{{margin:0;color:var(--muted);font-size:14px;line-height:1.6}}
 .fcp,.xq{{color:var(--muted);white-space:nowrap}}
-.lcp,.tbp{{color:var(--muted)}}
+.lcp,.tbp,.unp{{color:var(--muted)}}
 </style>
 </head>
 <body>
@@ -431,7 +488,7 @@ draw();addEventListener('pageshow',draw);addEventListener('storage',draw);
 <section id="units">
   <h2>各單元教材</h2>
   <p class="sub">依建議讀書順序排列，點開即可看到該單元全部教材。</p>{lc_tip}{fc_tip}
-  {units_html}{topic_html}
+  {units_html}{topic_html}{bk_box}
 </section>
 
 <section id="plan">
@@ -469,7 +526,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   ['w8','w12'].forEach(id => document.getElementById(id).hidden = id !== b.dataset.t);
 }}));
 </script>
-{lc_js}{self.textbooks()}{fc_js}{gc_html}
+{lc_js}{self.textbooks()}{fc_js}{bk_js}{gc_html}
 </body>
 </html>
 """

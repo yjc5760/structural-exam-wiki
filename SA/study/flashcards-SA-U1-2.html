@@ -583,10 +583,12 @@ $('fi').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(imp);
 if($('reset'))$('reset').onclick=function(){if(!confirm('清除這一冊的自評紀錄？清掉就回不來了。'))return;FC.clear(CFG.deck);msg('已清除這一冊的紀錄');start(null)};
 /* 開場：#due／#weak 直接進到期或弱卡；混考頁預設到期＋弱卡，沒有就必背＋陷阱；單冊接續上次那張 */
 var h=location.hash.slice(1),s0=sum();
+var hc=/^c=([\w,-]+)$/.exec(h);   /* #c=代碼,代碼：只刷指定的卡（單元總覽的公式卡連過來） */
 if(STATE[h])stSel[h]=true;
 else if(CFG.review){if(s0.due+s0.weak){stSel.due=stSel.weak=true}else{tagSel['必背']=tagSel['陷阱']=true}}
-var l0=!CFG.review&&!STATE[h]?FC.last(CFG.deck):null;
-start(null,CFG.review);
+var l0=!CFG.review&&!STATE[h]&&!hc?FC.last(CFG.deck):null;
+hc=hc?C.map(function(c,i){return hc[1].split(',').indexOf(c.id)<0?-1:i}).filter(function(i){return i>=0}):[];
+start(hc.length?hc:null,CFG.review);
 if(l0){var at=C.map(function(c){return c.id}).indexOf(l0);if(at>0){pos=queue.indexOf(at);show(false);
   var a=document.createElement('button');a.type='button';a.className='sm';a.textContent='接續上次第 '+(at+1)+' 張・改從頭開始';a.onclick=function(){start(null);a.remove()};$('prog').after(a)}}
 function late(){if(list)drawList();else if(!fin)tex(C[queue[pos]].el)}
