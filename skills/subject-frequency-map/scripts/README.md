@@ -4,13 +4,13 @@
 |------|--------|--------|
 | `build_frequency.py` | 從 `raw/json/question_index.json` 算出全科頻率，產生 `study/frequency-XX.html`，並同時做對帳 | 每次題庫更新後、或新做了教材之後 |
 
-只依賴 Python 標準函式庫，沙盒直接可跑，不需安裝任何套件。
+只依賴 Python 標準函式庫。同夾的其他檔（`study_links.py`、三支 `*_store.js`、`flashcards_legacy.json`、`subject_profiles.json`）是它要讀的，須放在一起。
+本夾是備份副本，正本在 structural-exam-wiki 根目錄 `scripts/`。
 
 ```bash
-cd exam-wiki-XX                                              # 一定要在知識庫根目錄
-python3 skills/subject-frequency-map/scripts/build_frequency.py          # 自動偵測科目並產頁
-python3 skills/subject-frequency-map/scripts/build_frequency.py --check  # 只對帳，不寫檔
-python3 skills/subject-frequency-map/scripts/build_frequency.py --subject SS --date 2026-08-16
+cd structural-exam-wiki/XX                        # 在科目資料夾執行
+python ../scripts/build_frequency.py              # 自動偵測科目並產頁
+python ../scripts/build_frequency.py --check      # 只對帳，不寫檔
 ```
 
 ## 參數

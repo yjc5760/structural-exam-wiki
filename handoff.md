@@ -129,6 +129,9 @@
 - 38 冊：推導遮罩、種子小抄、重建卡總覽與重推道場、自評與讀完標記、章節連結、字級、點圖放大、影片連結、進度碼；`start.html` 顯示各冊進度。不做深色模式。PDF 不必重印。
 - 樣式與功能只改 `scripts/textbook.css`、`textbook_store.js`、`textbook_app.js`，任一冊重跑 `build.py` 會同步該科。題目改字要保留 `data-k`，規則見 `skills/unit-textbook/SKILL.md`。
 
+### 8. 五科出題頻率熱圖升級（`FREQ-REVIEW`，2026-12-27，未 commit）
+- 只改 `scripts/build_frequency.py`（v1.3）後五科重產：點年份看整份考卷、覆蓋率模擬器、盲點雷達、目前空窗、熱度排序、設計法走向、手機版面。「熱門」「熟度」「久未出」的定義見 `skills/subject-frequency-map/SKILL.md`。
+
 ---
 
 ## 六、下一步建議
