@@ -244,12 +244,12 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <td>現行規範條文不給；ACI-ASCE 聯合委員會 傳統值先拉 35 ksi（≈2,460 kgf/cm²）、後拉 25 ksi（≈1,760，不含摩擦）；換成百分比約 15～25%（文獻間不一），先拉大於後拉</td>
 </tr>
 <tr>
-<td>5</td>
+<td>4</td>
 <td><strong>忽略時間因素</strong></td>
 <td>潛變 $C_t=\frac{t^{0.6}}{10+t^{0.6}}C_u$、乾縮 $\varepsilon_{sh}(t)=\frac{t}{35+t}\varepsilon_{sh,u}$、鬆弛 $\propto\log t$，依施工階段分段累加</td>
 </tr>
 <tr>
-<td>4</td>
+<td>5</td>
 <td><strong>只寫原因不寫公式</strong></td>
 <td>題目明確要求「計算公式」，各損失必須附公式（特別是摩擦損失、彈性縮短、潛變乾縮）</td>
 </tr>
@@ -346,7 +346,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td>② 錨固（端滑）損失</td>
-<td style="text-align: center;">✓（少量）</td>
+<td style="text-align: center;">可忽略（發生在台座，張拉時可補拉）</td>
 <td style="text-align: center;">✓（主要）</td>
 </tr>
 <tr>
@@ -466,11 +466,11 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td><strong>計算公式（ACI 估算法）</strong></td>
-<td>$$\Delta f_{pSH} = 8.2\times10^{-6} K_{sh} \cdot E_s\!\left(1-0.06\frac{V}{S}\right)(100 - RH)$$</td>
+<td>$$\Delta f_{pSH} = 8.2\times10^{-6} K_{sh} \cdot E_s\!\left(1-0.0236\frac{V}{S}\right)(100 - RH)$$</td>
 </tr>
 <tr>
 <td><strong>符號說明</strong></td>
-<td>$K_{sh}$：時間修正係數；$V/S$：體積/表面積比（cm）；$RH$：環境相對濕度（%）；台灣 $RH \approx 70\sim80\%$</td>
+<td>$K_{sh}$：時間修正係數；$V/S$：體積／表面積比，<strong>以 cm 代入時係數為 0.0236</strong>；原式係數 0.06 是給 $V/S$ 以 in. 計的（$0.06/2.54=0.0236$），兩者不可混用；$RH$：環境相對濕度（%）；台灣 $RH \approx 70\sim80\%$</td>
 </tr>
 <tr>
 <td><strong>特點</strong></td>
@@ -498,7 +498,7 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td><strong>符號說明</strong></td>
-<td>$K_{cr}$：潛變係數（先拉法 $K_{cr}=2.0$，後拉法 $K_{cr}=1.6$）；$f_{cds}$：使用載重在鋼腱重心處產生的混凝土壓應力</td>
+<td>$K_{cr}$：潛變係數（先拉法 $K_{cr}=2.0$，後拉法 $K_{cr}=1.6$）；$f_{cds}$：施加預力<strong>之後</strong>才加上的<strong>永久靜載重</strong>（superimposed dead load）在鋼腱重心處產生的混凝土應力；不含活載重，也不含已算在 $f_{cir}$ 內的自重</td>
 </tr>
 </tbody>
 </table>
@@ -578,15 +578,15 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 </tr>
 <tr>
 <td><strong>計算公式</strong></td>
-<td>$$\Delta f_{pA} = \frac{\Delta_a}{L_{pA}} \cdot E_s$$</td>
+<td>短腱、滑移影響到全長 $L$（忽略摩擦）：$$\Delta f_{pA} = \frac{\Delta_a}{L}\, E_s$$ 考慮摩擦、影響長度 $L_{pA}&lt;L$ 時，應力損失由錨碇端的最大值線性降到零（三角形分布），錨碇端為：$$\Delta f_{pA} = \frac{2\,\Delta_a}{L_{pA}}\, E_s$$</td>
 </tr>
 <tr>
 <td><strong>符號說明</strong></td>
-<td>$\Delta_a$：滑移量（mm）；$L_{pA}$：受影響長度（對應滑移影響範圍，m）；$E_s = 2.0\times10^5\text{ MPa}$（鋼絞線）</td>
+<td>$\Delta_a$：滑移量；$L_{pA}$：滑移影響長度，兩者<strong>單位要一致</strong>（例如都用 mm）；$L_{pA}=\sqrt{\Delta_a E_s/m}$，$m$ 為摩擦造成的每單位長度應力損失；$E_s = 2.0\times10^5\text{ MPa}$（鋼絞線）。係數 2 來自 $\Delta_aE_s=\frac12\Delta f_{pA}L_{pA}$（損失圖的三角形面積）</td>
 </tr>
 <tr>
 <td><strong>特點</strong></td>
-<td>影響範圍隨距千斤頂距離增加而縮小（超過某一長度後，摩擦抵抗了回縮影響）</td>
+<td>損失在錨碇端最大，隨距離遞減，超過 $L_{pA}$ 後因反向摩擦抵住回縮而為零</td>
 </tr>
 </tbody>
 </table>
@@ -793,9 +793,9 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <h2>附錄：關鍵公式速查表</h2>
 <p>$$\text{摩擦損失：} \quad \Delta f_{pF} = f_{pj}\!\left(1 - e^{-(\mu\alpha+kL)}\right)$$</p>
 <p>$$\text{彈性縮短（先拉）：} \quad \Delta f_{pES} = \frac{E_s}{E_c}f_{cir}$$</p>
-<p>$$\text{乾縮（ACI）：} \quad \Delta f_{pSH} = 8.2\times10^{-6} K_{sh} E_s\!\left(1-0.06\frac{V}{S}\right)(100-RH)$$</p>
+<p>$$\text{乾縮（ACI）：} \quad \Delta f_{pSH} = 8.2\times10^{-6} K_{sh} E_s\!\left(1-0.0236\frac{V}{S}\right)(100-RH)\quad(V/S\text{ 以 cm 計；以 in. 計時係數為 }0.06)$$</p>
 <p>$$\text{潛變（ACI）：} \quad \Delta f_{pCR} = K_{cr}\frac{E_s}{E_c}(f_{cir}-f_{cds})$$</p>
-<p>$$\text{錨固損失：} \quad \Delta f_{pA} = \frac{\Delta_a}{L_{pA}}E_s$$</p>
+<p>$$\text{錨固損失（錨碇端）：} \quad \Delta f_{pA} = \frac{2\Delta_a}{L_{pA}}E_s\ (L_{pA}&lt;L),\qquad \frac{\Delta_a}{L}E_s\ (\text{短腱、忽略摩擦})$$</p>
 <p>$$\text{鬆弛（查表）：} \quad \Delta f_{pR} = \left[K_{re} - J(\Delta f_{pSH}+\Delta f_{pCR}+\Delta f_{pES})\right]C$$</p>
 <p>$$\text{時間函數：}\ C_t=\frac{t^{0.6}}{10+t^{0.6}}C_u,\quad \varepsilon_{sh}(t)=\frac{t}{35+t}\varepsilon_{sh,u},\quad \Delta f_{pR}=f_{pi}\frac{\log t}{10}\left(\frac{f_{pi}}{f_{py}}-0.55\right)$$</p>
 <p>$$\boxed{\text{lump-sum（ACI-ASCE 聯合委員會 傳統值）：先拉 }35\text{ ksi}\approx2{,}460,\ \text{後拉 }25\text{ ksi}\approx1{,}760\ \text{kgf/cm}^2\ （\text{後拉不含摩擦}）}$$</p>
@@ -804,7 +804,9 @@ pre{white-space:pre-wrap}.katex-display{overflow:visible}}
 <p><em>修正日期：2026-11-15（解析勘誤 FIX-RC-U4-2-B1，觀念修正（論述題、無數值答案），改依現行台灣規範（建築物混凝土結構設計規範 2023）：補「時間因素」小節（潛變 $t^{0.6}/(10+t^{0.6})$、乾縮 $t/(35+t)$、鬆弛 $\log t$、分段累加）；lump-sum 由「依 ACI 318 及土木 401-100 規範，先拉、後拉皆 15～20%」改為 ACI-ASCE 聯合委員會／AASHTO 傳統值先拉 35 ksi（≈2,460）、後拉 25 ksi（≈1,760 kgf/cm²，不含摩擦），註明現行規範條文不給；先拉法乾縮損失較大的理由更正為「施預力時齡期早、尚未發生的乾縮較多」；$k$ 參考值更正；驗證：<code>.work/u4b1c/check_errata_U4_2_B1.py</code> 掃描 MISMATCHES: 0）</em></p>
 <p><em>修正日期：2026-12-23（非答案勘誤：§3.5 補 L3 深層知識；答案不變）</em></p>
 <p><em>修正日期：2026-12-25（非答案勘誤：符號說明補上現行規範 $E_c$ 式；答案不變）</em></p>
-<p><em>修正日期：2026-12-25（非答案勘誤：$E_c$ 改以現行規範式為主、考卷舊式作對照；本題為論述題，沒有數值，答案不變）</em></p></main>
+<p><em>修正日期：2026-12-25（非答案勘誤：$E_c$ 改以現行規範式為主、考卷舊式作對照；本題為論述題，沒有數值，答案不變）</em></p>
+<p><em>修正日期：2026-12-27（解析勘誤（論述題，無數值答案）：乾縮估算式 V/S 以 cm 代入時係數應為 0.0236，0.06 是英制 in. 用；潛變式 f_cds 更正為施預力後加上的永久靜載重所生應力，不是使用載重；錨碇滑動在影響長度 L_pA 內為三角形分布，補上係數 2 與 L_pA 算法、單位要一致；陷阱表編號順序更正）</em></p>
+<p><em>修正日期：2026-12-27（§3.5 對照表先拉法錨固損失改為「可忽略」，與「先拉法 4 種」一致）</em></p></main>
 <footer>來源：raw/solutions/RC-2017-4/RC-2017-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>

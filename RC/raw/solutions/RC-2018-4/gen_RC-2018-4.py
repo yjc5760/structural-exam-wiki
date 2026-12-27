@@ -92,8 +92,8 @@ def save_png(svg_path):
 B_W, H_T, D_P = 35.0, 70.0, 55.0           # 斷面寬、全深、d_p（§4）
 FE, A_PS = 100_000.0, 14.0                  # 有效預力、鋼鍵面積
 FPU, FC = 19_000.0, 420.0
-BETA1, PHI = 0.75, 0.90
-FPS_SC, MN_SC = 15_721.0, 101.7             # §5.6 應變相容結果（f_ps、M_n tf·m）
+BETA1, PHI = 0.75, 0.8188     # φ：εt = 0.00403，表 21.2.2 過渡區
+FPS_SC, MN_SC = 15_721.0, 101.66            # §5.6 應變相容結果（f_ps、M_n tf·m）
 EPS_PS = 0.0079                             # §5.6 極限狀態鋼鍵應變
 A_G = B_W * H_T; I_G = B_W * H_T ** 3 / 12; Y_B = H_T / 2; S_B = I_G / Y_B
 E_C = D_P - Y_B
@@ -134,7 +134,7 @@ def fig2_checks():
                ("fps（應變相容，§5.6）", f"極限應變 εps ≈ {EPS_PS:.4f}，遠小於斷裂應變（約 0.035）", FPS_SC, C["bmd"])],
          FPU * 1.1, "{:,.0f}", [(0.5 * FPU, f"0.5fpu = {0.5*FPU:,.0f}", C["accent"]), (FPU, f"fpu = {FPU:,.0f}", C["load"])])
     rows(330, [("開裂彎矩 Mcr", "有效預力＋fr = 2√f'c", M_CR, C["member2"]),
-               ("設計強度 φMn（應變相容）", f"φ = {PHI}，Mn = {MN_SC}（主線近似式 {MN:.1f}，差 {abs(MN-MN_SC)/MN_SC*100:.1f}%）", PHI * MN_SC, C["bmd"])],
+               ("設計強度 φMn（應變相容）", f"φ = {PHI:.3f}，Mn = {MN_SC:.1f}（主線近似式 {MN:.1f}，差 {abs(MN-MN_SC)/MN_SC*100:.1f}%）", PHI * MN_SC, C["bmd"])],
          MN * 1.1, "{:.1f}", [(1.2 * M_CR, f"1.2Mcr = {1.2*M_CR:.1f}", C["accent"])])
     cv.text_px(W / 2, H - 52, f"φMn = {PHI*MN_SC:.1f} ≥ 1.2Mcr = {1.2*M_CR:.1f}：開裂時混凝土拉力轉給鋼鍵，也不致瞬間拉斷", 13.5, C["bmd"], weight="700")
     cv.text_px(W / 2, H - 26, "攔兩件事：fse 未達 0.5fpu 還直接套近似式；拉斷只比 fps 與 fpu 就結束", 12.5, C["muted"])
@@ -147,5 +147,5 @@ FIGURES = [(fig1_problem, "§1（題目正本 §4）", "15 cm 量到套管邊緣
 if __name__ == "__main__":
     for f, _, _ in FIGURES:
         f()
-    assert FPS==15875 and round(MN,1)==102.5 and round(M_CR,1)==43.4 and round(1.2*M_CR,1)==52.1 and round(PHI*MN_SC,1)==91.5, (FPS,MN,M_CR)
+    assert FPS==15875 and round(MN,1)==102.5 and round(M_CR,1)==43.4 and round(1.2*M_CR,1)==52.1 and round(PHI*MN_SC,1)==83.2, (FPS,MN,M_CR)
     print(TAG, "OK")

@@ -41,7 +41,7 @@ def fig7_1():
     o += L(gx + W03['Vu'] * k, gy - 6, gx + W03['Vu'] * k, gy + 46, COMP, 2.2, '5 4')
     o += T(gx + W03['Vu'] * k, gy + 104, f"*V*_{{u}} = {W03['Vu']:.0f}", 15, COMP, 'middle', 'bold')
     o += T(gx, gy + 150, '門檻（tf）：', 15, INK, 'start', 'bold')
-    o += T(gx, gy + 178, f"0.27√*f*'_{{c}}*A*_{{cv}} = {W03['rmin_trigger']:.1f} → *ρ* ≥ 0.0025", 14, INK, 'start')
+    o += T(gx, gy + 178, f"0.265√*f*'_{{c}}*A*_{{cv}} = {W03['rmin_trigger']:.1f} → *ρ* ≥ 0.0025", 14, INK, 'start')
     o += T(gx, gy + 204, f"0.53√*f*'_{{c}}*A*_{{cv}} = {W03['single']:.1f} → 超過才要雙層", 14, INK, 'start')
     o += T(gx, gy + 230, f"邊界 *f*_{{c}} = {W03['fc_edge']:.1f} ＜ 0.2*f*'_{{c}} = {W03['fc_lim']:.0f}", 14, INK, 'start')
     return svg(W, H, o, '剪力牆')

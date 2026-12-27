@@ -136,7 +136,7 @@ VCW = 0.53 * LAM_S * math.sqrt(FC) * BO * D_EFF / 1000
 VS = VU / 0.75 - VCW
 NLEG = 4 * 2; AV = NLEG * AB
 S_REQ = AV * FYT * D_EFF / (VS * 1000)
-PHI_VNMAX = 0.75 * 1.59 * math.sqrt(FC) * BO * D_EFF / 1000
+PHI_VNMAX = 0.75 * 1.60 * math.sqrt(FC) * BO * D_EFF / 1000
 
 
 def panel_trib():
@@ -213,7 +213,7 @@ def fig2_punching():
 def check_solution():
     for name, got, want, tol in [("Vu", VU, 322.82, 0.01), ("phiVc", PHI_VC, 229.52, 0.02), ("Vcw", VCW, 153.01, 0.02),
                                  ("Vs", VS, 277.41, 0.03), ("Av", AV, 10.136, 1e-6), ("s", S_REQ, 5.37, 0.006),
-                                 ("phiVnmax", PHI_VNMAX, 377.1, 0.06), ("bo", BO, 540, 0)]:
+                                 ("phiVnmax", PHI_VNMAX, 379.5, 0.06), ("bo", BO, 540, 0)]:
         assert abs(got - want) <= tol, (name, got, want)
     print("check_solution：§4 對帳全過")
 

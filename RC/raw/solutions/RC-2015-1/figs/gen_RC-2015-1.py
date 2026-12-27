@@ -410,7 +410,7 @@ def fig4_pm():
                "end", weight="700")
 
     cv.legend(L, Hpx - 46,
-              [(C["compr"], "設計強度 φP_n – φM_n（含 0.80φP_n,max 截頂）"),
+              [(C["compr"], "設計強度 φP_n – φM_n（含 φP_n,max = 0.80φP_o 截頂）"),
                (C["muted"], "標稱強度 P_n – M_n")])
     cv.text_px(W / 2, 34, "圖 4　P-M 交互曲線", 17.5, C["text"], weight="700")
     cv.text_px(W / 2, 58, "曲線由斷面分析掃描中性軸深度產生，非示意圖",

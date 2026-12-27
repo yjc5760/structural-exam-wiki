@@ -121,7 +121,7 @@ def fig2_joint_fbd():
     PW, PH = 520, 470
     s = 2.3
     a = Canvas(PW, PH, sx=s, ox=120, oy=150)
-    a.panel("接頭上半部自由體（EQ 向右）", "梁端 M_{pr}^{-}：頂筋受拉")
+    a.panel("接頭上半部自由體（EQ 向左）", "梁端 M_{pr}^{-}：頂筋受拉")
     cb, hb = P_COL_B, P_BM_H
     a.polygon([(0, -22), (cb, -22), (cb, hb + 48), (0, hb + 48)], "#EDF1F6", C["member"], 2.2)
     for yy in (-22, hb + 48):

@@ -6,7 +6,7 @@
   單向剪力（無剪力筋 Av < Av,min）：Vc = 2.12 λs λ ρw^(1/3) √f'c bw d ≤ 1.33√f'c bw d
   雙向剪力：Vc = λs √f'c bo d · min{1.06, 0.53(1+2/β), 0.265(2+αs d/bo)}；λs = √(2/(1+0.04d)) ≤ 1（d 以 cm 計）
   13.2.6.2：一向淺基礎、獨立基腳、聯合基腳、筏基可取 λs = 1；樓版、樁帽不可。
-  有剪力筋（閉合箍）：vc = 0.53 λs √f'c；Vn ≤ 1.59√f'c bo d；Vs = Av fyt d / s
+  有剪力筋（閉合箍）：vc = 0.53 λs √f'c；Vn ≤ 1.60√f'c bo d；Vs = Av fyt d / s
 例題數據取自勘誤後題解（raw/solutions/RC-YYYY-N/RC-YYYY-N.md）。
 """
 import math
@@ -134,7 +134,7 @@ def p2020_3():
     P['phiVc_nolam'] = PHI_V * min(P['k']) * P['sqbod'] / 1000
     P['Vcw'] = 0.53 * P['lam_s'] * P['sqbod'] / 1000
     P['Vs'] = P['Vu'] / PHI_V - P['Vcw']
-    P['phiVnmax'] = PHI_V * 1.59 * P['sqbod'] / 1000
+    P['phiVnmax'] = PHI_V * 1.60 * P['sqbod'] / 1000
     P['Av'] = 4 * 2 * 1.267
     P['s'] = P['Av'] * P['fyt'] * P['d'] / (P['Vs'] * 1000)
     P['phiVn5'] = PHI_V * (P['Vcw'] + P['Av'] * P['fyt'] * P['d'] / 5 / 1000)

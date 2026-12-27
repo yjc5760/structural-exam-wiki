@@ -79,10 +79,10 @@ Vcw20 = 0.53 * ls20 * math.sqrt(280) * bo20 * d20
 Vs20 = Vu20 / 0.75 - Vcw20
 Av20 = 4 * 2 * 1.267
 s20 = Av20 * 4200 * d20 / Vs20
-phiVnmax20 = 0.75 * 1.59 * math.sqrt(280) * bo20 * d20
+phiVnmax20 = 0.75 * 1.60 * math.sqrt(280) * bo20 * d20
 close(bo20, 540, 1e-9); close(ls20, 0.9129, 1e-4); close(Vu20 / TF, 322.82, 0.01)
 close(phiVc20 / TF, 229.52, 0.02); close(Vcw20 / TF, 153.01, 0.02); close(Vs20 / TF, 277.41, 0.03)
-close(s20, 5.37, 0.01); close(phiVnmax20 / TF, 377.1, 0.1)
+close(s20, 5.37, 0.01); close(phiVnmax20 / TF, 379.5, 0.1)
 
 # ===== RC-2021-3：四樁樁帽 =====
 Pu21, xi21 = 100.0, 90.0

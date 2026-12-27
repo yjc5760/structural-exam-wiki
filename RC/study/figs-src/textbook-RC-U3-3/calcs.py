@@ -79,20 +79,32 @@ def frame2012():
     return F
 
 
+def mpr_dbl(As, Asc, fy, fc, b, d, dp):
+    """計入壓力筋的 Mpr（β1 = 0.85、a > d'）；回傳 c、f's、Mpr（kgf·cm）。"""
+    q, r = 0.85 * fc * b * 0.85, 0.85 * fc
+    B = Asc * (6120.0 - r) - As * 1.25 * fy
+    c = (-B + math.sqrt(B * B + 4 * q * Asc * 6120.0 * dp)) / (2 * q)
+    fsc, a = 6120.0 * (c - dp) / c, 0.85 * c
+    assert a > dp and fsc < fy
+    return c, fsc, 0.85 * fc * b * a * (d - a / 2) + Asc * (fsc - r) * (d - dp)
+
+
 # ── RC-2025-2：耐震梁全鏈 ────────────────────────────────────
 def p2025_2():
     P = dict(fc=280.0, fy=4200.0, fyt=2800.0, bw=60.0, d=76.0, h=85.0, ln=900.0, wu=2.0, db_min=3.22)
     P['Atop'], P['Abot'] = 8 * 8.14, 6 * 8.14
-    _, P['a_neg'], M = mpr(P['Atop'], P['fy'], P['fc'], P['bw'], P['d']); P['Mpr_neg'] = M / 1e5
-    _, P['a_pos'], M = mpr(P['Abot'], P['fy'], P['fc'], P['bw'], P['d']); P['Mpr_pos'] = M / 1e5
+    P['c_neg'], P['fsc_neg'], M = mpr_dbl(P['Atop'], P['Abot'], P['fy'], P['fc'], P['bw'], P['d'], P['h'] - P['d']); P['Mpr_neg'] = M / 1e5
+    P['c_pos'], P['fsc_pos'], M = mpr_dbl(P['Abot'], P['Atop'], P['fy'], P['fc'], P['bw'], P['d'], P['h'] - P['d']); P['Mpr_pos'] = M / 1e5
+    _, _, M = mpr(P['Atop'], P['fy'], P['fc'], P['bw'], P['d']); P['Mpr_neg_single'] = M / 1e5
     P['Vseis'] = (P['Mpr_neg'] + P['Mpr_pos']) / (P['ln'] / 100)
     P['Vgrav'] = P['wu'] * P['ln'] / 100 / 2
     P['Ve'] = P['Vseis'] + P['Vgrav']
     P['Ve_other'] = P['Vseis'] - P['Vgrav']
     P['ratio'] = P['Vseis'] / P['Ve']
     P['Vs'] = P['Ve'] / PHI_V
-    P['Av'] = 4 * 1.27
+    P['Av'] = 5 * 1.27      # 8 根頂筋隔根勾住（§25.7.2.3）→ 至少 5 肢
     P['s_req'] = P['Av'] * P['fyt'] * P['d'] / (P['Vs'] * 1000)
+    P['s_req_4legs'] = 4 * 1.27 * P['fyt'] * P['d'] / (P['Vs'] * 1000)
     P['s_cap'] = min(P['d'] / 4, 6 * P['db_min'], 15.0)
     P['hinge'] = 2 * P['h']
     P['phiVs15'] = PHI_V * P['Av'] * P['fyt'] * P['d'] / 15 / 1000
@@ -102,7 +114,7 @@ def p2025_2():
     P['Vc'] = 0.53 * sq(P['fc']) * P['bw'] * P['d'] / 1000
     P['Vs_out'] = P['Ve_170'] / PHI_V - P['Vc']
     P['s_out'] = 2 * 1.27 * P['fyt'] * P['d'] / (P['Vs_out'] * 1000)
-    P['phiVn_out20'] = PHI_V * (P['Vc'] + 2.54 * P['fyt'] * P['d'] / 20 / 1000)
+    P['phiVn_out18'] = PHI_V * (P['Vc'] + 2.54 * P['fyt'] * P['d'] / 18 / 1000)
     P['phiMn_over'] = P['Mpr_neg'] / (0.9 * P['Atop'] * P['fy'] * (P['d'] - P['Atop'] * P['fy'] / (0.85 * P['fc'] * P['bw']) / 2) / 1e5)
     return P
 
@@ -242,14 +254,16 @@ def p2003_4():
     P = dict(fc=280.0, fy=4200.0, tw=15.0, lw=930.0, hw=800.0, Vu=75.0, s=30.0)
     P['Acv'] = P['tw'] * P['lw']
     P['single'] = 0.53 * sq(P['fc']) * P['Acv'] / 1000
-    P['rmin_trigger'] = 0.27 * sq(P['fc']) * P['Acv'] / 1000
+    P['rmin_trigger'] = 0.265 * sq(P['fc']) * P['Acv'] / 1000
     P['s_rmin'] = 1.27 / (0.0025 * P['tw'])
     P['rho_t'] = 1.27 / (P['tw'] * P['s'])
     P['hwlw'] = P['hw'] / P['lw']
     P['alpha_c'] = 0.80
     P['Vn'] = P['Acv'] * (P['alpha_c'] * sq(P['fc']) + P['rho_t'] * P['fy']) / 1000
     P['Vn_cap'] = 2.12 * sq(P['fc']) * P['Acv'] / 1000
-    P['phiVn'] = PHI_V * P['Vn']
+    P['V_at_Mn'] = 2823.0 / 495.0 * P['Vu']      # Mn 取題解的應變相容值（Pu = 233 tf，計入腹版垂直筋）
+    P['phi'] = 0.60 if P['Vn'] < P['V_at_Mn'] else PHI_V   # §21.2.4.1
+    P['phiVn'] = P['phi'] * P['Vn']
     # 邊界構材需求（應力法）：全牆斷面（腹版 15×870＋兩端 30×30 邊界構材），1.2D+1.0L+1.0E 每端 116.5 tf
     A = 15 * 870 + 2 * 30 * 30
     I = 15 * 870 ** 3 / 12 + 2 * (30 ** 4 / 12 + 900 * 450 ** 2)
@@ -281,7 +295,7 @@ def p2019_3():
 
 # ── RC-2010-2：耐震柱 D29 拉力搭接（精簡）；RC-2012-4 外接頭彎鉤錨定 ──
 def p2010_2():
-    P = dict(fc=280.0, fy=4200.0, db=2.87, clear=9.3, cover=4.0, dbt=1.27, Atr=1.267, s=10.0, n=3)
+    P = dict(fc=280.0, fy=4200.0, db=2.87, clear=9.3, cover=4.0, dbt=1.27, Atr=2 * 1.267, s=10.0, n=4)
     P['ctc'] = P['clear'] + P['db']
     P['c_half'] = P['ctc'] / 2
     P['c_cover'] = P['cover'] + P['dbt'] + P['db'] / 2

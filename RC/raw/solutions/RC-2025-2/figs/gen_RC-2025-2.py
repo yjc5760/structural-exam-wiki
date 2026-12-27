@@ -17,7 +17,7 @@ RC-2025-2 耐震梁（特殊矩形框架梁）靠柱端剪力筋設計 — 解�
 """
 import sys, os, math
 sys.path.insert(0, os.environ.get("STRUCTDRAW_DIR",
-                                  "/mnt/skills/user/struct-diagram/scripts"))
+                                  os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "skills", "struct-diagram", "scripts")))
 from structdraw import Canvas, C, compose
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "figs"
@@ -36,9 +36,9 @@ WU = 20.0                              # 因數化重力均布載重 kgf/cm（= 
 CC = 4.0                               # 淨保護層 cm（§5 爭議3 之排筋檢核用）
 PHI = 0.75                             # 剪力強度折減係數
 OVER = 1.25                            # 可能彎矩強度之鋼筋超強係數 §18.3.5.1
-N_LEG_D = 4                            # 密箍區箍筋腳數（外箍 2 腳 + 2 支繫筋）
+N_LEG_D = 5                            # 密箍區箍筋腳數（外箍 2 腳 + 3 支繫筋；8 根頂筋隔根支撐）
 N_LEG_G = 2                            # 一般區箍筋腳數（外箍）
-S_DENSE, S_GEN, S_FIRST = 15.0, 20.0, 5.0   # 採用間距與第一支箍距柱面 cm
+S_DENSE, S_GEN, S_FIRST = 15.0, 18.0, 5.0   # 採用間距與第一支箍距柱面 cm
 TF = 1e-3                              # kgf → tf
 TFM = 1e-5                             # kgf·cm → tf·m
 
@@ -48,10 +48,20 @@ AS_TOP, AS_BOT = N_TOP * AB_D32, N_BOT * AB_D32
 FY_PR = OVER * FY                               # 1.25 f_y
 SQFC = math.sqrt(FC)
 
-A_TOP = AS_TOP * FY_PR / (0.85 * FC * BW)       # 等值應力塊深度（頂筋受拉）
-A_BOT = AS_BOT * FY_PR / (0.85 * FC * BW)
-MPR_N = AS_TOP * FY_PR * (D - A_TOP / 2)        # kgf·cm，頂筋受拉
-MPR_P = AS_BOT * FY_PR * (D - A_BOT / 2)        # kgf·cm，底筋受拉
+
+
+def _mpr(As, Asc):
+    """雙筋斷面可能彎矩強度（1.25fy、φ=1，應變相容，扣壓力筋佔掉的混凝土）；回傳 (a, f's, Mpr)。"""
+    k = 0.85 * FC * BW * 0.85
+    b_ = Asc * (6120.0 - 0.85 * FC) - As * FY_PR
+    c = (-b_ + math.sqrt(b_ * b_ + 4 * k * Asc * 6120.0 * DP)) / (2 * k)
+    a, fs = 0.85 * c, 6120.0 * (c - DP) / c
+    assert a > DP and fs < FY_PR
+    return a, fs, 0.85 * FC * BW * a * (D - a / 2) + Asc * (fs - 0.85 * FC) * (D - DP)
+
+
+A_TOP, FS_TOP, MPR_N = _mpr(AS_TOP, AS_BOT)     # 頂筋受拉（壓力筋＝底筋）
+A_BOT, FS_BOT, MPR_P = _mpr(AS_BOT, AS_TOP)     # 底筋受拉（壓力筋＝頂筋）
 
 V_SEIS = (MPR_N + MPR_P) / LN                   # 地震（塑鉸）引致剪力 kgf
 V_GRAV = WU * LN / 2                            # 重力剪力 kgf
@@ -60,7 +70,7 @@ V_E_MIN = V_SEIS - V_GRAV                       # 另一端
 RATIO = V_SEIS / V_E                            # 地震剪力佔比 → V_c = 0 判準
 
 VS_REQ = V_E / PHI                              # 密箍區 V_c = 0，全由箍筋承擔
-AV_D = N_LEG_D * AB_D13                         # 密箍區 A_v（4 腳）
+AV_D = N_LEG_D * AB_D13                         # 密箍區 A_v（5 腳）
 AV_G = N_LEG_G * AB_D13                         # 一般區 A_v（2 腳）
 S_REQ = AV_D * FYT * D / VS_REQ                 # 強度需求間距
 S_O = min(D / 4, 6 * DB_D32, 15.0)              # 耐震間距限制 §18.3.4.4
@@ -90,9 +100,10 @@ X_CAP_G = (V_E - PHI_CAP_G) / WU                # 一般區配置不足的起點
 X_EDGE = CC + DB_D13 + DB_D32 / 2
 SP_TOP = (BW - 2 * X_EDGE) / (N_TOP - 1)
 SP_BOT = (BW - 2 * X_EDGE) / (N_BOT - 1)
-TIE_IDX = (2, N_TOP - 3)                        # 兩支繫筋掛在第 3、6 根頂筋
+TIE_IDX = (2, 3, 5)                             # 三支繫筋掛在第 3、4、6 根頂筋（25.7.2.3(a) 隔根支撐）
+BOT_IDX = (0, 2, 3, 4, 5, 7)                    # 底筋對齊頂筋的第 1、3、4、5、6、8 根位置
 TIE_X = [X_EDGE + SP_TOP * i for i in TIE_IDX]
-LEG_X = [CC, TIE_X[0], TIE_X[1], BW - CC]       # 4 腳的水平位置
+LEG_X = [CC] + TIE_X + [BW - CC]                # 5 腳的水平位置
 
 # 箍筋實際位置（由 S_FIRST / S_DENSE / S_GEN 現算，不可隨手畫）
 DENSE_L, k = [], 0
@@ -112,7 +123,7 @@ def M(s):
 
 
 # ══════════════════════════════════════════════════════════
-# 圖 1　斷面向量重繪：d = h - d'，A_v 是 4 腳
+# 圖 1　斷面向量重繪：d = h - d'，A_v 是 5 腳
 # ══════════════════════════════════════════════════════════
 def fig1():
     W, H = 780, 520
@@ -133,7 +144,7 @@ def fig1():
     cv.line((CC, HH - CC), (CC + 4, HH - CC - 4), C["load"], 2.4)
     cv.line((BW - CC, HH - CC), (BW - CC - 4, HH - CC - 4), C["load"], 2.4)
 
-    # 兩支繫筋（各 1 腳）＋ 彎鉤
+    # 三支繫筋（各 1 腳）＋ 彎鉤
     for tx in TIE_X:
         cv.line((tx, CC), (tx, HH - CC), C["load"], 2.4)
         cv.line((tx, HH - CC), (tx + 4.5, HH - CC - 4.5), C["load"], 2.4)
@@ -144,12 +155,12 @@ def fig1():
         cv.dot((X_EDGE + SP_TOP * i, HH - DP), DB_D32 / 2 * sx,
                fill=C["tension"], stroke="#FFFFFF", w=1.4)
     for i in range(N_BOT):
-        cv.dot((X_EDGE + SP_BOT * i, DP), DB_D32 / 2 * sx,
+        cv.dot((X_EDGE + SP_TOP * BOT_IDX[i], DP), DB_D32 / 2 * sx,
                fill=C["compr"], stroke="#FFFFFF", w=1.4)
 
     # 4 腳編號
     for i, lx in enumerate(LEG_X):
-        cv.text((lx, HH / 2), "①②③④"[i], 14, C["accent"],
+        cv.text((lx, HH / 2), "①②③④⑤"[i], 14, C["accent"],
                 weight="700", dx=9)
 
     # 尺寸線（垂直向下量測時 off 為正 → 落在左側；水平向右量測時 off 為正 → 落在下方）
@@ -168,8 +179,8 @@ def fig1():
         (C["muted"], "400", 12.5, f"頂筋受拉 d = {HH:g} - {DP:g} = {D:g} cm，兩向相同"),
         (None, None, None, None),
         (C["load"], "700", 14.5, f"A_{{v}} = {N_LEG_D} × {AB_D13:g} = {AV_D:g} cm^{{2}}"),
-        (C["muted"], "400", 12.5, f"密箍區 4 腳 = 外箍 {N_LEG_G} 腳 + 繫筋 2 腳"),
-        (C["load"], "400", 12.5, f"只算外箍 → {AV_G:g} cm^{{2}}，A_{{v}} 少一半"),
+        (C["muted"], "400", 12.5, f"密箍區 {N_LEG_D} 腳 = 外箍 {N_LEG_G} 腳 + 繫筋 3 腳（隔根支撐）"),
+        (C["load"], "400", 12.5, f"只算外箍 → {AV_G:g} cm^{{2}}，A_{{v}} 少六成"),
         (None, None, None, None),
         (C["tension"], "700", 13.5, f"頂 {N_TOP}-D32：A_{{s}} = {AS_TOP:g} cm^{{2}}"),
         (C["compr"], "700", 13.5, f"底 {N_BOT}-D32：A_{{s}} = {AS_BOT:g} cm^{{2}}"),
@@ -186,7 +197,7 @@ def fig1():
 
     cv.text_px(W / 2, H - 16,
                f"紅＝頂層 {N_TOP}-D32（負彎矩受拉）　藍＝底層 {N_BOT}-D32　"
-               f"紅框＝D13 閉合箍與繫筋（①～④ 共 {N_LEG_D} 腳）",
+               f"紅框＝D13 閉合箍與繫筋（①～⑤ 共 {N_LEG_D} 腳）",
                12.5, C["muted"])
     return cv.svg()
 
@@ -274,7 +285,7 @@ def fig2():
         [a, b],
         title="圖 2　兩個搖擺方向的梁自由體：正負號取「重力與地震同向」的那一端",
         sub=f"M_pr 以 1.25f_y = {FY_PR:g}（非 f_y = {FY:g}）與 φ = 1.0 計算；"
-            f"用 f_y 會把梁端彎矩低估 {(1 - 1 / OVER) * 100:.0f} %，剪力筋跟著配不足",
+            f"並計入受壓側鋼筋；用 f_y 會把梁端彎矩低估約 {(1 - 1 / OVER) * 100:.0f} %，剪力筋跟著配不足",
         note=f"± 取「重力與地震同向」的那一端：{V_SEIS * TF:.2f} + {V_GRAV * TF:.2f} = "
              f"{V_E * TF:.2f} tf 才是設計值，取 − 得 {V_E_MIN * TF:.2f} tf 不控制",
         cols=2)
@@ -339,9 +350,9 @@ def fig3():
     for xm, v, dxp, dyp, anc, lab in (
         (0.0, V_E * TF, 18, -33, "start",
          f"柱面 x = 0：V_{{e}} = {V_E * TF:.2f} tf ← 設計控制值"),
-        (xh, VE_OUT * TF, 12, 22, "start",
+        (xh, VE_OUT * TF, 12, -30, "start",
          f"密箍區外緣 x = {xh:g} m：{VE_OUT * TF:.2f} tf（一般區控制值）"),
-        (span_m / 2, VE_MID * TF, 12, 20, "start",
+        (span_m / 2, VE_MID * TF, 12, 46, "start",
          f"{VE_MID * TF:.2f} tf ← 包絡線最小值，仍是 φV_{{c}} 的 "
          f"{VE_MID / PHI_VC:.2f} 倍"),
     ):
@@ -567,7 +578,7 @@ FIGURES = [
     ("1-problem", fig1_problem, "把 76 cm 讀成梁全深（它只量到底層筋形心）"),
     ("1-section", fig1,
      f"把考卷 76 cm 當梁全深（它是 d = {D:g}，h 假設 {HH:g}）；A_v 只算外箍 2 腳 "
-     f"{AV_G:g} 而非 4 腳 {AV_D:g} cm^2"),
+     f"{AV_G:g} 而非 {N_LEG_D} 腳 {AV_D:g} cm^2"),
     ("2-sway", fig2,
      "V_e 的 ± 取錯方向（重力與地震同向者才控制）；M_pr 用 f_y 而非 1.25f_y"),
     ("3-envelope", fig3,
@@ -584,30 +595,30 @@ def main():
         ("A_s,top cm2",       AS_TOP,             65.12,   0.001),
         ("A_s,bot cm2",       AS_BOT,             48.84,   0.001),
         ("1.25f_y",           FY_PR,              5250.0,  0.001),
-        ("a_top cm",          A_TOP,              23.94,   0.01),
-        ("M_pr^- tf·m",       MPR_N * TFM,        218.90,  0.01),
-        ("a_bot cm",          A_BOT,              17.96,   0.01),
-        ("M_pr^+ tf·m",       MPR_P * TFM,        171.85,  0.01),
-        ("V_seis tf",         V_SEIS * TF,        43.42,   0.01),
+        ("a_top cm",          A_TOP,              14.71,   0.01),
+        ("M_pr^- tf·m",       MPR_N * TFM,        232.52,  0.01),
+        ("a_bot cm",          A_BOT,              10.84,   0.01),
+        ("M_pr^+ tf·m",       MPR_P * TFM,        177.34,  0.01),
+        ("V_seis tf",         V_SEIS * TF,        45.54,   0.01),
         ("V_grav tf",         V_GRAV * TF,        9.00,    0.001),
-        ("V_e tf",            V_E * TF,           52.42,   0.01),
-        ("V_e(另一端) tf",     V_E_MIN * TF,       34.42,   0.01),
-        ("地震剪力佔比",        RATIO,              0.828,   0.001),
-        ("V_s,req tf",        VS_REQ * TF,        69.89,   0.01),
-        ("A_v 4腳 cm2",        AV_D,               5.08,    0.001),
-        ("s_req cm",          S_REQ,              15.47,   0.01),
+        ("V_e tf",            V_E * TF,           54.54,   0.01),
+        ("V_e(另一端) tf",     V_E_MIN * TF,       36.54,   0.01),
+        ("地震剪力佔比",        RATIO,              0.835,   0.001),
+        ("V_s,req tf",        VS_REQ * TF,        72.72,   0.01),
+        ("A_v 5腳 cm2",        AV_D,               6.35,    0.001),
+        ("s_req cm",          S_REQ,              18.58,   0.01),
         ("s_o cm",            S_O,                15.0,    0.001),
         ("2h cm",             L_HINGE,            170.0,   0.001),
         ("V_s,max tf",        VS_MAX * TF,        161.8,   0.05),
         ("A_v,min/s cm2/cm",  AVMIN_S,            0.0750,  0.0001),
-        ("φV_s @15 tf",       PHI_VS_D * TF,      54.05,   0.01),
+        ("φV_s @15 tf",       PHI_VS_D * TF,      67.56,   0.01),
         ("V_c tf",            VC * TF,            40.44,   0.01),
         ("φV_c tf",           PHI_VC * TF,        30.33,   0.01),
-        ("V_e(1.70 m) tf",    VE_OUT * TF,        49.02,   0.01),
-        ("V_e(4.5 m) tf",     VE_MID * TF,        43.42,   0.01),
-        ("V_s,一般區 tf",      VS_GEN * TF,        24.92,   0.01),
-        ("s_一般區 cm",        S_GEN_REQ,          21.69,   0.01),
-        ("φ(V_c+V_s)@20 tf",  PHI_CAP_G * TF,     50.60,   0.01),
+        ("V_e(1.70 m) tf",    VE_OUT * TF,        51.14,   0.01),
+        ("V_e(4.5 m) tf",     VE_MID * TF,        45.54,   0.01),
+        ("V_s,一般區 tf",      VS_GEN * TF,        27.75,   0.01),
+        ("s_一般區 cm",        S_GEN_REQ,          19.48,   0.01),
+        ("φ(V_c+V_s)@18 tf",  PHI_CAP_G * TF,     52.85,   0.01),
         ("主筋中心距 cm",       SP_TOP,             6.61,    0.01),
     ]
     print(f"── 與 {TAG}.md §4 / §Step 8 對帳 ──")

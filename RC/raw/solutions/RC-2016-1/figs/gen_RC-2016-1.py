@@ -88,8 +88,16 @@ END_NEG = max(abs(min(M_of(w, k, x) for x in (0.0, L)))
               for _, w, k, _ in COMBOS)
 END_POS = max(max(M_of(w, k, x) for x in (0.0, L)) for _, w, k, _ in COMBOS)
 MID_POS = max(M_of(w, k, L / 2) for _, w, k, _ in COMBOS)
+
+
+def x_peak(w, kE):
+    """跨內正彎矩最大處（剪力為零）；原點在 +ME 端。"""
+    return L / 2 - kE * 2 * ME / (w * L)
+
+
+SPAN_POS, X_SPAN = max((M_of(w, k, x_peak(w, k)), x_peak(w, k)) for _, w, k, _ in COMBOS)
 MU_TOP = END_NEG
-MU_BOT = max(END_POS, MID_POS)
+MU_BOT = max(END_POS, SPAN_POS)
 
 
 def As_for(Mu_tfm):
@@ -102,7 +110,8 @@ def As_for(Mu_tfm):
 
 AS_TOP_REQ = As_for(MU_TOP)
 AS_MID_REQ = As_for(MID_POS)
-AS_BOT_REQ = max(AS_MID_REQ, AS_MIN)
+AS_SPAN_REQ = As_for(SPAN_POS)
+AS_BOT_REQ = max(AS_SPAN_REQ, AS_MIN)
 
 N_TOP, N_BOT = 4, 2                               # §4 Step 7 選配 4-D22 / 2-D22
 AS_TOP = N_TOP * AB_D22
@@ -149,17 +158,20 @@ def bmd_panel(name, w, kE, col):
     cv.line((0, 0), (L, 0), C["member"], 5, cap="butt")
     cv.support((0, 0), "fixed", 90, 18)
     cv.support((L, 0), "fixed", -90, 18)
-    for x, tag in ((0.0, "左端"), (L, "右端"), (L / 2, "跨中")):
+    for x, tag in ((0.0, "左端"), (L, "右端"), (x_peak(w, kE), "最大正彎矩")):
         v = M_of(w, kE, x)
         dy = 16 if v > 0 else -16
         cv.dot((x, -v * msc), 4.8, fill=col, stroke="#FFFFFF", w=1.6)
         cv.math_px(cv.X(x) + (30 if x == 0 else (-30 if x == L else 0)),
-                   cv.Y(-v * msc) + dy, fmt_m(v), 13, col,
+                   (cv.Y(0) - 14) if (x == 0 and v > 0) else cv.Y(-v * msc) + dy, fmt_m(v), 13, col,
                    "start" if x == 0 else ("end" if x == L else "middle"), weight="700")
     cv.text_px(PW / 2, PH - 92, "（正 = 底部受拉，畫在梁線下方）", 11.5, C["muted"])
     cv.text_px(PW / 2, PH - 66,
                f"w = {w:.1f} tf/m" + ("　＋　雙曲度 M_E = ±16.5" if kE else ""),
                12, C["muted"])
+    if kE:
+        cv.text_px(PW / 2, PH - 16, f"最大正彎矩在剪力為零處，距左端 {x_peak(w, kE):.2f} m，不在跨中",
+                   12, C["bmd"], weight="700")
     flip = [x for x in (0.0, L) if M_of(w, kE, x) > 0]
     if flip:
         cv.text_px(PW / 2, PH - 40, "梁端翻號成正彎矩（底部受拉）", 12.5, C["load"],
@@ -184,15 +196,17 @@ rows = [
      f"{MU_TOP:.2f} tf·m", C["load"]),
     ("固端負彎矩（純重力）", "組合一　對照用", abs(M_of(1.2 * WD + 1.6 * WL, 0, 0.0)),
      f"{abs(M_of(1.2*WD+1.6*WL,0,0.0)):.2f} tf·m", C["muted"]),
-    ("跨中正彎矩（底部受拉）", "組合一　← 控制底筋", MID_POS,
-     f"{MID_POS:.3f} tf·m", C["bmd"]),
+    ("跨內最大正彎矩", "組合二　← 底筋最大需求", SPAN_POS,
+     f"{SPAN_POS:.2f} tf·m", C["bmd"]),
+    ("跨中正彎矩（純重力）", "組合一　對照用", MID_POS,
+     f"{MID_POS:.3f} tf·m", C["muted"]),
     ("梁端正彎矩（底部受拉）", "組合三　地震反向端", END_POS,
      f"{END_POS:.2f} tf·m", C["accent"]),
 ]
 bar_compare(rows,
-            title=f"{TAG}　四個控制點都要算過，才知道誰不控制",
+            title=f"{TAG}　各控制點都要算過，才知道誰控制",
             sub=("組合一 1.2D+1.6L　　組合二 1.2D+1.0L+1.0E　　組合三 0.9D+1.0E　　"
-                 f"梁端正彎矩 {END_POS:.2f} 小於跨中 {MID_POS:.3f} tf·m，故不控制底筋"),
+                 f"正彎矩最大的是地震組合二的跨內 {SPAN_POS:.2f} tf·m，不是跨中"),
             note=("「算過才知道不控制」與「沒算」在卷面上是兩件事；"
                   "只要 M_E 再大一些或跨度再短一些，底筋就會改由梁端控制"),
             path=f"{OUT}/{TAG}-fig-2-envelope.svg")
@@ -262,6 +276,9 @@ assert abs(abs(M_of(0.9 * WD, 1.0, L)) - 24.94) < 0.01
 assert abs(END_POS - 8.06) < 0.01,           END_POS
 assert abs(M_of(1.2 * WD + 1.0 * WL, 1.0, 0.0) - 0.56) < 0.01
 assert abs(MID_POS - 9.375) < 1e-9,          MID_POS
+assert abs(SPAN_POS - 10.82) < 0.005,        SPAN_POS
+assert abs(X_SPAN - 2.456) < 0.0005,         X_SPAN
+assert abs(AS_SPAN_REQ - 4.63) < 0.005,      AS_SPAN_REQ
 assert abs(RHO_B - 0.02856) < 5e-5,          RHO_B          # ← 修正後（原 .md 誤植 0.02849）
 assert abs(AS_MAX - 39.83) < 0.02,           AS_MAX
 assert abs(RHO_MAX - 0.01806) < 5e-5,        RHO_MAX

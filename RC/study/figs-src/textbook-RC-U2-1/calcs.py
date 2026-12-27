@@ -308,17 +308,22 @@ def p2025_2():
     P = dict(fc=280.0, fy=4200.0, fyt=2800.0, bw=60.0, d=76.0, h=85.0, ln=900.0, wu=2.0)
     P['Atop'] = 8 * 8.14
     P['Abot'] = 6 * 8.14
-    for k, As in (('neg', P['Atop']), ('pos', P['Abot'])):
-        T = As * 1.25 * P['fy']
-        a = T / (0.85 * P['fc'] * P['bw'])
-        P['a_' + k] = a
-        P['Mpr_' + k] = T * (P['d'] - a / 2)
+    dp, r = P['h'] - P['d'], 0.85 * P['fc']
+    for k, As, Asc in (('neg', P['Atop'], P['Abot']), ('pos', P['Abot'], P['Atop'])):
+        # 兩側都是重筋，Mpr 計入壓力筋（應變相容，β1 = 0.85、a > d'）
+        q = r * P['bw'] * 0.85
+        B = Asc * (6120.0 - r) - As * 1.25 * P['fy']
+        c = (-B + math.sqrt(B * B + 4 * q * Asc * 6120.0 * dp)) / (2 * q)
+        a, fsc = 0.85 * c, 6120.0 * (c - dp) / c
+        assert a > dp and fsc < P['fy']
+        P['c_' + k], P['a_' + k], P['fsc_' + k] = c, a, fsc
+        P['Mpr_' + k] = r * P['bw'] * a * (P['d'] - a / 2) + Asc * (fsc - r) * (P['d'] - dp)
     P['Vseis'] = (P['Mpr_neg'] + P['Mpr_pos']) / P['ln']
     P['Vgrav'] = P['wu'] * 10 * P['ln'] / 2
     P['Ve'] = P['Vseis'] + P['Vgrav']
     P['ratio'] = P['Vseis'] / P['Ve']
     P['Vs'] = P['Ve'] / PHI_V
-    P['Av'] = 4 * 1.27
+    P['Av'] = 5 * 1.27      # 8 根頂筋隔根勾住 → 至少 5 肢
     P['s_req'] = P['Av'] * P['fyt'] * P['d'] / P['Vs']
     P['Vc_if'] = vc_simple(P['fc'], P['bw'], P['d'])
     P['s_if_Vc'] = P['Av'] * P['fyt'] * P['d'] / (P['Ve'] / PHI_V - P['Vc_if'])

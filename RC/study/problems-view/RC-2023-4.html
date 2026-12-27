@@ -237,9 +237,9 @@ Step 3：代入 fps 公式 → 驗核兩個上限
      ↓
 Step 4：計算 β₁（f'c = 420 &gt; 280，需折減）
      ↓
-Step 5：Whitney 應力塊求 a
+Step 5：依 §7.6.2.3 算 As,min = 0.004Act
      ↓
-Step 6：依 §7.6.2.3 算 As,min = 0.004Act
+Step 6：Whitney 應力塊求 a（計入 As,min·fy）
      ↓
 Step 7：Mn = (Ap·fps + As·fy)(d - a/2)，乘以條帶倍數換算每米寬
 </code></pre>
@@ -416,7 +416,7 @@ Step 7：Mn = (Ap·fps + As·fy)(d - a/2)，乘以條帶倍數換算每米寬
 </tr>
 <tr>
 <td>$a$</td>
-<td>$A_p f_{ps}/(0.85 f'_c b)$</td>
+<td>$(A_p f_{ps}+A_{s,\min}f_y)/(0.85 f'_c b)$</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -470,7 +470,7 @@ Step 7：Mn = (Ap·fps + As·fy)(d - a/2)，乘以條帶倍數換算每米寬
 </tr>
 <tr>
 <td>$\beta_1$ 折減規則</td>
-<td>CNS 1480：$f'_c = 280 \Rightarrow \beta_1 = 0.85$；每增加 70 kgf/cm²，$\beta_1$ 減 0.05，下限 0.65；$f'_c = 420$：$\beta_1 = 0.75$</td>
+<td>112 年版表 22.2.2.4.3：$f'_c = 280 \Rightarrow \beta_1 = 0.85$；每增加 70 kgf/cm²，$\beta_1$ 減 0.05，下限 0.65；$f'_c = 420$：$\beta_1 = 0.75$</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -569,12 +569,7 @@ $$\frac{\ell}{d_p} = \frac{1000}{22} = 45.45 &gt; 35 \qquad\text{（坊間慣用
 <h3>Step 4：材料常數 $\beta_1$</h3>
 <p>$$\beta_1 = 0.85 - 0.05 \times \frac{f'_c - 280}{70} = 0.85 - 0.05 \times \frac{420 - 280}{70} = 0.85 - 0.05 \times 2 = \mathbf{0.75}$$</p>
 <hr />
-<h3>Step 5：Whitney 應力塊深度 $a$</h3>
-<p>$$a = \frac{A_p \cdot f_{ps}}{0.85 \cdot f'_c \cdot b} = \frac{1.47 \times 12{,}119}{0.85 \times 420 \times 20} = \frac{17{,}815}{7{,}140} = \mathbf{2.495 \text{ cm}}$$</p>
-<p><strong>驗核中性軸深度：</strong></p>
-<p>$$c = \frac{a}{\beta_1} = \frac{2.495}{0.75} = 3.327 \text{ cm} \ll d_p = 22 \text{ cm} \checkmark \text{（壓力區遠小於有效深度）}$$</p>
-<hr />
-<h3>Step 6：規範強制的最小握裹鋼筋 $A_{s,\min}$</h3>
+<h3>Step 5：規範強制的最小握裹鋼筋 $A_{s,\min}$</h3>
 <blockquote>
 <p><strong>這一步是 2026-08-22 補上的主線步驟。</strong> 舊版本頁以「$A_s$ 未給定」為由整段略過，<br />
 但題目明講「配置……<strong>及普通具握裹鋼筋，兩者間距均為 20 cm</strong>」並給了 $f_y = 4200$，<br />
@@ -591,12 +586,14 @@ $$\frac{\ell}{d_p} = \frac{1000}{22} = 45.45 &gt; 35 \qquad\text{（坊間慣用
 <p><img alt="RC-2023-4 每 20 cm 條帶的斷面／應變／應力三聯圖：h=25 cm、d=22 cm，1 根無握裹絞線 Ap=1.47 cm² 與最小握裹鋼筋 As,min=1.00 cm²，Act=20×12.5=250 cm² 以陰影標示；c=4.111 cm、εt=0.0131、a=3.083 cm、T=22,015 kgf" src="../../raw/solutions/RC-2023-4/figs/RC-2023-4-fig-2-section.svg" /></p>
 <p><em>圖 2　$A_{ct}$ 是「受拉面到全斷面形心」那一塊，不是整個斷面。$A_{s,\min} = 0.004A_{ct} = 1.00$ cm²／條帶是規範強制值——這張圖攔的是「題目沒給 $A_s$ 就當作沒有」：無握裹腱的單向版依 §7.6.2.3 一定要配握裹鋼筋，漏掉就少算 21.8% 的強度。</em></p>
 <hr />
-<h3>Step 7：計算 $M_n$</h3>
-<p><strong>（主線）含最小握裹鋼筋，每 20 cm 條帶：</strong></p>
-<p>$$T = A_p f_{ps} + A_{s,\min} f_y = 1.47\times12{,}119 + 1.00\times4{,}200 = 17{,}815 + 4{,}200 = 22{,}015\ \text{kgf}$$</p>
+<h3>Step 6：Whitney 應力塊深度 $a$（計入 $A_{s,\min}$）</h3>
+<p>$$T = A_p f_{ps} + A_{s,\min} f_y = 1.47\times12{,}119 + 1.00\times4{,}200 = 17{,}815 + 4{,}200 = 22{,}015\ \text{kgf}\ （\text{每 20 cm 條帶}）$$</p>
 <p>$$a = \frac{T}{0.85f'_c b} = \frac{22{,}015}{0.85\times420\times20} = \frac{22{,}015}{7{,}140} = 3.083\ \text{cm}
 \qquad c = \frac{a}{\beta_1} = \frac{3.083}{0.75} = 4.111\ \text{cm}$$</p>
 <p>驗核拉力控制：$\varepsilon_t = 0.003\dfrac{d-c}{c} = 0.003\times\dfrac{22-4.111}{4.111} = 0.0131 \gg 0.005$ ✓</p>
+<hr />
+<h3>Step 7：計算 $M_n$</h3>
+<p><strong>（主線）含最小握裹鋼筋，每 20 cm 條帶：</strong></p>
 <p>$$M_n = T\left(d - \frac{a}{2}\right) = 22{,}015 \times (22 - 1.542) = 22{,}015 \times 20.458 = 450{,}390\ \text{kgf·cm}$$</p>
 <p><strong>換算每米寬（×5 倍）：</strong></p>
 <p>$$\boxed{M_n = 450{,}390 \times 5 = 2{,}251{,}950\ \text{kgf·cm/m} \approx \mathbf{22.5\ \text{tf·m/m}}\quad(\text{每 20 cm 條帶 } 4.50\ \text{tf·m})}$$</p>
@@ -715,7 +712,7 @@ M_n = \left(A_p f_{ps} + A_s f_y\right)\!\left(d - \frac{a}{2}\right)\ \ (d_p = 
 <p><strong>注意：</strong> 因 $d_p = d$，兩項可以合併同一個力臂；若題目給的 $d_p \ne d$（鋼筋比腱更靠外側），<br />
 必須分開寫成 $A_pf_{ps}(d_p - a/2) + A_sf_y(d - a/2)$，不可合併。</p>
 <p><strong>3. $\beta_1 = 0.75$ 的影響</strong></p>
-<p>$f'_c = 420$ kgf/cm² 對應 $\beta_1 = 0.75$（非常規的 0.85）。本題 $a = 2.5$ cm 非常小，此影響有限；但若 $f'_c$ 更高或鋼筋量更多，$\beta_1$ 的折減會顯著影響 $c$ 值及應變計算。</p>
+<p>$f'_c = 420$ kgf/cm² 對應 $\beta_1 = 0.75$（非常規的 0.85）。本題 $a = 3.083$ cm 很小，此影響有限；但若 $f'_c$ 更高或鋼筋量更多，$\beta_1$ 的折減會顯著影響 $c$ 值及應變計算。</p>
 <p><strong>4. 考場最安全作法</strong></p>
 <ol>
 <li><strong>先算跨深比</strong> → 決定分支後再代公式（常見錯誤：不計算就直接用 100）</li>
@@ -771,7 +768,8 @@ M_n = \left(A_p f_{ps} + A_s f_y\right)\!\left(d - \frac{a}{2}\right)\ \ (d_p = 
 <hr />
 <p><em>圖解補繪：2026-08-31（向量圖 3 張，腳本 <code>figs/gen_RC-2023-4.py</code>，可重跑；腳本檔尾對 §4／§5 公佈值做 assert）</em></p>
 <p><em>修正日期：2026-11-14（§1 改為指向題目正本（本題無附圖）；普通鋼筋量假設與參考式判準勘誤說明併入常見誤讀）</em></p>
-<p><em>修正日期：2026-12-22（非答案勘誤：刪除舊 §6，現行規範（建築物混凝土結構設計規範 112 年版）對照併入 §5，條號改用 112 年版；答案 22.5 tf·m/m 不變）</em></p></main>
+<p><em>修正日期：2026-12-22（非答案勘誤：刪除舊 §6，現行規範（建築物混凝土結構設計規範 112 年版）對照併入 §5，條號改用 112 年版；答案 22.5 tf·m/m 不變）</em></p>
+<p><em>修正日期：2026-12-27（步驟順序整理：先算 As,min 再一次算主線 a = 3.083 cm（僅絞線的 2.495 cm 只留在對照）；β1 出處由 CNS 1480 更正為 112 年版表 22.2.2.4.3；答案 22.5 tf·m/m 不變）</em></p></main>
 <footer>來源：raw/solutions/RC-2023-4/RC-2023-4.md（知識庫解題內容唯一正本；本頁僅為渲染顯示）
 </footer>
 <script>

@@ -105,9 +105,9 @@ def save_png(svg_path):
         print("（未安裝 cairosvg，略過 PNG）")
 
 # ── 解題圖 fig-2：由 RC-2007-4.md §4 Step 4–5 解得 ──
-S_BC   = 171_234.0        # 合成斷面梁底斷面模數 (cm^3)，§4 Step 3
+S_BC   = 171_194.0        # 合成斷面梁底斷面模數 (cm^3)，§4 Step 3
 ARM    = 500.0            # 跨中集中載重的彎矩臂 L/4 (cm)，§4 Step 5
-F_PRE  = 17.90            # 活載前梁底累積應力（壓為正），§4 Step 4 彙整表
+F_PRE  = 17.8856          # 活載前梁底累積應力（壓為正），§4 Step 4 彙整表
 FC     = 350.0            # 梁 f'c
 K_P    = ARM / S_BC * 1000.0          # 每 1 tf 的梁底拉應力 (kgf/cm^2/tf)
 LIM_EX = round(3.0 * math.sqrt(FC), 1)   # 考卷容許拉應力 3√f'c（§4 取 56.1 代入）
@@ -158,5 +158,5 @@ FIGURES = [(fig1_problem, "§1（題目正本 §4）", "把 c_t＋c_b 當成圖�
 if __name__ == "__main__":
     for f, _, _ in FIGURES:
         f()
-    assert abs(PEX - 25.3) < 0.05 and abs(PU - 18.9) < 0.05 and abs(PT - 26.6) < 0.05 and abs(P0 - 6.13) < 0.01, (P0, PU, PEX, PT)
+    assert abs(PEX - 25.3) < 0.05 and abs(PU - 18.9) < 0.05 and abs(PT - 26.6) < 0.05 and abs(P0 - 6.12) < 0.01, (P0, PU, PEX, PT)
     print(TAG, "OK", f"P0={P0:.2f} PU={PU:.2f} PEX={PEX:.2f} PT={PT:.2f}")

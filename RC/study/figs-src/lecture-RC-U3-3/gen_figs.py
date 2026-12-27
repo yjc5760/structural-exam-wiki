@@ -97,14 +97,19 @@ d = h - dprime
 As_top, As_bot = 8 * Ab32, 6 * Ab32
 
 
-def Mcap(As, fs):
-    a = As * fs / (0.85 * fc * bw)
-    return As * fs * (d - a / 2) / 1e5, a  # tf·m
+def Mcap(As, Asc, fs):
+    """雙筋斷面彎矩強度（應變相容；a > d' 時壓力筋扣 0.85f'c）。As 受拉、Asc 受壓，fs = 拉力筋應力。"""
+    q, r = 0.85 * fc * bw * 0.85, 0.85 * fc
+    B = Asc * (6120.0 - r) - As * fs
+    c = (-B + math.sqrt(B * B + 4 * q * Asc * 6120.0 * dprime)) / (2 * q)
+    a, fsc = 0.85 * c, 6120.0 * (c - dprime) / c
+    assert a > dprime and fsc < fy
+    return (0.85 * fc * bw * a * (d - a / 2) + Asc * (fsc - r) * (d - dprime)) / 1e5, a  # tf·m
 
 
-Mpr_neg, a_pr_top = Mcap(As_top, 1.25 * fy)
-Mpr_pos, _ = Mcap(As_bot, 1.25 * fy)
-Mn_neg, a_n_top = Mcap(As_top, fy)
+Mpr_neg, a_pr_top = Mcap(As_top, As_bot, 1.25 * fy)
+Mpr_pos, _ = Mcap(As_bot, As_top, 1.25 * fy)
+Mn_neg, a_n_top = Mcap(As_top, As_bot, fy)
 c_n = a_n_top / 0.85
 eps_t = 0.003 * (d - c_n) / c_n
 phi_flex = 0.90 if eps_t >= 0.005 else None

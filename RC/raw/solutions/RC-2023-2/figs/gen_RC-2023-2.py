@@ -98,8 +98,10 @@ def phi_of(et):
     return 0.65 + 0.25 * (et - EPSY) / (0.005 - EPSY)
 
 
-ET_44  = EPS_CU * (D_44 - CU) / CU
-PHI    = phi_of(ET_44)
+ET_44  = EPS_CU * (D_44 - CU) / CU          # 拉力筋形心處應變（算內力用）
+DT     = H - row_y(0)                       # 最外層拉力筋深度 d_t
+ET_OUT = EPS_CU * (DT - CU) / CU            # 判斷 φ 用的淨拉應變 εt
+PHI    = phi_of(ET_OUT)
 MN_44  = Mn_of(D_44)
 MN_332 = Mn_of(D_332)
 
@@ -207,7 +209,7 @@ q1.text_px(PW / 2, PH - 46, "紅＝拉力鋼筋 8-D32　藍＝壓力鋼筋 A's",
 
 # (b) 應變
 q2 = Canvas(PW, PH, sx=sc, ox=PW * 0.46, oy=140)
-q2.panel("應變分佈", "平面保持平面")
+q2.panel("應變分佈", f"最外層 d_t = {DT:.2f} cm → ε_t = {ET_OUT:.4f}，φ = {PHI:.2f}")
 wt = M
 wc = M * CU / (D_44 - CU)
 wsp = wc * (CU - DP) / CU
@@ -217,7 +219,7 @@ q2.polygon([(0, H - CU), (-wt, H - D_44), (0, H - D_44)], C["fill_t"], C["tensio
 q2.line((-M * 1.15, H - CU), (M * 1.15, H - CU), C["accent"], 1.8, dash="6 4")
 q2.text_px(q2.X(M * 1.15) + 4, q2.Y(H - CU), "N.A.", 12, C["accent"], "start", weight="700")
 q2.math_px(q2.X(wc) + 6, q2.Y(H) - 14, "ε_{cu}=0.003", 12.5, C["compr"], "start", weight="700")
-q2.math_px(q2.X(-wt) - 6, q2.Y(H - D_44), f"ε_{{t}}={ET_44:.4f}", 12.5, C["tension"], "end",
+q2.math_px(q2.X(-wt) - 6, q2.Y(H - D_44), f"ε_{{s}}={ET_44:.4f}", 12.5, C["tension"], "end",
            weight="700")
 q2.line((0, H - DP), (wsp, H - DP), C["compr"], 2.0)
 q2.dot((wsp, H - DP), 4.6, fill=C["compr"], stroke="#FFFFFF", w=1.4)
@@ -310,7 +312,8 @@ assert abs(A_BLK - 10.36) < 0.01,           A_BLK
 assert abs(FSP - 3108) < 2,                 FSP
 assert abs(CC - 221911) < 200,              CC
 assert abs(CSN - 51660) < 200,              CSN
-assert abs(ET_44 - 0.01189) < 5e-5,         ET_44
+assert abs(ET_OUT - 0.01260) < 5e-5,        ET_OUT
+assert abs(DT - 63.39) < 0.005,             DT
 assert abs(PHI - 0.90) < 1e-9,              PHI
 assert abs(MN_44 / 1e5 - 151.0) < 0.15,     MN_44 / 1e5
 assert abs(MN_332 / 1e5 - 145.1) < 0.15,    MN_332 / 1e5

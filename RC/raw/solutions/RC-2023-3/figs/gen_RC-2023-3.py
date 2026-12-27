@@ -166,7 +166,7 @@ def fig1():
                    sub=f"b × h = {B:g} × {H:g} cm，d = {D:g} cm，"
                        f"懸臂 {L:g} cm，f'c = {FC:g} kgf/cm²，φ = {PHI:g}",
                    note=f"φVc = {PHI_VC * TF:.2f} tf ＞ Vu = {VU * TF:.3f} tf "
-                        f"＞ 0.5φVc = {HALF_PHI_VC * TF:.2f} tf → 混凝土夠、"
+                        f"＞ φ·0.265√f′c·bw·d = {HALF_PHI_VC * TF:.2f} tf → 混凝土夠、"
                         f"但仍須最小箍筋（這就是題目給 D13 閉合箍的理由）")
 
 
@@ -270,8 +270,8 @@ def fig3():
     cv.arrow((0, 0), (0, Y_HI * k), C["muted"], 1.6, 9)
 
     cv.text_px(W / 2, HH - 24,
-               f"T(x) = Wu·e·(L−x)、V(x) = Wu·(L−x) → T = e·V 與 x 無關，"
-               f"故 emax = {E_MAX:.2f} cm 是全梁通用的限制值", 13, C["muted"])
+               f"T = e·V，門檻 φTth 為定值 → emax(x) = φTth／V(x)，V 越大越小；"
+               f"由臨界斷面的 {E_MAX:.2f} cm 控制全梁", 13, C["muted"])
     return cv.svg()
 
 

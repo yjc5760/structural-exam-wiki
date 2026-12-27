@@ -39,8 +39,8 @@ AST  = N_BAR * A_BAR
 AG   = B * H
 R    = 0.3 * H                       # 方形斷面的迴轉半徑近似
 SLEND = K * LU / R
-RATIO = M1 / M2                      # 單曲率取正（ACI 318-02 慣例）
-LIMIT = min(40.0, 34 - 12 * RATIO)
+RATIO = -M1 / M2                     # 單曲率取負（112 年版 §6.2.5.1）
+LIMIT = min(40.0, 34 + 12 * RATIO)
 EC   = 12000 * math.sqrt(FC)            # 112 年版 §19.2.2.1(b)（2026-12-25 由 15000 更正）
 IG   = B * H ** 3 / 12
 # I_se：3×3 扣中心 → 繞形心軸，兩外排各 3 根 @ 18 cm，中排 2 根 @ 0
@@ -50,7 +50,7 @@ EI_S = 0.4 * EC * IG / (1 + BETA_D)                  # 簡化式
 EI_P = (0.2 * EC * IG + ES * ISE) / (1 + BETA_D)     # 精確式
 PC_S = math.pi ** 2 * EI_S / (K * LU) ** 2
 PC_P = math.pi ** 2 * EI_P / (K * LU) ** 2
-CM   = max(0.4, 0.6 + 0.4 * RATIO)
+CM   = 0.6 - 0.4 * RATIO              # 現行規範無 0.4 下限
 DNS_S = max(1.0, CM / (1 - PU / (0.75 * PC_S)))
 DNS_P = max(1.0, CM / (1 - PU / (0.75 * PC_P)))
 M2MIN = PU * (1.5 + 0.03 * H)
@@ -124,7 +124,7 @@ def fig2_curvature():
     cv = Canvas(W, HH, sx=1, bg="#FFFFFF")
 
     def panel(px, title, ratio, m1, m2, note, col):
-        """px 為該欄中心像素；ratio 為 M1/M2（本慣例：單曲率正）。"""
+        """px 為該欄中心像素；ratio 為 M1/M2（現行慣例：單曲率負）。"""
         top, bot = 150, 470
         Lp = bot - top
         # 柱身（原始位置）
@@ -135,7 +135,7 @@ def fig2_curvature():
         pts = []
         for i in range(81):
             t = i / 80
-            if ratio > 0:                       # 單曲率
+            if ratio < 0:                       # 單曲率
                 w = math.sin(math.pi * t)
             else:                               # 雙曲率
                 w = math.sin(2 * math.pi * t)
@@ -162,12 +162,11 @@ def fig2_curvature():
         cv.text_px(px + 60, 116, title, 15, col, weight="700")
         cv.text_px(px + 60, bot + 34, f"M_1/M_2 = {ratio:+.3f}", 13.5, col,
                    weight="700")
-        cm = max(0.4, 0.6 + 0.4 * ratio)
-        raw = 0.6 + 0.4 * ratio
+        cm = 0.6 - 0.4 * ratio
         cv.text_px(px + 60, bot + 58,
-                   f"C_m = 0.6 + 0.4({ratio:+.3f}) = {raw:.3f}", 12.8, C["muted"])
+                   f"C_m = 0.6 − 0.4({ratio:+.3f})", 12.8, C["muted"])
         cv.text_px(px + 60, bot + 80,
-                   f"→ C_m = {cm:.3f}" + ("（取 0.4 下限）" if raw < 0.4 else ""),
+                   f"→ C_m = {cm:.3f}",
                    13, col, weight="700")
         cv.text_px(px + 60, bot + 104, note, 12.5, C["muted"])
 
@@ -185,10 +184,10 @@ def fig2_curvature():
                "灰虛線＝原位置，藍線＝挫屈變形，綠塊＝端點彎矩圖", 12.8, C["muted"])
     cv.rect_px(40, HH - 62, W - 80, 44, "#FFF6E8", 9, C["load"], 1.2)
     cv.text_px(W / 2, HH - 48,
-               "本頁採 ACI 318-02 慣例：單曲率 M_1/M_2 取正，配 34−12(·) 與 0.6+0.4(·)",
+               "本頁採現行 112 年版慣例：單曲率 M_1/M_2 取負，配 34+12(·) 與 0.6−0.4(·)",
                12.5, C["muted"])
     cv.text_px(W / 2, HH - 28,
-               "318-14 之後單曲率取負、公式同步變號，結果相同——混搭才會得出「不需放大」的相反結論",
+               "舊版（ACI 318-11 以前）單曲率取正、公式變號，結果相同——混搭才會得出「不需放大」的相反結論",
                12.5, C["load"], weight="700")
     return cv.svg()
 
@@ -248,7 +247,7 @@ def fig3_magnifier():
     y = 116
     for lab, val, unit, col in [
         ("kl_u/r", SLEND, "", C["text"]),
-        ("界限 34−12(M_1/M_2)", LIMIT, "", C["text"]),
+        ("界限 34+12(M_1/M_2)", LIMIT, "", C["text"]),
         ("E_c", EC, "kgf/cm^{2}", C["muted"]),
         ("EI（簡化式）", EI_S, "kgf·cm^{2}", C["muted"]),
         ("P_c", PC_S * TF, "tf", C["compr"]),
@@ -386,7 +385,7 @@ def main():
     checks = [
         ("r",        R,        15.0,     0.001),
         ("kl_u/r",   SLEND,    36.0,     0.001),
-        ("M1/M2",    RATIO,    0.5556,   0.0005),
+        ("M1/M2",    RATIO,    -0.5556,   0.0005),
         ("界限",      LIMIT,    27.333,   0.005),
         ("E_c",      EC,       200798,   3),
         ("I_g",      IG,       520833,   1),

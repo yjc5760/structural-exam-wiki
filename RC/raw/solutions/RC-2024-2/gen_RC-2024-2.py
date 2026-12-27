@@ -9,7 +9,7 @@ FIGURES
   fig-1-problem  題目附圖重繪（圖 2a 斷面＋圖 2b 懸臂）  攔：44 cm 當成 d
 解題圖解（2026-11-13 補，RC-U1-1 批 2 階段 E）
   fig-1-strain    底面受壓三聯圖      攔：44 當 d、壓力筋當降伏
-  fig-2-cantilever 懸臂 SFD／BMD     攔：懸臂彎矩用 wL²/8
+  fig-2-cantilever 懸臂 SFD／BMD     攔：漏檢核剪力；懸臂彎矩用 wL²/8
 """
 import sys, os
 sys.path.insert(0, os.environ.get("STRUCTDRAW_DIR", os.path.join(
@@ -224,16 +224,20 @@ def section3(bf, hf, bw, hdraw, h_known, c, a, eps_cu, eps_y, layers, forces,
 from recipes import beam_vm
 K_B, K_D, K_DP, K_FC, K_FY, K_ES, K_ECU = 30.0, 52.0, 8.0, 210.0, 4200.0, 2.04e6, 0.003
 K_AS, K_ASP, K_L = 3 * 8.14, 2 * 8.14, 3.0
-K_C, K_A = 13.56, 11.53                        # §4 Step 2（c）、Step 5（a，取兩位）
+K_C, K_A = 13.89, 11.81                        # §4 Step 2（c）、Step 5（a，取兩位）
 K_EPSP = K_ECU * (K_C - K_DP) / K_C
 K_FSP = K_ES * K_EPSP
 K_ET = K_ECU * (K_D - K_C) / K_C
 K_CC = 0.85 * K_FC * K_B * K_A
-K_CS = K_ASP * round(K_FSP)
+K_CS = K_ASP * (round(K_FSP) - 0.85 * K_FC)      # 扣壓力筋佔掉的混凝土
 K_T = K_AS * K_FY
 K_MN = K_CC * (K_D - K_A / 2) + K_CS * (K_D - K_DP)
 K_PMN = 0.9 * K_MN
-K_WU = 2 * K_PMN / (K_L * 100) ** 2 * 100 / 1000   # tf/m
+K_WUM = 2 * K_PMN / (K_L * 100) ** 2 * 100 / 1000   # tf/m，彎矩控制
+K_VC = 0.53 * K_FC ** 0.5 * K_B * K_D / 1000          # tf，表 22.5.5.1(a)
+K_VS = 2 * 0.71 * K_FY * K_D / 25 / 1000
+K_PVN = 0.75 * (K_VC + K_VS)
+K_WU = K_PVN / (K_L - K_D / 100)                      # tf/m，剪力控制（臨界斷面距支承面 d）
 
 
 def fig1_section():
@@ -262,16 +266,16 @@ def fig2_cantilever():
     V = [K_WU * (K_L - x) for x in xs]
     M = [-K_WU * (K_L - x) ** 2 / 2 for x in xs]
     beam_vm(K_L, xs, V, M, supports=[(0, "fixed")], udls=[(0, K_L, "ω_{u}")],
-            title=f"{TAG}　懸臂梁：固定端 Mu = ωu·L²/2 = φMn → ωu = {K_WU:.2f} tf/m",
-            note=f"最大彎矩在固定端、負彎矩（上排受拉）；若誤用簡支梁 wL²/8 會高估 ωu 4 倍",
+            title=f"{TAG}　懸臂梁：距支承面 d 處 Vu = φVn → ωu = {int(K_WU*100)/100:.2f} tf/m（剪力控制）",
+            note=f"x = d = {K_D/100:.2f} m 處 Vu = φVn = {K_PVN:.2f} tf；固定端 Mu = {K_WU*K_L**2/2:.1f} < φMn = {K_PMN/1e5:.1f} tf·m；只看彎矩會得 {K_WUM:.2f} tf/m",
             key_V=[(0.15, f"{K_WU*K_L:.1f}", -14)],
-            key_M=[(0.25, f"−{K_PMN/1e5:.2f}", 16)],
+            key_M=[(0.25, f"−{K_WU*K_L**2/2:.1f}", 16)],
             v_unit="tf", m_unit="tf·m", path=path)
     return path
 
 
 FIGURES += [(fig1_section, "§4 Step 2–5", "44 當 d；壓力筋直接當降伏；把下排當拉力筋"),
-            (fig2_cantilever, "§4 Step 6", "懸臂彎矩用 wL²/8；最大彎矩位置錯")]
+            (fig2_cantilever, "§4 Step 6–7", "只看彎矩、漏檢核剪力；懸臂彎矩用 wL²/8")]
 
 
 if __name__ == "__main__":
@@ -280,7 +284,8 @@ if __name__ == "__main__":
         print(f"{os.path.basename(fn()):<32} {sec:<18} 攔：{catches}")
     assert D == 52.0 and DP == 8.0
     print("assert OK")
-    assert abs(round(K_FSP) - 2509) <= 1 and abs(K_ET - 0.0085) < 1e-4
-    assert abs(K_CC - 61744) < 2 and abs(K_CS - 40847) < 2 and abs(K_T - 102564) < 1
-    assert abs(K_MN - 4652002) < 300 and abs(K_PMN / 1e5 - 41.87) < 0.01 and abs(K_WU - 9.30) < 0.005
+    assert abs(round(K_FSP) - 2595) <= 1 and abs(K_ET - 0.00823) < 1e-4
+    assert abs(K_CC - 63243) < 2 and abs(K_CS - 39341) < 2 and abs(K_T - 102564) < 1
+    assert abs(K_MN - 4646200) < 300 and abs(K_PMN / 1e5 - 41.82) < 0.01 and abs(K_WUM - 9.29) < 0.005
+    assert abs(K_PVN - 18.29) < 0.005 and abs(K_WU - 7.375) < 0.005
     print("assert（解題圖解）OK")

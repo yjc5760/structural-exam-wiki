@@ -240,7 +240,10 @@ def rc2024_2():
     Cc2 = 0.85 * fc * a2 * b; Cs2 = Asp * (fsp2 - 0.85 * fc)
     Mn2 = Cc2 * (d - a2 / 2) + Cs2 * (d - dp)
     wu2 = 2 * 0.9 * Mn2 / 300 ** 2 * 100 / 1000
-    return dict(a0=a0, c0=c0, c=c, a=a, fsp=fsp, et=et, Mn=Mn, phiMn=0.9 * Mn, wu=wu,
+    # 剪力：#3@25 雙肢，臨界斷面距支承面 d
+    phiVn = 0.75 * (0.53 * math.sqrt(fc) * b * d + 2 * 0.71 * 4200.0 * d / 25) / 1000
+    wuV = phiVn / (3.00 - d / 100)
+    return dict(phiVn=phiVn, wuV=wuV, wu_max=min(wu2, wuV), a0=a0, c0=c0, c=c, a=a, fsp=fsp, et=et, Mn=Mn, phiMn=0.9 * Mn, wu=wu,
                 c_ded=c2, a_ded=a2, fsp_ded=fsp2, et_ded=ECU * (d - c2) / c2, Mn_ded=Mn2, phiMn_ded=0.9 * Mn2, wu_ded=wu2)
 
 

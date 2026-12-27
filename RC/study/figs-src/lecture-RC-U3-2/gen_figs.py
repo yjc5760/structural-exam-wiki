@@ -263,7 +263,7 @@ def g5():
     bx0, by = 520, 80
     k = 0.85
     rows = [("Vu", c.Vu20 / c.TF, INK), ("φVc（無剪力筋）", c.phiVc20 / c.TF, RED),
-            ("φ(Vc′＋Vs)，s＝5.37", c.Vu20 / c.TF, GRN), ("φVn,max＝0.75×1.59√f'c·bo·d", c.phiVnmax20 / c.TF, GREY)]
+            ("φ(Vc′＋Vs)，s＝5.37", c.Vu20 / c.TF, GRN), ("φVn,max＝0.75×1.60√f'c·bo·d", c.phiVnmax20 / c.TF, GREY)]
     b.append(T(bx0 - 120, 50, "需求與強度（tf）", 13, "start", INK, True))
     for i, (nm, v, col) in enumerate(rows):
         y = by + i * 62

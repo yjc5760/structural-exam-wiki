@@ -106,7 +106,7 @@ def _stack_rows(cv, x0, y0, wmax, vmax, rows, row_h=78, bar_h=26):
 S_L, S_D, S_W = 800.0, 45.0, 20.0          # 梁長、有效深度（cm）、偏心載重 Wu（kgf/cm）
 S_B, S_H, S_FC, S_PHI = 36.0, 50.0, 210.0, 0.75
 S_ACP, S_PCP = S_B * S_H, 2 * (S_B + S_H)
-S_PTTH = S_PHI * 0.27 * _m.sqrt(S_FC) * S_ACP ** 2 / S_PCP     # kgf·cm
+S_PTTH = S_PHI * 0.265 * _m.sqrt(S_FC) * S_ACP ** 2 / S_PCP     # kgf·cm
 S_EMAX = S_PTTH / (S_W * (S_L - S_D))
 S_EFACE = S_PTTH / (S_W * S_L)
 TFM = 1e-5
@@ -147,12 +147,12 @@ def fig2_torque():
     cv.text_px(cv.X(0) + 12, cv.Y(tA * k) - 52, f"支承處 {tA:.3f} tf·m（若取此處：e = {S_EFACE:.2f} cm）", 12.5, C["muted"], "start")
     for xv in (0, 200, 400, 600, 800):
         cv.text_px(cv.X(xv), cv.Y(0) + 20, f"{xv:g}", 12, C["muted"])
-    cv.text_px(W / 2, H - 22, f"φTth = 0.75 × 0.27√f'c · Acp²/pcp = {S_PTTH:,.0f} kgf·cm；臨界斷面 Tu = tu(L − d) = {S_W * (S_L - S_D):,.0f}e", 13, C["muted"])
+    cv.text_px(W / 2, H - 22, f"φTth = 0.75 × 0.265√f'c · Acp²/pcp = {S_PTTH:,.0f} kgf·cm；臨界斷面 Tu = tu(L − d) = {S_W * (S_L - S_D):,.0f}e", 13, C["muted"])
     return cv.svg()
 
 
 def check_solution():
-    ok = [("phiTth kgf·cm", S_PTTH, 55278, 3), ("e_max cm", S_EMAX, 3.66, 0.005), ("e_face cm", S_EFACE, 3.45, 0.005)]
+    ok = [("phiTth kgf·cm", S_PTTH, 54254, 3), ("e_max cm", S_EMAX, 3.59, 0.005), ("e_face cm", S_EFACE, 3.39, 0.005)]
     for name, got, want, tol in ok:
         assert abs(got - want) <= tol, (name, got, want)
         print(f"  OK  {name:14s} 算得 {got:10.4f}  .md {want}")

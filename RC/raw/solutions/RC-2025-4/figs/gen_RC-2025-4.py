@@ -24,11 +24,12 @@ ML = WL * L ** 2 / 8 * 1e5
 MT = MG + ML
 FTI = 0.8 * math.sqrt(FCI); FTI_END = 1.6 * math.sqrt(FCI)   # kgf 制傳遞拉
 FCI_A = 0.60 * FCI; FT = 2.0 * math.sqrt(FC); FC_A = 0.60 * FC  # U 類拉、使用壓（全部載重）
-# 四條件寫成 e＝c0＋c1·y，y＝1000/P_i（1/tf）；P 以 kgf 計時 1/P＝y/1e6
+# 各條件寫成 e＝c0＋c1·y，y＝1000/P_i（1/tf）；P 以 kgf 計時 1/P＝y/1e6
 LINES = [
     ("① 傳遞頂拉", Z / A, (MG + FTI * Z) / 1e6, "le", C["load"]),
     ("② 傳遞底壓", -Z / A, (FCI_A * Z + MG) / 1e6, "le", C["accent"]),
     ("③ 使用底拉", -Z / A, (MT - FT * Z) / (ETA * 1e6), "ge", C["deform"]),
+    ("②′ 傳遞底拉", -Z / A, (MG - FTI * Z) / 1e6, "ge", C["muted"]),
     ("④ 使用頂壓", Z / A, (MT - FC_A * Z) / (ETA * 1e6), "ge", C["sfd"]),
 ]
 Y_PI = 1000.0 / PI                                  # 1000/P_i（P_i 以 tf 計）
@@ -39,7 +40,7 @@ E_FT0 = -Z / A + MT / (ETA * PI * 1000)                          # 使用拉應�
 E_OLD_UP = Z / A + (MG + 0.5 * math.sqrt(FCI) * Z) / (PI * 1000)  # 舊解 0.5√f'ci 的上限（§5 對照）
 
 MW, MH = 760, 420
-LBL = {1: (66.0, 3.6, "start"), 3: (-39.0, 3.1, "start")}                     # 線名標註位置 (e, y, 錨點)；未列者標在線段末端
+LBL = {1: (66.0, 3.6, "start"), 3: (-24.0, 8.4, "end"), 4: (-39.0, 3.1, "start")}                     # 線名標註位置 (e, y, 錨點)；未列者標在線段末端
 PI_LBL = "left"
 EX0, EX1, YY0, YY1 = -40.0, 90.0, 0.0, 10.0
 PX0, PX1, PY0, PY1 = 90, 700, 70, 360               # 繪圖框（y 向上）
@@ -53,7 +54,7 @@ def _clip_line(c0, c1):
 
 def panel_magnel():
     cv = Canvas(MW, MH)
-    cv.panel("Magnel 圖：四個應力條件的可行區（y＝1000/P_i）")
+    cv.panel("Magnel 圖：五個應力條件的可行區（y＝1000/P_i）")
     for e in range(int(EX0), int(EX1) + 1, 10):
         cv.line(P(e, YY0), P(e, YY1), C["border"], 1)
         cv.text((P(e, YY0)[0], PY0 - 14), f"{e}", 11, color=C["muted"])
@@ -101,7 +102,7 @@ def fig1_magnel():
 
 def check_solution():
     for name, got, want, tol in [("e up", E_UP, 37.24, 0.005), ("e lo", E_LO, -15.07, 0.005), ("ft0", E_FT0, 8.08, 0.005),
-                                 ("cond2", e_line(LINES[1][1], LINES[1][2], Y_PI), 82.53, 0.005)]:
+                                 ("cond2", e_line(LINES[1][1], LINES[1][2], Y_PI), 82.53, 0.005), ("cond2p", e_line(LINES[3][1], LINES[3][2], Y_PI), -16.50, 0.005)]:
         assert abs(got - want) <= tol, (name, got, want)
     print("check_solution：§4 對帳全過")
 
